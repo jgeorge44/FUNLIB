@@ -1,0 +1,89 @@
+*    C*    SUBRFC - LEFT ADJUST ANY FIELD AND REMOVE ALL DOUBLE BLANKS
+*    C*             (FIELD COMPRESSION/LEFT ADJUST)
+*    C                     EXIT SUBRFC
+*    C                     RLABL          FIELD 256        ANY TYPE FIELD (MAX L
+*    C*
+SUBRFC   START 0                                      FIELD COMPRESS-LEFT ADJUST
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE PARM @
+         L     RTN+3,XR1                              LOAD PARM @ IN XR1
+         ALC   RTN+3(2),THREE                         INCREMENT TO RETURN @
+*
+         MVC   FIELDL(1),0(,XR1)                      SET UP FIELD LENGTH
+         MVC   COMPARE+3(3),2(,XR1)                   MOVE PARAMETERS
+         LA    ADJUST,XR2
+         A     FIELDL,XR2                             POINT XR2 @ RIGHT SIDE
+         ST    RIGHT+3,XR2                            READY TO BLANK RIGHTMOST
+         ST    RETURN+4,XR2                           AND RETURN FIELD TO RPG II
+         MVI   ADJUST+255,X'40'                       BLANK OUT WORK AREA
+         MVC   ADJUST+254(256),ADJUST+255             *
+         MVC   INITIAL+1(1),FIELDL
+COMPARE  CLC   #(1),ADJUST+255                        IF FIELD IS BLANK
+         JE    RXR1                                   ... RETURN TO RPG II
+         L     2(,XR1),XR1                            POINT XR1 AT FIELD
+INITIAL  MVC   0(1,XR2),0(,XR1)
+         LA    ADJUST,XR2
+LOOP     EQU   *
+         CLI   0(,XR2),C' '
+         JNE   DONE
+         B     SHIFT
+RIGHT    MVI   #,C' '                                 BLANK RIGHTMOST BYTE
+         B     LOOP
+DONE     EQU   *
+         B     SPACES
+         CLI   FINISHED,C'Y'
+         JE    MOVEBACK
+         B     LOOP
+MOVEBACK EQU   *
+         MVC   RETURN+1(1),FIELDL
+         L     COMPARE+3,XR1
+RETURN   MVC   0(1,XR1),#
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+         SPACE 3
+SHIFT    EQU   *
+         ST    ENDSR+3,ARR                            SAVE RETURN
+         ST    R2HOLD+3,XR2
+LEFT     MVC   0(1,XR2),1(,XR2)
+         A     ONE,XR2
+         CLC   6(6,XR2),ENDFIELD
+         BNE   LEFT
+R2HOLD   LA    #,XR2
+ENDSR    B     #                                      RETURN FROM SUBROUTINE
+         SPACE 3
+SPACES   EQU   *
+         MVI   FINISHED,C'N'
+         ST    ENDSPC+3,ARR                           SAVE RETURN
+         LA    ADJUST,XR2
+TEST     CLC   0(2,XR2),TWOSPACE
+         JNE   ADDTO
+         ST    R2SAV+3,XR2
+         J     GETNEXT
+ADDTO    A     ONE,XR2
+         CLC   6(6,XR2),ENDFIELD
+         BNE   TEST
+GETNEXT  EQU   *
+         A     ONE,XR2
+         CLC   6(6,XR2),ENDFIELD
+         JNE   CONTINUE
+         MVI   FINISHED,C'Y'
+         J     R2SAV
+CONTINUE CLI   0(,XR2),X'40'
+         BE    GETNEXT
+R2SAV    LA    #,XR2
+ENDSPC   B     #                                      RETURN FROM SUBROUTINE
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+ONE      DC    IL2'1'
+THREE    DC    IL2'3'
+FIELDL   DC    AL2(#)
+FINISHED DC    CL1' '
+TWOSPACE DC    CL2'  '
+ADJUST   EQU   *
+         DC    CL256' '
+ENDFIELD DC    XL6'ABCDEFFEDCBA'
+         END

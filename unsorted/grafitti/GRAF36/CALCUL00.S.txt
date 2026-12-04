@@ -1,0 +1,15 @@
+********************************************************************************
+*
+*        DESCRIPTION OF CALCULATION PROGRAM
+*
+*        DESIGNED TO BE USED AS A UTILITY DESK TOP CALCULATOR SUBSTITUTE
+*                  FOR THOSE ACCUSTOMED TO THE IMMEDIATE CALCULATION CAPABIL-
+*                  ITIES OF THE TIMESHARE SERVICES OR OF ANY BASIC INTERPRETOR
+*                  (SUCH AS THE RADIO SHACK MACHINES BASIC)
+*
+*        THE UTILITY IS NORMALLY USED ON AN INTERRUPT BASIS IN THE MIDST
+*                  OF ANOTHER JOB - INCLUDING PROGRAMMMING - FOR A QUICK CALC-
+*                  ULATION OF SOME VALUE    ......  0R
+*                  TO ANSWER THE CASUAL VISITORS QUESTION - WHAT CAN IT COMPUTE?
+*
+********************************************************************************

@@ -1,0 +1,93 @@
+0001 H                                      1                             MENU3
+0002 FMENULIBRIP     96  96            DISK
+0003 FKEYBORD ID     79  79            KEYBORD
+0004 FPRINT   O     132 132     OF     PRINTER
+0005 E                    MSG     1  10 79
+0006 E                    REQ        50  8
+0007 IMENULIBRAA  01
+0008 I                                        1   1 EJECT
+0009 I                                        1   8 INCOP1
+0010 I                                        9  16 INCOP2
+0011 I                                       18  23 INCOP3
+0012 I                                        1  23 INCOPY
+0013 I                                       17  17 INTYPE
+0014 I                                       24  31 INNAME
+0015 I                                       13  20 INLIBR
+0016 I                                        1  96 REC
+0017 I                                        1  79 REC79
+0018 I                                       20  96 B20             52
+0019 I                                       40  96 B40             54
+0020 I                                       60  96 B60             56
+0021 I           UDS
+0022 I                                      181 250 TITLE
+0023 C         33          GOTO MAIN
+0024 C                     SETON                     79  34
+0025 C         U2MSG,6     SET
+0026 C        NU2MSG,2     SET
+0027 C        NU2MSG,3     SET
+0028 C        NU2MSG,4     KEY            TITLE  70
+0029 C           QAGAIN    TAG
+0030 C        NU1MSG,5     KEY            ANSYN   1
+0031 C         U1          MOVE 'Y'       ANSYN
+0032 C           ANSYN     COMP 'Y'                      85
+0033 C           ANSYN     COMP 'N'                      86
+0034 C     N85N86          GOTO QAGAIN
+0035 C         85          GOTO MAIN
+0036 C           REREQ     TAG
+0037 C                     ADD  1         N       30
+0038 C           MSG,1     KEY            REQ,N
+0039 C           N         COMP 50                   88  88
+0040 C        N88REQ,N     COMP *BLANK                   88
+0041 C        N88          GOTO REREQ
+0042 C**************************
+0043 C           MAIN      TAG
+0044 C                     SETOF                     8198
+0045 C         33          SETOF                     34
+0046 C                     SETON                     33
+0047 C**************************
+0048 C           INCOP1    COMP '*/?XXLIB'               87
+0049 C         87          MOVE INLIBR    LNAME   8
+0050 C         87          GOTO ENDDET
+0051 C           INCOP1    COMP '// COPY '               77
+0052 C         77INCOP2    COMP 'LIBRARY-'               77
+0053 C         77INCOP3    COMP ',NAME-'                 77
+0054 C           INCOPY    COMP '// CEND'                78
+0055 C         78          SETON                     79
+0056 C        N77
+0057 COR    77N79          GOTO NOTNEW
+0058 C                     MOVE INNAME    PNAME   8
+0059 C        N85PNAME     LOKUPREQ                      89
+0060 C         85          SETON                         89
+0061 C         89          SETOF                     OF
+0062 C         89          SETON                     98
+0063 C                     Z-ADD0         PCNT    50
+0064 C                     SETOF                     79
+0065 C                     GOTO ENDDET
+0066 C           NOTNEW    TAG
+0067 C**************************
+0068 C                     ADD  1         PCNT    50
+0069 C           INCOPY    COMP '// CEND'            8181
+0070 C           EJECT     COMP '¬'                      66
+0071 C         66          SETON                     98
+0072 C**************************
+0073 C           ENDDET    TAG
+0074 C**************************
+0075 OPRINT   D  201   98
+0076 O       OR        OF
+0077 O                                   96 'Documentation'
+0078 O                         TITLE     81
+0079 OPRINT   D  3     98
+0080 O       OR        OF
+0081 O                         UDATE Y   81
+0082 O                         PNAME     18
+0083 O                   N98 OF          30 '(continued)'
+0084 OPRINT   D  1     01 81 89
+0085 O       AND      N66
+0086 O                         REC      106
+**
+ENTER MEMBER NAME YOU WISH TO PRINT.  ENTER BLANK TO END LOOP.
+         1         2         3         4         5         6         7
+1234567890123456789012345678901234567890123456789012345678901234567890
+NAME OF COMPANY              ¦  MENU TITLE  ¦   TO APPEAR ON LISTING?
+Do you want to list ALL members on file?  Answer Y or N.
+NOW LISTING MEMBERS

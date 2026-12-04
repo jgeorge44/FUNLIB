@@ -1,0 +1,70 @@
+0001 H      64                                                            MIPXR1
+0002 F**  CREATE PASSWORD SECURITY CROSS REFERENCE FILE                   MIPXR1
+0003 F**                                                                  MIPXR1
+0004 F**  CREATOR:  DOUG KOEHRING                                         MIPXR1
+0005 F**            PENRECO DIV. PENNZOIL                                 MIPXR1
+0006 F**            106 S. MAIN ST.                                       MIPXR1
+0007 F**            BUTLER, PA.  16001                                    MIPXR1
+0008 F**            (412) 283-5600                                        MIPXR1
+0009 F**                                                                  MIPXR1
+0010 FPASSXR  IP    150 150            DISK                               MIPXR1
+0011 FXRPASS  O      70  70 24AI     1 DISK                      U        MIPXR1
+0012 IPASSXR  NO  01  47 C1                                               MIPXR1
+0013 I       OR       47 C0                                               MIPXR1
+0014 I                                       11  18 USER                  MIPXR1
+0015 I                                       22  25 PASS                  MIPXR1
+0016 I                                       39  40 CLASS                 MIPXR1
+0017 I                                       47  47 AIDS                  MIPXR1
+0018 I                                       52  59 LIB                   MIPXR1
+0019 I                                       61  66 MENU                  MIPXR1
+0020 I                                       72  72 MANDT                 MIPXR1
+0021 I                                       78  97 NAME                  MIPXR1
+0022 I        NO                                                          MIPXR1
+0023 C  N01                GOTO END                                       MIPXR1
+0024 C   02                GOTO TAG                                       MIPXR1
+0025 C                     TIME           TIME6   60                      MIPXR1
+0026 C                     MOVELTIME6     TIME4   40                      MIPXR1
+0027 C                     SETON                     02                   MIPXR1
+0028 C                     SETON                     50                   MIPXR1
+0029 C                     EXCPT                                          MIPXR1
+0030 C                     SETOF                     50                   MIPXR1
+0031 C           TAG       TAG                                            MIPXR1
+0032 C                     ADD  1         SEQ     30                      MIPXR1
+0033 C           END       TAG                                            MIPXR1
+0034 OXRPASS  E        50                                                 MIPXR1
+0035 O                                    4 '0000'                        MIPXR1
+0036 O                         UDATE     10                               MIPXR1
+0037 O                         TIME4     14                               MIPXR1
+0038 O        D        01                                                 MIPXR1
+0039 O                                    1 '1'                           MIPXR1
+0040 O                         NAME      21                               MIPXR1
+0041 O                         SEQ       24                               MIPXR1
+0042 O                         USER      32                               MIPXR1
+0043 O                         MENU      38                               MIPXR1
+0044 O                         PASS      42                               MIPXR1
+0045 O                         CLASS     44                               MIPXR1
+0046 O                         AIDS      45                               MIPXR1
+0047 O                         LIB       53                               MIPXR1
+0048 O                         MANDT     54                               MIPXR1
+0049 O        D        01                                                 MIPXR1
+0050 O                                    1 '2'                           MIPXR1
+0051 O                         MENU       7                               MIPXR1
+0052 O                         SEQ       24                               MIPXR1
+0053 O                         NAME      44                               MIPXR1
+0054 O                         USER      52                               MIPXR1
+0055 O                         PASS      56                               MIPXR1
+0056 O                         CLASS     58                               MIPXR1
+0057 O                         AIDS      59                               MIPXR1
+0058 O                         LIB       67                               MIPXR1
+0059 O                         MANDT     68                               MIPXR1
+0060 O        D        01                                                 MIPXR1
+0061 O                                    1 '3'                           MIPXR1
+0062 O                         USER       9                               MIPXR1
+0063 O                         SEQ       24                               MIPXR1
+0064 O                         NAME      44                               MIPXR1
+0065 O                         MENU      50                               MIPXR1
+0066 O                         PASS      54                               MIPXR1
+0067 O                         CLASS     56                               MIPXR1
+0068 O                         AIDS      57                               MIPXR1
+0069 O                         LIB       65                               MIPXR1
+0070 O                         MANDT     66                               MIPXR1

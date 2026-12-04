@@ -1,0 +1,27 @@
+0001 SSCR01     0124
+0002 D          27 124Y               Y                CSEND SPOOLED OUTPUT TO X
+0003 D6670
+0004 D          22 3 3Y                                CFORMATS AVAILABLE ARE:
+0005 D          47 4 4Y                                C1. DATA 1 ROTATED - EXAX
+0006 DCT COPY OF COMPUTER PAGE
+0007 D          35 5 4Y                                C2. LETTER FORMAT  - 8 1X
+0008 D/2 X 11 INCH
+0009 D          52 7 4Y                                CSELECT FORMAT DESIRED -X
+0010 D---------------------------->
+0011 DPARAM1     1 75801 Y                              1
+0012 DFILL1   0007076080 Y
+0013 D          52 9 4Y                                CENTER NAME OF FILE TO SX
+0014 DEND TO 6670 ---------------->
+0015 DPARAM2     8 95802 Y                    Y
+0016 D          5211 4Y                                CSHOULD THIS FILE BE DELX
+0017 DETED AFTER TRANSMISSION? --->
+0018 DPARAM3     1115803 YA       Y                     N
+0019 DFILL3      7116180 Y          Y     Y
+0020 D          5213 4Y                                CSHOULD OUTPUT BE DUPLEXX
+0021 DED? 0=NO, 1=YES ------------>
+0022 DDUP        1135804 YN   Z                         0
+0023 DFILL4      7136180 Y          Y     Y
+0024 D          5215 4Y                                CENTER NUMBER OF COPIES X
+0025 DDESIRED -------------------->
+0026 DQUA        2155805 YN   Z                         01
+0027 DFILL5      6156280 Y          Y     Y

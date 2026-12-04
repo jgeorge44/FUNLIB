@@ -1,0 +1,531 @@
+0001 H     014                              1                             QGA30             0001
+0002 F**************************************************************************            0002
+0003 F*                                                                                     0003
+0004 F*            BIORYTHMS GRAPH PROGRAM                                                  0004
+0005 F*                                                                                     0005
+0006 F*       ENHANCED FOR SYSTEM/32 BY CHUCK BRAMWELL                                      0006
+0007 F*                                 IBM                                                 0007
+0008 F*                                 500 CITY PARKWAY WEST                               0008
+0009 F*                                 ORANGE, CALIFORNIA    92668                         0009
+0010 F*                                 (714) 835-4412                                      0010
+0011 F*
+0012 F*       CAUTION--DO NOT SERIALIZE THIS PROGRAM IN 93--SERIALIZE IN 1 ONLY DUE TO ARRAYS
+0013 F*                                                                                     0011
+0014 F*       VERSION 2      APRIL 1976                                                     0012
+0015 F*                                                                                     0013
+0016 F**************************************************************************            0014
+0017 FKEYBORD IPE F  40  40            KEYBORD                                              0015
+0018 FSCREEN  O   F  40  40            CRT                                                  0016
+0019 FPRINTER O   F 132 132            PRINTER                                              0017
+0020 E                    ARA    13  13  3 0                                                0018
+0021 E                    ARB    12  12  3 0                                                0019
+0022 E                    SIN    32  90  3 2                                                0020
+0023 E                    PRN      2730  1                                                  0021
+0024 E                    OUT       130  1                                                  0022
+0025 E                    OUT2   96 130  1                                                  0023
+0026 E                    MON    36  36  1                                                  0024
+0027 E                    DAT       700  1                                                  0025
+0028 E                    PMT     1  31 40                                                  0026
+0029 E                    PRT     1  28 96                                                  0027
+0030 E                    WRK        40  1                                                  0028
+0031 C*                                                                                     0029
+0032 C*            MAIN PROGRAM DRIVER                                                      0030
+0033 C*                                                                                     0031
+0034 C   89                GOTO START                                                       0032
+0035 C                     SETON                     89                                     0033
+0036 C           1         DIV  23        I23     66H                                       0034
+0037 C           1         DIV  28        I28     66H                                       0035
+0038 C           1         DIV  33        I33     66H                                       0036
+0039 C           START     TAG                                                              0037
+0040 C                     SETOF                     01                                     0038
+0041 C*  GET NAME                                                                           0039
+0042 C                     Z-ADD1         SCREEN  20                                        0040
+0043 C                     EXSR CRT                                                         0041
+0044 C           PMT,X5    KEY            NAME   25                                         0042
+0045 C                     EXSR BORN                                                        0043
+0046 C                     EXSR ENGDAT                                                      0044
+0047 C                     EXSR DODA                                                        0045
+0048 C                     EXSR BUMPER                                                      0046
+0049 C                     SETON                     01                                     0047
+0050 C                     EXSR PRINT                                                       0048
+0051 C           END       TAG                                                              0049
+0052 C                     EXSR NOTES                                                       0050
+0053 C                     SETON                     LR                                     0051
+0054 **                                                                                     0052
+0055 CSR         BORN      BEGSR                                                            0053
+0056 C*  GET BIRTH DATE                                                                     0054
+0057 CSR                   MOVE ' '       WRK                                               0055
+0058 CSR                   MOVEANAME      WRK,11                                            0056
+0059 CSR                   MOVEAWRK       PMT,8                                             0057
+0060 CSR                   Z-ADD2         SCREEN                                            0058
+0061 CSR         L01       TAG                                                              0059
+0062 CSR                   SETOF                     31                                     0060
+0063 CSR                   EXSR CRT                                                         0061
+0064 CSR         PMT,X5    KEY            MMDDYY  60                                        0062
+0065 CSR                   MOVE MMDDYY    A5      6
+0066 CSR                   MOVELMMDDYY    A1      20                                        0063
+0067 CSR                   MOVE MMDDYY    A2      40                                        0064
+0068 CSR                   MOVELA2        A3      20                                        0065
+0069 CSR                   MOVE A2        A4      20                                        0066
+0070 CSR         A1        COMP 01                     31                                   0067
+0071 CSRN31      A1        COMP 12                   31                                     0068
+0072 CSRN31      A3        COMP 01                     31                                   0069
+0073 CSRN31      A3        COMP 31                   31                                     0070
+0074 CSRN31      A4        COMP 01                     31                                   0071
+0075 C*  INVALID DATE                                                                       0072
+0076 CSR 31                Z-ADD3         SCREEN                                            0073
+0077 CSR 31                MOVEAPMT,16    WRK                                               0074
+0078 CSR 31                MOVEAA5        WRK,19                                            0075
+0079 CSR 31                MOVEAWRK       PMT,16                                            0076
+0080 CSR 31                GOTO L01                                                         0077
+0081 CSR                   EXSR ENGDAT                                                      0078
+0082 CSR                   MOVE MMDDYY    FDATE   60                                        0079
+0083 CSR                   Z-ADDYY        FYEAR   20                                        0080
+0084 CSRN81      365       SUB  DAY       DAYS    50                                        0081
+0085 CSR 81      366       SUB  DAY       DAYS                                              0082
+0086 C*  GET START DATE                                                                     0083
+0087 CSR                   Z-ADD4         SCREEN                                            0084
+0088 CSR         L02       TAG                                                              0085
+0089 CSR                   SETOF                     31                                     0086
+0090 CSR                   EXSR CRT                                                         0087
+0091 CSR         PMT,X5    KEY            MMDDYY                                            0088
+0092 CSR                   MOVE MMDDYY    A5
+0093 CSR                   MOVELMMDDYY    A1                                                0089
+0094 CSR                   MOVE MMDDYY    A2                                                0090
+0095 CSR                   MOVELA2        A3                                                0091
+0096 CSR                   MOVE A2        A4                                                0092
+0097 CSR         A1        COMP 01                     31                                   0093
+0098 CSRN31      A1        COMP 12                   31                                     0094
+0099 CSRN31      A3        COMP 01                     31                                   0095
+0100 CSRN31      A3        COMP 31                   31                                     0096
+0101 CSRN31      A4        COMP 01                     31                                   0097
+0102 C*  INVALID DATE                                                                       0098
+0103 CSR 31                Z-ADD3         SCREEN                                            0099
+0104 CSR 31                MOVEAPMT,16    WRK                                               0100
+0105 CSR 31                MOVEAA5        WRK,19                                            0101
+0106 CSR 31                MOVEAWRK       PMT,16                                            0102
+0107 CSR 31                GOTO L02                                                         0103
+0108 CSR         ENDB      TAG                                                              0104
+0109 CSR                   ENDSR                                                            0105
+0110 **                                                                                     0106
+0111 CSR         DODA      BEGSR                                                            0107
+0112 CSR         FYEAR     ADD  1         FYEAR                                             0108
+0113 CSR                   Z-SUB10        OFF     40                                        0109
+0114 CSR         AGAIN     TAG                                                              0110
+0115 CSR         YY        COMP FYEAR                90                                     0111
+0116 CSR         FYEAR     DIV  4         RESULT  20                                        0112
+0117 CSR                   MVR            RESULT                                            0113
+0118 CSR         RESULT    COMP 00                       81                                 0114
+0119 CSR 90N81   DAYS      ADD  365       DAYS                                              0115
+0120 CSR 90 81   DAYS      ADD  366       DAYS                                              0116
+0121 CSR 90      FYEAR     ADD  1         FYEAR                                             0117
+0122 CSR 90                GOTO AGAIN                                                       0118
+0123 CSR         DAYS      ADD  DAY       DAYS                                              0119
+0124 CSR         DAYS      DIV  23        RESULT                                            0120
+0125 CSR                   MVR            P       20                                        0121
+0126 CSR         DAYS      DIV  28        RESULT                                            0122
+0127 CSR                   MVR            E       20                                        0123
+0128 CSR         DAYS      DIV  33        RESULT                                            0124
+0129 CSR                   MVR            I       20                                        0125
+0130 CSR                   SETON                     50                                     0126
+0131 CSR                   EXCPT                                                            0127
+0132 CSR                   SETOF                     50                                     0128
+0133 CSR                   SETON                     01                                     0129
+0134 CSR                   EXSR DAYSC                                                       0130
+0135 CSR         ENDD      TAG                                                              0131
+0136 CSR                   SETOF                     01                                     0132
+0137 CSR                   ENDSR                                                            0133
+0138 **                                                                                     0134
+0139 CSR         BUMPER    BEGSR                                                            0135
+0140 CSR                   Z-SUB1         INC     30                                        0136
+0141 CSR                   SETOF                     95                                     0137
+0142 CSR         NEXT      TAG                                                              0138
+0143 CSR         INC       COMP 129                      90                                 0139
+0144 CSR         INC       ADD  1         INC                                               0140
+0145 CSRN90      DAYS      ADD  INC       DAYSS   50                                        0141
+0146 CSRN90                EXSR BIOL8                                                       0142
+0147 CSR                   SETON                     95                                     0143
+0148 CSRN90                GOTO NEXT                                                        0144
+0149 CSR                   ENDSR                                                            0145
+0150 ***************************************************************************************0146
+0151 CSR         PRINT     BEGSR                                                            0147
+0152 CSR                   MOVE ' '       OUT                                               0148
+0153 CSR                   EXCPT                                                            0149
+0154 CSR                   Z-ADD1         I2      40                                        0150
+0155 CSR         TAG2      TAG                                                              0151
+0156 CSR                   EXSR DO1                                                         0152
+0157 CSR         I2        COMP 11                       90                                 0153
+0158 CSR 90                SETOF                     01                                     0154
+0159 CSR 90                SETON                     05                                     0155
+0160 CSR 90                EXCPT                                                            0156
+0161 CSR 90                SETON                     01                                     0157
+0162 CSR 90                SETOF                     05                                     0158
+0163 CSR         I2        COMP 1                        41                                 0159
+0164 CSR         I2        COMP 2                        42                                 0160
+0165 CSR         I2        COMP 3                        43                                 0161
+0166 CSR         I2        COMP 4                        44                                 0162
+0167 CSR         I2        COMP 19                       47                                 0163
+0168 CSR         I2        COMP 20                       48                                 0164
+0169 CSR         I2        COMP 21                       49                                 0165
+0170 CSR                   EXCPT                                                            0166
+0171 CSR         I2        ADD  1         I2                                                0167
+0172 CSR         21        COMP I2                     90                                   0168
+0173 CSRN90                GOTO TAG2                                                        0169
+0174 CSR                   ENDSR                                                            0170
+0175****************************************************************************************0171
+0176 CSR         DO1       BEGSR                                                            0172
+0177 CSR                   Z-ADD1         I1      40                                        0173
+0178 CSR         TAG1      TAG                                                              0174
+0179 CSR         I1        SUB  1         CX1     40                                        0175
+0180 CSR         CX1       ADD  CX1       C       40                                        0176
+0181 CSR         C         ADD  C         CX4     40                                        0177
+0182 CSR         CX4       ADD  CX4       C                                                 0178
+0183 CSR         C         ADD  C         C                                                 0179
+0184 CSR         CX4       ADD  C         C                                                 0180
+0185 CSR         CX1       ADD  C         C                                                 0181
+0186 CSR         C         ADD  I2        C                                                 0182
+0187 CSR                   MOVE PRN,C     OUT,I1                                            0183
+0188 CSR         I1        ADD  1         I1                                                0184
+0189 CSR         130       COMP I1                     90                                   0185
+0190 CSRN90                GOTO TAG1                                                        0186
+0191 CSR                   ENDSR                                                            0187
+0192****************************************************************************************0188
+0193 CSR         DAYSC     BEGSR                                                            0189
+0194 CSR                   Z-ADDJDATE     FJDAY   50                                        0190
+0195 CSR         FJDAY     COMP SAVE                     92                                 0191
+0196 CSRN92                MOVE FJDAY     SAVE    50                                        0192
+0197 CSR 92                GOTO ENDSC                                                       0193
+0198 CSR                   Z-ADD99        SAVED                                             0194
+0199 CSR                   Z-ADD0         I1      40                                        0195
+0200 CSR         TAG3      TAG                                                              0196
+0201 CSR         FJDAY     ADD  I1        JDAY                                              0197
+0202 CSR         I1        ADD  1         C       40                                        0198
+0203 CSR         C         ADD  C         C                                                 0199
+0204 CSR         C         ADD  C         C                                                 0200
+0205 CSR         C         SUB  1         C                                                 0201
+0206 CSR         FJDAY     ADD  I1        JDATE                                             0202
+0207 CSR         SAVED     COMP 28                   94  94                                 0203
+0208 CSR 94                EXSR JULDAT                                                      0204
+0209 CSRN94      MMDD      ADD  1         MMDD                                              0209
+0210 CSR                   MOVE MMDD      SAVED   20                                        0210
+0211 CSR                   EXSR MONTH
+0212 CSR                   MOVE SAVED     XDATEX  2                                         0211
+0213 CSR                   MOVEAXDATEX    DAT,C                                             0212
+0214 C*R U6      'MMDD'    DEBUGPRINTER   MMDD                                              0213
+0215 C*R U6      'C'       DEBUGPRINTER   C                                                 0214
+0216 C*R U6      'DAT'     DEBUGPRINTER   DAT                                               0215
+0217 CSR         I1        ADD  1         I1                                                0216
+0218 CSR         129       COMP I1                     90                                   0217
+0219 CSRN90                GOTO TAG3                                                        0218
+0220 CSR         ENDSC     TAG                                                              0219
+0221 CSR                   EXSR DAYSP1                                                      0220
+0222 CSR                   ENDSR                                                            0221
+0223****************************************************************************************0222
+0224 C*
+0225 C*            SUBROUTINE MONTH
+0226 C*
+0227 C*  PURPOSE--
+0228 C*    TO PUT THE MONTH ABBREVIATION LETTERS INTO DAT ARRAY
+0229 C*
+0230 CSR         MONTH     BEGSR
+0231 C*  PUT FIRST LETTER OF MONTH ON 13--DAT,J1
+0232 CSR         SAVED     COMP 13                       51
+0233 CSR 51      C         SUB  2         J1      40
+0234 CSR 51                MOVELMMDD      MM      20
+0235 CSR 51      MM        MULT 3         M1      20
+0236 CSR 51      M1        SUB  2         M1
+0237 CSR 51                MOVE MON,M1    DAT,J1
+0238 CSR 51                GOTO ENDMON
+0239 C*  PUT SECOND LETTER OF MONTH ON 15--DAT,J1
+0240 CSR         SAVED     COMP 15                       51
+0241 CSR 51      C         SUB  2         J1
+0242 CSR 51                MOVELMMDD      MM
+0243 CSR 51      MM        MULT 3         M1
+0244 CSR 51      M1        SUB  1         M1
+0245 CSR 51                MOVE MON,M1    DAT,J1
+0246 CSR 51                GOTO ENDMON
+0247 C*  PUT THIRD LETTER OF MONTH ON 17--DAT,J1
+0248 CSR         SAVED     COMP 17                       51
+0249 CSR 51      C         SUB  2         J1
+0250 CSR 51                MOVELMMDD      MM
+0251 CSR 51      MM        MULT 3         M1
+0252 CSR 51                MOVE MON,M1    DAT,J1
+0253 CSR         ENDMON    ENDSR
+0254 C*                                                                                     0256
+0255 C*            SUBROUTINE DAYSP1                                                        0257
+0256 C*                                                                                     0258
+0257 C*  PURPOSE--                                                                          0259
+0258 C*    PRINT THE FOUR HEADING LINES                                                     0260
+0259 C*                                                                                     0261
+0260 CSR         DAYSP1    BEGSR                                                            0262
+0261 CSR                   Z-ADD1         I2      40                                        0263
+0262 CSR         TAG4      TAG                                                              0264
+0263 CSR                   EXSR DAYSP2                                                      0265
+0264 CSR                   SETON                     02                                     0266
+0265 CSR                   EXCPT                                                            0267
+0266 CSR         I2        ADD  1         I2                                                0268
+0267 CSR         4         COMP I2                     90                                   0269
+0268 CSRN90                GOTO TAG4                                                        0270
+0269 CSR                   SETOF                     02                                     0271
+0270 CSR                   ENDSR                                                            0272
+0271****************************************************************************************0273
+0272 C*                                                                                     0274
+0273 C*            SUBROUTINE DAYSP2                                                        0275
+0274 C*                                                                                     0276
+0275 C*  PURPOSE--                                                                          0277
+0276 C*    LOAD THE OUTPUT BUFFER WITH 130 CHARACTERS FROM DAT                              0278
+0277 C*                                                                                     0279
+0278 CSR         DAYSP2    BEGSR                                                            0280
+0279 CSR                   Z-ADD1         I1      40                                        0281
+0280 CSR         TAG5      TAG                                                              0282
+0281 CSR         I1        SUB  1         C       40                                        0283
+0282 CSR         C         MULT 4         C                                                 0284
+0283 CSR         C         ADD  I2        C                                                 0285
+0284 CSR                   MOVE DAT,C     OUT,I1                                            0286
+0285 CSR         I1        ADD  1         I1                                                0287
+0286 CSR         130       COMP I1                     90                                   0288
+0287 CSRN90                GOTO TAG5                                                        0289
+0288 CSR                   ENDSR                                                            0290
+0289 ***************************************************************************************0291
+0290 CSR         BIOL8     BEGSR                                                            0292
+0291 CSR         OFF       ADD  21        OFF                                               0293
+0292 CSR 95      PP        ADD  I23       PP                                                0294
+0293 CSR 95      EP        ADD  I28       EP                                                0295
+0294 CSR 95      IP        ADD  I33       IP                                                0296
+0295 CSRN95      DAYSS     DIV  23        PP      66                                        0297
+0296 CSRN95      DAYSS     DIV  28        EP      66                                        0298
+0297 CSRN95      DAYSS     DIV  33        IP      66                                        0299
+0298 CSR                   Z-ADDIP        PD                                                0300
+0299 CSR                   EXSR SINS                                                        0301
+0300 CSR                   MOVE 'I'       PRN,LO                                            0302
+0301 CSR                   Z-ADDEP        PD      66                                        0303
+0302 CSR                   EXSR SINS                                                        0304
+0303 CSR                   MOVE 'E'       PRN,LO                                            0305
+0304 CSR                   Z-ADDPP        PD                                                0306
+0305 CSR                   EXSR SINS                                                        0307
+0306 CSR                   MOVE 'P'       PRN,LO                                            0308
+0307 CSR                   ENDSR                                                            0309
+0308 ***************************************************************************************0310
+0309 CSR         JULDAT    BEGSR                                                            0311
+0310 CSR         OVER      TAG                                                              0312
+0311 CSR                   MOVELJDATE     YR      20                                        0313
+0312 CSR                   MOVE JDATE     JDAY    30                                        0314
+0313 CSR         YR        COMP SAVEYR                   93                                 0315
+0314 CSRN93                MOVE YR        SAVEYR  20                                        0316
+0315 CSRN93      YR        DIV  4         RESULT  20                                        0317
+0316 CSRN93                MVR            RESULT                                            0318
+0317 CSRN93      RESULT    COMP 00                       80LEAP YEAR                        0319
+0318 CSRN80      JDAY      COMP 365                  90                                     0320
+0319 CSR 80      JDAY      COMP 366                  90                                     0321
+0320 CSR 90N80   JDATE     ADD  635       JDATE                                             0322
+0321 CSR 90 80   JDATE     ADD  634       JDATE                                             0323
+0322 CSR 90                GOTO OVER                                                        0324
+0323 CSR 80      JDAY      COMP 060                  79  77                                 0325
+0324 CSR 80 77             Z-ADD0229      MMDD    40                                        0326
+0325 CSR 80 79   JDAY      SUB  001       JDAY                                              0327
+0326 CSRN77                Z-ADD1         X9      20                                        0328
+0327 CSRN77      JDAY      LOKUPARA,X9               90  90                                 0329
+0328 CSRN77      X9        SUB  1         X9                                                0330
+0329 CSRN77      JDAY      SUB  ARA,X9    MMDD                                              0331
+0330 CSRN77                MOVELX9        MMDD                                              0332
+0331 CSR                   ENDSR                                                            0333
+0332 **                                                                                     0334
+0333 CSR         ENGDAT    BEGSR                                                            0335
+0334 CSR                   MOVELMMDDYY    TEMP    40                                        0336
+0335 CSR                   MOVE MMDDYY    YY      20                                        0337
+0336 CSR                   MOVE TEMP      DD      20                                        0338
+0337 CSR                   MOVELTEMP      MM      20                                        0339
+0338 CSR         MM        COMP 12                   LR                                     0340
+0339 CSRNLR      DD        COMP 31                   LR                                     0341
+0340 CSR         YY        DIV  4         RESULT  20                                        0342
+0341 CSR                   MVR            RESULT                                            0343
+0342 CSR         RESULT    COMP 00                       81                                 0344
+0343 CSR 81      MM        COMP 02                   82                                     0345
+0344 CSR 81 82   DD        ADD  1         DD                                                0346
+0345 CSR         DD        ADD  ARB,MM    JDATE   50                                        0347
+0346 CSR                   MOVELYY        JDATE                                             0348
+0347 CSR                   MOVE JDATE     DAY     30                                        0349
+0348 CSR                   ENDSR                                                            0350
+0349 ***************************************************************************************0351
+0350 CSR         SINS      BEGSR                                                            0352
+0351 CSR                   SETOF                     6263                                   0353
+0352 CSR                   SETOF                     6566                                   0354
+0353 CSR         360       MULT PD        DT      30H                                       0355
+0354 CSR         DT        COMP 270                  61                                     0356
+0355 CSRN61      DT        COMP 180                  62                                     0357
+0356 CSRN61N62   DT        COMP 90                   63                                     0358
+0357 CSRN61N62N63DT        COMP 0                        65                                 0359
+0358 CSR 61      360       SUB  DT        DT             66                                 0360
+0359 CSR 62      DT        SUB  180       DT             66                                 0361
+0360 CSR 63      180       SUB  DT        DT             66                                 0362
+0361 CSRN65N66             Z-ADDSIN,DT    SINE    20H                                       0363
+0362 CSR 65                Z-ADD0         SINE                                              0364
+0363 CSR 61                Z-SUBSINE      SINE                                              0365
+0364 CSR 62                Z-SUBSINE      SINE                                              0366
+0365 CSR 66                Z-SUB0         SINE                                              0367
+0366 CSR         OFF       SUB  SINE      LO      40                                        0368
+0367 CSR                   ENDSR                                                            0369
+0368 C**************************************************************************************0370
+0369 C*                                                                                     0371
+0370 C*            SUBROUTINE NOTES                                                         0372
+0371 C*                                                                                     0373
+0372 C*  PURPOSE--                                                                          0374
+0373 C*    TO PRINT ADDITIONAL NOTES FROM THE PRT ARRAY                                     0375
+0374 C*                                                                                     0376
+0375 CSR         NOTES     BEGSR                                                            0377
+0376 CSR                   SETOF                     01                                     0378
+0377 CSR                   Z-ADD5         SCREEN                                            0379
+0378 CSR                   EXSR CRT02                                                       0380
+0379 CSR         ANS       COMP 'NO '                    31                                 0381
+0380 CSR 31                GOTO ENDNOT                                                      0382
+0381 CSR                   SETON                     32                                     0383
+0382 CSR                   EXCPT                                                            0384
+0383 CSR                   SETOF                     32                                     0385
+0384 CSR                   Z-ADD1         J       20                                        0386
+0385 CSR                   SETON                     33                                     0387
+0386 CSR         L03       TAG                                                              0388
+0387 CSR                   EXCPT                                                            0389
+0388 CSR         J         ADD  1         J                                                 0390
+0389 CSR         J         COMP 29                       35                                 0391
+0390 CSRN35                GOTO L03                                                         0392
+0391 CSR         ENDNOT    ENDSR                                                            0393
+0392 C*                                                                                     0394
+0393 C*            SUBROUTINE CRT02                                                         0395
+0394 C*                                                                                     0396
+0395 C*  PURPOSE--                                                                          0397
+0396 C*    TO DISPLAY A SCREEN & ACCEPT A 3 CHARACTER RESPONSE IN ANS                       0398
+0397 C*                                                                                     0399
+0398 CSR         CRT02     BEGSR                                                            0400
+0399 CSR                   EXSR CRT                                                         0401
+0400 CSR         PMT,X5    KEY            ANS     3                                         0402
+0401 CSR                   ENDSR                                                            0403
+0402 C*                                                                                     0404
+0403 C*            SUBROUTINE CRT                                                           0405
+0404 C*                                                                                     0406
+0405 C*  PURPOSE--                                                                          0407
+0406 C*    TO DISPLAY A SCREEN ON THE CRT                                                   0408
+0407 C*                                                                                     0409
+0408 CSR         CRT       BEGSR                                                            0410
+0409 CSR         SCREEN    MULT 5         Y1      30                                        0411
+0410 CSR         Y1        SUB  4         X1      30                                        0412
+0411 CSR         X1        ADD  SCREEN    X1                                                0413
+0412 CSR         X1        ADD  1         X2      30                                        0414
+0413 CSR         X2        ADD  1         X3      30                                        0415
+0414 CSR         X3        ADD  1         X4      30                                        0416
+0415 CSR         X4        ADD  1         X5      30                                        0417
+0416 CSR                   SETON                     99                                     0418
+0417 CSR                   EXCPT                                                            0419
+0418 CSR                   SETOF                     99                                     0420
+0419 CSR                   ENDSR                                                            0421
+0420 OPRINTER E  102   50                                                                   0422
+0421 O                                   66 'BIOLOGICAL RHYTHMS'                            0423
+0422 O                                   72 'GRAPH'                                         0424
+0423 O        E  2     50                                                                   0425
+0424 O                                   59 'PREPARED FOR'                                  0426
+0425 O                         NAME      85                                                 0427
+0426 O        E  1     50                                                                   0428
+0427 O                                   25 'DATE OF BIRTH--'                               0429
+0428 O                         FDATE Y   33                                                 0430
+0429 O        E  1     50                                                                   0431
+0430 O                                   23 'START DATE OF'                                 0432
+0431 O                                   36 'THIS GRAPH--'                                  0433
+0432 O                         MMDDYYY   44                                                 0434
+0433 O        E  3     50                                                                   0435
+0434 O                                   21 'DAYS OLD ON'                                   0436
+0435 O                         MMDDYYY   30                                                 0437
+0436 O                                   32 '--'                                            0438
+0437 O                         DAYS  J   39                                                 0439
+0438 O        E 00     05                                                                   0440
+0439 O                                    1 '0'                                             0441
+0440 O                         OUT2     132                                                 0442
+0441 O        E 00     01N02                                                                0443
+0442 O                       41           1 'H'                                             0444
+0443 O                       42           1 'I'                                             0445
+0444 O                       43           1 'G'                                             0446
+0445 O                       44           1 'H'                                             0447
+0446 O                       47           1 'L'                                             0448
+0447 O                       48           1 'O'                                             0449
+0448 O                       49           1 'W'                                             0450
+0449 O                         OUT      132                                                 0451
+0450 O        E 01     01                                                                   0452
+0451 O                         OUT      132                                                 0453
+0452 O        E  1     32                                                                   0454
+0453 O        E  1     33                                                                   0455
+0454 O                         PRT,J    108                                                 0456
+0455 OSCREEN  E  101   99                                                                   0457
+0456 O                         PMT,X1    40                                                 0458
+0457 O        E  1                                                                aEa159f0458
+OfPMT,X2b40d0460f0459 OaEa1	b99äd0461f0460 OfPMT,X3b40d0462f0461
+                                        dE 00	b99äd0463f0462 OfPMT,X4b40d0464b**;x0000310590
+90120151181212243273304334365**
+                              000031059090120151181212243273304334
+                              **
+                              017035052070087105122139156174191208225242259276292309326342358375
+391407423438454469485500515530545559574588602616629643656669682695707719731743755766777788799809
+819829839848857866875883891899906914921927934940946951956961966970974978982985988990993995996998
+999999999999                  **
+                              ------------------------------------------------------------------
+----------------------------------------------------------------
+                              ** MON ARRAY USED TO PRINT MONTH ABBREVIATIONS
+                              JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC
+                              ** PMT ARRAY--EACH GROUP OF 5 LINES IS ONE CRT SCREEN
+                              1234567890123456789012345678901234567890
+                                              HOWDY!                  1
+                              THIS IS YOUR BIOLOGICAL RHYTHMS GRAPHER 2
+                                                                      3  SCREEN 1
+                                      WHAT'S YOUR FULL NAME?          4
+                                                                      5
+                              1234567890123456789012345678901234567890
+                                                                      1
+                                 I NEED YOUR DATE OF BIRTH TO START   2
+                                         THE CYCLE GENERATOR          3  SCREEN 2
+                                 LIKE, 010125 FOR JAN 1, 1925         4
+                              MMDDYY                                  5
+                              1234567890123456789012345678901234567890
+                                      YOU TURKEY!--WHAT A JERK!!      1
+                                                                      2
+                                      YOU KEYED MMDDYY--TRY AGAIN     3  SCREEN 3
+                                                                      4
+                              MMDDYY                                  5
+                              1234567890123456789012345678901234567890
+                                                                      1
+                                   THE GRAPH WILL BE FOR 4 MONTHES    2
+                                                                      3  SCREEN 4
+                                 ON WHAT DATE DO YOU WANT TO START?   4
+                              MMDDYY                                  5
+                              1234567890123456789012345678901234567890
+                                                                      1
+                                      HOW ABOUT AN EXPLANATION        2
+                                            OF THIS?                  3  SCREEN 5
+                                                                      4
+                                                                      5
+                              1234567890123456789012345678901234567890
+                              ** PRT ARRAY--EACH LINE WILL BE PRINTED FOR INSTRUCTIONS
+                                  BIORYTHMIC THEORY HOLDS THAT FROM THE MOMENT OF BIRTH, OUR PHY
+SICAL-P, EMOTIONAL-E, AND     INTELLECTUAL-I ENERGIES CAN BE CHARTED AS FIXED, REPETITIVE CYCLES
+.  THE PHYSICAL CYCLE IS THE  SHORTEST, BEING 23 DAYS IN DURATION.  THE 11 1/2 DAYS WHEN THE P C
+URVE IS ABOVE THE ZERO LINE   ARE DISCHARGE DAYS WHEN A PERSON FEELS VIGOROUS--WHEN ATHLETES PER
+FORM BEST--WHEN PHYSICAL WORK SEEMS EASIER.  THE OTHER 11 1/2 ARE RECHARGE DAYS--WHEN IT IS NOT
+ADVISABLE TO HAVE ANY ELECTIVESURGERY.  THE EMOTIONAL CYCLE IS 28 DAYS--THE FIRST 14 DAYS REPRES
+ENTING A PERIOD OF OPTIMISM   AND CHEERFULNESS.  WHEN THE E CURVE IS BELOW THE ZERO LINE, PEOPLE
+ TEND TO IRRITABLE AND        NEGATIVE.  DURING THE FIRST HALF OF THE 33 DAY INTELLECTUAL CYCLE,
+ STUDENTS WERE FOUND TO BE    MORE CAPABLE OF ABSORBING NEW SUBJECTS AND CREATIVE THINKING IS AT
+ A HIGH.                           THE DAYS WHEN EACH CYCLE PASSES FROM HIGH TO LOW AND LOW TO H
+IGH ARE CRITICAL DAYS WHEN    MOST ACCIDENTS OCCUR, WHEN PEOPLE TEND TO MAKE POOR DECISIONS, AND
+ WHEN PEOPLE ARE MOST         VULNERABLE TO ILLNESS.  INDUSTRIAL STUDIES HAVE SHOWN THAT 60% OF
+INDUSTRIAL ACCIDENTS OCCUR    ON CRITICAL DAYS, ALTHOUGH CRITICAL DAYS REPRESENT ONLY 20% OF OUR
+ DAYS.  THUS, IT IS THREE     TIMES MORE LIKELY FOR AN ACCIDENT TO OCCUR ON A CRITICAL DAY AS A
+NON-CRITICAL DAY.  SOME FACTS-         --UNITED AIRLINES GROUND CREW IN WASHINGTON, D.C. CUT ACC
+IDENTS BY HALF IN ONE YEAR.            --A BUS COMPANY IN TOKYO, JAPAN HAS REPORTED A 50% REDUCT
+ION IN ACCIDENTS AFTER                   BIORYTHM CHARTING.
+                                       --THE FOUR WORST AIR DISASTERS IN THE HISTORY OF U.S. AVI
+ATION OCCURRED WHEN THE                  PILOT'S BIORYTHMS CLEARLY SHOWED THEY WERE IN CRITICAL
+PERIODS.                               --BY EXAMINING THE GUINESS BOOK OF WORLD RECORDS, RESEARC
+H HAS PROVED THAT 84% OF ALL             WORLD RECORDS WERE CREATED WHEN THE PHYSICAL CURVE WAS
+HIGH.                                  --MUHAMMAD ALI LOST TO KEN NORTON ON A CRITICAL DAY FOR A
+LI.                                    --JIMMY CONNORS, WHO WAS CONSIDERED A SURE WINNER AT WIMB
+LEDON, LOST TO ARTHUR ASH IN             THE FINALS.  THE MATCH WAS ON A DAY WHEN CONNORS' BIORY
+THMS WERE AT A DOUBLE LOW.             --GENERAL GEORGE CUSTER HAD HIS LAST STAND AT LITTLE BIG
+HORN WHEN HIS EMOTIONAL AND              INTELLECTUAL CURVES WERE AT LOW POINTS--WHEN HIS JUDGEM
+ENT AND DECISION-MAKING POWERS           WERE BELOW PAR.
+                                                                **** FOREWARNED IS FOREARMED ***

@@ -1,0 +1,31 @@
+0001 H                                                                    DEBUGR
+0002  *  ADD DEBUG STATEMENTS TO RPG SOURCE...                            DEBUGR
+0003  *    DEBUGS WILL FOLLOW ALL BRANCHES...                             DEBUGR
+0004 FINPUT   IPE F 120 120    2       DISK                               DEBUGR
+0005 FOUTPUT  O   F 120 120    2       DISK                      A        DEBUGR
+0006 IINPUT   NS  01  28 CT  29 CA  30 CG                                 DEBUGR
+0007 I       OR   02  28 CB  29 CE  30 CG                                 DEBUGR
+0008 I       OR   03   6 CH                                               DEBUGR
+0009 I       OR   04                                                      DEBUGR
+0010 I                                       18  23 LABEL                 DEBUGR
+0011 I                                        1 120 RECORD                DEBUGR
+     I                                        7   7 ASTER
+     C                     SETOF                     99
+     C           ASTER     COMP '*'                      99COMMENT
+0012 OOUTPUT  DADD     01                                                 DEBUGR
+0013 O       OR        02                                                 DEBUGR
+0014 O       OR        03                                                 DEBUGR
+0015 O       OR        04                                                 DEBUGR
+0016 O                         RECORD   120                               DEBUGR
+0017 O                    03             15 '1'                           DEBUGR
+0018 O        DADD     01N99                                              DEBUGR
+0019 O       OR        02N99                                              DEBUGR
+0020 O                                    6 '>C'                          DEBUGR
+0021 O                                   25 '''      '''                  DEBUGR
+0022 O                         LABEL     24                               DEBUGR
+0023 O                                   40 'DEBUGDEBUGGER'               DEBUGR
+0024 O                                   74 '>>>>>DEBUGR<<<<'             DEBUGR
+0025 O        DADD     03                                                 DEBUGR
+0026 O                                   27 '>FDEBUGGERO   F 132 132'     DEBUGR
+0027 O                                   46 '2       PRINTER'             DEBUGR
+0028 O                                   72 'U8'                          DEBUGR

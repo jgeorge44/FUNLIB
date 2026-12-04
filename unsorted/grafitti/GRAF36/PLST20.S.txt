@@ -1,0 +1,29 @@
+0001 H 16                                   1                             PLST20
+0002 FPROCS   IP    960  96            DISK                               PLST20
+0003 FREPORT  O         132     OF     PRINTER                            PLST20
+0004 IPROCS   NS  01  01 C/   2 C/   4 CC                                 PLST20
+0005 I       AND       5 CO   6 CP   7 CY                                 PLST20
+0006 I       AND       9 CL                                               PLST20
+0007 I                                       24  31 PCNAME                PLST20
+0008 I        NS  02   1 C/   2 C/   4 CC                                 PLST20
+0009 I       AND       5 CE   6 CN   7 CD                                 PLST20
+0010 I        NS  03                                                      PLST20
+0011 I                                        1  96 RECORD                PLST20
+0012 OREPORT  H  101   1P                                                 PLST20
+0013 O       OR        OF                                                 PLST20
+0014 O                                   24 'PROCEDURE LIST'              PLST20
+0015 O                         UDATE Y   40                               PLST20
+0016 O                                   60 'PAGE'                        PLST20
+0017 O                         PAGE  Z   66                               PLST20
+0018 O        H  2     1P                                                 PLST20
+0019 O       OR        OF                                                 PLST20
+0020 O                                   30 '1.......10.......20'         PLST20
+0021 O                                   50 '........30.......40'         PLST20
+0022 O                                   70 '........50.......60'         PLST20
+0023 O                                   90 '........70.......80'         PLST20
+0024 O                                  106 '........90......'            PLST20
+0025 O        D 20     01                                                 PLST20
+0026 O       OR        OF                                                 PLST20
+0027 O                         PCNAME     8                               PLST20
+0028 O        D  1     03                                                 PLST20
+0029 O                         RECORD   106                               PLST20

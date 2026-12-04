@@ -1,0 +1,132 @@
+0001 H                                                                    JIM2
+0002 FDATA    IC    512 512R11AI   311 DISK                               JIM
+0003 FWORK    CP        256            WORKSTN                            JIM
+0004 F                                              KSLN   SLN            JIM
+0005 E                    RAN        20  5 0             20 RANGE ELEMENTSJIM
+0006 E                    AMT        12  5 0             24 AMOUNTS TO CHAJIM
+0007 E                    MKX        12  5
+0008 IDATA    NS  98                                                      JIM
+0009 I                                        1  40 TITLE                 JIM
+0010 I                                       41 100 AMT                   JIM
+0011 I                                      161 1650FROM                  JIM
+0012 I                                      166 1700TO                    JIM
+0013 I                                      171 241 LINE23                JIM
+0014 I                                      242 310 LINE24                JIM
+0015 I                                      311 321 KEY                   JIM
+0016 I                                      322 322 PER             59    JIM
+0017 IWORK    NS  01   1 C1                                               JIM
+0018 I                                        1   1 CODE                  JIM
+0019 I                                        2  12 RECKEY
+0020 I        NS  08
+0021 C   08                SETON                       58
+0022 C   08                GOTO END
+0023 C   01      RECKEY    CHAINDATA                 03
+0024 C   KG                SETON                         LR
+0025 C   KG                GOTO END
+0026 C   03                SETON                     08
+0027 C   08                GOTO END
+0028 C                     MOVE '#####'   MKX
+0029 C  N59      PER       COMP 'H'                      97
+0030 C   97                EXSR SETON
+0031 C  N97                EXSR SETOF
+0032 C           TO        SUB  FROM      DIFF    50                      JIM
+0033 C           DIFF      COMP 20                     0505
+0034 C           DIFF      DIV  20        INCR    50                      JIM
+0035 C   05                Z-ADD1         INCR
+0036 C                     Z-ADD20        X       20                      JIM
+0037 C                     MOVE TO        RAN,X                           JIM
+0038 C           RANGE     TAG                                            JIM
+0039 C           X         SUB  1         X                               JIM
+0040 C           X         MULT INCR      RAN,X                           JIM
+0041 C           RAN,X     ADD  FROM      RAN,X
+0042 C           X         COMP 1                        03               JIM
+0043 C  N03                GOTO RANGE                                     JIM
+0044 C                     Z-ADD1         X                               JIM
+0045 C                     SETON                     02                   JIM
+0046 C                     EXCPT                                          JIM
+0047 C                     SETOF                     02                   JIM
+0048 C                     Z-ADD22        SLN                             JIM
+0049 C                     Z-ADDRAN,X     SAVE    50
+0050 C                     Z-ADDFROM      RAN,X
+0051 C           AMT,1     COMP RAN,X                11  11               JIM
+0052 C           AMT,2     COMP RAN,X                13  13               JIM
+0053 C           AMT,3     COMP RAN,X                15  15               JIM
+0054 C           AMT,4     COMP RAN,X                17  17               JIM
+0055 C           AMT,5     COMP RAN,X                19  19               JIM
+0056 C           AMT,6     COMP RAN,X                21  21               JIM
+0057 C           AMT,7     COMP RAN,X                23  23               JIM
+0058 C           AMT,8     COMP RAN,X                25  25               JIM
+0059 C           AMT,9     COMP RAN,X                27  27               JIM
+0060 C           AMT,10    COMP RAN,X                29  29               JIM
+0061 C           AMT,11    COMP RAN,X                31  31               JIM
+0062 C           AMT,12    COMP RAN,X                33  33               JIM
+0063 C                     SETON                     07
+0064 C                     EXCPT
+0065 C                     SETOF                     07
+0066 C                     Z-ADDSAVE      RAN,X
+0067 C                     Z-ADD21        SLN
+0068 C           TAG1      TAG                                            JIM
+0069 C           AMT,1     COMP RAN,X                11  11               JIM
+0070 C           AMT,2     COMP RAN,X                13  13               JIM
+0071 C           AMT,3     COMP RAN,X                15  15               JIM
+0072 C           AMT,4     COMP RAN,X                17  17               JIM
+0073 C           AMT,5     COMP RAN,X                19  19               JIM
+0074 C           AMT,6     COMP RAN,X                21  21               JIM
+0075 C           AMT,7     COMP RAN,X                23  23               JIM
+0076 C           AMT,8     COMP RAN,X                25  25               JIM
+0077 C           AMT,9     COMP RAN,X                27  27               JIM
+0078 C           AMT,10    COMP RAN,X                29  29               JIM
+0079 C           AMT,11    COMP RAN,X                31  31               JIM
+0080 C           AMT,12    COMP RAN,X                33  33
+0081 C                     SETON                     04                   JIM
+0082 C                     EXCPT                                          JIM
+0083 C                     SETOF                     04                   JIM
+0084 C           SLN       SUB  1         SLN                             JIM
+0085 C           SLN       COMP 1                        03               JIM
+0086 C           X         ADD  1         X                               JIM
+0087 C  N03                GOTO TAG1                                      JIM
+0088 C           END       TAG
+0089 C* THIS SUBROUTINE WILL HIGHLIGHT ALTERNATE COLUMNS ON THE CHART
+0090 C* OTHER ALTERNATIVES WOULD BE TO HIGHLIGHT EVERY THIRD OR FORTH OR FIFTH COLUMN
+0091 C* THE INDICATORS USED FOR HIGHLIGHTING ARE THE INDICATORS 10 THRU 56
+0092 C* 10 HIGHLIGHTS THE LEFTMOST COLUMN AND 56 HIGHLIGHTS THE RIGHTMOST
+0093 C           SETON     BEGSR
+0094 C                     SETON                     101418
+0095 C                     SETON                     222630
+0096 C                     SETON                     343842
+0097 C                     SETON                     465054
+0098 C                     ENDSR
+0099 C           SETOF     BEGSR
+0100 C                     SETOF                     101214
+0101 C                     SETOF                     161820
+0102 C                     SETOF                     222426
+0103 C                     SETOF                     283032
+0104 C                     SETOF                     343638
+0105 C                     SETOF                     404244
+0106 C                     SETOF                     464850
+0107 C                     SETOF                     525456
+0108 C                     ENDSR
+0109 OWORK    E        02                                                 JIM
+0110 O                                   K6 'GEORG8'                      JIM
+0111 O                         LINE23   133                               JIM
+0112 O                         LINE24   202                               JIM
+0113 O                         TITLE     40                               JIM
+0114 O                                   50 '----------'
+0115 O                                   60 '----------'
+0116 O                                   62 '- '
+0117 O                      N59          50 '%%%%%%%%%%'
+0118 O                      N59          60 '%%%%%%%%%%'
+0119 O                      N59          62 '% '
+0120 O        E        04                                                 JIM
+0121 O                                   K6 'GEORG9'                      JIM
+0122 O                         RAN,X      5                               JIM
+0123 O                         MKX       65
+0124 O        E        07
+0125 O                                   K6 'GEORG9'
+0126 O                         FROM       5
+0127 O                         MKX       65
+0128 O        D        08
+0129 O                                   K6 'GEORG8'
+0130 O                                   20 'PLEASE ENTER NAME OF'
+0131 O                                   40 ' CHART YOU WANT --->'
+0132 O                       03          35 'A CHART I HAVE'

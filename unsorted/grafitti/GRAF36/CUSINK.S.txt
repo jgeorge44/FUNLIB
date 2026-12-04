@@ -1,0 +1,586 @@
+0001 H      18                                     18                     CUSINK
+0002 FCUSTXREFIC  F      64R           DISK                               CUSINK
+0003 FSHIPMSTRUC  F     146R08AI     3 DISK                               CUSINK
+0004 FCUSTMST UC  F     244R 6AI     4 DISK                               CUSINK
+0005 FTERM    CD  F     216            WORKSTN                            CUSINK
+0006 F*                                             KNUM        3         CUSINK
+0007 F*                                             KSLN   SLN            CUSINK
+0008 F*                                             KIND       88         CUSINK
+0009 F                                              KID    WSID           CUSINK
+0010 F*                                             KSAVDS SAVE           CUSINK
+0011 E                    ARR        25  1                                CUSINK
+0012 E                    ARS        25  1                                CUSINK
+0013 E                    ARN        25  1                                CUSINK
+0014 E                    BLK         1 25                                CUSINK
+0015 ISHIPMSTRNS  15   1 CA   2 C1                                        CUSINK
+0016 I                                        3   80CUSNO                 CUSINK
+0017 I                                        9  100SHIPID                CUSINK
+0018 I                                       11  35 SHPNM                 CUSINK
+0019 I                                       36  60 SHPA1                 CUSINK
+0020 I                                       61  85 SHPA2                 CUSINK
+0021 I                                       86 110 SHPA3                 CUSINK
+0022 I                                      111 1150SHPZP                 CUSINK
+0023 ICUSTXREFNS  10   1 CX   2 C1                                        CUSINK
+0024 I       OR   11   1 CX   2 C2                                        CUSINK
+0025 I                                        3  27 CNAM                  CUSINK
+0026 I                                       28  330CNUM                  CUSINK
+0027 I                                        3  27 HKEY      10          CUSINK
+0028 I                                       28  310EOP       10          CUSINK
+0029 I                                       32  350EOA       10          CUSINK
+0030 ICUSTMST NS  20   1 CM   2 CA                                        CUSINK
+0031 I                                        1   2 RCDCD                 CUSINK
+0032 I                                        3   3 ACREC                 CUSINK
+0033 I                                        4   90CUSNR                 CUSINK
+0034 I                                       11  35 CUSNM                 CUSINK
+0035 I                                       36  60 CUSA1                 CUSINK
+0036 I                                       61  85 CUSA2                 CUSINK
+0037 I                                       86 110 CUSA3                 CUSINK
+0038 I                                      111 1150ZIP                   CUSINK
+0039 I                                      117 117 TXCD1                 CUSINK
+0040 I                                      118 118 TXCD2                 CUSINK
+0041 I                                      119 119 TXCD3                 CUSINK
+0042 I                                    P 120 1212TAXP1                 CUSINK
+0043 I                                    P 122 1232TAXP2                 CUSINK
+0044 I                                    P 124 1252TAXP3                 CUSINK
+0045 I                                      127 1320SMTDT                 CUSINK
+0046 I                                      133 1380DLTPM                 CUSINK
+0047 I                                    P 139 1422PRBAL                 CUSINK
+0048 I                                    P 143 1462CHGDT                 CUSINK
+0049 I                                    P 147 1502CRDTD                 CUSINK
+0050 I                                    P 151 1582AMDUE                 CUSINK
+0051 I                                    P 159 1622BPAMT                 CUSINK
+0052 I                                    P 163 1662PAMT1                 CUSINK
+0053 I                                    P 167 1702PAMT2                 CUSINK
+0054 I                                    P 171 1742PAMT3                 CUSINK
+0055 I                                    P 175 1782PAMT4                 CUSINK
+0056 I                                    P 179 1800SLSNR                 CUSINK
+0057 I                                    P 181 1842CSALA                 CUSINK
+0058 I                                    P 185 1860CORDA                 CUSINK
+0059 I                                    P 187 1912ASALA                 CUSINK
+0060 I                                    P 192 1940AORDS                 CUSINK
+0061 I                                      195 2000DTLOA                 CUSINK
+0062 I                                    P 201 2042CCSTA                 CUSINK
+0063 I                                    P 205 2092ACSTA                 CUSINK
+0064 I        NS  21                                                      CUSINK
+0065 ITERM    NS  30   1 C1                                               CUSINK
+0066 I                                        1   1 SCRCOD                CUSINK
+0067 I                                        2  26 CUSNM                 CUSINK
+0068 I                                       27  51 CUSA1                 CUSINK
+0069 I                                       52  76 CUSA2                 CUSINK
+0070 I                                       77  912AMDUE                 CUSINK
+0071 I                                       92 116 CUSA3                 CUSINK
+00725I                                      117 1210ZIP                   CUSINK
+0073 I                                      122 1282PAMT1                 CUSINK
+0074 I                                      129 1352PAMT2                 CUSINK
+0075 I                                      136 136 ACREC                 CUSINK
+0076 I                                      137 1432PAMT3                 CUSINK
+0077 I                                      144 1460SLSNR                 CUSINK
+0078 I                                      147 1532PAMT4                 CUSINK
+0079 I                                      154 154 TXCD1                 CUSINK
+0080 I                                      155 155 TXCD2                 CUSINK
+0081 I                                      156 156 TXCD3                 CUSINK
+0082 I                                      157 1592TAXP1                 CUSINK
+0083 I                                      160 1622TAXP2                 CUSINK
+0084 I                                      163 1652TAXP3                 CUSINK
+0085 I                                      166 1710DTLOA                 CUSINK
+0086 I                                      172 1782PRBAL                 CUSINK
+0087 I                                      179 1840DLTPM                 CUSINK
+0088 I                                      185 1912CHGTD                 CUSINK
+0089 I                                      192 1970SMTDT                 CUSINK
+0090 I                                      198 2042CRDTD                 CUSINK
+0091 I                                      205 2112BPAMT                 CUSINK
+0092 ITERM    NS  29   1 C                                                CUSINK
+0093 I                                        1   1 SCRCOD                CUSINK
+0094 ITERM    NS  31   1 C2                                               CUSINK
+0095 I                                        1   1 SCRCOD                CUSINK
+0096 I                                        2   70CN                    CUSINK
+0097 I                                        8  32 ARS                   CUSINK
+0098 ITERM    NS  32   1 C3                                               CUSINK
+0099 I                                        1   1 SCRCOD                CUSINK
+0100 I                                        2   70CN                    CUSINK
+0101 ITERM    NS  33   1 C4                                               CUSINK
+0102 I                                        1   1 SCRCOD                CUSINK
+0103 I                                        2   70CUSNO                 CUSINK
+0104 I                                        8   90SHPID                 CUSINK
+0105 ITERM    NS  34   1 C5                                               CUSINK
+0106 I                                        1   1 SCOD                  CUSINK
+0107 I                                        2  26 SHPNM                 CUSINK
+0108 I                                       27  51 SHPA1                 CUSINK
+0109 I                                       52  76 SHPA2                 CUSINK
+0110 I                                       77 101 SHPA3                 CUSINK
+0111 I                                      102 1060SHPZP                 CUSINK
+0112 ITERM    NS  14   1 C6                                               CUSINK
+0113 I                                        1   1 SCOD                  CUSINK
+0114 I                                        2   70CUSNO                 CUSINK
+0115 I                                        8   90SHPID                 CUSINK
+0116 ISAVE        DS                                                      CUSINK
+0117 I                                        1  25 FARR                  CUSINK
+0118 I                                       26  50 FARS                  CUSINK
+0119 I                                       51  75 FARN                  CUSINK
+0120 I                                        1  25 ARR                   CUSINK
+0121 I                                       26  50 ARS                   CUSINK
+0122 I                                       51  75 ARN                   CUSINK
+0123 I                                       76  780EOPD                  CUSINK
+0124 I                                       79  810EOAD                  CUSINK
+0125 I                                       82  830IX                    CUSINK
+0126 I                                       84  850IN                    CUSINK
+0127 I                                       86  880LO                    CUSINK
+0128 I                                       89  910HI                    CUSINK
+0129 I                                       92  940ALO                   CUSINK
+0130 I                                       95  970PI                    CUSINK
+0131 I                                       98 1000WK1                   CUSINK
+0132 I                                      101 1030PW                    CUSINK
+0133 I                                      104 1110CF                    CUSINK
+0134 I                                      112 113 ID                    CUSINK
+0135 C           READ      TAG                                            CUSINK
+0136 C                     SETOF                     293031               CUSINK
+0137 C                     SETOF                     323334               CUSINK
+0138 C                     READ TERM                     12               CUSINK
+0139 C   12                SETON                     LR                   CUSINK
+0140 C   12                GOTO END                                       CUSINK
+0141 C   30                GOTO READ2                                     CUSINK
+0142 C   31                GOTO READ1                                     CUSINK
+0143 C   33                GOTO READ3                                     CUSINK
+0144 C   34                GOTO SHEND                                     CUSINK
+0145 C   32                GOTO READ5                                     CUSINK
+0146 C   14                GOTO READ3                                     CUSINK
+0147 C* CHAIN TO CONTROL RECORD -- SAVE END OF DATA ADDRESSES             CUSINK
+0148 C           1         CHAINCUSTXREF                                  CUSINK
+0149 C                     MOVE EOP       EOPD    30                      CUSINK
+0150 C                     MOVE EOA       EOAD    30                      CUSINK
+0151 C           START     TAG                                            CUSINK
+01523C                     SETON                     808182               CUSINK
+01535C                     SETON                     8571                 CUSINK
+0154 C* PUT INITIAL SCREEN PROMPTING FOR CUST NO. OR CUST NAME            CUSINK
+01554C   61                SETOF                     8081                 CUSINK
+01565C   62                SETOF                     8082                 CUSINK
+01576C   65                SETOF                     8085                 CUSINK
+0158 C                     EXCPT                                          CUSINK
+0159 C                     SETOF                     716162               CUSINK
+0160 C                     SETOF                     636465               CUSINK
+0161 C                     SETOF                     663637               CUSINK
+0162 C* READ INITIAL SCREEN                                               CUSINK
+0163 C                     GOTO READ                                      CUSINK
+0164 C                     SETOF                     KAKBKC               CUSINK
+0165 C                     SETOF                     KD                   CUSINK
+0166 C           SLN       ADD  0         SLN     20                      CUSINK
+0167 C           READ1     TAG                                            CUSINK
+0168 C   KC                GOTO SHIP                                      CUSINK
+0169 C   KB      WSID      REL  TERM                                      CUSINK
+0170 C   KB                GOTO END                                       CUSINK
+0171 C* IF CUST NO. WAS KEYED GO TO MASTER CHAIN ROUTINE                  CUSINK
+0172 C* IF NOT CHECK ALPHA KEYED AND EXECUTE BINARY SEARCH                CUSINK
+0173 C           CN        COMP 0                    42                   CUSINK
+0174 C   42                GOTO CHAIN                                     CUSINK
+0175 C           ARS,1     COMP ' '                  4242                 CUSINK
+0176 C  N42                SETON                     65                   CUSINK
+0177 C  N42                GOTO START                                     CUSINK
+0178 C                     EXSR SUBSA                                     CUSINK
+0179 C* SEARCH IS A BINARY SEARCH ROUTINE USING RELATIVE RECORD NUMBERS   CUSINK
+0180 C*  OF THE CUSTXREF FILE (CONTAINED IN FIRST FILE RECORD) TO LOCATE  CUSINK
+0181 C*  RECORDS MATCHING THE SEARCH ARGUMENT. THE PRIME DATA AREA IS     CUSINK
+0182 C*  SEARCHED BINARILY AND THE ADDED RECORD AREA IS SEARCHED          CUSINK
+0183 C*  SEQUENTIALLY.                                                    CUSINK
+0184 C*                                                                   CUSINK
+0185 C                     Z-ADD0         LCT     20                      CUSINK
+0186 C*                    Z-ADD1         SLN                             CUSINK
+0187 C                     Z-ADD2         LO      30                      CUSINK
+0188 C                     Z-ADDEOPD      HI      30                      CUSINK
+0189 C           EOPD      ADD  1         ALO     30                      CUSINK
+0190 C           HI        DIV  2         PI      30                      CUSINK
+0191 C                     MVR            WK1     30                      CUSINK
+0192 C           PI        ADD  WK1       PI                              CUSINK
+0193 C* CN TAG IS THE LOCATION OF THE BINARY SEARCH CHAIN INSTRUCTION     CUSINK
+0194 C           CN        TAG                                            CUSINK
+0195 C           PI        CHAINCUSTXREF                                  CUSINK
+0196 C                     EXSR SUBNA                                     CUSINK
+0197 C* DELETED  111977    MOVEAARN       FARN   25                       CUSINK
+0198 C* DELETED 111977     MOVEAARS       FARS   25                       CUSINK
+0199 C           FARN      COMP FARS                 3839                 CUSINK
+0200 C   38                GOTO LOWER                                     CUSINK
+0201 C   39                GOTO UPPER                                     CUSINK
+0202 C                     GOTO EQ                                        CUSINK
+0203 C           UPPER     TAG                                            CUSINK
+0204 C* THE SEARCH ARGUMENT FALLS IN THE UPPER HALF OF THE REMAINING RANGECUSINK
+0205 C           HI        SUB  PI        PW      30                      CUSINK
+0206 C           PW        COMP 1                      4242               CUSINK
+0207 C   42 22             GOTO CM                                        CUSINK
+0208 C   42                SETON                     22                   CUSINK
+0209 C           PW        DIV  2         PW                              CUSINK
+0210 C                     MVR            WK1                             CUSINK
+0211 C           PW        ADD  WK1       PW                              CUSINK
+0212 C                     MOVE PI        LO                              CUSINK
+0213 C           PW        ADD  LO        PI                              CUSINK
+0214 C                     GOTO CN                                        CUSINK
+0215 C           LOWER     TAG                                            CUSINK
+0216 C* THE SEARCH ARGUMENT FALLS IN THE LOWER HALF OF THE REMAINING RANGECUSINK
+0217 C           PI        SUB  LO        PW                              CUSINK
+0218 C           PW        COMP 1                      4242               CUSINK
+0219 C   42 22             GOTO CM                                        CUSINK
+0220 C   42                SETON                     22                   CUSINK
+0221 C           PW        DIV  2         PW                              CUSINK
+0222 C                     MVR            WK1                             CUSINK
+0223 C           PW        ADD  WK1       PW                              CUSINK
+0224 C                     MOVE PI        HI                              CUSINK
+0225 C           HI        SUB  PW        PI                              CUSINK
+0226 C                     GOTO CN                                        CUSINK
+0227 C* BINARY SEARCH IS COMPLETE -- NO EQUAL WAS FOUND FOR THE SEARCH    CUSINK
+0228 C*  ARGUMENT. CM ROUTINE DOES A SEQUENTIAL SEARCH FOR AN EQUAL IN    CUSINK
+0229 C*  THE ADDED RECORDS AREA.                                          CUSINK
+0230 C*                                                                   CUSINK
+0231 C           CM        TAG                                            CUSINK
+0232 C                     SETOF                     22                   CUSINK
+0233 C           ALO       COMP EOAD                 42                   CUSINK
+0234 C   42                GOTO TE                                        CUSINK
+0235 C           ALO       CHAINCUSTXREF                                  CUSINK
+0236 C                     EXSR SUBNA                                     CUSINK
+0237 C           FARN      COMP FARS                     42               CUSINK
+0238 C  N42                GOTO AD                                        CUSINK
+0239 C                     SETON                     3755                 CUSINK
+0240 C                     GOTO PUTC                                      CUSINK
+0241 C           R55       TAG                                            CUSINK
+0242 C                     SETOF                     55                   CUSINK
+0243 C   KB                GOTO BSEND                                     CUSINK
+02445C   64                GOTO BSEND                                     CUSINK
+02457C   66                GOTO BSEND                                     CUSINK
+0246 C           AD        TAG                                            CUSINK
+0247 C           ALO       ADD  1         ALO                             CUSINK
+0248 C                     GOTO CM                                        CUSINK
+0249 C           TE        TAG                                            CUSINK
+0250 C  N37                SETON                     62                   CUSINK
+0251 C*  INDICATOR 37 DENOTES AN EQUAL WAS FOUND IN EITHER THE PRIME DATA CUSINK
+0252 C*  AREA OR THE ADDED RECORD AREA.                                   CUSINK
+0253 C  N37                GOTO START                                     CUSINK
+0254 C                     SETON                     73                   CUSINK
+0255 C                     EXCPT                                          CUSINK
+0256 C                     SETOF                     73                   CUSINK
+0257 C                     SETON                     3651                 CUSINK
+0258 C                     GOTO SUBRS                                     CUSINK
+0259 C           R51       TAG                                            CUSINK
+0260 C                     SETOF                     51                   CUSINK
+0261 C                     GOTO BSEND                                     CUSINK
+0262 C*                                                                   CUSINK
+0263 C* THE EQ ROUTINE EXECUTES WHENEVEI AN EQUAL OF THE SEARCH ARGUMENT  CUSINK
+0264 C*  IS FOUND IN PRIME DATA AREA. THE ROUTINE BACKS DOWN THRU THE FILECUSINK
+0265 C*  TO FIND THE FIRST EQUAL.                                         CUSINK
+0266 C           EQ        TAG                                            CUSINK
+0267 C                     SETON                     37                   CUSINK
+0268 C           PI        SUB  1         PI                              CUSINK
+0269 C           PI        COMP 1                        42               CUSINK
+0270 C   42                GOTO LOOP                                      CUSINK
+0271 C           PI        CHAINCUSTXREF                                  CUSINK
+0272 C                     EXSR SUBNA                                     CUSINK
+0273 C           FARN      COMP FARS                     42               CUSINK
+0274 C   42                GOTO EQ                                        CUSINK
+02X5 C           LOOP      TAG                                            CUSINK
+0276 C           PI        ADD  1         PI                              CUSINK
+0277 C           PI        COMP ALO                      42               CUSINK
+0278 C   42                GOTO CM                                        CUSINK
+0279 C           PI        CHAINCUSTXREF                                  CUSINK
+0280 C                     EXSR SUBNA                                     CUSINK
+0281 C           FARN      COMP FARS                 42                   CUSINK
+0282 C   42                GOTO CM                                        CUSINK
+0283 C                     SETON                     54                   CUSINK
+0284 C                     GOTO PUTC                                      CUSINK
+0285 C           R54       TAG                                            CUSINK
+0286 C                     SETOF                     54                   CUSINK
+0287 C   KB                GOTO BSEND                                     CUSINK
+02885C   64                GOTO BSEND                                     CUSINK
+02897C   66                GOTO BSEND                                     CUSINK
+0290 C                     GOTO LOOP                                      CUSINK
+0291 C           BSEND     TAG                                            CUSINK
+0292 C   KB      WSID      REL  TERM                                      CUSINK
+0293 C   KB                GOTO END                                       CUSINK
+0294 C   64                GOTO START                                     CUSINK
+0295 C           CHAIN     TAG                                            CUSINK
+0296 C           CN        CHAINCUSTMST              61                   CUSINK
+0297 C  N61                GOTO X2                                        CUSINK
+0298 C  N66                GOTO START                                     CUSINK
+02992C                     SETON                     77                   CUSINK
+03003C                     EXCPT                                          CUSINK
+03014C                     SETOF                     7761                 CUSINK
+0302 C                     SETON                     53                   CUSINK
+0303 C                     GOTO SUBRS                                     CUSINK
+0304 C           R53       TAG                                            CUSINK
+0305 C                     SETOF                     53                   CUSINK
+03066C                     GOTO BSEND                                     CUSINK
+0307 C* PUT OUT CUSTOMER DISPLAY -- IF RETURNED WITH KA (CMD KEY 1)       CUSINK
+0308 C*  UPDATE MASTER WITH CHANGES KEYED. KB INDICATES EOJ.              CUSINK
+0309 C           X2        TAG                                            CUSINK
+0310 C                     SETON                     72                   CUSINK
+0311 C                     EXCPT                                          CUSINK
+0312 C                     SETOF                     72                   CUSINK
+0313 C                     GOTO READ                                      CUSINK
+0314 C           READ2     TAG                                            CUSINK
+0315 C                     SETON                     40                   CUSINK032277
+0316 C                     EXCPT                                          CUSINK032277
+0317 C                     SETOF                     40                   CUSINK
+0318 C   KB      WSID      REL  TERM                                      CUSINK
+0319 C   KB                GOTO END                                       CUSINK
+0320 C                     GOTO START                                     CUSINK
+0321 C*                                                                   CUSINK
+0322 C* THE SHINQ SUBROUTINE REQUESTS USER TO KEY CUST. NO. & SHIP-TO ID -CUSINK
+0323 C* THESE ARE COMBINED TO FORM A KEY. THE KEY CHAINS TO THE SHIPMSTR  CUSINK
+0324 C* FILE AND DISPLAYS THE RECORD.                                     CUSINK
+0325 C           SHIP      TAG                                            CUSINK
+0326 C                     SETON                     78                   CUSINK
+0327 C                     EXCPT                                          CUSINK
+0328 C                     SETOF                     78                   CUSINK
+0329 C                     GOTO READ                                      CUSINK
+0330 C           READ3     TAG                                            CUSINK
+0331 C                     SETOF                     866768               CUSINK
+0332 C                     SETON                     565758               CUSINK
+0333 C   KB                GOTO SHEND                                     CUSINK
+0334 C   KC                GOTO SHEND                                     CUSINK
+0335 C           CUSNO     COMP 0                        67               CUSINK
+0336 C   67                SETOF                     57                   CUSINK
+0337 C   67                GOTO SHERR                                     CUSINK
+0338 C                     MOVE SHPID     CF      80                      CUSINK
+0339 C                     MOVELCUSNO     CF                              CUSINK
+0340 C           CF        CHAINSHIPMSTR             68                   CUSINK
+0341 C   68                SETOF                     58                   CUSINK
+0342 C   68                GOTO SHERR                                     CUSINK
+0343 C                     SETON                     79                   CUSINK
+0344 C                     EXCPT                                          CUSINK
+0345 C                     SETOF                     79                   CUSINK
+0346 C                     GOTO READ                                      CUSINK
+0347 C           SHERR     TAG                                            CUSINK
+0348 C                     SETOF                     56                   CUSINK
+0349 C                     SETON                     86                   CUSINK
+0350 C                     EXCPT                                          CUSINK
+0351 C                     SETOF                     86    RESET          CUSINK031777
+0352 C                     SETON                     56    RESET DSPLY    CUSINK031777
+0353 C                     GOTO READ                                      CUSINK
+0354 C           SHEND     TAG                                            CUSINK
+0355 C   KB      WSID      REL  TERM                                      CUSINK
+0356 C   KB                GOTO END                                       CUSINK
+0357 C   KC                GOTO START                                     CUSINK
+0358 C                     SETON                     69                   CUSINK032277
+0359 C                     EXCPT                                          CUSINK032277
+0360 C                     SETOF                     69                   CUSINK
+0361 C                     GOTO SHIP                                      CUSINK
+0362 C*                                                                   CUSINK
+0363 C*                                                                   CUSINK
+0364 C* PUTC SUBROUTINE DISPLAYS EACH CUSTOMER MATCHING THE SEARCH        CUSINK
+0365 C*  ARGUMENT FROM THE CUSTXREF FILE. IT ALSO CHECKS FOR A FULL       CUSINK
+0366 C*  SCREEN AND IN THAT CASE EXECUTES THE SUBSR SUBROUTINE TO         CUSINK
+0367 C*  ALLOW THE USER TO SELECT A CUSTOMER NUMBER AT THE END OF A       CUSINK
+0368 C*  FULL SCREEN. THE USER WILL HAVE THE OPTION OF SELECTING A        CUSINK
+0369 C*  CUSTOMER, CONTINUING WITH THE LIST, OR ENDING THE JOB.           CUSINK
+0370 C*                                                                   CUSINK
+0371 C           PUTC      TAG                                            CUSINK
+0372 C           LCT       ADD  1         LCT                             CUSINK
+0373 C           LCT       COMP 11                       42               CUSINK
+0374 C   42                GOTO PUTC1                                     CUSINK
+0375 C           LCT       COMP 1                        01               CUSINK
+0376 C   01                GOTO PUTCE                                     CUSINK
+0377 C           LCT       COMP 2                        02               CUSINK
+0378 C   02                GOTO PUTCE                                     CUSINK
+0379 C           LCT       COMP 3                        03               CUSINK
+0380 C   03                GOTO PUTCE                                     CUSINK
+0381 C           LCT       COMP 4                        04               CUSINK
+0382 C   04                GOTO PUTCE                                     CUSINK
+0383 C           LCT       COMP 5                        05               CUSINK
+0384 C   05                GOTO PUTCE                                     CUSINK
+0385 C           LCT       COMP 6                        06               CUSINK
+0386 C   06                GOTO PUTCE                                     CUSINK
+0387 C           LCT       COMP 7                        07               CUSINK
+0388 C   07                GOTO PUTCE                                     CUSINK
+0389 C           LCT       COMP 8                        08               CUSINK
+0390 C   08                GOTO PUTCE                                     CUSINK
+0391 C           LCT       COMP 9                        09               CUSINK
+0392 C   09                GOTO PUTCE                                     CUSINK
+0393 C           LCT       COMP 10                       13               CUSINK
+0394 C           PUTCE     TAG                                            CUSINK
+0395 C                     EXCPT                                          CUSINK
+0396 C                     SETOF                     010203               CUSINK
+0397 C                     SETOF                     040506               CUSINK
+0398 C                     SETOF                     070809               CUSINK
+0399 C                     SETOF                     13                   CUSINK
+0400 C                     GOTO PUEND                                     CUSINK
+0401 C           PUTC1     TAG                                            CUSINK
+0402 C                     Z-ADD0         LCT                             CUSINK
+0403 C                     SETON                     52                   CUSINK
+0404 C                     GOTO SUBRS                                     CUSINK
+0405 C           R52       TAG                                            CUSINK
+0406 C                     SETOF                     52                   CUSINK
+0407 C*                    SETON                     75                   CUSINK
+0408 C*                    EXCPT                                          CUSINK
+0409 C                     SETOF                     75                   CUSINK
+0410 C           PUEND     TAG                                            CUSINK
+0411 C   54                GOTO R54                                       CUSINK
+0412 C   55                GOTO R55                                       CUSINK
+0413 C*                                                                   CUSINK
+0414 C* SUBRS SUBROUTINE ALLOWS THE USER TO SELECT A CUSTOMER NUMBER      CUSINK
+0415 C*  FOR MASTER RECORD DISPLAY                                        CUSINK
+0416 C*                                                                   CUSINK
+0417 C           SUBRS     TAG                                            CUSINK
+0418 C                     SETON                     76                   CUSINK
+0419 C                     EXCPT                                          CUSINK
+0420 C                     SETOF                     76                   CUSINK
+0421 C                     GOTO READ                                      CUSINK
+0422 C           READ5     TAG                                            CUSINK
+0423 C   KC                SETON                     63                   CUSINK
+0424 C   KD                SETON                     64                   CUSINK
+04253C  NKBNKCNKDCN        COMP 0                      6363               CUSINK
+04266C  N63                SETON                     66                   CUSINK
+04278C   KC 36             SETON                     64                   CUSINK
+0428 C   51                GOTO R51                                       CUSINK
+0429 C   52                GOTO R52                                       CUSINK
+0430 C   53                GOTO R53                                       CUSINK
+0431 C* IF THE USER SELECTS A CUSTOMER NUMBER NO COMMAND KEY IS USED.     CUSINK
+0432 C*  CMD KEY 2 INDICATES END OF JOB REQUEST                           CUSINK
+0433 C*  CMD KEY 3 INDICATES CONTINUE DISPLAYING FOR THIS SEARCH ARGUMENT CUSINK
+0434 C*  CMD KEY 4 INDICATES RESTART WITH INITIAL SCREEN                  CUSINK
+0435 C*                                                                   CUSINK
+0436 C*                                                                   CUSINK
+0437 C           END       TAG                                            CUSINK
+0438 C* SUBSA ESTABLISHES THE LENGTH OF THE SEARCH ARGUMENT KEYED --      CUSINK
+0439 C*  THE INDEX FIELD IX CONTAINS THIS VALUE.                          CUSINK
+0440 CSR         SUBSA     BEGSR                                          CUSINK
+0441 CSR                   Z-ADD1         IX      20                      CUSINK
+0442 CSR         SA1       TAG                                            CUSINK
+0443 CSR         ARS,IX    COMP ' '                      42               CUSINK
+0444 CSR 42                GOTO SA2                                       CUSINK
+0445 CSR         IX        ADD  1         IX                              CUSINK
+0446 CSR         IX        COMP 26                     42                 CUSINK
+0447 CSR 42                GOTO SA1                                       CUSINK
+0448 CSR         SA2       TAG                                            CUSINK
+0449 CSR         IX        SUB  1         IX                              CUSINK
+0450 CSR                   ENDSR                                          CUSINK
+0451 C* SUBNA OBTAINS THE CUSTOMER NAME FIELD FROM THE CUSTXREF FILE      CUSINK
+0452 C*  AND TRUNCATES IT TO THE SIZE OF THE SEARCH ARGUMENT TO ENABLE    CUSINK
+0453 C*  THE COMPARISON.                                                  CUSINK
+0454 CSR         SUBNA     BEGSR                                          CUSINK
+0455 CSR         IX        ADD  1         XX      20                      CUSINK
+0456 CSR                   MOVEACNAM      ARN                             CUSINK
+0457 CSR                   MOVEABLK       ARN,XX                          CUSINK
+0458 CSR                   ENDSR                                          CUSINK
+0459 C*                                                                   CUSINK
+0460 C*                                                                   CUSINK
+0461 OTERM    E        72                                                 CUSINK
+0462 O                                   K5 'CINQ1'                       CUSINK
+0463 O                         CUSNR      6                               CUSINK
+0464 O                         CUSNM     31                               CUSINK
+0465 O                         CUSA1     56                               CUSINK
+0466 O                         CUSA2     81                               CUSINK
+0467 O                         AMDUE     96 '       0       '             CUSINK
+0468 O                         CUSA3    121                               CUSINK
+0469 O                         ZIP      126                               CUSINK
+0470 O                         PAMT1    133                               CUSINK
+0471 O                         PAMT2    140                               CUSINK
+0472 O                         ACREC    141                               CUSINK
+0473 O                         PAMT3    148                               CUSINK
+0474 O                         SLSNR    151                               CUSINK
+0475 O                         PAMT4    158                               CUSINK
+0476 O                         TXCD1    159                               CUSINK
+0477 O                         TXCD2    160                               CUSINK
+0478 O                         TXCD3    161                               CUSINK
+0479 O                         TAXP1    164                               CUSINK
+0480 O                         TAXP2    167                               CUSINK
+0481 O                         TAXP3    170                               CUSINK
+0482 O                         DTLOA    176                               CUSINK
+0483 O                         PRBAL    183                               CUSINK
+0484 O                         DLTPM    189                               CUSINK
+0485 O                         CHGTD    196                               CUSINK
+0486 O                         SMTDT    202                               CUSINK
+0487 O                         CRDTD    209                               CUSINK
+0488 O                         BPAMT    216                               CUSINK
+0489 OCUSTMST E        40 KA                                              CUSINK
+0490 O                         ACREC      3                               CUSINK
+0491 O                         CUSNM     35                               CUSINK
+0492 O                         CUSA1     60                               CUSINK
+0493 O                         CUSA2     85                               CUSINK
+0494 O                         CUSA3    110                               CUSINK
+0495 O                         ZIP      115                               CUSINK
+0496 O                         TXCD1    117                               CUSINK
+0497 O                         TXCD2    118                               CUSINK
+0498 O                         TXCD3    119                               CUSINK
+0499 O                         TAXP1    121P                              CUSINK
+0500 O                         TAXP2    123P                              CUSINK
+0501 O                         TAXP3    125P                              CUSINK
+0502 O                         SMTDT    132                               CUSINK
+0503 O                         DLTPM    138                               CUSINK
+0504 O                         PRBAL    142P                              CUSINK
+0505 O                         CHGDT    146P                              CUSINK
+0506 O                         CRDTD    150P                              CUSINK
+0507 O                         AMDUE    158P                              CUSINK
+0508 O                         BPAMT    162P                              CUSINK
+0509 O                         PAMT1    166P                              CUSINK
+0510 O                         PAMT2    170P                              CUSINK
+0511 O                         PAMT3    174P                              CUSINK
+0512 O                         PAMT4    178P                              CUSINK
+0513 O                         SLSNR    180P                              CUSINK
+0514 O                         DTLOA    200                               CUSINK
+0515 OCUSTMST E        40NKA                                              CUSINK032377
+0516 O                                    2 'MA'                          CUSINK032377
+0517 OSHIPMSTRE        69 KD                                              CUSINK
+0518 O                         SHPNM     35                               CUSINK
+0519 O                         SHPA1     60                               CUSINK
+0520 O                         SHPA2     85                               CUSINK
+0521 O                         SHPA3    110                               CUSINK
+0522 O                         SHPZP    115                               CUSINK
+0523 OSHIPMSTRE        69NKD                                              CUSINK032377
+0524 O                                    2 'A1'                          CUSINK032377
+0525 OTERM    E        71                                                 CUSINK
+0526 O                                   K5 'CINQ2'                       CUSINK
+0527 OTERM    E        73                                                 CUSINK
+0528 O                                   K5 'CINQ3'                       CUSINK
+0529 OTERM    E        01                                                 CUSINK
+0530 O                                   K6 'CINQ41'                      CUSINK
+0531 O                         CNUM       6                               CUSINK
+0532 O                         CNAM      31                               CUSINK
+0533 OTERM    E        02                                                 CUSINK
+0534 O                                   K6 'CINQ42'                      CUSINK
+0535 O                         CNUM       6                               CUSINK
+0536 O                         CNAM      31                               CUSINK
+0537 OTERM    E        03                                                 CUSINK
+0538 O                                   K6 'CINQ43'                      CUSINK
+0539 O                         CNUM       6                               CUSINK
+0540 O                         CNAM      31                               CUSINK
+0541 OTERM    E        04                                                 CUSINK
+0542 O                                   K6 'CINQ44'                      CUSINK
+0543 O                         CNUM       6                               CUSINK
+0544 O                         CNAM      31                               CUSINK
+0545 OTERM    E        05                                                 CUSINK
+0546 O                                   K6 'CINQ45'                      CUSINK
+0547 O                         CNUM       6                               CUSINK
+0548 O                         CNAM      31                               CUSINK
+0549 OTERM    E        06                                                 CUSINK
+0550 O                                   K6 'CINQ46'                      CUSINK
+0551 O                         CNUM       6                               CUSINK
+0552 O                         CNAM      31                               CUSINK
+0553 OTERM    E        07                                                 CUSINK
+0554 O                                   K6 'CINQ47'                      CUSINK
+0555 O                         CNUM       6                               CUSINK
+0556 O                         CNAM      31                               CUSINK
+0557 OTERM    E        08                                                 CUSINK
+0558 O                                   K6 'CINQ48'                      CUSINK
+0559 O                         CNUM       6                               CUSINK
+0560 O                         CNAM      31                               CUSINK
+0561 OTERM    E        09                                                 CUSINK
+0562 O                                   K6 'CINQ49'                      CUSINK
+0563 O                         CNUM       6                               CUSINK
+0564 O                         CNAM      31                               CUSINK
+0565 OTERM    E        13                                                 CUSINK
+0566 O                                   K6 'CINQ4A'                      CUSINK
+0567 O                         CNUM       6                               CUSINK
+0568 O                         CNAM      31                               CUSINK
+0569 OTERM    E        76                                                 CUSINK
+0570 O                                   K5 'CINQ5'                       CUSINK
+0571 O*ERM    E        75                                                 CUSINK
+0572 O*                                  K9 'E'                           CUSINK
+0573 OTERM    E        77                                                 CUSINK
+0574 O                                   K5 'CINQ6'                       CUSINK
+0575 OTERM    E        78                                                 CUSINK
+0576 O                                   K5 'CINQ7'                       CUSINK
+0577 OTERM    E        86                                                 CUSINK111977
+0578 O       OR        79                                                 CUSINK111977
+0579 O                                   K5 'CINQ9'                       CUSINK111977
+0580 OTERM    E        79                                                 CUSINK
+0581 O                                   K5 'CINQ8'                       CUSINK
+0582 O                         SHPNM     25                               CUSINK
+0583 O                         SHPA1     50                               CUSINK
+0584 O                         SHPA2     75                               CUSINK
+0585 O                         SHPA3    100                               CUSINK
+0586 O                         SHPZP X  105                               CUSINK

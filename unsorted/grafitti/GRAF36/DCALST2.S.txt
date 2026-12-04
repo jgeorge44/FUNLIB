@@ -1,0 +1,7 @@
+        *LIST   *RECORD
+        *KEY    *NUMERICKEY
+1,1     *TITLE  DCA CONTROL INFORMATION
+01      *RECORD
+        *       OCL1    OCL
+        *       OCL2    OCL2
+        *       DELETE  DELETE CODE

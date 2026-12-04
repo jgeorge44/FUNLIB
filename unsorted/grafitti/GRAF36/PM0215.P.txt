@@ -1,0 +1,74 @@
+*------------------- P M 0 2 1 5 ---------------------------
+* PROC - PM0215              CHANGE PROCEDURE LOG INDICATOR
+*                            LAST CHANGE G DUNCAN 03/09/82
+*
+*   FUNTION -- CHANGE PROCEDRUES FROM LOG TO NOLOG...OR NOLOG TO LOG
+*             THIS PROCEDURE SHOULD RESIDE IN #LIBRARY
+*
+// REGION SIZE-22
+//  IF   JOBQ-YES  GOTO  SKIP
+*
+// IFF DATAF1-?3F'?SLIB?'?   CANCEL
+*
+//  PROMPT MEMBER-PMPT02,FORMAT-PM0215
+*
+//       IF   ?CD?/2007      RETURN
+*
+//  IF   ?4?/NOLOG      GOTO RUN
+//  IF   ?4?/LOG        GOTO RUN
+//  GOTO END
+*
+//       TAG       RUN
+*
+//  IF   ?5?/Y     JOBQ ?3?,PM0215,?1?,?2?,?3?,?4?,,?WS?,?USER?
+//  IF   ?5?/Y     RETURN
+*
+*
+//       TAG       SKIP
+*
+*
+//  IF   JOBQ-NO IF DATAF1-?6F'?WS?'?270201   DELETE    ?6?270201,F1
+//  IF   DATAF1-?6?270202   DELETE    ?6?270202,F1
+*
+// * 'Procedure(s) ?1? ?2?  from  ?3?  being retrieved'
+//  IF JOBQ-YES * 'Submitted by ?7? from ?6?'
+//                 LOAD $MAINT
+//                 FILE NAME-?6?270201,BLOCKS-1000,EXTEND-500
+//                 RUN
+//                 COPY FROM-?3?,TO-DISK,FILE-?6?270201,LIBRARY-P,
+// IF ?2?/ALL      NAME-?1?.ALL
+// ELSE            NAME-?1?
+//                 END
+*
+// LOCAL OFFSET-121,DATA-'        '
+// LOCAL OFFSET-121,DATA-'        '
+// LOCAL OFFSET-129,DATA-'        '
+// LOCAL OFFSET-137,DATA-'?6?'
+// LOCAL OFFSET-141,DATA-'        '
+// LOCAL OFFSET-121,DATA-'?3?'
+// LOCAL OFFSET-129,DATA-'?USER?'
+// LOCAL OFFSET-141,DATA-'?F'A,?6?270201'?'
+*
+// * 'Procedure directory being modified. Indicator = ?4?'
+// LOAD UT2702
+// FILE NAME-UT270201,LABEL-?6?270201,RETAIN-S
+// FILE NAME-UT270202,LABEL-?6?270202,RECORDS-?F'A,?6?270201'?
+// IF ?4?/LOG      SWITCH 01000000
+// IF ?4?/NOLOG    SWITCH 10000000
+// RUN
+*
+// * 'Procedures being replaced into ?3?'
+*
+// LOAD $MAINT
+// FILE NAME-?6?270202,RETAIN-S
+// RUN
+// COPY FROM-DISK,TO-?3?,FILE-?6?270202,RETAIN-R
+// END
+*
+//       TAG       END
+*
+// LOAD $DELET
+// RUN
+//  IF   DATAF1-?6?270201   SCRATCH UNIT-F1,LABEL-?6?270201
+//  IF   DATAF1-?6?270202   SCRATCH UNIT-F1,LABEL-?6?270202
+// END

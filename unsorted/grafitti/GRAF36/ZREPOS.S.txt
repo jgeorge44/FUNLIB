@@ -1,0 +1,157 @@
+0001 H                              B       1                             ZREPOS
+0002 F*                       *****  ****   *****  ****    ***    ****
+0003 F*                           *  *   *  *      *   *  *   *  *
+0004 F*                          *   *   *  *      *   *  *   *  *
+0005 F*                         *    ****   ***    ****   *   *   ***
+0006 F*                        *     * *    *      *      *   *      *
+0007 F*                       *      *  *   *      *      *   *      *
+0008 F*                       *****  *   *  *****  *       ***   ****
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 03/13/81     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - CREATE PROC TO RESTORE LIBS & FILES
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FCATALOG IP   1500 150            DISK
+0029 FMEMBER1 O     960  96            DISK                           U1
+0030 FMEMBER2 O     960  96            DISK                           U2
+0031 FMEMBER3 O     960  96            DISK                           U3
+0032 E                    PAR        60  1               PARAMETERS
+0033 E                    WRK         8  1               WORK ARRAY
+0034 ICATALOG NS  01  23 C/
+0035 I                                       11  18 FILNAM
+0036 I                                       21  22 MM
+0037 I                                       24  25 DD
+0038 I                                       27  28 YY
+0039 I                                       33  33 RETAIN
+0040 I                                       42  48 FILTYP
+0041 I                                       73  79 ALLOC
+0042 I                                       73  78 DIRSEC
+0043 I                                       81  87 FORMAT
+0044 I                                       91  92 PREF            11
+0045 I        NS  09
+0046 I            DS
+0047 I                                        1   2 MM
+0048 I                                        3   4 DD
+0049 I                                        5   6 YY
+0050 I                                        1   6 FILDAT
+0051 C   01      FILTYP    COMP 'LIBRARY'                21 LIBRARY
+0052 C   01      FILTYP    COMP '       '                22 USER FILE
+0053 C   01 21 U1          EXSR SAVLIB
+0054 C   01 21 U2          EXSR RESLIB
+0055 C   01 22 U3          EXSR RESFIL
+0056 C********************************************************************
+0057 C           SAVLIB    BEGSR
+0058 C                     MOVEAFILNAM    PAR
+0059 C                     MOVEA'999'     WRK              RETENTION DAYS
+0060 C                     EXSR PARAM
+0061 C                     MOVEA'SAVLIB'  WRK              VOLID
+0062 C                     EXSR PARAM
+0063 C                     MOVEA'M1.01'   WRK              DISKETTE SLOT
+0064 C                     EXSR PARAM
+0065 C                     MOVEA'AUTO'    WRK              AUTO ADVANCE
+0066 C                     EXSR PARAM
+0067 C                     SETON                     81    ZSAVELIB MEMBER
+0068 C                     EXCPT
+0069 C                     SETOF                     81
+0070 C                     ENDSR
+0071 C********************************************************************
+0072 C           RESLIB    BEGSR
+0073 C                     MOVEAFILNAM    PAR
+0074 C                     MOVEAALLOC     WRK              LIBRARY BLOCKS
+0075 C                     EXSR PARAM
+0076 C                     MOVEADIRSEC    WRK              DIRECTORY SCTRS
+0077 C                     EXSR PARAM
+0078 C  N11                MOVEAPREF      WRK              PREFFERED DRIVE
+0079 C   11                MOVEA'A1'      WRK              DEFAULT TO A1
+0080 C                     EXSR PARAM
+0081 C                     MOVEAFILNAM    WRK              FILE LABEL
+0082 C                     EXSR PARAM
+0083 C                     EXSR PARAM                      DEFAULT TO I1
+0084 C                     EXSR PARAM                      NO FILE DATE
+0085 C                     MOVEA'M1.01'   WRK              DISKETTE SLOT
+0086 C                     EXSR PARAM
+0087 C                     MOVEA'AUTO'    WRK              AUTO-ADVANCE
+0088 C                     EXSR PARAM
+0089 C                     SETON                     82    ZRESTLIB MEMBER
+0090 C                     EXCPT
+0091 C                     SETOF                     82
+0092 C                     ENDSR
+0093 C********************************************************************
+0094 C           RESFIL    BEGSR
+0095 C                     MOVEAFILNAM    PAR
+0096 C                     MOVEAFILDAT    WRK              FILE DATE
+0097 C                     EXSR PARAM
+0098 C                     MOVEAFORMAT    WRK              CREATION FORMAT
+0099 C                     EXSR PARAM
+0100 C                     MOVEAALLOC     WRK              BLOCKS OR RECORDS
+0101 C                     EXSR PARAM
+0102 C                     MOVEA'LOCATION'WRK              LOCATION
+0103 C                     EXSR PARAM
+0104 C  N11                MOVEAPREF      WRK              PREFFERED DRIVE
+0105 C   11                MOVEA'A1'      WRK              DEFAULT TO A1
+0106 C                     EXSR PARAM
+0107 C                     MOVEA'M1.01'   WRK              DISKETTE SLOT
+0108 C                     EXSR PARAM
+0109 C                     MOVEA'AUTO'    WRK              AUTO-ADVANCE
+0110 C                     EXSR PARAM
+0111 C                     SETON                     83    ZRESTFIL MEMBER
+0112 C                     EXCPT
+0113 C                     SETOF                     83
+0114 C                     ENDSR
+0115 C********************************************************************
+0116 C           PARAM     BEGSR
+0117 C                     Z-ADD1         X       20
+0118 C           ' '       LOKUPPAR,X                    10
+0119 C                     MOVE ','       PAR,X
+0120 C           X         ADD  1         X
+0121 C*
+0122 C                     Z-ADD1         Y       10
+0123 C           PARLOP    TAG
+0124 C           WRK,Y     COMP ' '                      10
+0125 C  N10                MOVE WRK,Y     PAR,X
+0126 C  N10      X         ADD  1         X
+0127 C           Y         COMP 8                      10
+0128 C   10      Y         ADD  1         Y
+0129 C   10                GOTO PARLOP
+0130 C*
+0131 C                     MOVE ' '       WRK
+0132 C*
+0133 C                     ENDSR
+0134 OMEMBER1 H        1P U1
+0135 O                                   23 '// COPY LIBRARY-P,NAME-'
+0136 O                                   31 'ZSAVELIB'
+0137 O        E        81
+0138 O                                    8 'SAVELIBR'
+0139 O                         PAR    B  69
+0140 O        T        LR U1
+0141 O                                    7 '// CEND'
+0142 OMEMBER2 H        1P U2
+0143 O                                   23 '// COPY LIBRARY-P,NAME-'
+0144 O                                   31 'ZRESTLIB'
+0145 O        E        82
+0146 O                                    7 'BLDLIBR'
+0147 O                         PAR    B  68
+0148 O        T        LR U2
+0149 O                                    7 '// CEND'
+0150 OMEMBER3 H        1P U3
+0151 O                                   23 '// COPY LIBRARY-P,NAME-'
+0152 O                                   31 'ZRESTFIL'
+0153 O        E        83
+0154 O                                    7 'RESTORE'
+0155 O                         PAR    B  68
+0156 O        T        LR U3
+0157 O                                    7 '// CEND'

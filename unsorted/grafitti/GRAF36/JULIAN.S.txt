@@ -1,0 +1,201 @@
+0001 H    B                                                               JULIAN
+0002 FKEYBORD IP  F  60  60            KEYBORD
+0003 E                    SET     1  22 60
+0004 C                     SETON                     21
+0005 C*                    EXCPT
+0006 C           SET,11    SET
+0007 C           SET,12    SET
+0008 C           SET,13    SET
+0009 C           SET,14    SET
+0010 C           SET,15    SET
+0011 C           SET,16    SET
+0012 C           SET,17    SET
+0013 C           SET,18    SET
+0014 C           SET,19    SET
+0015 C           SET,20    SET
+0016 C           SET,21    SET
+0017 C                     SETOF                     21
+0018 C           BACK      TAG
+0019 C                     SETOF                     99
+0020 C           SET,1     SET
+0021 C           ' '       SET
+0022 C           SET,6     SET
+0023 C           SET,7     SET
+0024 C           SET,5     KEY            TYPE    10
+0025 C           TYPE      COMP 1                    999931
+0026 C   99      TYPE      COMP 2                    999932
+0027 C   99      TYPE      COMP 3                        33
+0028 C   31                GOTO TOSUB
+0029 C   32                GOTO FMSUB
+0030 C   33                SETON                     LR
+0031 C   LR                GOTO END
+0032 C           SET,2     SET
+0033 C                     GOTO BACK
+0034 C           TOSUB     TAG
+0035 C           ' '       SET
+0036 C           SET,3     KEY            DATE    60
+0037 C                     EXSR TOJUL
+0038 C           SET,9     SET
+0039 C                     GOTO BACK
+0040 C                     GOTO TOSUB
+0041 C           FMSUB     TAG
+0042 C           ' '       SET
+0043 C           SET,4     KEY            JULIAN
+0044 C                     EXSR FMJUL
+0045 C           SET,10    SET
+0046 C                     GOTO BACK
+0047 C                     GOTO FMSUB
+0048 C           END       TAG
+0049 C                     SETON                     LR
+0050 CSR         TOJUL     BEGSR
+0051 CSR                   Z-ADD0         JULIAN
+0052 CSR                   Z-ADD0         JUL
+0053 CSR                   MOVE DATE      YY      20
+0054 CSR                   MOVELDATE      WRK1    40
+0055 CSR                   MOVELWRK1      MM      20
+0056 CSR                   MOVE WRK1      DD      20
+0057 CSR                   SETOF                     545556
+0058 CSR                   SETOF                     575859
+0059 CSR                   SETOF                     606162
+0060 CSR                   SETOF                     636465
+0061 CSR                   SETOF                     666768
+0062 CSR         MM        COMP 01                   546855
+0063 CSR    54   MM        COMP 02                   54  56
+0064 CSR    54   MM        COMP 03                   54  57
+0065 CSR    54   MM        COMP 04                   54  58
+0066 CSR    54   MM        COMP 05                   54  59
+0067 CSR    54   MM        COMP 06                   54  60
+0068 CSR    54   MM        COMP 07                   54  61
+0069 CSR    54   MM        COMP 08                   54  62
+0070 CSR    54   MM        COMP 09                   54  63
+0071 CSR    54   MM        COMP 10                   54  64
+0072 CSR    54   MM        COMP 11                   54  65
+0073 CSR    54   MM        COMP 12                   68  66
+0074 CSR    68             GOTO ERROR
+0075 CSR         YY        DIV  4         WRK2    20
+0076 CSR                   MVR            WRK2
+0077 CSR         WRK2      COMP 0                        67
+0078 CSR         DD        COMP 01                     68
+0079 CSR    68             GOTO ERROR
+0080 CSR    55   DD        COMP 31                   68
+0081 CSR    56N67DD        COMP 28                   68
+0082 CSR    56 67DD        COMP 29                   68
+0083 CSR    57 67DD        COMP 31                   68
+0084 CSR    58   DD        COMP 30                   68
+0085 CSR    59   DD        COMP 31                   68
+0086 CSR    60   DD        COMP 30                   68
+0087 CSR    61   DD        COMP 31                   68
+0088 CSR    62   DD        COMP 31                   68
+0089 CSR    63   DD        COMP 30                   68
+0090 CSR    64   DD        COMP 31                   68
+0091 CSR    65   DD        COMP 30                   68
+0092 CSR    66   DD        COMP 31                   68
+0093 CSR    68             GOTO ERROR
+0094 CSR    55             Z-ADD0         JUL     30
+0095 CSR    56             Z-ADD31        JUL
+0096 CSR    57             Z-ADD59        JUL
+0097 CSR    58             Z-ADD90        JUL
+0098 CSR    59             Z-ADD120       JUL
+0099 CSR    60             Z-ADD151       JUL
+0100 CSR    61             Z-ADD181       JUL
+0101 CSR    62             Z-ADD212       JUL
+0102 CSR    63             Z-ADD243       JUL
+0103 CSR    64             Z-ADD273       JUL
+0104 CSR    65             Z-ADD304       JUL
+0105 CSR    66             Z-ADD334       JUL
+0106 CSR         JUL       ADD  DD        JUL
+0107 CSR 67N55N56JUL       ADD  1         JUL
+0108 CSR                   Z-ADDJUL       JULIAN  50
+0109 CSR                   MOVELYY        JULIAN
+0110 CSR                   MOVELDATE      SET,9
+0111 CSR                   MOVE JULIAN    SET,9
+0112 CSR         ERROR     ENDSR
+0113 CSR         FMJUL     BEGSR
+0114 CSR                   SETOF                     7071
+0115 CSR                   MOVE JULIAN    WORK    30
+0116 CSR                   MOVELJULIAN    YY
+0117 CSR         YY        DIV  4         WRK2    20
+0118 CSR                   MVR            WRK2
+0119 CSR         WRK2      COMP 0                        71
+0120 CSR    71   WORK      COMP 60                   70
+0121 CSR    71N70          GOTO FEB
+0122 CSR    70   WORK      SUB  1         WORK
+0123 CSR         WORK      COMP 334                  70
+0124 CSR    70   WORK      SUB  334       ANS     30
+0125 CSR    70             Z-ADD12        MM      20
+0126 CSR    70             GOTO ENDFM
+0127 CSR         WORK      COMP 304                  70
+0128 CSR    70   WORK      SUB  304       ANS
+0129 CSR    70             Z-ADD11        MM
+0130 CSR    70             GOTO ENDFM
+0131 CSR         WORK      COMP 273                  70
+0132 CSR    70   WORK      SUB  273       ANS
+0133 CSR    70             Z-ADD10        MM
+0134 CSR    70             GOTO ENDFM
+0135 CSR         WORK      COMP 243                  70
+0136 CSR    70   WORK      SUB  243       ANS
+0137 CSR    70             Z-ADD9         MM
+0138 CSR    70             GOTO ENDFM
+0139 CSR         WORK      COMP 212                  70
+0140 CSR    70   WORK      SUB  212       ANS
+0141 CSR    70             Z-ADD8         MM
+0142 CSR    70             GOTO ENDFM
+0143 CSR         WORK      COMP 181                  70
+0144 CSR    70   WORK      SUB  181       ANS
+0145 CSR    70             Z-ADD7         MM
+0146 CSR    70             GOTO ENDFM
+0147 CSR         WORK      COMP 151                  70
+0148 CSR    70   WORK      SUB  151       ANS
+0149 CSR    70             Z-ADD6         MM
+0150 CSR    70             GOTO ENDFM
+0151 CSR         WORK      COMP 120                  70
+0152 CSR    70   WORK      SUB  120       ANS
+0153 CSR    70             Z-ADD5         MM
+0154 CSR    70             GOTO ENDFM
+0155 CSR         WORK      COMP 90                   70
+0156 CSR    70   WORK      SUB  90        ANS
+0157 CSR    70             Z-ADD4         MM
+0158 CSR    70             GOTO ENDFM
+0159 CSR         WORK      COMP 59                   70
+0160 CSR    70   WORK      SUB  59        ANS
+0161 CSR    70             Z-ADD3         MM
+0162 CSR    70             GOTO ENDFM
+0163 CSR         FEB       TAG
+0164 CSR         WORK      COMP 31                   70
+0165 CSR    70   WORK      SUB  31        ANS
+0166 CSR    70             Z-ADD2         MM
+0167 CSR    70             GOTO ENDFM
+0168 CSR                   Z-ADDWORK      ANS
+0169 CSR                   Z-ADD1         MM
+0170 CSR         ENDFM     TAG
+0171 CSR                   Z-ADDANS       DD      20
+0172 CSR                   Z-ADDDD        WRK1    40
+0173 CSR                   MOVELMM        WRK1
+0174 CSR                   Z-ADDYY        DATE    60
+0175 CSR                   MOVELWRK1      DATE
+0176 CSR                   MOVELJULIAN    SET,10
+0177 CSR                   MOVE DATE      SET,10
+0178 CSR                   ENDSR
+**  TABLE OF SET STATEMENTS
+              Select type of CONVERSION desired.
+              You DID NOT select a valid option. (Retry)
+              Key in your standard date. (MMDDYY)
+              Key in your julian date. (YYDDD)
+                        Key 3  =  End Of Job.
+                        Key 1  =  Standard to Julian.
+                        Key 2  =  Julian to Standard.
+                        Key 3  =  ALTER conversion type.
+                        Standard to Julian.
+                        Julian to Standard.
+              **********************************
+              * Julian date CONVERSION program *
+              *          Prepared by           *
+              *      Great Lakes Digital       *
+              *     For use by our friends     *
+              **********************************
+
+
+
+
+
+                  Press "ENTER" to continue.

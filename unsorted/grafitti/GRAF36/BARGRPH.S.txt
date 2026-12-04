@@ -1,0 +1,225 @@
+0001 H                                                                    BARGRH
+00020FYEAR    IP         96            DISK                               BARGRH
+00030FLIST    O         120     OF     PRINTER                            BARGRH
+00040E                    JA         50  2                JAN.            BARGRH
+00050E                    FE         50  2                FEB.            BARGRH
+00060E                    MA         50  2                MAR.            BARGRH
+00070E                    AP         50  2                APR.            BARGRH
+00080E                    MY         50  2                MAY             BARGRH
+00090E                    JU         50  2                JUNE            BARGRH
+00100E                    JY         50  2                JULY            BARGRH
+00110E                    AU         50  2                AUG.            BARGRH
+00120E                    SE         50  2                SEPT.           BARGRH
+00130E                    OC         50  2                OCT.            BARGRH
+00140E                    NO         50  2                NOV.            BARGRH
+00150E                    DE         50  2                DEC.            BARGRH
+00160E                    SCL        50  3 0                              BARGRH
+00170IYEAR    NS  01   1 C0   2 C1                                        BARGRH
+00180I                                        8  150AMT01                 BARGRH
+00190IYEAR    NS  02   1 C0   2 C2                                        BARGRH
+00200I                                        8  150AMT02                 BARGRH
+00210IYEAR    NS  03   1 C0   2 C3                                        BARGRH
+00220I                                        8  150AMT03                 BARGRH
+00230IYEAR    NS  04   1 C0   2 C4                                        BARGRH
+00240I                                        8  150AMT04                 BARGRH
+00250IYEAR    NS  05   1 C0   2 C5                                        BARGRH
+00260I                                        8  150AMT05                 BARGRH
+00270IYEAR    NS  06   1 C0   2 C6                                        BARGRH
+00280I                                        8  150AMT06                 BARGRH
+00290IYEAR    NS  07   1 C0   2 C7                                        BARGRH
+00300I                                        8  150AMT07                 BARGRH
+00310IYEAR    NS  08   1 C0   2 C8                                        BARGRH
+00320I                                        8  150AMT08                 BARGRH
+00330IYEAR    NS  09   1 C0   2 C9                                        BARGRH
+00340I                                        8  150AMT09                 BARGRH
+00350IYEAR    NS  10   1 C1   2 C0                                        BARGRH
+00360I                                        8  150AMT10                 BARGRH
+00370IYEAR    NS  11   1 C1   2 C1                                        BARGRH
+00380I                                        8  150AMT11                 BARGRH
+00390IYEAR    NS  12   1 C1   2 C2                                        BARGRH
+00400I                                        8  150AMT12                 BARGRH
+00410I        NS  44   1 C*   2 C*                                        BARGRH
+00420I                                        5  100FACT                  BARGRH
+00430I        NS  50   1 C$                                               BARGRH
+00440I                                        2  41 HEAD                  BARGRH
+00450C           CR        SUB  CR        CR      20                      BARGRH
+00460C   01                SETON                     31                   BARGRH
+00470C   02                SETON                     32                   BARGRH
+00480C   03                SETON                     33                   BARGRH
+00490C   04                SETON                     34                   BARGRH
+00500C   05                SETON                     35                   BARGRH
+00510C   06                SETON                     36                   BARGRH
+00520C   07                SETON                     37                   BARGRH
+00530C   08                SETON                     38                   BARGRH
+00540C   09                SETON                     39                   BARGRH
+00550C   10                SETON                     40                   BARGRH
+00560C   11                SETON                     41                   BARGRH
+00570C   12                SETON                     42                   BARGRH
+00580C      44N51          EXCPT                                          BARGRH
+00590C      44   FACT      MULT 2.55      HALF    80                      BARGRH
+00600C         44AMT01     ADD  HALF      AMT01X  80                      BARGRH
+00610C         44AMT02     ADD  HALF      AMT02X  80                      BARGRH
+00620C         44AMT03     ADD  HALF      AMT03X  80                      BARGRH
+00630C         44AMT04     ADD  HALF      AMT04X  80                      BARGRH
+00640C         44AMT05     ADD  HALF      AMT05X  80                      BARGRH
+00650C         44AMT06     ADD  HALF      AMT06X  80                      BARGRH
+00660C         44AMT07     ADD  HALF      AMT07X  80                      BARGRH
+00670C         44AMT08     ADD  HALF      AMT08X  80                      BARGRH
+00680C         44AMT09     ADD  HALF      AMT09X  80                      BARGRH
+00690C         44AMT10     ADD  HALF      AMT10X  80                      BARGRH
+00700C         44AMT11     ADD  HALF      AMT11X  80                      BARGRH
+00710C         44AMT12     ADD  HALF      AMT12X  80                      BARGRH
+00720C      31 44AMT01X    DIV  FACT      A01     30                      BARGRH
+00730C      31 44A01       DIV  5         A01     30                      BARGRH
+00740C      32 44AMT02X    DIV  FACT      A02     30                      BARGRH
+00750C      32 44A02       DIV  5         A02     30                      BARGRH
+00760C      33 44AMT03X    DIV  FACT      A03     30                      BARGRH
+00770C      33 44A03       DIV  5         A03     30                      BARGRH
+00780C      34 44AMT04X    DIV  FACT      A04     30                      BARGRH
+00790C      34 44A04       DIV  5         A04     30                      BARGRH
+00800C      35 44AMT05X    DIV  FACT      A05     30                      BARGRH
+00810C      35 44A05       DIV  5         A05     30                      BARGRH
+00820C      36 44AMT06X    DIV  FACT      A06     30                      BARGRH
+00830C      36 44A06       DIV  5         A06     30                      BARGRH
+00840C      37 44AMT07X    DIV  FACT      A07     30                      BARGRH
+00850C      37 44A07       DIV  5         A07     30                      BARGRH
+00860C      38 44AMT08X    DIV  FACT      A08     30                      BARGRH
+00870C      38 44A08       DIV  5         A08     30                      BARGRH
+00880C      39 44AMT09X    DIV  FACT      A09     30                      BARGRH
+00890C      39 44A09       DIV  5         A09     30                      BARGRH
+00900C      40 44AMT10X    DIV  FACT      A10     30                      BARGRH
+00910C      40 44A10       DIV  5         A10     30                      BARGRH
+00920C      41 44AMT11X    DIV  FACT      A11     30                      BARGRH
+00930C      41 44A11       DIV  5         A11     30                      BARGRH
+00940C      42 44AMT12X    DIV  FACT      A12     30                      BARGRH
+00950C      42 44A12       DIV  5         A12     30                      BARGRH
+00960C           AGIN      TAG                                            BARGRH
+00970C   44N90N51          MOVE 'I'       JA,A01                          BARGRH
+00980C   44N91N51          MOVE 'I'       FE,A02                          BARGRH
+00990C   44N92N51          MOVE 'I'       MA,A03                          BARGRH
+01000C   44N93N51          MOVE 'I'       AP,A04                          BARGRH
+01010C   44N94N51          MOVE 'I'       MY,A05                          BARGRH
+01020C   44N95N51          MOVE 'I'       JU,A06                          BARGRH
+01030C   44N96N51          MOVE 'I'       JY,A07                          BARGRH
+01040C   44N97N51          MOVE 'I'       AU,A08                          BARGRH
+01050C   44N98N51          MOVE 'I'       SE,A09                          BARGRH
+01060C   44N99N51          MOVE 'I'       OC,A10                          BARGRH
+01070C   44N13N51          MOVE 'I'       NO,A11                          BARGRH
+01080C   44N14N51          MOVE 'I'       DE,A12                          BARGRH
+01090C   44N90 51          MOVEL'X'       JA,A01                          BARGRH
+01100C   44N91 51          MOVEL'X'       FE,A02                          BARGRH
+01110C   44N92 51          MOVEL'X'       MA,A03                          BARGRH
+01120C   44N93 51          MOVEL'X'       AP,A04                          BARGRH
+01130C   44N94 51          MOVEL'X'       MY,A05                          BARGRH
+01140C   44N95 51          MOVEL'X'       JU,A06                          BARGRH
+01150C   44N96 51          MOVEL'X'       JY,A07                          BARGRH
+01160C   44N97 51          MOVEL'X'       AU,A08                          BARGRH
+01170C   44N98 51          MOVEL'X'       SE,A09                          BARGRH
+01180C   44N99 51          MOVEL'X'       OC,A10                          BARGRH
+01190C   44N13 51          MOVEL'X'       NO,A11                          BARGRH
+01200C   44N14 51          MOVEL'X'       DE,A12                          BARGRH
+01210C  N90    44A01       SUB  1         A01                             BARGRH
+01220C         44A01       COMP 000                      90               BARGRH
+01230C  N91    44A02       SUB  1         A02                             BARGRH
+01240C         44A02       COMP 00                       91               BARGRH
+01250C  N92    44A03       SUB  1         A03                             BARGRH
+01260C         44A03       COMP 000                      92               BARGRH
+01270C  N93    44A04       SUB  1         A04                             BARGRH
+01280C         44A04       COMP 000                      93               BARGRH
+01290C  N94    44A05       SUB  1         A05                             BARGRH
+01300C         44A05       COMP 000                      94               BARGRH
+01310C  N95    44A06       SUB  1         A06                             BARGRH
+01320C         44A06       COMP 000                      95               BARGRH
+01330C  N96    44A07       SUB  1         A07                             BARGRH
+01340C         44A07       COMP 000                      96               BARGRH
+01350C  N97    44A08       SUB  1         A08                             BARGRH
+01360C         44A08       COMP 000                      97               BARGRH
+01370C  N98    44A09       SUB  1         A09                             BARGRH
+01380C         44A09       COMP 000                      98               BARGRH
+01390C  N99    44A10       SUB  1         A10                             BARGRH
+01400C         44A10       COMP 000                      99               BARGRH
+01410C  N13    44A11       SUB  1         A11                             BARGRH
+01420C         44A11       COMP 000                      13               BARGRH
+01430C  N14    44A12       SUB  1         A12                             BARGRH
+01440C         44A12       COMP 000                      14               BARGRH
+01450C         44CR        ADD  1         CR      20                      BARGRH
+01460C         44CR        COMP 50                       15               BARGRH
+01470C  N15    44          GOTO AGIN                                      BARGRH
+01480C         44          SETON                     51                   BARGRH
+01490C         44          SETOF                     313233               BARGRH
+01500C         44          SETOF                     343536               BARGRH
+01510C         44          SETOF                     373839               BARGRH
+01520C         44          SETOF                     404142               BARGRH
+01530CLR         BEE       TAG                                            BARGRH
+01540CLR         Y         ADD  5         Y       30                      BARGRH
+01550CLR         Z         ADD  1         Z       20                      BARGRH
+01560CLR                   MOVE Y         SCL,Z                           BARGRH
+01570CLR         Y         COMP 250                      55               BARGRH
+01580CLRN55                GOTO BEE                                       BARGRH
+01590C* EXCPT OUTPUT ----                                                 BARGRH
+01600CLR         XX        ADD  50        XX      20                      BARGRH
+01610CLR         X         ADD  50        X       20                      BARGRH
+01620CLR         UP        TAG                                            BARGRH
+01630CLR                   EXCPT                                          BARGRH
+01640CLR         XX        SUB  1         XX                              BARGRH
+01650CLR         X         SUB  1         X                               BARGRH
+01660CLR         X         COMP 00                       66               BARGRH
+01670CLRN66                GOTO UP                                        BARGRH
+01680OLIST    H  2     50                                                 BARGRH
+01690O                         HEAD      80                               BARGRH
+01700O        D  1     50                                                 BARGRH
+01710O                                   70 '** BUDGET - I **'            BARGRH
+01720OLIST    D  1     50                                                 BARGRH
+01730O                                   17 'JAN       FEB'               BARGRH
+01740O                                   36 'MAR       APR'               BARGRH
+01750O                                   57 'MAY      JUNE'               BARGRH
+01760O                                   77 'JULY      AUG'               BARGRH
+01770O                                   96 'SEPT      OCT'               BARGRH
+01780O                                  116 'NOV       DEC'               BARGRH
+01790O        T 11     LR                                                 BARGRH
+01800O                         AMT01     10 '   ,   .  '                  BARGRH
+01810O                         AMT03     30 '   ,   .  '                  BARGRH
+01820O                         AMT05     50 '   ,   .  '                  BARGRH
+01830O                         AMT07     70 '   ,   .  '                  BARGRH
+01840O                         AMT09     90 '   ,   .  '                  BARGRH
+01850O                         AMT11    110 '   ,   .  '                  BARGRH
+01860O        T  1     LR                                                 BARGRH
+01870O                         AMT02     20 '   ,   .  '                  BARGRH
+01880O                         AMT04     40 '   ,   .  '                  BARGRH
+01890O                         AMT06     60 '   ,   .  '                  BARGRH
+01900O                         AMT08     80 '   ,   .  '                  BARGRH
+01910O                         AMT10    100 '   ,   .  '                  BARGRH
+01920O                         AMT12    120 '   ,   .  '                  BARGRH
+01930O        T  1     LR                                                 BARGRH
+01940O                                   12 'SCALE X 100'                 BARGRH
+01950O        T        LR                                                 BARGRH
+01960O                                   68 '** E X P E N S E S -- X '    BARGRH
+01970O                                   70 '**'                          BARGRH
+01980O        E  1     44                                                 BARGRH
+01990O                         AMT01     10 '   ,   .  '                  BARGRH
+02000O                         AMT03     30 '   ,   .  '                  BARGRH
+02010O                         AMT05     50 '   ,   .  '                  BARGRH
+02020O                         AMT07     70 '   ,   .  '                  BARGRH
+02030O                         AMT09     90 '   ,   .  '                  BARGRH
+02040O                         AMT11    110 '   ,   .  '                  BARGRH
+02050O        E  1     44                                                 BARGRH
+02060O                         AMT02     20 '   ,   .  '                  BARGRH
+02070O                         AMT04     40 '   ,   .  '                  BARGRH
+02080O                         AMT06     60 '   ,   .  '                  BARGRH
+02090O                         AMT08     80 '   ,   .  '                  BARGRH
+02100O                         AMT10    100 '   ,   .  '                  BARGRH
+02110O                         AMT12    120 '   ,   .  '                  BARGRH
+02120OLIST    E  1     LR                                                 BARGRH
+02130O                         JA,X       7                               BARGRH
+02140O                         FE,X      16                               BARGRH
+02150O                         MA,X      25                               BARGRH
+02160O                         AP,X      35                               BARGRH
+02170O                         MY,X      45                               BARGRH
+02180O                         JU,X      56                               BARGRH
+02190O                         JY,X      66                               BARGRH
+02200O                         AU,X      76                               BARGRH
+02210O                         SE,X      86                               BARGRH
+02220O                         OC,X      95                               BARGRH
+02230O                         NO,X     105                               BARGRH
+02240O                         DE,X     115                               BARGRH
+02250O                         SCL,XXZ    3                               BARGRH

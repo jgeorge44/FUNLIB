@@ -1,0 +1,4 @@
+// * 'BACKUP EXECUTING '                                                                       0001
+// * 'DO YOU WANT TO DELETE SYSTEM LIBRARY DISKETTES?'                                         0002
+// IF ?R?/YES BKSINT                                                                           0003
+BACKUP BKUPSA,999,,M1.01                                                                       0004

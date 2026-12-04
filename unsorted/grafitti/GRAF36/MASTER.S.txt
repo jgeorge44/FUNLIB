@@ -1,0 +1,147 @@
+0001 H      14                      B              03                     MASTER
+0002 FWORKSTN CP  F      50            WORKSTN
+0003 F                                              KNUM        8
+0004 F                                              KSLN   LINE
+0005 F                                              KSAVDS SAVE
+0006 F                                              KID    TNO
+0007 E                    XAB    18  18  1
+0008 E                    XAB2    4   4  1
+0009 E                    COL     6   6  1   CLR     6
+0010 E                    XAB0        4  1   XAB1    1
+0011 E                    LST         4  8
+0012 IWORKSTN NS  01   1 C1
+0013 I                                        2   5 XAB0
+0014 I        NS  02
+0015 ISAVE        DS
+0016 I                                        1   20LINE
+0017 I                                        3   6 XAB1
+0018 I                                        7  120TIME
+0019 I                                        7   80HR
+0020 I                                        9  100MN
+0021 I                                       11  120SC
+0022 C                     SETON                     03
+0023 C   KG                GOTO END2
+0024 C*
+0025 C                     SETOF                     04
+0026 C   58                SETON                     04
+0027 C                     SETOF                     58
+0028 C  N90                EXSR TIME
+0029 C                     SETON                     90
+0030 C*
+0031 C   01                GOTO ON01
+0032 C           NEWRND    TAG
+0033 C                     EXSR RANDOM
+0034 C           FRED      MULT 18        X       20
+0035 C           X         ADD  1         X
+0036 C                     EXSR RANDOM
+0037 C           FRED      MULT 18        Y       20
+0038 C*
+0039 C                     Z-ADD1         Z       20
+0040 C                     MOVEAXAB1      XABX    4
+0041 C           LOOP      TAG
+0042 C           X         COMP 18                   98
+0043 C   98      X         SUB  18        X
+0044 C                     MOVE XAB,X     XAB1,Z
+0045 C           X         ADD  Y         X
+0046 C           1         ADD  Z         Z
+0047 C           Z         COMP 4                    97
+0048 C  N97                GOTO LOOP
+0049 C                     Z-ADD1         LINE
+0050 C                     GOTO END2
+0051 C*
+0052 C           ON01      TAG
+0053 C                     Z-ADD0         BULL
+0054 C                     Z-ADD0         COW
+0055 C                     MOVE ' '       FLAG    1
+0056 C                     MOVE ' '       FLAG1   1
+0057 C                     Z-ADD1         X
+0058 C           LOOP1     TAG
+0059 C                     Z-ADD1         Y
+0060 C           XAB0,X    LOKUPCOL,Y                    95
+0061 C   95                MOVELCLR,Y     LST,X
+0062 C   95                MOVE '  '      LST,X
+0063 C  N95                MOVEL'INVALID' LST,X
+0064 C           XAB0,X    COMP XAB1,X                   97
+0065 C   97      1         ADD  BULL      BULL    10
+0066 C   97                BITONXAB2,X    FLAG
+0067 C   97                BITONXAB2,X    FLAG1
+0068 C           1         ADD  X         X
+0069 C           X         COMP 4                    97
+0070 C  N97                GOTO LOOP1
+0071 C*
+0072 C                     TESTB'01234567'FLAG           57
+0073 C   57                GOTO END
+0074 C*
+0075 C                     Z-ADD1         X
+0076 C           LOOP2     TAG
+0077 C                     Z-ADD1         Y
+0078 C           LOOP3     TAG
+0079 C                     TESTBXAB2,X    FLAG1          95
+0080 C   95                GOTO END1
+0081 C           XAB0,X    COMP XAB1,Y                   95
+0082 C   95                TESTBXAB2,Y    FLAG           90
+0083 C   95N90   1         ADD  COW       COW     10
+0084 C   95N90             BITONXAB2,Y    FLAG
+0085 C   95N90             GOTO END1
+0086 C           1         ADD  Y         Y
+0087 C           Y         COMP 4                    95
+0088 C  N95                GOTO LOOP3
+0089 C*
+0090 C           END1      TAG
+0091 C           1         ADD  X         X
+0092 C           X         COMP 4                    95
+0093 C  N95                GOTO LOOP2
+0094 C*
+0095 C           1         ADD  LINE      LINE
+0096 C           LINE      COMP 11                       56
+0097 C           END       TAG
+0098 C   56
+0099 COR 57                SETON                     58
+0100 C   58                SETOF                     01
+0101 C   58                GOTO NEWRND
+0102 C           END2      TAG
+0103 C   KG                SETOF                     010304
+0104 C   KG                SETON                     LR
+0105 C*
+0106 CSR         RANDOM    BEGSR
+0107 CSR         RNDNO     MULT XUPRE     XUPRE   70
+0108 CSR                   MOVE XUPRE     RNDFLD  5
+0109 CSR                   Z-ADD0         XUPRE
+0110 CSR                   MOVE RNDFLD    XUPRE
+0111 CSR                   MOVE RNDFLD    FRED    55
+0112 CSR                   ENDSR
+0113 C*
+0114 CSR         TIME      BEGSR
+0115 CSR                   TIME           TIME
+0116 CSR         HR        ADD  MN        RND     30
+0117 CSR         RND       ADD  SC        RND
+0118 CSR         RND       MULT 99        RNDNO   50
+0119 CSR         RNDNO     DIV  144       RNDNO
+0120 CSR         RNDNO     ADD  300       RNDNO
+0121 CSR         RNDNO     DIV  2         RND
+0122 CSR                   MVR            RND
+0123 CSR         RND       COMP 0                        97
+0124 CSR 97      1         ADD  RNDNO     RNDNO
+0125 C                     Z-ADD10        XUPRE
+0126 CSR                   ENDSR
+0127 OWORKSTN D        04
+0128 O                                   K8 'MASTER00'
+0129 O        D        01
+0130 O                                   K8 'MASTER02'
+0131 O                         LST    B  32
+0132 O                                   37 '( + )'
+0133 O                         BULL      34
+0134 O                         COW       36
+0135 O        D        03
+0136 O                                   K8 'MASTER01'
+0137 O                 57                24 'CORRECT - CONGRATULATION'
+0138 O                 57                26 'S.'
+0139 O                 56                19 'FAILURE I''M AFRAID.'
+0140 O                 58                37 'CORRECT WAS'
+0141 O                 58      XABX      41
+**
+BRGYWXBRGYWXBRGYWX
+**
+8421
+**
+BBLUE  RRED   GGREEN YYELLOWWWHITE XBLACK

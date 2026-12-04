@@ -1,0 +1,13 @@
+0002 FDATA    IC    512 512R11AI   309 DISK                               JIM
+0007 IDATA    NS  98                                                      JIM
+0008 I                                        1  40 TITLE                 JIM
+0009 I                                       41 100 AMT1                  JIM
+     I                                      101 160 AMT2
+0010 I                                      161 1640FROM                  JIM
+0011 I                                      165 1680TO                    JIM
+0012 I                                      169 200 LN23L                 JIM
+     I                                      201 239 LN23R
+0013 I                                      240 299 LN24L                 JIM
+     I                                      300 308 LN24R
+0014 I                                      309 318 KEY                   JIM
+0015 I                                      319 319 KEY1                  JIM

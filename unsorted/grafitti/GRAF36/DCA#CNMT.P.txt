@@ -1,0 +1,12 @@
+*******************************************************************************
+****  DATA CONVERSION AID                                                  ****
+****  CONTROL INFORMATION FILE MAINTENANCE                                 ****
+*******************************************************************************
+// MEMBER USER1-DCA#MSG
+// IF ?1?/DCA#CN?WS? IF DATAF1-?1?     * ' DELETING PREVIOUS "ENTRY" FILE'
+// IF ?1?/DCA#CN?WS? IF DATAF1-?1?     DELETE ?1?,F1
+// IFF DATAF1-?1?                      BLDFILE ?1?,I,RECORDS,99,128,,,125,4
+// TAG RETRY
+UPDATE ?1?,DCADFU1,DCADFU2,?M'0030,1,6'?,,GO,DCADFU3,,?CLIB?,DCADFU4
+// IF ?2?/YES                          LIST ?1?,DCALST1,,,,GO,DCALST2,,?CLIB?
+// IF ?2?/YES      IFF ?3R'0010'?/C    GOTO RETRY

@@ -1,0 +1,6 @@
+        *LIST   *RECORD *DETAIL
+        *KEY
+1       *TITLE  PROGRAMS USED IN PROCS
+01      *RECORD
+        *       PROGNM  PROGRAM NAME
+        *       PROCNM  PROCEDURE

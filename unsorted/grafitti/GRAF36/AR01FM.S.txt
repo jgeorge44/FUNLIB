@@ -1,0 +1,145 @@
+0001 SCR010   A10124  Y     Y 4690
+0002 DSCREEN     20102Y  Y          Y     Y            CA1
+0003 DHDR1      130235Y               Y     Y          C INTERACTIVE
+0004 DHDR2      350424Y               Y     Y          C ACCOUNTS RECEIVABLE CAX
+0005 DSH RECEIPTS
+0006 DHDR4      211026Y                                CEnter Customer Number
+0007 DCUSTNO     61051   YN   Z42  Y  Y         Y
+0008 DHDR5       41336Y                                C-OR-
+0009 DHDR6      131532Y                                CCustomer Name
+0010 DCUSTNA    251551   Y     43     Y         Y
+0011 DHDR7       31636Y                                Cand
+0012 DHDR8      171732Y                                CStart of Zip Code
+0013 DZIPCD      21751   YN   Z44  Y  Y         Y
+0014 DINST1     252206Y                                CPRESS FLD XIT TO CONTINX
+0015 DUE
+0016 DINST2     192312Y                                CCK12 TO END SESSION
+0017 DERROR     75240290              90    90         M
+0018 SCR020   A20124  Y     Y   90
+0019 DSCREEN     20102Y  Y          Y     Y            CA2
+0020 DHDR1      330126Y               Y       Y        CACCOUNTS RECEIVABLE CASX
+0021 DH RECEIPTS
+0022 DDATE       80172Y
+0023 DHDR2      150206Y               Y       Y        CCustomer Number
+0024 DCUSTNO     60223Y  YN         Y
+0025 DHDR3       40236Y               Y       Y        CName
+0026 DCUSTNA    250242Y  Y          Y
+0027 DHDR4      230931Y                                CENTER:     Check Number
+0028 DCHKNO      6 956   YN   Z90     Y         Y
+0029 DHDR5       61142Y                                CAmount
+0030 DAMOUNT     91156   YN   Z97     Y         Y
+0031 DHDR6      101342Y                                CCheck Date
+0032 DCHKDAT     61356   YNY   98 YY  Y         Y
+0033 DINST1     522206Y                                CPRESS REC ADV TO CONTINX
+0034 DUE, CK07 TO RETRY PRIOR ENTRY
+0035 DINST2     482312Y                                CCK12 TO END SESSION, CKX
+0036 D14 TO ENTER NEXT CUSTOMER
+0037 DERROR     75240290              90    90         M
+0038 SCR030   A30124  Y     Y 0990
+0039 DSCREEN    020102Y  Y          Y     Y            CA3
+0040 DHDR1      320126Y               Y       Y        CACCOUNTS RECEIVABLE CASX
+0041 DH RECEIPTS
+0042 DDATE       80172Y               Y
+0043 DHDR2      150206Y                       Y        CCustomer Number
+0044 DCUSTNO     60223Y  Y          Y Y
+0045 DHDR3       40236Y                       Y        CName
+0046 DCUSTNA    250242Y  Y          Y Y
+0047 DHDR4      120306Y                       Y        CCheck Number
+0048 DCHKNO      60320Y  Y          Y Y
+0049 DHDR5      100329Y                       Y        CCheck Date
+0050 DCHKDTE     80341Y  Y          Y Y
+0051 DHDR6      140351Y                       Y        CAmt. Remaining
+0052 DAMOUNT    13036613 Y          Y Y
+0053 DHEAD      750402Y                       Y        CLN#    Invoice No.     X
+0054 D Date       Orig. Amount   Net Amount     Discount
+0055 DL1        74060363 Y          Y
+0056 DL2        74080364 Y          Y
+0057 DL3        74100365 Y          Y
+0058 DL4        74120366 Y          Y
+0059 DL5        74140367 Y          Y
+0060 DL6        74160368 Y          Y
+0061 DL7        74180369 Y          Y
+0062 DHDR7      141902Y                       Y        CEnter - Line #
+0063 DLINENO     11918   YN    90     Y         Y
+0064 DHDR8       71924Y                       Y        CInvoice
+0065 DINVNO      61933   YN   Z97     Y         Y
+0066 DHDR9       61947Y                       Y        CAmount
+0067 DAMTPD      91955   YN   Z98     Y         Y
+0068 DHDR10     682008Y                                CPRESS REC ADV TO PAY A X
+0069 DLINE, CK08 TO PAGE FORWARD, CK09 TO PAGE BACK
+0070 DHDR11     552114Y                                CCK07 TO RETRY LAST PAYMX
+0071 DENT, CK11 TO CANCEL THIS RECEIPT
+0072 DHDR12     452214Y                                CCK15 TO ENTER AMOUNT REX
+0073 DMAINING AS 'UNAPPLIED'
+0074 DHDR13     482314Y               83               CCK14 TO PROMPT NEW CUSTX
+0075 DOMER, CK12 TO END SESSION
+0076 DERROR     75240211              11  1011         M
+0077 SCUSR01    0124 YY     Y   90
+0078 DI.D.      020103Y  Y          Y     Y            CCS
+0079 DS000008900270106Y               Y     Y          CCUSTOMER SEARCH BY NAMEX
+0080 D/ZIP
+0081 DSCZIP      2 17839              Y     Y
+0082 DCUSNM     25 15139              Y     Y
+0083 DS000009000100202Y                                CLine  Cust
+0084 DS000009100080225Y                                CCustomer
+0085 DS000009200070251Y                                CAddress
+0086 DS000009300070270Y                                CAddress
+0087 DS000009400100303Y                                CNo. Number
+0088 DS000009500040327Y                                CName
+0089 DS000009600030353Y                                COne
+0090 DS000009700030372Y                                CTwo
+0091 DS000009800010402Y                                C1
+0092 DCUSNR1  0006040715
+0093 DCUSNR2  0006060715
+0094 DCUSNR3  0006080715
+0095 DCUSNR4  0006100715
+0096 DCUSNR5  0006120715
+0097 DCUSNR6  0006140715
+0098 DCUSNR7  0006160715
+0099 DCUSNR8  0006180715
+0100 DCUSNR9  0006200715
+0101 DCUSNM1  0025041615
+0102 DCUSNM2  0025061615
+0103 DCUSNM3  0025081615
+0104 DCUSNM4  0025101615
+0105 DCUSNM5  0025121615
+0106 DCUSNM6  0025141615
+0107 DCUSNM7  0025161615
+0108 DCUSNM8  0025181615
+0109 DCUSNM9  0025201615
+0110 DCUSA11  0025044215
+0111 DCUSA12  0025064215
+0112 DCUSA13  0025084215
+0113 DCUSA14  0025104215
+0114 DCUSA15  0025124215
+0115 DCUSA16  0025144215
+0116 DCUSA17  0025164215
+0117 DCUSA18  0025184215
+0118 DCUSA19    25204215
+0119 DCUSA21  0012046815
+0120 DCUSA22  0012066815
+0121 DCUSA23  0012086815
+0122 DCUSA24  0012106815
+0123 DCUSA25  0012126815
+0124 DCUSA26  0012146815
+0125 DCUSA27  0012166815
+0126 DCUSA28  0012186815
+0127 DCUSA29  0012206815
+0128 DS000009900010602Y                                C2
+0129 DS000010000010802Y                                C3
+0130 DS000010100011002Y                                C4
+0131 DS000010200011202Y                                C5
+0132 DS000010300011402Y                                C6
+0133 DS000010400011602Y                                C7
+0134 DS000010500011802Y                                C8
+0135 DS000010600012002Y                                C9
+0136 DS000010700362111Y               Y       Y        CSelect Customer by EnteX
+0137 Dring Line No.
+0138 DLINE    00012149   YN           Y
+0139 DS000010800252210Y                                CPRESS REC.ADV.TO CONTINX
+0140 DUE
+0141 DS000010900202236Y                                CCK08 TO PAGE FORWARD
+0142 DS000011000172316Y                                CCK09 TO PAGE BACK
+0143 DS000011100142336Y                                CCK11 TO CANCEL
+0144 DS000011200202356Y                                CCK10 TO WIDEN SEARCH
+0145 DERROR     70240590              90    90         M

@@ -1,0 +1,20 @@
+* PROC- XDO        LOOP CONTROL PROCEDURE
+*
+*        USAGE-    XDO PROCNAME,NUMBER,LDAPOS
+*
+************************************************************
+* CLEAR THE COUNTER
+// LOCAL OFFSET-?3'255'?,DATA-'00'
+*
+// TAG LOOP
+*
+* TEST AT THE TOP
+// IFF ?2?>?L'?3'255'?,2'? RETURN
+*
+* INCREMENT BEFORE PROC SO # IS AVAIL
+XCALC INCR,2,?3'255'?
+*
+* DO THE USER'S PROCEDURE
+?1?
+*
+// GOTO LOOP

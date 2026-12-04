@@ -1,0 +1,68 @@
+0001 H      08                                                            AR033
+0002 FCASHDTL UC  F 320  32R           DISK
+0003 ICASHDTL NS  01
+0004 C                     Z-ADD1         KEY     40
+0005 C           LOOP      TAG
+0006 C                     SETOF                     909192
+0007 C                     SETOF                     939495
+0008 C                     SETOF                     969798
+0009 C           KEY       COMP 1                        90
+0010 C         90          GOTO OUT1
+0011 C           KEY       COMP 201                      91
+0012 C         91          GOTO OUT1
+0013 C           KEY       COMP 401                      92
+0014 C         92          GOTO OUT1
+0015 C           KEY       COMP 601                      93
+0016 C         93          GOTO OUT1
+0017 C           KEY       COMP 801                      94
+0018 C         94          GOTO OUT1
+0019 C           KEY       COMP 1001                     95
+0020 C   95                GOTO OUT1
+0021 C           KEY       COMP 1201                     96
+0022 C   96                GOTO OUT1
+0023 C           KEY       COMP 1401                     97
+0024 C   97                GOTO OUT1
+0025 C           KEY       COMP 1601                 LR  LR
+0026 C         LR          GOTO END
+0027 C           OUT1      TAG
+0028 C         90
+0029 COR       91
+0030 COR       92
+0031 COR       93
+0032 COR       94                                          CONTROL RECORD
+0033 COR 95
+0034 COR 96
+0035 COR 97                SETON                     99
+0036 C           KEY       CHAINCASHDTL
+0037 C                     EXCPT
+0038 C           KEY       ADD  1         KEY
+0039 C                     GOTO LOOP
+0040 C           END       TAG
+0041 OCASHDTL E        01 99
+0042 O                                    2 'CL'
+0043 O                       90           6 '0002'
+0044 O                       90          14 '0002'
+0045 O                       90          10 '0200'
+0046 O                       91           6 '0202'
+0047 O                       91          14 '0202'
+0048 O                       91          10 '0400'
+0049 O                       92           6 '0402'
+0050 O                       92          14 '0402'
+0051 O                       92          10 '0600'
+0052 O                       93           6 '0602'
+0053 O                       93          14 '0602'
+0054 O                       93          10 '0800'
+0055 O                       94           6 '0802'
+0056 O                       94          14 '0802'
+0057 O                       94          10 '1000'
+0058 O                       95           6 '1002'
+0059 O                       95          14 '1002'
+0060 O                       95          10 '1200'
+0061 O                       96           6 '1202'
+0062 O                       96          14 '1202'
+0063 O                       96          10 '1400'
+0064 O                       97           6 '1402'
+0065 O                       97          14 '1402'
+0066 O                       97          10 '1600'
+0067 O        E        01N99
+0068 O                                    2 'CR'

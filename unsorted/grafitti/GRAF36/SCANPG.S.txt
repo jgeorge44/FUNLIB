@@ -1,0 +1,41 @@
+     H      16                                                            SCANPG
+     F*  SYSTEM 34 PROGRAM SCAN
+     F*     LISTS PROGRAM NAMES WITH FILES EQUAL TO NAME ENTERED THUR KEYBOARD
+     F*   TO CREATE THE FILE PRGMS --KEY THE FOLLOWING
+     F*  // LOAD $MAINT
+     F*  // FILE NAME-PRGMS,BLOCKS-250     USE BLOCK SIZE AS NEEDED
+     F*  // RUN
+     F*  // COPY FROM-LIBRNAME,TO-DISK,FILE-PRGMS,RECL-80,NAME-CHAR.ALL,LIBRARY-S
+     F*  // END
+     F*  TO EXECUTE SCANPG --- KEY THE FOLLOWING
+     F*   // LOAD SCANPG
+     F*   // FILE NAME-PRGMS
+     F*   // RUN
+     F*   TO DELETE THE FILE PRGMS--- KEY THE FOLLOWING
+     F*  DELETE PRGMS,F1
+     F*
+     F*
+     FPRGMS   IP    800  80            DISK
+     FKEYBOARDID         40            KEYBORD
+     FREPORT  O         132     OF     PRINTER
+     IPRGMS   NS  01   1 C/   2 C/   4 CC
+     I       AND       5 CD   6 CP   7 CY
+     I                                       24  29 PGNAME
+     I        NS  02   6 CF
+     I                                        7  14 FLNAME
+     I                                        1  80 RECORD
+     C  N99      'FILENAME'KEY01          SCAN    8
+     C  N99                SETON                     99
+     C   02      SCAN      COMP FLNAME                   10
+     OREPORT  H  101   1P
+     O       OR        OF
+     O                                   75 'PROGRAM FILE SCAN'
+     O        H 2      1P
+     O       OR        OF
+     O                                   30 '1.......10........20'
+     O                                   50 '........30........40'
+     O                                   70 '........50........60'
+     O                                   90 '........70........80'
+     O        D  2     02 10
+     O                         PGNAME     6
+     O                         RECORD    90

@@ -1,0 +1,270 @@
+0001 H                              B       1      02                     ZCINFL
+0002 F*                       *****    **   *****  *   *  *****  *
+0003 F*                           *   *  *    *    *   *  *      *
+0004 F*                          *   *        *    **  *  *      *
+0005 F*                         *    *        *    * * *  ***    *
+0006 F*                        *     *        *    *  **  *      *
+0007 F*                       *       *  *    *    *   *  *      *
+0008 F*                       *****    **   *****  *   *  *      *****
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 04/23/81     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - CHANGES INDICATORS & FIELD NAMES
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FSOURCE  UP   1920  96            DISK
+0029 FWORKSTN CD        416            WORKSTN
+0030 E                    OIN        40  2               OLD INDICATORS
+0031 E                    NIN        40  2               NEW INDICATORS
+0032 E                    OFL        20  6               OLD FIELD NAMES
+0033 E                    NFL        20  6               NEW FIELD NAMES
+0034 E                    IND         7  2               INDICATORS FR/STMT
+0035 ISOURCE  NS  09   1 C/   2 C/   3 C
+0036 I        NS  10   6 CH
+0037 I       OR   11   6 CF   7NC*
+0038 I       OR   12   6 CI   7NC*
+0039 I       OR   13   6 CC   7NC*
+0040 I       OR   14   6 CO   7NC*
+0041 I       OR   19
+0042 I                                        1  80 RECORD
+0043 I                                       75  80 PROGNM    10
+0044 I                                       33  34 IND,1     11
+0045 I                                       71  72 IND,2     11
+0046 I                                       19  20 IND,1     12
+0047 I                                       53  58 FLDNAM    12    31
+0048 I                                       59  60 IND,2     12
+0049 I                                       61  62 IND,3     12
+0050 I                                       63  64 IND,4     12
+0051 I                                       65  66 IND,5     12
+0052 I                                       67  68 IND,6     12
+0053 I                                       69  70 IND,7     12
+0054 I                                       10  11 IND,1     13
+0055 I                                       13  14 IND,2     13
+0056 I                                       16  17 IND,3     13
+0057 I                                       18  23 FACT1     13    32
+0058 I                                       28  30 OP
+0059 I                                       33  38 FACT2     13    33
+0060 I                                       43  48 RESULT    13    34
+0061 I                                       54  55 IND,4     13
+0062 I                                       56  57 IND,5     13
+0063 I                                       58  59 IND,6     13
+0064 I                                       24  25 IND,1     14
+0065 I                                       27  28 IND,2     14
+0066 I                                       30  31 IND,3     14
+0067 I                                       32  37 FLDNAM    14    35
+0068 IWORKSTN NS  01   1 C1
+0069 I                                        2   3 OIN,1
+0070 I                                        4   5 NIN,1
+0071 I                                        6   7 OIN,2
+0072 I                                        8   9 NIN,2
+0073 I                                       10  11 OIN,3
+0074 I                                       12  13 NIN,3
+0075 I                                       14  15 OIN,4
+0076 I                                       16  17 NIN,4
+0077 I                                       18  19 OIN,5
+0078 I                                       20  21 NIN,5
+0079 I                                       22  23 OIN,6
+0080 I                                       24  25 NIN,6
+0081 I                                       26  27 OIN,7
+0082 I                                       28  29 NIN,7
+0083 I                                       30  31 OIN,8
+0084 I                                       32  33 NIN,8
+0085 I                                       34  35 OIN,9
+0086 I                                       36  37 NIN,9
+0087 I                                       38  39 OIN,10
+0088 I                                       40  41 NIN,10
+0089 I                                       42  43 OIN,11
+0090 I                                       44  45 NIN,11
+0091 I                                       46  47 OIN,12
+0092 I                                       48  49 NIN,12
+0093 I                                       50  51 OIN,13
+0094 I                                       52  53 NIN,13
+0095 I                                       54  55 OIN,14
+0096 I                                       56  57 NIN,14
+0097 I                                       58  59 OIN,15
+0098 I                                       60  61 NIN,15
+0099 I                                       62  63 OIN,16
+0100 I                                       64  65 NIN,16
+0101 I                                       66  67 OIN,17
+0102 I                                       68  69 NIN,17
+0103 I                                       70  71 OIN,18
+0104 I                                       72  73 NIN,18
+0105 I                                       74  75 OIN,19
+0106 I                                       76  77 NIN,19
+0107 I                                       78  79 OIN,20
+0108 I                                       80  81 NIN,20
+0109 I                                       82  83 OIN,21
+0110 I                                       84  85 NIN,21
+0111 I                                       86  87 OIN,22
+0112 I                                       88  89 NIN,22
+0113 I                                       90  91 OIN,23
+0114 I                                       92  93 NIN,23
+0115 I                                       94  95 OIN,24
+0116 I                                       96  97 NIN,24
+0117 I                                       98  99 OIN,25
+0118 I                                      100 101 NIN,25
+0119 I                                      102 103 OIN,26
+0120 I                                      104 105 NIN,26
+0121 I                                      106 107 OIN,27
+0122 I                                      108 109 NIN,27
+0123 I                                      110 111 OIN,28
+0124 I                                      112 113 NIN,28
+0125 I                                      114 115 OIN,29
+0126 I                                      116 117 NIN,29
+0127 I                                      118 119 OIN,30
+0128 I                                      120 121 NIN,30
+0129 I                                      122 123 OIN,31
+0130 I                                      124 125 NIN,31
+0131 I                                      126 127 OIN,32
+0132 I                                      128 129 NIN,32
+0133 I                                      130 131 OIN,33
+0134 I                                      132 133 NIN,33
+0135 I                                      134 135 OIN,34
+0136 I                                      136 137 NIN,34
+0137 I                                      138 139 OIN,35
+0138 I                                      140 141 NIN,35
+0139 I                                      142 143 OIN,36
+0140 I                                      144 145 NIN,36
+0141 I                                      146 147 OIN,37
+0142 I                                      148 149 NIN,37
+0143 I                                      150 151 OIN,38
+0144 I                                      152 153 NIN,38
+0145 I                                      154 155 OIN,39
+0146 I                                      156 157 NIN,39
+0147 I                                      158 159 OIN,40
+0148 I                                      160 161 NIN,40
+0149 I                                      162 167 OFL,1
+0150 I                                      168 173 NFL,1
+0151 I                                      174 179 OFL,2
+0152 I                                      180 185 NFL,2
+0153 I                                      186 191 OFL,3
+0154 I                                      192 197 NFL,3
+0155 I                                      198 203 OFL,4
+0156 I                                      204 209 NFL,4
+0157 I                                      210 215 OFL,5
+0158 I                                      216 221 NFL,5
+0159 I                                      222 227 OFL,6
+0160 I                                      228 233 NFL,6
+0161 I                                      234 239 OFL,7
+0162 I                                      240 245 NFL,7
+0163 I                                      246 251 OFL,8
+0164 I                                      252 257 NFL,8
+0165 I                                      258 263 OFL,9
+0166 I                                      264 269 NFL,9
+0167 I                                      270 275 OFL,10
+0168 I                                      276 281 NFL,10
+0169 I                                      282 287 OFL,11
+0170 I                                      288 293 NFL,11
+0171 I                                      294 299 OFL,12
+0172 I                                      300 305 NFL,12
+0173 I                                      306 311 OFL,13
+0174 I                                      312 317 NFL,13
+0175 I                                      318 323 OFL,14
+0176 I                                      324 329 NFL,14
+0177 I                                      330 335 OFL,15
+0178 I                                      336 341 NFL,15
+0179 I                                      342 347 OFL,16
+0180 I                                      348 353 NFL,16
+0181 I                                      354 359 OFL,17
+0182 I                                      360 365 NFL,17
+0183 I                                      366 371 OFL,18
+0184 I                                      372 377 NFL,18
+0185 I                                      378 383 OFL,19
+0186 I                                      384 389 NFL,19
+0187 I                                      390 395 OFL,20
+0188 I                                      396 401 NFL,20
+0189 I        NS  02
+0190 I           UDS
+0191 I                                      201 208 MEMBER
+0192 I                                      207 216 LIBNAM
+0193 C           FIRST     TAG
+0194 C  N99                READ WORKSTN                  LR
+0195 C  N99 LR             GOTO END
+0196 C  N99N01             SETON                     81    PROMPT FOR INPUT
+0197 C  N99N01             EXCPT
+0198 C  N99N01             SETOF                     81
+0199 C  N99N01             GOTO FIRST
+0200 C  N99 KG             SETON                     LRU8
+0201 C  N99 KG             GOTO END
+0202 C  N99                SETON                     99
+0203 C********************************************************************
+0204 C                     SETOF                     25
+0205 C   09                GOTO END
+0206 C   19                GOTO END
+0207 C                     Z-ADD0         Z       10
+0208 C           LOOP      TAG
+0209 C           Z         ADD  1         Z
+0210 C           IND,Z     COMP '  '                 2020
+0211 C   20                Z-ADD1         I       20
+0212 C   20      IND,Z     LOKUPOIN,I                    20
+0213 C   20                MOVE NIN,I     IND,Z
+0214 C   20                SETON                     25
+0215 C   11      Z         COMP 2                      30
+0216 C   12      Z         COMP 7                      30
+0217 C   13      Z         COMP 6                      30
+0218 C   14      Z         COMP 3                      30
+0219 C   30                GOTO LOOP
+0220 C********************************************************************
+0221 C   12N31             Z-ADD1         F       20
+0222 C   12N31   FLDNAM    LOKUPOFL,F                    20
+0223 C   12N31 20          MOVE NFL,F     FLDNAM
+0224 C   12N31 20          SETON                     25
+0225 C   13N32             Z-ADD1         F
+0226 C   13N32   FACT1     LOKUPOFL,F                    20
+0227 C   13N32 20          MOVE NFL,F     FACT1
+0228 C   13N32 20          SETON                     25
+0229 C   13N33             Z-ADD1         F
+0230 C   13N33   FACT2     LOKUPOFL,F                    20
+0231 C   13N33 20          MOVE NFL,F     FACT2
+0232 C   13N33 20          SETON                     25
+0233 C   13N34             Z-ADD1         F
+0234 C   13N34   RESULT    LOKUPOFL,F                    20
+0235 C   13N34 20          MOVE NFL,F     RESULT
+0236 C   13N34 20          SETON                     25
+0237 C   14N35             Z-ADD1         F
+0238 C   14N35   FLDNAM    LOKUPOFL,F                    20
+0239 C   14N35 20          MOVE NFL,F     FLDNAM
+0240 C   14N35 20          SETON                     25
+0241 C********************************************************************
+0242 C           END       TAG
+0243 OSOURCE  D        25
+0244 O                 11      IND,1     34
+0245 O                 11      IND,2     72
+0246 O                 12      IND,1     20
+0247 O                 12      FLDNAM    58
+0248 O                 12      IND,2     60
+0249 O                 12      IND,3     62
+0250 O                 12      IND,4     64
+0251 O                 12      IND,5     66
+0252 O                 12      IND,6     68
+0253 O                 12      IND,7     70
+0254 O                 13      IND,1     11
+0255 O                 13      IND,2     14
+0256 O                 13      IND,3     17
+0257 O                 13      FACT1     23
+0258 O                 13      FACT2     38
+0259 O                 13      RESULT    48
+0260 O                 13      IND,4     55
+0261 O                 13      IND,5     57
+0262 O                 13      IND,6     59
+0263 O                 14      IND,1     25
+0264 O                 14      IND,2     28
+0265 O                 14      IND,3     31
+0266 O                 14      FLDNAM    37
+0267 OWORKSTN E        81
+0268 O                                   K8 'ZCINFL  '
+0269 O                         MEMBER     8
+0270 O                         LIBNAM    16

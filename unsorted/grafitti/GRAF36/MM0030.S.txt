@@ -1,0 +1,67 @@
+0001 H                                      1                             MM0030
+0002 FKEYBOARDIP         40            KEYBORD
+0003 FREPORT  O         132     OF     PRINTER
+0004 E                    X       1   5 40
+0005 C   99                SETOF                     98
+0006 C   99                GOTO COMPUT
+0007 C           START     TAG
+0008 C           X,1       KEY01          PERAMT  80     10
+0009 C           X,2       KEY01          PERNUM  30     11
+0010 C           X,3       SET
+0011 C           X,4       KEY01          PERRAT  55     12
+0012 C   10
+0013 COR 11
+0014 COR 12                GOTO START
+0015 C           X,5       KEY01          DESC   30
+0016 C           PERRAT    MULT 100       PRTRAT  52
+0017 C           PERNUM    SUB  1         EXP     30
+0018 C           PERRAT    DIV  12        PERRAT
+0019 C           PERRAT    ADD  1         M1     159
+0020 C           PERRAT    ADD  1         M2     159
+0021 C                     SETON                     989997
+0022 C           COMPUT    TAG
+0023 C  N98      M1        MULT M2        M2
+0024 C                     Z-ADDM2        M3     159
+0025 C           M3        MULT PERAMT    ACCAMT 102H
+0026 C           PERNUM    SUB  EXP       PRTPER  30
+0027 C           PRTPER    COMP PERNUM                   LR
+0028 C           EXP       SUB  1         EXP
+0029 C                     Z-ADDPERAMT    PRTPRN 102
+0030 C           ACCAMT    SUB  PRTPRN    PRTINT 102
+0031 OREPORT  H  103   98
+0032 O       OR        OF
+0033 O                                   27 'INTEREST'
+0034 O                                   46 'COMPOUNDED MONTHLY'
+0035 O                         UDATE Y   68
+0036 O                                   74 'PAGE'
+0037 O                         PAGE  Z   81
+0038 O        H  2     98
+0039 O       OR        OF
+0040 O                         DESC      55
+0041 O        H  1     98
+0042 O       OR        OF
+0043 O                                   30 'PRINCIPAL INVESTED'
+0044 O                         PERAMTJ   11
+0045 O        H  2     98
+0046 O       OR        OF
+0047 O                                   33 'ANNUAL INTEREST RATE'
+0048 O                         PRTRATJ   10
+0049 O                                   11 '%'
+0050 O        H  1     98
+0051 O       OR        OF
+0052 O                                   41 'ACCUMULATED'
+0053 O        H  2     98
+0054 O       OR        OF
+0055 O                                    6 'MONTH'
+0056 O                                   39 'INTEREST'
+0057 O                                   57 'BALANCE'
+0058 O        D  2     97
+0059 O                         PRTPERZ    6
+0060 O                         PRTINTJ   41
+0061 O                         ACCAMTJ   58
+**
+ENTER PRINCIPAL AMOUNT ($$$$$$$$)
+ENTER NUMBER OF MONTHS  (999)
+ENTER ANNUAL INTEREST RATE
+     (EX  7.5% = 07500)
+ENTER DESC IF DESIRED

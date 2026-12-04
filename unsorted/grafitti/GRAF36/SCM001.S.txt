@@ -1,0 +1,117 @@
+0001 H                                      1                             SCM001
+0002 FKEYBOARDIP         40            KEYBORD
+0003 FREPORT  O         132     OF     PRINTER
+0004 E                    X       1  10 40
+0005 C   99                SETOF                     98
+0006 C   99                GOTO AMORT
+0007 C           START     TAG
+0008 C           X,1       KEY01          PRIN    80     10
+0009 C           X,2       KEY01          ANNRAT  55     11
+0010 C           X,3       KEY01          MOS     30     12
+0011 C   10
+0012 COR 11
+0013 COR 12                GOTO START
+0014 C           X,4       KEY01          DUEDAT  60     13
+0015 C   13                Z-ADDUDATE     DUEDAT
+0016 C                     MOVELDUEDAT    DUEMD   40
+0017 C                     MOVE DUEDAT    DUEYR   20
+0018 C                     MOVELDUEMD     DUEMO   20
+0019 C                     MOVE DUEMD     DUEDA   20
+0020 C           DUEMO     SUB  1         DUEMO
+0021 C           X,5       KEY01          DESC   30
+0022 C           ANNRAT    MULT 100       PRATE   53
+0023 C                     SETON                     9899
+0024 C           ANNRAT    DIV  12        MONRAT  99
+0025 C           MOS       SUB  1         EXP     30     30
+0026 C           MONRAT    ADD  1         M1     159
+0027 C           MONRAT    ADD  1         M2     159
+0028 C   30                GOTO TAG2
+0029 C           TAG1      TAG
+0030 C           M1        MULT M2        M2
+0031 C           EXP       SUB  1         EXP            40
+0032 C  N40                GOTO TAG1
+0033 C           1         DIV  M2        M2
+0034 C           1         SUB  M2        M2
+0035 C           MONRAT    DIV  M2        M2
+0036 C           TAG2      TAG
+0037 C           PRIN      MULT M2        MONPAY 102H
+0038 C                     GOTO END
+0039 C           AMORT     TAG
+0040 C  N97                Z-ADDPRIN      PRNBAL 102
+0041 C  N97                SETON                     97
+0042 C           TMOS      ADD  1         TMOS    30
+0043 C           TMOS      COMP MOS                      50
+0044 C           PRNBAL    MULT MONRAT    MONINT 102H
+0045 C           MONPAY    SUB  MONINT    MONPRN 102
+0046 C           PRNBAL    SUB  MONPRN    PRNBAL     5151
+0047 C   50 51   PRNBAL    ADD  MONPRN    MONPRN
+0048 C   50 51   PRNBAL    ADD  MONPAY    MONPAY
+0049 C   50                Z-ADD0         PRNBAL
+0050 C   50                SETON                     LR
+0051 C           MONPRN    ADD  ACCPRN    ACCPRN 102
+0052 C           MONINT    ADD  ACCINT    ACCINT 102
+0053 C           MONPAY    ADD  ACCPAY    ACCPAY 102
+0054 C           MONPRN    ADD  YRPRN     YRPRN  102
+0055 C           MONINT    ADD  YRINT     YRINT  102
+0056 C           MONPAY    ADD  YRPAY     YRPAY  102
+0057 C   72                Z-ADD0         DUEMO
+0058 C   72      DUEYR     ADD  1         DUEYR
+0059 C           DUEMO     ADD  1         DUEMO
+0060 C           DUEMO     COMP 12                       72
+0061 C   LR                SETON                     72
+0062 C           END       TAG
+0063 OREPORT  H  103   98
+0064 O       OR        OF
+0065 O                                   51 'AMORTIZATION SCHEDULE'
+0066 O                                    6 'SCM001'
+0067 O                         UDATE Y   68
+0068 O                                   75 'PAGE'
+0069 O                         PAGE  Z   80
+0070 O        H  1     98
+0071 O       OR        OF
+0072 O                         DESC      55
+0073 O        H  1     98
+0074 O       OR        OF
+0075 O                                    9 'PRINCPAL'
+0076 O                         PRIN  J   21
+0077 O        H  2     98
+0078 O       OR        OF
+0079 O                                   13 'INTEREST RATE'
+0080 O                         PRATE J   21
+0081 O                                   23 '%'
+0082 O        H  1     98
+0083 O       OR        OF
+0084 O                                   13 'DUE    PMT'
+0085 O                                   31 'PAYMENT'
+0086 O        H  2     98
+0087 O       OR        OF
+0088 O                                   13 'DATE    NO.'
+0089 O                                   45 'AMOUNT     PRINCIPAL'
+0090 O                                   59 'INTEREST'
+0091 O                                   73 'BALANCE'
+0092 O        D  1     97
+0093 O                         DUEMO      2
+0094 O                                    3 '/'
+0095 O                         DUEDA      5
+0096 O                                    6 '/'
+0097 O                         DUEYR      8
+0098 O                         TMOS  Z   13
+0099 O                         MONPAYJ   32
+0100 O                         MONPRNJ   46
+0101 O                         MONINTJ   60
+0102 O                         PRNBALJ   74
+0103 O        D  2     72
+0104 O                                   17 'ANNUAL TOTAL'
+0105 O                         YRPAY JB  32
+0106 O                         YRPRN JB  46
+0107 O                         YRINT JB  60
+0108 O        T  1     LR
+0109 O                         ACCPAYJ   32
+0110 O                         ACCPRNJ   46
+0111 O                         ACCINTJ   60
+**
+ENTER PRINCIPAL AMOUNT ($$$$$$$$)
+ENTER ANNUAL % RATE (EX 7.5% = 07500)
+ENTER NO. OF MONTHLY PAYMENTS (999)
+ENTER START DATE OF PAYMENTS (MMDDYY)
+ENTER DESC IF DESIRED

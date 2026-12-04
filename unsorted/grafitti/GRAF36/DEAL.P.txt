@@ -1,0 +1,4 @@
+// * '  <<   THE GAME IS BLACKJACK !   >>'
+// LOAD DEAL
+// FILE NAME-R#,LABEL-SYSTEM
+// RUN

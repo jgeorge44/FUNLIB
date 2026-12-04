@@ -1,0 +1,18 @@
+GAME1XDT,1
+0004    CARTOON CHARACTERS                      FAMOUS PEOPLE
+0005       1. ANDY CAPP                            15. ABRAHAM LINCOLN
+0006       2. BATMAN                               16. MONA LISA
+0007       3. HANG ON SNOOPY                       17. MARTIN L. KING
+0008       4. SNOOPY ON DOGHOUSE                   18. JOHN F. KENNEDY
+0009       5. CHARLIE BROWN & FRIENDS              19. ROBERT KENNEDY
+0010       6. HUG A WARM PUPPY
+0011                                            CHRISTMAS PICTURES
+0012    ADULT PICTURES                             20. SANTA & REINDEERS
+0013       7. ANNA                                 21. FROSTY THE SNOWMAN
+0014       8. BRIDGET                              22. CHRISTMAS TRAIN
+0015       9. CAROL
+0016      10. EDITH                                23. MASTER GAME MENU
+0017      11. KAZOO
+0018      12. SWEET                                24. SIGN OFF **
+0019      13. PLAYBOY RABBIT LOGO
+0020      14. GIVE RED BARON THE FINGER

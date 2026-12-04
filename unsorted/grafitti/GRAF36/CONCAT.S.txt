@@ -1,0 +1,353 @@
+0001 H     030                                                            CONCAT
+0002  *  AUTHOR:  JOHN M. DAVIS                                           CONCAT
+0003  *           SYSTEMS SECTION                                         CONCAT
+0004  *           ACCOUNTING & BUSINESS ANALYSIS DIVISION                 CONCAT
+0005  *           CHEMICAL & PIGMENTS DEPARTMENT B10203                   CONCAT
+0006  *           E. I. DUPONT DE NEMOURS CO., INC.                       CONCAT
+0007  *           WILMINGTON, DELAWARE  19898                             CONCAT
+0008  *           (302) 774-6847                                          CONCAT
+0009  *                                                                   CONCAT
+0010  *                                                                   CONCAT
+0011  *  CONCATENATE UP TO NINE FILES...                                  CONCAT
+0012  *    THE PROGRAM, UPON ENCOUNTERING A ">> " RECORD, WILL INSERT     CONCAT
+0013  *    THE NEXT FILE.  (DEFINED BY THE SEQUENCE IN WHICH THE FILES    CONCAT
+0014  *    WERE NAMED IN THE PARAMETER LIST)...                           CONCAT
+0015  *  IF MORE THAN ONE FILE IS DEFINED AND NO INSERTION RECORD         CONCAT
+0016  *    WAS FOUND IN THE FIRST, THE NEXT UNPROCESSED FILE WILL BE      CONCAT
+0017  *    ADDED FOLLOWING THE LAST RECORD OF THE FIRST FILE...           CONCAT
+0018 FFILE1   ID  F  80  80    2       DISK                               CONCAT
+0019 FFILE2   ID  F  80  80    2       DISK                           U1  CONCAT
+0020 FFILE3   ID  F  80  80    2       DISK                           U2  CONCAT
+0021 FFILE4   ID  F  80  80    2       DISK                           U3  CONCAT
+0022 FFILE5   ID  F  80  80    2       DISK                           U4  CONCAT
+0023 FFILE6   ID  F  80  80    2       DISK                           U5  CONCAT
+0024 FFILE7   ID  F  80  80    2       DISK                           U6  CONCAT
+0025 FFILE8   ID  F  80  80    2       DISK                           U7  CONCAT
+0026 FFILE9   ID  F  80  80    2       DISK                           U8  CONCAT
+0027 FOUTPUT  O   F2560  80    2       DISK                      A        CONCAT
+0028 FWORKSTN CD  F      79            WORKSTN                            CONCAT
+0029 F                                              KSLN   SLN            CONCAT
+0030 E                    F           9  8               FILE LABELS      CONCAT
+0031 E                    S           9  1 0             FILE STATUS      CONCAT
+0032 E                    LINE       79  1                SLN OUTPUT      CONCAT
+0033 E                    FST         9  1 0              1ST PASS IND    CONCAT
+0034 IWORKSTN NS  50                                                      CONCAT
+0035 IFILE1   NS                                                          CONCAT
+0036 I                                        1  80 RECORD                CONCAT
+0037 I                                        1   8 CHECK                 CONCAT
+0038 IFILE2   NS                                                          CONCAT
+0039 I                                        1  80 RECORD                CONCAT
+0040 I                                        1   8 CHECK                 CONCAT
+0041 IFILE3   NS                                                          CONCAT
+0042 I                                        1  80 RECORD                CONCAT
+0043 I                                        1   8 CHECK                 CONCAT
+0044 IFILE4   NS                                                          CONCAT
+0045 I                                        1  80 RECORD                CONCAT
+0046 I                                        1   8 CHECK                 CONCAT
+0047 IFILE5   NS                                                          CONCAT
+0048 I                                        1  80 RECORD                CONCAT
+0049 I                                        1   8 CHECK                 CONCAT
+0050 IFILE6   NS                                                          CONCAT
+0051 I                                        1  80 RECORD                CONCAT
+0052 I                                        1   8 CHECK                 CONCAT
+0053 IFILE7   NS                                                          CONCAT
+0054 I                                        1  80 RECORD                CONCAT
+0055 I                                        1   8 CHECK                 CONCAT
+0056 IFILE8   NS                                                          CONCAT
+0057 I                                        1  80 RECORD                CONCAT
+0058 I                                        1   8 CHECK                 CONCAT
+0059 IFILE9   NS                                                          CONCAT
+0060 I                                        1  80 RECORD                CONCAT
+0061 I                                        1   8 CHECK                 CONCAT
+0062 I           UDS                                                      CONCAT
+0063 I                                        1  72 F                     CONCAT
+0064 I            DS                                                      CONCAT
+0065 I                                        1  11 MFIELD                CONCAT
+0066 I                                        1   1 HEX27                 CONCAT
+0067 I                                        2   9 FLABL                 CONCAT
+0068 I                                       11  11 HEX20                 CONCAT
+0069 C*---------------------------------------------------------------    CONCAT
+0070 C  N98                EXSR SETUP                                     CONCAT
+0071 C*                                                                   CONCAT
+0072 C                     EXSR READ                                      CONCAT
+0073 C*                                                                   CONCAT
+0074 C*  IF LAST READ PRODUCED AN END-OF-FILE                             CONCAT
+0075 C*    SELECT LAST OPENED FILE...                                     CONCAT
+0076 C   99                EXSR LASTF                                     CONCAT
+0077 C*                                                                   CONCAT
+0078 C  N99                EXSR RECCHK                                    CONCAT
+0079 C*                                                                   CONCAT
+0080 C*---------------------------------------------------------------    CONCAT
+0081 C/SPACE 3                                                            CONCAT
+0082 C*---------------------------------------------------------------    CONCAT
+0083 C*  SUBROUTINE   S E T U P                                           CONCAT
+0084 C*---------------------------------------------------------------    CONCAT
+0085 C           SETUP     BEGSR                                          CONCAT
+0086 C*                                                                   CONCAT
+0087 C*  PERFORM FIRST READ...                                            CONCAT
+0088 C                     READ WORKSTN                  50               CONCAT
+0089 C*                                                                   CONCAT
+0090 C*                                                                   CONCAT
+0091 C*  INITIALIZE DISPLAY SCREEN ATTRIBUTES...                          CONCAT
+0092 C                     BITOF'1'       HEX27                           CONCAT
+0093 C                     BITON'27'      HEX27                           CONCAT
+0094 C                     BITOF'1'       HEX20                           CONCAT
+0095 C                     BITON'2'       HEX20                           CONCAT
+0096 C*                                                                   CONCAT
+0097 C*  PUT UP FIRST SCREEN...                                           CONCAT
+0098 C                     SETON                     61                   CONCAT
+0099 C                     EXCPT                                          CONCAT
+0100 C                     SETOF                     61                   CONCAT
+0101 C*                                                                   CONCAT
+0102 C*  DISPLAY FILES IN SEQUENCE AS DEFINED...                          CONCAT
+0103 C                     Z-ADD1.        I                               CONCAT
+0104 C                     Z-ADD4.        J                               CONCAT
+0105 C           SETUP3    TAG                                            CONCAT
+0106 C                     MOVEAF,I       LINE,J                          CONCAT
+0107 C           I         ADD  1.        I              50  OVERFLOW     CONCAT
+0108 C  N50      J         ADD  8.        J                               CONCAT
+0109 C  N50                GOTO SETUP3                                    CONCAT
+0110 C*                                                                   CONCAT
+0111 C*  DISPLAY FILES AS DEFINED...                                      CONCAT
+0112 C                     Z-ADD4.        SLN                             CONCAT
+0113 C                     SETON                     62                   CONCAT
+0114 C                     EXCPT                                          CONCAT
+0115 C                     SETOF                     62                   CONCAT
+0116 C*                                                                   CONCAT
+0117 C*  INITIALIZE STARTING LINE NUMBER...                               CONCAT
+0118 C                     Z-ADD5.        SLN                             CONCAT
+0119 C*                                                                   CONCAT
+0120 C*  INITIALIZE STATUS INDICATORS TO UNDEFINED STATUS...              CONCAT
+0121 C                     Z-ADD0.        S                               CONCAT
+0122 C*                                                                   CONCAT
+0123 C*  IDENTIFY DEFINED FILES...                                        CONCAT
+0124 C                     Z-ADD0.        I       10                      CONCAT
+0125 C*                                                                   CONCAT
+0126 C           SETUP1    TAG                                            CONCAT
+0127 C           I         ADD  1.        I              50  ZERO         CONCAT
+0128 C   50                GOTO SETUP2                                    CONCAT
+0129 C*                                                                   CONCAT
+0130 C           F,I       COMP *BLANKS              5050    NOT EQUAL    CONCAT
+0131 C   50                Z-ADD1.        S,I                             CONCAT
+0132 C                     GOTO SETUP1                                    CONCAT
+0133 C*                                                                   CONCAT
+0134 C           SETUP2    TAG                                            CONCAT
+0135 C*                                                                   CONCAT
+0136 C*  FIRST READ WILL BE FROM FILE ONE...                              CONCAT
+0137 C                     Z-ADD1.        I          98      PLUS         CONCAT
+0138 C                     Z-ADD1.        INSLEV                          CONCAT
+0139 C                     EXSR MAP                                       CONCAT
+0140 C*                                                                   CONCAT
+0141 C                     ENDSR                                          CONCAT
+0142 C*---------------------------------------------------------------    CONCAT
+0143 C/EJECT                                                              CONCAT
+0144 C*---------------------------------------------------------------    CONCAT
+0145 C*  SUBROUTINE   R E A D                                             CONCAT
+0146 C*---------------------------------------------------------------    CONCAT
+0147 C*                                                                   CONCAT
+0148 C           READ      BEGSR                                          CONCAT
+0149 C*                                                                   CONCAT
+0150 C                     SETOF                     99                   CONCAT
+0151 C           I         COMP 1.                       50  EQUAL        CONCAT
+0152 C   50                READ FILE1                    99  EOF          CONCAT
+0153 C   50                GOTO READ1                                     CONCAT
+0154 C*                                                                   CONCAT
+0155 C           I         COMP 2.                       50  EQUAL        CONCAT
+0156 C   50                READ FILE2                    99  EOF          CONCAT
+0157 C   50                GOTO READ1                                     CONCAT
+0158 C*                                                                   CONCAT
+0159 C           I         COMP 3.                       50  EQUAL        CONCAT
+0160 C   50                READ FILE3                    99  EOF          CONCAT
+0161 C   50                GOTO READ1                                     CONCAT
+0162 C*                                                                   CONCAT
+0163 C           I         COMP 4.                       50  EQUAL        CONCAT
+0164 C   50                READ FILE4                    99  EOF          CONCAT
+0165 C   50                GOTO READ1                                     CONCAT
+0166 C*                                                                   CONCAT
+0167 C           I         COMP 5.                       50  EQUAL        CONCAT
+0168 C   50                READ FILE5                    99  EOF          CONCAT
+0169 C   50                GOTO READ1                                     CONCAT
+0170 C*                                                                   CONCAT
+0171 C           I         COMP 6.                       50  EQUAL        CONCAT
+0172 C   50                READ FILE6                    99  EOF          CONCAT
+0173 C   50                GOTO READ1                                     CONCAT
+0174 C*                                                                   CONCAT
+0175 C           I         COMP 7.                       50  EQUAL        CONCAT
+0176 C   50                READ FILE7                    99  EOF          CONCAT
+0177 C   50                GOTO READ1                                     CONCAT
+0178 C*                                                                   CONCAT
+0179 C           I         COMP 8.                       50  EQUAL        CONCAT
+0180 C   50                READ FILE8                    99  EOF          CONCAT
+0181 C   50                GOTO READ1                                     CONCAT
+0182 C*                                                                   CONCAT
+0183 C           I         COMP 9.                       50  EQUAL        CONCAT
+0184 C   50                READ FILE9                    99  EOF          CONCAT
+0185 C*                                                                   CONCAT
+0186 C           READ1     TAG                                            CONCAT
+0187 C*                                                                   CONCAT
+0188 C                     ENDSR                                          CONCAT
+0189 C*                                                                   CONCAT
+0190 C*---------------------------------------------------------------    CONCAT
+0191 C/EJECT                                                              CONCAT
+0192 C*---------------------------------------------------------------    CONCAT
+0193 C*  SUBROUTINE   L A S T F                                           CONCAT
+0194 C*---------------------------------------------------------------    CONCAT
+0195 C           LASTF     BEGSR                                          CONCAT
+0196 C*                                                                   CONCAT
+0197 C*  UPDATE CURRENT FILE STATUS AS CLOSED...                          CONCAT
+0198 C                     Z-ADD3.        S,I                             CONCAT
+0199 C*                                                                   CONCAT
+0200 C*  UPDATE INSERTION LEVEL...                                        CONCAT
+0201 C           INSLEV    SUB  1.        INSLEV  10     50  ZERO         CONCAT
+0202 C   50                Z-ADD1.        INSLEV                          CONCAT
+0203 C*                                                                   CONCAT
+0204 C           LASTF1    TAG                                            CONCAT
+0205 C*                                                                   CONCAT
+0206 C*  FIND THE LAST FILE STILL OPEN...                                 CONCAT
+0207 C           I         SUB  1.        I              50  ZERO         CONCAT
+0208 C  N50                GOTO LASTF3                                    CONCAT
+0209 C*                                                                   CONCAT
+0210 C*  IF FIRST FILE CLOSED, PROCESS ANY REMAINING FILES                CONCAT
+0211 C*  DEFINED BUT NEVER OPENED...                                      CONCAT
+0212 C                     Z-ADD1.        I                               CONCAT
+0213 C           LASTF2    TAG                                            CONCAT
+0214 C           I         ADD  1.        I              LR  OVERFLOW     CONCAT
+0215 C   LR                GOTO ENDLST                                    CONCAT
+0216 C           S,I       COMP 1.                       50  EQUAL        CONCAT
+0217 C  N50                GOTO LASTF2                                    CONCAT
+0218 C                     GOTO ENDLST                                    CONCAT
+0219 C*                                                                   CONCAT
+0220 C           LASTF3    TAG                                            CONCAT
+0221 C*                                                                   CONCAT
+0222 C*  IF FILE (I-1) HAS BEEN CLOSED, OR IF IT HAS NEVER BEEN DEFINED,  CONCAT
+0223 C*     CONTINUE SEARCH...                                            CONCAT
+0224 C           S,I       COMP 3.                       50  EQUAL        CONCAT
+0225 C  N50      S,I       COMP 0.                       50  EQUAL        CONCAT
+0226 C   50                GOTO LASTF1                                    CONCAT
+0227 C*                                                                   CONCAT
+0228 C           ENDLST    TAG                                            CONCAT
+0229 C*                                                                   CONCAT
+0230 C                     EXSR MAP                                       CONCAT
+0231 C*                                                                   CONCAT
+0232 C                     ENDSR                                          CONCAT
+0233 C*                                                                   CONCAT
+0234 C*---------------------------------------------------------------    CONCAT
+0235 C/EJECT                                                              CONCAT
+0236 C*---------------------------------------------------------------    CONCAT
+0237 C*  SUBROUTINE   N E X T F                                           CONCAT
+0238 C*---------------------------------------------------------------    CONCAT
+0239 C*                                                                   CONCAT
+0240 C*  DETERMINE NEXT FILE...                                           CONCAT
+0241 C           NEXTF     BEGSR                                          CONCAT
+0242 C*                                                                   CONCAT
+0243 C                     SETOF                     52                   CONCAT
+0244 C                     Z-ADDI         K       10                      CONCAT
+0245 C*                                                                   CONCAT
+0246 C           NEXTF1    TAG                                            CONCAT
+0247 C*                                                                   CONCAT
+0248 C           I         ADD  1.        I              50  OVERFLOW     CONCAT
+0249 C*                                                                   CONCAT
+0250 C*  IF INDEX OVERFLOWS, IGNORE INSERTION CONTROL RECORD...           CONCAT
+0251 C   50                Z-ADDK         I                               CONCAT
+0252 C   50                GOTO ENDNXT                                    CONCAT
+0253 C*                                                                   CONCAT
+0254 C*  IS FILE DEFINED...                                               CONCAT
+0255 C           S,I       COMP 0.                   50      GREATER      CONCAT
+0256 C*                                                                   CONCAT
+0257 C*  IF NO,  CONSIDER PREVIOUS FILE AS LAST FILE AND IGNORE           CONCAT
+0258 C*  FILE SWITCH RECORD...                                            CONCAT
+0259 C  N50                Z-ADDK         I              52  ZERO         CONCAT
+0260 C  N50 52             Z-ADD1.        I                               CONCAT
+0261 C  N50                GOTO ENDNXT                                    CONCAT
+0262 C*                                                                   CONCAT
+0263 C*  IF YES, HAS FILE ALL READY BEEN CLOSED...                        CONCAT
+0264 C           S,I       COMP 3.                       50  EQUAL        CONCAT
+0265 C*                                                                   CONCAT
+0266 C*  IF FILE HAS ALL READY BEEN CLOSED, REPEAT FROM START OF SUB...   CONCAT
+0267 C   50                GOTO NEXTF1                                    CONCAT
+0268 C*                                                                   CONCAT
+0269 C*  UPDATE STATUS OF NEWLY SELECTED FILE AS OPEN...                  CONCAT
+0270 C                     Z-ADD2.        S,I                             CONCAT
+0271 C*                                                                   CONCAT
+0272 C*  UPDATE INSERTION LEVEL...                                        CONCAT
+0273 C           INSLEV    ADD  1.        INSLEV                          CONCAT
+0274 C*                                                                   CONCAT
+0275 C           ENDNXT    TAG                                            CONCAT
+0276 C*                                                                   CONCAT
+0277 C*  IF FILE SELECTION HAS NOT CHANGED, DO NOT MAP...                 CONCAT
+0278 C  N52      I         COMP K                        52  EQUAL        CONCAT
+0279 C*                                                                   CONCAT
+0280 C                     ENDSR                                          CONCAT
+0281 C*                                                                   CONCAT
+0282 C*---------------------------------------------------------------    CONCAT
+0283 C/EJECT                                                              CONCAT
+0284 C*---------------------------------------------------------------    CONCAT
+0285 C*  SUBROUTINE   R E C C H K                                         CONCAT
+0286 C*---------------------------------------------------------------    CONCAT
+0287 C*                                                                   CONCAT
+0288 C           RECCHK    BEGSR                                          CONCAT
+0289 C*                                                                   CONCAT
+0290 C*  IF FIRST RECORD IS '// COPY ', IGNORE IT...                      CONCAT
+0291 C           FST,I     COMP 1                        50               CONCAT
+0292 C   50                GOTO RECC01                                    CONCAT
+0293 C*                                                                   CONCAT
+0294 C           CHECK     COMP '// COPY '               50  EQUAL        CONCAT
+0295 C   50                GOTO ENDREC                                    CONCAT
+0296 C*                                                                   CONCAT
+0297 C           RECC01    TAG                                            CONCAT
+0298 C*                                                                   CONCAT
+0299 C*  IF ANY RECORD IS '// CEND ', IGNORE IT...                        CONCAT
+0300 C           CHECK     COMP '// CEND '               50  EQUAL        CONCAT
+0301 C   50                GOTO ENDREC                                    CONCAT
+0302 C*                                                                   CONCAT
+0303 C*  IF INSERTION RECORD, INSERT NEXT FILE...                         CONCAT
+0304 C           CHECK     COMP '>>      '               51  EQUAL        CONCAT
+0305 C   51                EXSR NEXTF                                     CONCAT
+0306 C   51N52             EXSR MAP                                       CONCAT
+0307 C*                                                                   CONCAT
+0308 C  N51                SETON                     60                   CONCAT
+0309 C  N51                EXCPT                                          CONCAT
+0310 C  N51                SETOF                     60                   CONCAT
+0311 C*                                                                   CONCAT
+0312 C           ENDREC    TAG                                            CONCAT
+0313 C*                                                                   CONCAT
+0314 C                     Z-ADD1         FST,I                           CONCAT
+0315 C*                                                                   CONCAT
+0316 C                     ENDSR                                          CONCAT
+0317 C*                                                                   CONCAT
+0318 C*---------------------------------------------------------------    CONCAT
+0319 C/EJECT                                                              CONCAT
+0320 C*---------------------------------------------------------------    CONCAT
+0321 C*  SUBROUTINE   M A P                                               CONCAT
+0322 C*---------------------------------------------------------------    CONCAT
+0323 C           MAP       BEGSR                                          CONCAT
+0324 C*                                                                   CONCAT
+0325 C   LR                SETON                     63                   CONCAT
+0326 C   LR                EXCPT                                          CONCAT
+0327 C   LR                GOTO ENDMAP                                    CONCAT
+0328 C*                                                                   CONCAT
+0329 C                     MOVE F,I       FLABL                           CONCAT
+0330 C                     MOVE ' '       LINE                            CONCAT
+0331 C           INSLEV    SUB  1.        J                               CONCAT
+0332 C           J         MULT 8.        J       20                      CONCAT
+0333 C           J         ADD  3.        J                               CONCAT
+0334 C                     MOVEAMFIELD    LINE,J                          CONCAT
+0335 C           SLN       ADD  1.        SLN                             CONCAT
+0336 C           SLN       COMP 24.                  50                   CONCAT
+0337 C   50                Z-ADD6.        SLN                             CONCAT
+0338 C                     SETON                     62                   CONCAT
+0339 C                     EXCPT                                          CONCAT
+0340 C                     SETOF                     62                   CONCAT
+0341 C*                                                                   CONCAT
+0342 C           ENDMAP    ENDSR                                          CONCAT
+0343 C*                                                                   CONCAT
+0344 C*---------------------------------------------------------------    CONCAT
+0345 OOUTPUT  EADD     60                                                 CONCAT
+0346 O                         RECORD    80                               CONCAT
+0347 OWORKSTN E        61                                                 CONCAT
+0348 O                                   K8 'CONCAT@1'                    CONCAT
+0349 O        E        62                                                 CONCAT
+0350 O                                   K8 'CONCAT@2'                    CONCAT
+0351 O                         LINE      79                               CONCAT
+0352 O        ER       63                                                 CONCAT
+0353 O                                   K8 'CONCAT@3'                    CONCAT

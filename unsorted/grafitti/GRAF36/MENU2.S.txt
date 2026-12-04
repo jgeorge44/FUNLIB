@@ -1,0 +1,40 @@
+0001 H                                                                    MENU2
+0002 FPROCOUT UP     10  10            DISK
+0003 E                    MN          8  1
+0004 E                    SP          8  1
+0005 E                    HT         30  8
+0006 IPROCOUT AA  01   1NC#
+0007 I       OR   99
+0008 I                                        3  10 MNAME
+0009 I           UDS
+0010 I                                        1   8 BUFNAM
+0011 C**************************
+0012 C                     MOVEAMNAME     MN
+0013 C                     Z-ADD0         M       20
+0014 C           ANLP      TAG
+0015 C                     ADD  1         M       20
+0016 C           MN,M      COMP ' '                      52
+0017 C           M         COMP 7                      59
+0018 C   59N52             GOTO ANLP
+0019 C         52          MOVEASP        MN,M
+0020 C                     MOVEAMN        MNAME
+0021 C***********
+0022 C         99          ADD  1         CNT     20
+0023 C         99          MOVE MNAME     HT,CNT
+0024 C         99          MOVE '########'BUFNAM
+0025 C         99          GOTO END
+0026 C           MNAME     LOKUPHT                       55
+0027 C        N55MNAME     COMP 'OFF     '               55
+0028 C        N55MNAME     COMP 'MENU    '               55
+0029 C        N55MNAME     COMP '//      '               55
+0030 C        N55MNAME     COMP 'SAVE    '               55
+0031 C        N55MNAME     COMP 'RESTORE '               55
+0032 C        N55MNAME     COMP '        '               55
+0033 C         55          MOVE '########'BUFNAM
+0034 C         55          GOTO END
+0035 C***********
+0036 C                     MOVE MNAME     BUFNAM
+0037 C                     SETON                     LR
+0038 C           END       TAG
+0039 OPROCOUT D        01
+0040 O                                    1 '#'

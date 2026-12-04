@@ -1,0 +1,118 @@
+0001 H      64                      B                                     MIPXR2
+0002 F**  PASSWORD SECURITY CROSS REFERENCE INQUIRY                       MIPXR2
+0003 F**                                                                  MIPXR2
+0004 F**  CREATOR:  DOUG KOEHRING                                         MIPXR2
+0005 F**            PENRECO DIV. PENNZOIL                                 MIPXR2
+0006 F**            106 S. MAIN ST.                                       MIPXR2
+0007 F**            BUTLER, PA.  16001                                    MIPXR2
+0008 F**            (412) 283-5600                                        MIPXR2
+0009 F**                                                                  MIPXR2
+0010 FXRPASS  ID     70  70L24AI     1 DISK                               MIPXR2
+0011 FWORKSTN CD         72            WORKSTN                            MIPXR2
+0012 F                                              KSLN   VLN            MIPXR2
+0013 E                    LIN        72  1                                MIPXR2
+0014 IXRPASS  NO  01   1 C1                                               MIPXR2
+0015 I                                        1   10RC                    MIPXR2
+0016 I                                        2  21 NAME                  MIPXR2
+0017 I                                       25  32 USER                  MIPXR2
+0018 I                                       33  38 MENU                  MIPXR2
+0019 I                                       39  42 PASS                  MIPXR2
+0020 I                                       43  44 CLASS                 MIPXR2
+0021 I                                       45  45 AIDS                  MIPXR2
+0022 I                                       46  53 LIB                   MIPXR2
+0023 I                                       54  54 MANDT                 MIPXR2
+0024 I        NO  02   1 C2                                               MIPXR2
+0025 I                                        1   10RC                    MIPXR2
+0026 I                                        2   7 MENU                  MIPXR2
+0027 I                                       25  44 NAME                  MIPXR2
+0028 I                                       45  52 USER                  MIPXR2
+0029 I                                       53  56 PASS                  MIPXR2
+0030 I                                       57  58 CLASS                 MIPXR2
+0031 I                                       59  59 AIDS                  MIPXR2
+0032 I                                       60  67 LIB                   MIPXR2
+0033 I                                       68  68 MANDT                 MIPXR2
+0034 I        NO  03   1 C3                                               MIPXR2
+0035 I                                        1   10RC                    MIPXR2
+0036 I                                        2   9 USER                  MIPXR2
+0037 I                                       25  44 NAME                  MIPXR2
+0038 I                                       45  50 MENU                  MIPXR2
+0039 I                                       51  54 PASS                  MIPXR2
+0040 I                                       55  56 CLASS                 MIPXR2
+0041 I                                       57  57 AIDS                  MIPXR2
+0042 I                                       58  65 LIB                   MIPXR2
+0043 I                                       66  66 MANDT                 MIPXR2
+0044 IWORKSTN NO  04   1 CA                                               MIPXR2
+0045 I                                        2   20TYPE                  MIPXR2
+0046 I        NO                                                          MIPXR2
+0047 C           TOP       TAG                                            MIPXR2
+0048 C                     SETON                     50                   MIPXR2
+0049 C                     EXCPT                           GET TYPE       MIPXR2
+0050 C                     SETOF                     50                   MIPXR2
+0051 C                     READ WORKSTN                  99               MIPXR2
+0052 C           TYPE      COMP 1                        11               MIPXR2
+0053 C           TYPE      COMP 2                        12               MIPXR2
+0054 C           TYPE      COMP 3                        13               MIPXR2
+0055 C  N11N12N13          GOTO TOP                                       MIPXR2
+0056 C           RSTART    TAG                                            MIPXR2
+0057 C                     MOVE *BLANKS   KEY    24                       MIPXR2
+0058 C   11                MOVEL'1'       KEY                             MIPXR2
+0059 C   12                MOVEL'2'       KEY                             MIPXR2
+0060 C   13                MOVEL'3'       KEY                             MIPXR2
+0061 C           KEY       SETLLXRPASS                                    MIPXR2
+0062 C           ROLL      TAG                                            MIPXR2
+0063 C                     SETON                     51                   MIPXR2
+0064 C                     EXCPT                                          MIPXR2
+0065 C                     SETOF                     51                   MIPXR2
+0066 C                     Z-ADD1         VLN                             MIPXR2
+0067 C           NXTLIN    TAG                                            MIPXR2
+0068 C                     SETOF                     99                   MIPXR2
+0069 C                     READ XRPASS                   99               MIPXR2
+0070 C   11N99   RC        COMP 1                    9999                 MIPXR2
+0071 C   12N99   RC        COMP 2                    9999                 MIPXR2
+0072 C   13N99   RC        COMP 3                    9999                 MIPXR2
+0073 C   99                GOTO CMD                                       MIPXR2
+0074 C                     MOVEA*BLANKS   LIN                             MIPXR2
+0075 C   11                MOVEANAME      LIN,1                           MIPXR2
+0076 C   11                MOVEAUSER      LIN,23                          MIPXR2
+0077 C   11                MOVEAMENU      LIN,33                          MIPXR2
+0078 C   12                MOVEAMENU      LIN,1                           MIPXR2
+0079 C   12                MOVEANAME      LIN,9                           MIPXR2
+0080 C   12                MOVEAUSER      LIN,31                          MIPXR2
+0081 C   13                MOVEAUSER      LIN,1                           MIPXR2
+0082 C   13                MOVEANAME      LIN,11                          MIPXR2
+0083 C   13                MOVEAMENU      LIN,33                          MIPXR2
+0084 C                     MOVEAPASS      LIN,41                          MIPXR2
+0085 C                     MOVEACLASS     LIN,47                          MIPXR2
+0086 C                     MOVEAAIDS      LIN,54                          MIPXR2
+0087 C                     MOVEALIB       LIN,59                          MIPXR2
+0088 C                     MOVEAMANDT     LIN,72                          MIPXR2
+0089 C                     ADD  1         VLN                             MIPXR2
+0090 C                     SETON                     52                   MIPXR2
+0091 C                     EXCPT                                          MIPXR2
+0092 C                     SETOF                     52                   MIPXR2
+0093 C           VLN       COMP 23                       20               MIPXR2
+0094 C  N20                GOTO NXTLIN                                    MIPXR2
+0095 C           CMD       TAG                                            MIPXR2
+0096 C                     SETON                     53                   MIPXR2
+0097 C                     EXCPT                                          MIPXR2
+0098 C                     SETOF                     53                   MIPXR2
+0099 C                     READ WORKSTN                  99               MIPXR2
+0100 C   KG                GOTO EOJ                                       MIPXR2
+0101 C   KC                GOTO TOP                                       MIPXR2
+0102 C  N99                GOTO ROLL                                      MIPXR2
+0103 C   99                GOTO RSTART                                    MIPXR2
+0104 C           EOJ       TAG                                            MIPXR2
+0105 C                     SETON                     LR                   MIPXR2
+0106 OWORKSTN E        50                                                 MIPXR2
+0107 O                                   K5 'SCRNA'                       MIPXR2
+0108 O        E        51 11                                              MIPXR2
+0109 O                                   K5 'SCRNB'                       MIPXR2
+0110 O        E        51 12                                              MIPXR2
+0111 O                                   K5 'SCRNC'                       MIPXR2
+0112 O        E        51 13                                              MIPXR2
+0113 O                                   K5 'SCRND'                       MIPXR2
+0114 O        E        52                                                 MIPXR2
+0115 O                                   K5 'SCRNE'                       MIPXR2
+0116 O                         LIN       72                               MIPXR2
+0117 O        E        53                                                 MIPXR2
+0118 O                                   K5 'SCRNF'                       MIPXR2

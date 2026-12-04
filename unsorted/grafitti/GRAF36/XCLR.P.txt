@@ -1,0 +1,6 @@
+* PROC- XCLR       CLEARS THE LDA
+*
+// LOCAL OFFSET-001,DATA-'                                                                '
+// LOCAL OFFSET-065,DATA-'                                                                '
+// LOCAL OFFSET-129,DATA-'                                                                '
+// LOCAL OFFSET-193,DATA-'                                                                '

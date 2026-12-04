@@ -1,0 +1,43 @@
+ OPTIONS NOXREF
+*    C*    SUBRLI - DISPLAYS A MESSAGE VIA SYSLOG AND ALLOWS INPUT
+*    C*             OF EITHER 1, 8, 60, OR 120 BYTES LONG. DEFAULT = 8
+*    C                     EXIT SUBRLI                     LOG INPUT
+*    C                     RLABL          MSG    78        MESAGE TEXT - MAXIMUM
+*    C                     RLABL          RSPONS  8        RESPONSE - DEFAULT =
+*    C*
+*    C*
+*    C*
+SUBRLI   START 0                                      SYSTEM LOG INPUT ROUTINE
+         PRINT NODATA,NOGEN
+         J     NONAME
+         DC    CL15'SUBRLI- 2/21/85'
+NONAME   ST    RXR1+3,1
+         ST    RXR2+3,2
+         ST    RTN+3,8
+         L     RTN+3,1
+         LA    LIST,2
+         ALC   RTN+3(2),SIX
+         MVC   PARAMS(6),5(,1)
+         MVC   WORK(1),PARAMS-5
+         MVI   WORK-1,X'00'
+         SLC   PARAMS-3(2),WORK                       DECREMENT TO LEFT ADDRESS
+         ALC   WORK(2),ONE
+         MVC   $LGDADDR(2,2),PARAMS-3                 MOVE MESSAGE ADDRESS
+         MVC   $LGDLEN(1,2),WORK                      MOVE MESSAGE LENGTH
+         MVC   WORK(1),PARAMS-2
+         MVI   WORK-1,X'00'
+         SLC   PARAMS(2),WORK                         DECREMENT TO LEFT ADDRESS
+         ALC   WORK(2),ONE
+         MVC   $LGD2DRA(2,2),PARAMS                   MOVE RESPONSE ADDRESS
+         MVC   $LGD2DRL(1,2),WORK                     MOVE RESPONSE LENGTH
+         $LOG
+RXR1     LA    0,1
+RXR2     LA    0,2
+RTN      B     0
+LIST     $LMSG TYPE-2R,MSGLN-1,MSGAD-0,WRSTE-YES,HIST-N,DRLEN-1,DRADD-0
+PARAMS   DC    XL6'00'
+WORK     DC    XL2'00'
+SIX      DC    XL2'0006'
+ONE      DC    XL2'01'
+         $LOGD
+         END

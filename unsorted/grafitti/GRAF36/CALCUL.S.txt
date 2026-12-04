@@ -1,0 +1,162 @@
+0001 H                              B       1                             CALCUL
+0002 F*
+0003 F*PROGRAM PROVIDES DESK CALCULATOR CAPABILITIES TO THE THE USER
+0004 F*  INCLUDING CHAINED OPERATIONS, A CONSTANT AND EXPONENTIATION
+0005 F*A AND B FACTORS CAN BE UP TO 8 INTEGERS & 7 DECIMALS AND CAN BE
+0006 F*  ENTERED FREE FORM - I.E. AS A CHARACTER STRING
+0007 F*
+0008 F*          AUTHOR:  HERB COHEN  UNITED GEOPHYSICAL  PASADENA,CAL
+0009 F*                     TEL: (213) 449-4200
+0010 F*
+0011 FWORKSTN CP  F     256            WORKSTN
+0012 F                                              KID    WSID
+0013 E                    A          16  1               FACTOR A INPUT
+0014 E                    B          16  1               FACTOR B INPUT
+0015 E                    C          15  1               A OUTPUT
+0016 E                    D          15  1               B OUTPUT
+0017 E                    WK         16  1  A            SUBR WORK AREA
+0018 E                    ERR     1   3 40               ERROR MESSAGES
+0019 E                    ZERO   16  16  1
+0020 IWORKSTN NS
+0021 I                                        1  16 A
+0022 I                                       17  17 OP
+0023 I                                       18  33 B
+0024 I                                       34  34 X
+0025 ICALCUL      DS
+0026 I                                        1  15 C
+0027 I                                        1  157CN
+0028 I                                       16  30 D
+0029 I                                       16  307DN
+0030 C  N27                GOTO END                        BYPASS 1ST TIME
+0031 C*
+0032 C*READ INPUT - PARSE FOR DECIMAL POINT - READ OP CODE - TEST FOR
+0033 C*    INVALID OR ILLEGAL OPERATIONS AND FACTORS
+0034 C*
+0035 C   KG                SETON                     LR    END JOB
+0036 C   LR                GOTO END
+0037 C*
+0038 C           X         COMP ' '                      19 TEST BLANK X
+0039 C      19             MOVE 'X'       X                STUFF X
+0040 C                     SETOF                     282930INIT PROTECTED
+0041 C                     SETOF                     323509   INDICATORS
+0042 C*
+0043 C*A & B FACTORS PROCESSED IN COMMON SUBR - INDS 08 & 09 SEPERATE THEM
+0044 C*
+0045 C                     MOVEAA         WK               SETUP PARSE IN
+0046 C                     SETON                     08    FACTR & PROCESS
+0047 C                     EXSR PARSE
+0048 C  N10                SETON                     30    ERROR- BLANK A
+0049 C  N10                GOTO END
+0050 C*
+0051 C                     MOVEAB         WK               B TO PARSE-IN
+0052 C                     SETOF                     08    CLEAR A INDIC.
+0053 C                     SETON                     09    SET FACTR B IND
+0054 C                     EXSR PARSE
+0055 C  N10                Z-ADDXN        DN               ALLOW CHAINED
+0056 C*
+0057 C           OP        COMP ' '                      15 CHAIN OP
+0058 C      15             MOVE OPSTOR    OP               CHAIN - 2ND TIM
+0059 C           OP        COMP '+'                  323221 TEST OP CODES
+0060 C   32      OP        COMP '-'                  323222
+0061 C   32      OP        COMP '/'                  323223
+0062 C   32      OP        COMP '*'                  323224
+0063 C   32      OP        COMP 'E'                  323225
+0064 C  N32                MOVE OP        OPSTOR  1        SAVE FOR CHAIN
+0065 C   25                Z-ADDDN        TEST    77     29 TEST INTEGER
+0066 C   32                                                UNKNOWN OP CODE
+0067 COR 25N29             GOTO END                         OR DEC. EXPON
+0068 C*
+0069 C   21      CN        ADD  DN        XN     157
+0070 C   22      CN        SUB  DN        XN
+0071 C   23      CN        DIV  DN        XN        H
+0072 C   24      CN        MULT DN        XN        H
+0073 C   25                EXSR EXPON
+0074 C*
+0075 C           X         COMP 'K'                      26 RESULT=K
+0076 C   26                Z-ADDXN        K      157       FORCE K VALUE
+0077 C*
+0078 C           END       TAG
+0079 C   30
+0080 COR 32
+0081 COR 25N29             SETON                     28    GENL ERROR IND
+0082 C   32                MOVE ERR,1     ERROR
+0083 C   25N29             MOVE ERR,2     ERROR  40
+0084 C      30             MOVE ERR,3     ERROR
+0085 C*
+0086 C                     SETON                     27    OUTPUT IND
+0087 C*
+0088 CSR         PARSE     BEGSR
+0089 C                     Z-ADD1         N       20       INIT SS
+0090 C           ' '       LOKUPWK,N                 10    LOOK HI FOR BLK
+0091 C  N10                GOTO ENDPAR
+0092 C           WK,N      COMP '.'                      11 FOUND DEC PT
+0093 C           WK,N      COMP 'X'                      12 FOUND FACTR X
+0094 C           WK,N      COMP 'K'                      13 FOUND FACTOR K
+0095 C           WK,N      COMP 'P'                      14 FOUND NR OR PI
+0096 C   12 08             Z-ADDXN        CN     157       USE PRIOR RESUL
+0097 C   12 09             Z-ADDXN        DN     157
+0098 C   13 08             Z-ADDK         CN               USE CONSTANT
+0099 C   13 09             Z-ADDK         DN
+0100 C   14 08             Z-ADD3.1415926 CN               USE PI
+0101 C   14 09             Z-ADD3.1415926 DN
+0102 C   12                                                FOUND ONLY
+0103 COR 13                                                 CONSTANTS-TAKE
+0104 COR 14                GOTO ENDPAR                     NO OTHER ACTION
+0105 C* IF NOT K,X, OR PI SHOULD BE A NUMBER TO BE PARSED FOR DECIMALS,ETC
+0106 C   11      N         ADD  1         N                1 BEYOND DEC PT
+0107 C   08                MOVEAZERO      C
+0108 C   09                MOVEAZERO      D
+0109 C   08 11             MOVEAWK,N      C,9              MOVE DECIMALS
+0110 C   09 11             MOVEAWK,N      D,9              MOVE DECIMALS
+0111 C   11                GOTO ENDPAR                     NO MORE PARSING
+0112 C* HAVING PROCESSED CONSTANTS AND ENTRIES WITH LEADING DECIMALS
+0113 C*    THE ONLY THING LEFT IS OTHER NUMERIC ENTRIES WITH EMBEDDED OR
+0114 C*    OR IMPLIED DECIMAL POINTS
+0115 C*
+0116 C                     Z-ADDN         O       20       RESET POINTER
+0117 C           '.'       LOKUPWK,O                     16 LOOK FOR DEC.
+0118 C  N16                Z-ADDN         O                RESET POINTER
+0119 C  N16      ' '       LOKUPWK,O                     17 IMPLIED DEC PT
+0120 C  N17N16             Z-ADD17        O                RIGHT JUST. NR
+0121 C           O         SUB  N         LG      20       CALC # INTEGERS
+0122 C           LG        COMP 8                    18    TEST TOO MANY
+0123 C   18                GOTO ENDPAR
+0124 C           9         SUB  LG        P       20       CALC START POS
+0125 C   08                MOVEAWK,N      C,P              MOVE TO OUTAREA
+0126 C   09                MOVEAWK,N      D,P              MOVE TO OUTAREA
+0127 C  N16                GOTO ENDPAR                     INTEGERS ONLY
+0128 C           O         COMP 16                   20  20AT END ARRAY?
+0129 C   20                GOTO ENDPAR
+0130 C           O         ADD  1         O                GO PAST DEC PT
+0131 C   08                MOVEAWK,O      C,9              MOVE DECIMALS
+0132 C   09                MOVEAWK,O      D,9              MOVE DECIMALS
+0133 C           ENDPAR    TAG
+0134 CSR                   ENDSR
+0135 C*
+0136 C*
+0137 C*
+0138 CSR         EXPON     BEGSR
+0139 CSR                   Z-ADD0         T       80
+0140 CSR                   Z-ADDCN        RESULT 157
+0141 CSR         REPEAT    TAG
+0142 CSR         T         ADD  1         T                INIT & INCREM
+0143 CSR         T         COMP DN                       31 TEST=PERIOD #
+0144 CSRN31      RESULT    MULT CN        RESULT           NOT = RAISE TO POWR
+0145 CSRN31                GOTO REPEAT
+0146 CSR                   Z-ADDRESULT    XN               PARK ANSWER
+0147 CSR                   ENDSR
+0148 C*
+0149 OWORKSTN D        27
+0150 O                                   K6 'CALCUL'
+0151 O                       28ERROR    106
+0152 O                         A         16
+0153 O                         OP        17
+0154 O                         B         33
+0155 O                         XN        50 '       0.       '
+0156 O                         K         66 '       0.       '
+** ERROR MESSAGE
+  INVALID OPERATION CODE
+  NON-INTEGER EXPONENTIATION
+  MISSING FACTOR A
+**  ZERO
+0000000000000000

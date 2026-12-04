@@ -1,0 +1,112 @@
+* PROC - PM0216              MULTIPLE FILE/LIBRARY DELETE
+*
+*        GERRY DUNCAN  10/01/82
+*
+//       TAG       START
+*
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0216
+*
+//  IF   ?CD?/2007 RETURN
+//  LOCAL OFFSET-001,DATA-'      '
+*
+//  IF  ?1?/  GOTO TAG01
+*
+//  IF ?2?/Y  IF LOAD-'#PTFLOG,?1?'    LOCAL OFFSET-001,DATA-'L'
+//  IF ?2?/Y  IF LOAD-'#PTFLOG,?1?'    GOTO TAG01
+*
+//  IFF  ?2?/Y     IF   DATAF1-?1?     LOCAL OFFSET-001,DATA-'D'
+//  IFF  ?2?/Y     IF   DATAF1-?1?     GOTO TAG01
+*
+// IF  ?2?/Y  * 'Library  ?1?  is not in catalog'
+// IFF ?2?/Y  * 'File  ?1?  is not in catalog'
+// * ' '
+//  LOCAL OFFSET-006,DATA-'P'
+*--------------
+//  TAG  TAG01
+*
+//  IF  ?3?/  GOTO TAG02
+*
+//  IF ?4?/Y  IF LOAD-'#PTFLOG,?3?'    LOCAL OFFSET-002,DATA-'L'
+//  IF ?4?/Y  IF LOAD-'#PTFLOG,?3?'    GOTO TAG02
+*
+//  IFF  ?4?/Y     IF   DATAF1-?3?     LOCAL OFFSET-002,DATA-'D'
+//  IFF  ?4?/Y     IF   DATAF1-?3?     GOTO TAG02
+*
+// IF  ?4?/Y  * 'Library  ?3?  is not in catalog'
+// IFF ?4?/Y  * 'File  ?3?  is not in catalog'
+// * ' '
+//  LOCAL OFFSET-006,DATA-'P'
+*--------------
+//  TAG  TAG02
+//  IF  ?5?/  GOTO TAG03
+*
+//  IF ?6?/Y  IF LOAD-'#PTFLOG,?5?'    LOCAL OFFSET-003,DATA-'L'
+//  IF ?6?/Y  IF LOAD-'#PTFLOG,?5?'    GOTO TAG03
+*
+//  IFF  ?6?/Y     IF   DATAF1-?5?     LOCAL OFFSET-003,DATA-'D'
+//  IFF  ?6?/Y     IF   DATAF1-?5?     GOTO TAG03
+*
+// IF  ?6?/Y  * 'Library  ?5?  is not in catalog'
+// IFF ?6?/Y  * 'File  ?5?  is not in catalog'
+// * ' '
+//  LOCAL OFFSET-006,DATA-'P'
+*--------------
+//  TAG  TAG03
+*
+//  IF  ?7?/  GOTO TAG04
+*
+//  IF ?8?/Y  IF LOAD-'#PTFLOG,?7?'    LOCAL OFFSET-004,DATA-'L'
+//  IF ?8?/Y  IF LOAD-'#PTFLOG,?7?'    GOTO TAG04
+*
+//  IFF  ?8?/Y     IF   DATAF1-?7?     LOCAL OFFSET-004,DATA-'D'
+//  IFF  ?8?/Y     IF   DATAF1-?7?     GOTO TAG04
+*
+// IF  ?8?/Y  * 'Library  ?7?  is not in catalog'
+// IFF ?8?/Y  * 'File  ?7?  is not in catalog'
+// * ' '
+//  LOCAL OFFSET-006,DATA-'P'
+*--------------
+//  TAG  TAG04
+*
+//  IF  ?9?/  GOTO TAG05
+*
+//  IF ?10?/Y  IF LOAD-'#PTFLOG,?9?'    LOCAL OFFSET-005,DATA-'L'
+//  IF ?10?/Y  IF LOAD-'#PTFLOG,?9?'    GOTO TAG05
+*
+//  IFF  ?10?/Y     IF   DATAF1-?9?     LOCAL OFFSET-005,DATA-'D'
+//  IFF  ?10?/Y     IF   DATAF1-?9?     GOTO TAG05
+*
+// IF  ?10?/Y  * 'Library  ?9?  is not in catalog'
+// IFF ?10?/Y  * 'File  ?9?  is not in catalog'
+// * ' '
+//  LOCAL OFFSET-006,DATA-'P'
+*
+//  TAG  TAG05
+*
+//  IF   ?L'6,1'?/P * 'Some of the files or libraries cannot be located'
+//  IF   ?L'6,1'?/P * 'Do you want to continue ?  (Y/N)'
+//  IF   ?L'6,1'?/P     IF   ?R?/Y     GOTO START
+//  IF   ?L'6,1'?/P     RETURN
+*
+*
+//  IF   ?L'1,5'?/      RETURN
+*
+//  LOAD $DELET
+//  RUN
+//  IF ?L'1,1'?/D  SCRATCH UNIT-F1,LABEL-?1?
+//  IF ?L'1,1'?/L  SCRATCH UNIT-F1,LABEL-?1?,USERLIBS-YES
+*
+//  IF ?L'2,1'?/D  SCRATCH UNIT-F1,LABEL-?3?
+//  IF ?L'2,1'?/L  SCRATCH UNIT-F1,LABEL-?3?,USERLIBS-YES
+*
+//  IF ?L'3,1'?/D  SCRATCH UNIT-F1,LABEL-?5?
+//  IF ?L'3,1'?/L  SCRATCH UNIT-F1,LABEL-?5?,USERLIBS-YES
+*
+//  IF ?L'4,1'?/D  SCRATCH UNIT-F1,LABEL-?7?
+//  IF ?L'4,1'?/L  SCRATCH UNIT-F1,LABEL-?7?,USERLIBS-YES
+*
+//  IF ?L'5,1'?/D  SCRATCH UNIT-F1,LABEL-?9?
+//  IF ?L'5,1'?/L  SCRATCH UNIT-F1,LABEL-?9?,USERLIBS-YES
+//  END
+*
+//  GOTO START

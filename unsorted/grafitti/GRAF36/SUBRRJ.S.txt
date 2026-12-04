@@ -1,0 +1,47 @@
+         TITLE 'RPG II RIGHT ADJUST ROUTINE'
+*    C*    SUBRRJ - RIGHT ADJUST ANY FIELD INTO ITSELF.
+*    C                     EXIT SUBRRJ
+*    C                     RLABL          FIELD 256        NAME OF FIELD , ANY LENGTH IS O.K.
+*    C*
+SUBRRJ   START 0
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE PARM @
+         L     RTN+3,XR1                              LOAD PARM @ IN XR1
+         ALC   RTN+3(2),THREE                         INCREMENT TO RETURN @
+         MVC   FIELD@(3),2(,XR1)                      MOVE PARAMETERS
+         MVC   SAVE@(2),FIELD@                        SAVE FIELD @
+         MVC   WORK(1),FIELDL                         POINT AT LEFT SIDE OF VARIABLE
+         MVI   WORK-1,X'00'                           *
+         MVI   COUNTER,X'00'                          *
+         SLC   FIELD@(2),WORK                         *
+         MVC   LEFT+3(2),FIELD@                       POINT TO LEFTMOST BYTE
+         MVC   LOOP+3(2),SAVE@
+         MVC   RIGHT+1(1),FIELDL
+         SLC   RIGHT+1(1),ONE
+         MVC   RIGHT+3(2),SAVE@
+         MVC   RIGHT+5(2),SAVE@
+         SLC   RIGHT+5(2),ONE
+LOOP     EQU   *
+         CLI   #,X'40'
+         JNE   RXR1
+RIGHT    MVC   #(1),#
+LEFT     MVI   #,X'40'
+         ALC   COUNTER(1),ONE
+         CLC   COUNTER(1),FIELDL
+         BL    LOOP
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+ONE      DC    IL2'1'
+THREE    DC    IL2'3'
+FIELDL   DC    AL1(#)
+FIELD@   DC    AL2(#)
+SAVE@    DC    AL2(#)
+WORK     DC    XL2'0000'
+COUNTER  DC    XL2'0000'
+         END

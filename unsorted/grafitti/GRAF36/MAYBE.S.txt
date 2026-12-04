@@ -1,0 +1,25 @@
+0001 H                                                                    MAYBE
+0002 I           UDS
+0003 I                                        1   1 YESNO
+0004 I                                        2   40HASH
+0005 C                     SETON                     LR
+0006 C                     TIME           TIME    60
+0007 C                     MOVELTIME      HHMM    40
+0008 C                     MOVELHHMM      HH      20
+0009 C                     MOVE HHMM      MM      20
+0010 C                     MOVE TIME      SS      20
+0011 C                     MOVELUDATE     MMDD    40
+0012 C                     MOVELMMDD      MO      20
+0013 C                     MOVE MMDD      DD      20
+0014 C                     MOVE UDATE     YY      20
+0015 C                     Z-ADD0         HASH
+0016 C           HASH      ADD  HH        HASH
+0017 C           HASH      ADD  MM        HASH
+0018 C           HASH      ADD  SS        HASH
+0019 C           HASH      ADD  MO        HASH
+0020 C           HASH      ADD  DD        HASH
+0021 C           HASH      ADD  YY        HASH
+0022 C                     MOVE HASH      DIGIT   10
+0023 C           DIGIT     COMP 4                    10
+0024 C                     MOVE 'N'       YESNO
+0025 C   10                MOVE 'Y'       YESNO

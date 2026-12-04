@@ -1,0 +1,37 @@
+* PROC - PM0206              SAVE LIBRARY MEMBERS
+// IFF ?9F'N'?/N   CANCEL
+// IFF ?2F'O'?/O   CANCEL
+// IFF ?5F'O'?/O   CANCEL
+// IFF DATAF1-?7F'?SLIB?'?   CANCEL
+*
+//             TAG BEGIN
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0206
+*
+//       IF   ?CD?/2007      CANCEL
+// IF ?1?/         GOTO ENDIT
+//                 LOAD $MAINT
+//                 FILE NAME-?8?,UNIT-I1,RETAIN-1,PACK-IBMIRD
+//                 RUN
+//                 COPY FROM-?7?,TO-DISK,FILE-?8?,
+// IF ?3?/Y        NAME-?1?.ALL,
+// ELSE            NAME-?1?,
+// IF ?2?/A        LIBRARY-ALL,
+// ELSE            LIBRARY-?2?,
+// IF ?9?/Y        ADD-YES
+// ELSE            ADD-NO
+//                 END
+// IF ?4?/         GOTO SETIT
+//                 LOAD $MAINT
+//                 FILE NAME-?8?,UNIT-I1,RETAIN-1,PACK-IBMIRD
+//                 RUN
+//                 COPY FROM-?7?,TO-DISK,FILE-?8?,
+// IF ?6?/Y        NAME-?4?.ALL,
+// ELSE            NAME-?4?,
+// IF ?5?/A        LIBRARY-ALL,
+// ELSE            LIBRARY-?5?,
+//                 ADD-YES
+//                 END
+//             TAG SETIT
+// IFF ?9F'Y'?/Y   CANCEL
+//                 GOTO BEGIN
+//             TAG ENDIT

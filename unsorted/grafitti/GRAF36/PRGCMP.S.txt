@@ -1,0 +1,54 @@
+0001 H      14                      B       1                             PRGCMP
+0002 FPROGA   IP  F 800  80            DISK                               PRGCMP
+0003 FPROGB   IS AF 800  80            DISK                               PRGCMP
+0004 FPROGLISTO     132 132     OF     PRINTER                            PRGCMP
+0005 F********************************************************************PRGCMP
+0006 F* PROGRAM NAME-    PRGCMP                                          *PRGCMP
+0007 F* SYSTEM-          IBM SYSTEM/34                                   *PRGCMP
+0008 F* PROGRAMMER-      NEIL D JOHNSON                                  *PRGCMP
+0009 F* DATE WRITTEN-    01/07/81                                        *PRGCMP
+0010 F* DESCRIPTION-  ** COMPARE TWO RPG PROGRAMS TO SEE IF IDENTICAL    *PRGCMP
+0011 F********************************************************************PRGCMP
+0012 F* ID F  C  H  L    FUNCTION OF INDICATORS                          *PRGCMP
+0013 F*                                                                  *PRGCMP
+0014 F* 01            -CONTENT OF PROGRAM "A"...NOT "/" IN POSITION 1    *PRGCMP
+0015 F* 02            -CONTENT OF PROGRAM "A"..."/" IN POSITION 1        *PRGCMP
+0016 F* 03            -CONTENT OF PROGRAM "B"...NOT "/" IN POSITION 1    *PRGCMP
+0017 F* 04            -CONTENT OF PROGRAM "B"..."/" IN POSITION 1        *PRGCMP
+0018 F*       90      -CONTENT OF PROGA & PROGB ARE SAME                 *PRGCMP
+0019 F*            M1 -MATCHING RECORD ON PROGRAM LINE NUMBER            *PRGCMP
+0020 F********************************************************************PRGCMP
+0021 IPROGA   NS  01   1NC/                                               PRGCMP
+0022 I                                        1   5 LINEA   M1            PRGCMP
+0023 I                                        1  74 SPECA                 PRGCMP
+0024 I                                       75  80 NAMEA                 PRGCMP
+0025 I        NS  02   1 C/                                               PRGCMP
+0026 IPROGB   NS  03   1NC/                                               PRGCMP
+0027 I                                        1   5 LINEB   M1            PRGCMP
+0028 I                                        1  74 SPECB                 PRGCMP
+0029 I                                       75  80 NAMEB                 PRGCMP
+0030 I        NS  04   1 C/                                               PRGCMP
+0031 C*                                                                   PRGCMP
+0032 C   02                GOTO END                                       PRGCMP
+0033 C   04                GOTO END                                       PRGCMP
+0034 C********************************************************************PRGCMP
+0035 C**      PROGRAM DETAIL LINES...COMPARE PROGA TO PROGB             **PRGCMP
+0036 C********************************************************************PRGCMP
+0037 C   03      SPECA     COMP SPECB                    90               PRGCMP
+0038 C*                                                                   PRGCMP
+0039 C           END       TAG                                ** END **   PRGCMP
+0040 C********************************************************************PRGCMP
+0041 OPROGLISTH  203   1P                                                 PRGCMP
+0042 O       OR        OF                                                 PRGCMP
+0043 O                                    9 'DATE'                        PRGCMP
+0044 O                         UDATE Y   18                               PRGCMP
+0045 O                                   73 'PROGRAM COMPARE '            PRGCMP
+0046 O                                  112 'DP057'                       PRGCMP
+0047 O        D 11     MR 03N90                                           PRGCMP
+0048 O                                    2 'A:'                          PRGCMP
+0049 O                         SPECA     80                               PRGCMP
+0050 O                         NAMEA     86                               PRGCMP
+0051 O        D  2     MR 03N90                                           PRGCMP
+0052 O                                    2 'B:'                          PRGCMP
+0053 O                         SPECB     80                               PRGCMP
+0054 O                         NAMEB     86                               PRGCMP

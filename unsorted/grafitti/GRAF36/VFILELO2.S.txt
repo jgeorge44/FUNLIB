@@ -1,0 +1,12 @@
+        *LIST   *SUMMARY*DETAIL
+        *KEY    *PRINT  NAME
+3,1  132*TITLE  FILE LOCATION #2
+01      *RECORD
+        *       ID      ID
+        *       DRIVE   DRIVE
+        *       SEQ     SEQUENCE
+        *       DIR     DIRECTORY
+        *SORTA  DRIVE
+        *SORTA  SEQ
+        *SORTA  NAME
+        *TOTAL  DRIVE

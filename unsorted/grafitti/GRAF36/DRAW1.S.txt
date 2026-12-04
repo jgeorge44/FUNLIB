@@ -1,0 +1,19 @@
+0001 H      14                      B                                     DRAW1
+0002 F* SHIFT PICTURE FILE RIGHT/LEFT TO CENTER                           DRAW1
+0003 FPICTURE UP  F 128 128            DISK
+0004 FKEY     ID  F  40  40            KEYBORD
+0005 E                    IN        121  1
+0006 E                    OUT       121  1
+0007 IPICTURE NS  01
+0008 I                                        8 128 IN
+0009 C   03                GOTO RUN
+0010 C                     SETON                     03
+0011 C           'SHIFT'   KEY            SHIFT   20   05LR
+0012 C   05                Z-ADD1         XO      20
+0013 C   05      1         SUB  SHIFT     XI      20
+0014 C  N05      SHIFT     ADD  1         XO
+0015 C  N05                Z-ADD1         XI
+0016 C           RUN       TAG
+0017 C                     MOVEAIN,XI     OUT,XO
+0018 OPICTURE D        01NLR
+0019 O                         OUT    B 128

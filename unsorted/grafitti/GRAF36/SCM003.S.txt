@@ -1,0 +1,305 @@
+0001 H                                                                    SCM003
+0002 FKEYBOARDIP         40            KEYBORD                            FA9010
+0003 FREPORT  O         132     OF     PRINTER                            FA9010
+0004 E                    X       1  25 40                                FA9010
+0005 C           NEWITM    TAG                                            FA9010
+0006 C           X,5       KEY01          ITEM    6                       FA9010
+0007 C           X,6       KEY01          DESC   25                       FA9010
+0008 C           X,7       KEY01          COST    92     13               FA9010
+0009 C   13                GOTO NEWITM                                    FA9010
+0010 C           X,8       KEY01          SALV    92                      FA9010
+0011 C           X,9       KEY01          BONUS   92                      FA9010
+0012 C           TAG1      TAG                                            FA9010
+0013 C           X,10      SET                                            FA9010
+0014 C           X,11      SET                                            FA9010
+0015 C           X,12      SET                                            FA9010
+0016 C           X,13      KEY01          METHOD  2                       FA9010
+0017 C           METHOD    COMP 'SL'                     04               FA9010
+0018 C           METHOD    COMP 'DB'                     05               FA9010
+0019 C           METHOD    COMP 'DD'                     06               FA9010
+0020 C  N04N05N06          GOTO TAG1                                      FA9010
+0021 C   05                                                               FA9010
+0022 COR 06      X,18      KEY01          DBOPT   10     80               FA9010
+0023 C           TAG2      TAG                                            FA9010
+0024 C           X,14      KEY01          LIFE    30     07               FA9010
+0025 C           X,15      KEY01          BEGDT   40     08               FA9010
+0026 C           X,16      KEY01          RETDT   40 0909                 FA9010
+0027 C           X,17      KEY01          YEMON   20     10               FA9010
+0028 C   07                                                               FA9010
+0029 COR 08                GOTO TAG2                                      FA9010
+0030 C   10                Z-ADD12        YEMON                           FA9010
+0031 C                     Z-ADDBEGDT     FRMDT   40                      FA9010
+0032 C                     Z-ADDBEGDT     ENDDT   40                      FA9010
+0033 C                     MOVELYEMON     FRMDT                           FA9010
+0034 C                     MOVELYEMON     ENDDT                           FA9010
+0035 C                     MOVELBEGDT     TESMON  20                      FA9010
+0036 C           YEMON     COMP TESMON               505150               FA9010
+0037 C   50      FRMDT     SUB  2         FRMDT                           FA9010
+0038 C   50      ENDDT     SUB  1         ENDDT                           FA9010
+0039 C   51      FRMDT     SUB  1         FRMDT                           FA9010
+0040 C           COST      SUB  SALV      BASIS   92                      FA9010
+0041 C           BASIS     SUB  BONUS     BASIS                           FA9010
+0042 C           LIFE      DIV  12        YRLIFE  42                      FA9010
+0043 C                     MOVELBEGDT     BEGMO   20                      FA9010
+0044 C                     MOVE BEGDT     BEGYR   20                      FA9010
+0045 C                     MOVELBEGYR     BEGDAT  40                      FA9010
+0046 C                     MOVE BEGMO     BEGDAT                          FA9010
+0047 C                     MOVELRETDT     RETMO   20                      FA9010
+0048 C                     MOVE RETDT     RETYR   20                      FA9010
+0049 C                     MOVELRETYR     RETDAT  40                      FA9010
+0050 C                     MOVE RETMO     RETDAT                          FA9010
+0051 C                     Z-ADD0         PMOS    30                      FA9010
+0052 C                     Z-ADD0         QMOS    30                      FA9010
+0053 C                     SETON                     90                   FA9010
+0054 C                     EXCPT                                          FA9010
+0055 C                     SETOF                     90                   FA9010
+0056 C           YRLIFE    ADD  1         XXLIFE  42                      FA9010
+0057 C           NEWDAT    TAG                                            FA9010
+0058 C           FRMDT     ADD  1         FRMDT                           FA9010
+0059 C           ENDDT     ADD  1         ENDDT                           FA9010
+0060 C           XXLIFE    SUB  1         XXLIFE       45  45             FA9010
+0061 C   45                SETON                     LR                   FA9010
+0062 C   45                GOTO END                                       FA9010
+0063 C                     MOVELFRMDT     FRMMO   20                      FA9010
+0064 C                     MOVE FRMDT     FRMYR   20                      FA9010
+0065 C                     MOVELFRMYR     FRMDAT  40                      FA9010
+0066 C                     MOVE FRMMO     FRMDAT                          FA9010
+0067 C                     MOVELENDDT     ENDMO   20                      FA9010
+0068 C                     MOVE ENDDT     ENDYR   20                      FA9010
+0069 C                     MOVELENDYR     ENDDAT  40                      FA9010
+0070 C                     MOVE ENDMO     ENDDAT                          FA9010
+0071 C   05                Z-ADD1.5       PERCT   21                      FA9010
+0072 C   06                Z-ADD2.0       PERCT                           FA9010
+0073 C   05                                                               FA9010
+0074 COR 06                GOTO DBAL                                      FA9010
+0075 C           SLINE     TAG                                            FA9010
+0076 C                     Z-ADDFRMMO     WKMO    20                      FA9010
+0077 C                     Z-ADDFRMYR     WKYR    20                      FA9010
+0078 C                     Z-ADDFRMDAT    WKDAT   40                      FA9010
+0079 C                     EXSR SLSR                                      FA9010
+0080 C                     Z-ADDACC       BEGACC  92                      FA9010
+0081 C                     Z-ADDENDMO     WKMO                            FA9010
+0082 C                     Z-ADDENDYR     WKYR                            FA9010
+0083 C                     Z-ADDENDDAT    WKDAT                           FA9010
+0084 C                     EXSR SLSR                                      FA9010
+0085 C                     Z-ADDACC       ENDACC  92                      FA9010
+0086 C           ENDACC    SUB  BEGACC    TDEXP   92                      FA9010
+0087 C           MOS       SUB  QMOS      SMOS    30     84               FA9010
+0088 C  N84      TDEXP     DIV  SMOS      DEPMON  92H                     FA9010
+0089 C   84                Z-ADD0         DEPMON                          FA9010
+0090 C                     Z-ADDMOS       QMOS                            FA9010
+0091 C                     SETON                     91                   FA9010
+0092 C                     EXCPT                                          FA9010
+0093 C                     SETOF                     91                   FA9010
+0094 C                     GOTO NEWDAT                                    FA9010
+0095 C           DBAL      TAG                                            FA9010
+0096 C                     Z-ADDFRMMO     WKMO                            FA9010
+0097 C                     Z-ADDFRMYR     WKYR                            FA9010
+0098 C                     Z-ADDFRMDAT    WKDAT                           FA9010
+0099 C                     EXSR DBSR                                      FA9010
+0100 C                     Z-ADDACC       BEGACC                          FA9010
+0101 C                     Z-ADDENDMO     WKMO                            FA9010
+0102 C                     Z-ADDENDYR     WKYR                            FA9010
+0103 C                     Z-ADDENDDAT    WKDAT                           FA9010
+0104 C                     EXSR DBSR                                      FA9010
+0105 C                     Z-ADDACC       ENDACC                          FA9010
+0106 C                     Z-ADDMONDEP    DEPMON    H                     FA9010
+0107 C           ENDACC    SUB  BEGACC    TDEXP                           FA9010
+0108 C           TMOS      SUB  PMOS      XMOS    30     85               FA9010
+0109 C                     Z-ADDTMOS      PMOS                            FA9010
+0110 C  N85      TDEXP     DIV  XMOS      DEPMON    H                     FA9010
+0111 C   85                Z-ADD0         DEPMON                          FA9010
+0112 C                     SETON                     92                   FA9010
+0113 C                     EXCPT                                          FA9010
+0114 C                     SETOF                     92                   FA9010
+0115 C                     GOTO NEWDAT                                    FA9010
+0116 C           END       TAG                                            FA9010
+0117 CSR         SLSR      BEGSR                                          FA9010
+0118 CSR                   SETOF                     626364               FA9010
+0119 CSR                   SETOF                     65                   FA9010
+0120 CSR                   Z-ADD0         WORK1   30                      FA9010
+0121 CSR                   Z-ADD0         WORK2   20                      FA9010
+0122 CSR                   Z-ADD0         ACC     92                      FA9010
+0123 CSR                   Z-ADD0         MONDEP 115                      FA9010
+0124 CSR                   Z-ADD0         MOS     30                      FA9010
+0125 CSR         BASIS     DIV  LIFE      MONDEP    H                     FA9010
+0126 CSR         BEGDAT    COMP WKDAT                62                   FA9010
+0127 CSR 62                Z-ADD0         ACC                             FA9010
+0128 CSR 62                Z-ADD0         MONDEP                          FA9010
+0129 CSR 62                GOTO EXITSL                                    FA9010
+0130 CSR 09      WKDAT     COMP RETDAT               63                   FA9010
+0131 CSR 09 63             Z-ADDRETDAT    WKDAT                           FA9010
+0132 CSR 09 63             Z-ADDRETMO     WKMO                            FA9010
+0133 CSR 09 63             Z-ADDRETYR     WKYR                            FA9010
+0134 CSR         WKYR      SUB  BEGYR     WORK1                           FA9010
+0135 CSR         WORK1     MULT 12        WORK1                           FA9010
+0136 CSR         WKMO      SUB  BEGMO     WORK2                           FA9010
+0137 CSR         WORK1     ADD  WORK2     MOS                             FA9010
+0138 CSR         MOS       ADD  1         MOS                             FA9010
+0139 CSR         MOS       COMP LIFE                 64  65               FA9010
+0140 CSR 64                Z-ADDLIFE      MOS                             FA9010
+0141 CSR 64                Z-ADDBASIS     ACC                             FA9010
+0142 CSR 64                Z-ADD0         MONDEP                          FA9010
+0143 CSR 64                GOTO EXITSL                                    FA9010
+0144 CSR 65      MOS       SUB  1         MOS                             FA9010
+0145 CSR 65      MOS       MULT MONDEP    ACC       H                     FA9010
+0146 CSR 65      BASIS     SUB  ACC       MONDEP                          FA9010
+0147 CSR 65                Z-ADDBASIS     ACC                             FA9010
+0148 CSR 65 09             Z-ADD0         MONDEP                          FA9010
+0149 CSR 65      MOS       ADD  1         MOS
+0150 CSR 65                GOTO EXITSL                                    FA9010
+0151 CSR         MONDEP    MULT MOS       ACC       H                     FA9010
+0152 CSR 09 63             Z-ADD0         MONDEP                          FA9010
+0153 CSR         EXITSL    ENDSR                                          FA9010
+0154 CSR         DBSR      BEGSR                                          FA9010
+0155 CSR                   SETOF                     727374               FA9010
+0156 CSR                   SETOF                     757677               FA9010
+0157 CSR                   SETOF                     7879                 FA9010
+0158 CSR                   Z-ADD0         TMOS    30                      FA9010
+0159 CSR                   Z-ADD0         ACC                             FA9010
+0160 CSR                   Z-ADD0         MONDEP                          FA9010
+0161 CSR                   Z-ADD0         MOS                             FA9010
+0162 CSR                   Z-ADD0         RMOS    30                      FA9010
+0163 CSR                   Z-ADD0         XACC   112                      FA9010
+0164 CSR                   Z-ADD0         XACCSL 112                      FA9010
+0165 CSR                   Z-ADD0         RATE    54                      FA9010
+0166 CSR                   Z-ADD0         RLIFE   30                      FA9010
+0167 CSR         BEGDAT    COMP WKDAT                72                   FA9010
+0168 CSR 72                Z-ADD0         ACC                             FA9010
+0169 CSR 72                Z-ADD0         MONDEP                          FA9010
+0170 CSR 72                GOTO EXITDB                                    FA9010
+0171 CSR 09      WKDAT     COMP RETDAT               73                   FA9010
+0172 CSR 09 73             Z-ADDRETDAT    WKDAT                           FA9010
+0173 CSR 09 73             Z-ADDRETMO     WKMO                            FA9010
+0174 CSR 09 73             Z-ADDRETYR     WKYR                            FA9010
+0175 CSR         WKYR      SUB  BEGYR     WORK1                           FA9010
+0176 CSR         WORK1     MULT 12        WORK1                           FA9010
+0177 CSR         WKMO      SUB  BEGMO     WORK2                           FA9010
+0178 CSR         WORK1     ADD  WORK2     TMOS                            FA9010
+0179 CSR         TMOS      ADD  1         TMOS                            FA9010
+0180 CSR         YEMON     COMP BEGMO                  74                 FA9010
+0181 CSR         YEMON     SUB  BEGMO     MOS                             FA9010
+0182 CSR         MOS       ADD  1         MOS                             FA9010
+0183 CSR 74      MOS       ADD  12        MOS                             FA9010
+0184 CSR         PERCT     DIV  YRLIFE    RATE      H                     FA9010
+0185 CSR         TMOS      COMP LIFE                 75  79               FA9010
+0186 CSR 75                Z-ADDBASIS     ACC                             FA9010
+0187 CSR 75                Z-ADD0         MONDEP                          FA9010
+0188 CSR 75                Z-ADDLIFE      TMOS                            FA9010
+0189 CSR 75                GOTO EXITDB                                    FA9010
+0190 CSR         DTAG1     TAG                                            FA9010
+0191 CSR         LIFE      SUB  MOS       RLIFE                           FA9010
+0192 CSR         BASIS     MULT RATE      XACC      H                     FA9010
+0193 CSR         XACC      MULT MOS       XACC                            FA9010
+0194 CSR         XACC      DIV  12        ACC       H                     FA9010
+0195 CSR 76      ACC       DIV  MOS       MONDEP    H                     FA9010
+0196 CSR 76                GOTO EXITDB                                    FA9010
+0197 CSR         TMOS      SUB  MOS       RMOS         7676               FA9010
+0198 CSR 76                Z-ADDTMOS      MOS                             FA9010
+0199 CSR 76                GOTO DTAG1                                     FA9010
+0200 CSR         DTAG2     TAG                                            FA9010
+0201 CSR         RMOS      COMP 12                     7777               FA9010
+0202 CSR         BASIS     SUB  ACC       XACC                            FA9010
+0203 CSR         XACC      MULT RATE      XACC      H                     FA9010
+0204 CSR         BASIS     SUB  ACC       XACCSL                          FA9010
+0205 CSR         XACCSL    DIV  RLIFE     XACCSL    H                     FA9010
+0206 CSR         XACCSL    MULT 12        XACCSL                          FA9010
+0207 CSR 80      XACCSL    COMP XACC                 78                   FA9010
+0208 CSR 78                SETON                     83                   FA9010
+0209 CSR 77                GOTO DTAG3                                     FA9010
+0210 CSRN78      ACC       ADD  XACC      ACC                             FA9010
+0211 CSR 78      ACC       ADD  XACCSL    ACC                             FA9010
+0212 CSR         RLIFE     SUB  12        RLIFE                           FA9010
+0213 CSR         RMOS      SUB  12        RMOS                            FA9010
+0214 CSR                   GOTO DTAG2                                     FA9010
+0215 CSR         DTAG3     TAG                                            FA9010
+0216 CSRN78      XACC      MULT RMOS      XACC                            FA9010
+0217 CSRN78      XACC      DIV  12        XACC      H                     FA9010
+0218 CSRN78      ACC       ADD  XACC      ACC                             FA9010
+0219 CSRN78      XACC      DIV  RMOS      MONDEP    H                     FA9010
+0220 CSRN78                GOTO EXITDB                                    FA9010
+0221 CSR         XACCSL    MULT RMOS      XACCSL                          FA9010
+0222 CSR         XACCSL    DIV  12        XACCSL                          FA9010
+0223 CSR         ACC       ADD  XACCSL    ACC                             FA9010
+0224 CSR 79                Z-ADDBASIS     ACC                             FA9010
+0225 CSR         XACCSL    DIV  RMOS      MONDEP    H                     FA9010
+0226 CSR         EXITDB    TAG                                            FA9010
+0227 CSR 09 73             Z-ADD0         MONDEP                          FA9010
+0228 CSR         ENDDB     ENDSR                                          FA9010
+0229 OREPORT  E  203   90                                                 FA9010
+0230 O                                    6 'SCM003'                      FA9010
+0231 O                                   39 'CALCULATION TEST'            FA9010
+0232 O                         UDATE Y   50                               FA9010
+0233 O        E  2     90                                                 FA9010
+0234 O                                   11 'ITEM NUMBER'                 FA9010
+0235 O                         ITEM      19                               FA9010
+0236 O                         DESC      45                               FA9010
+0237 O        E  2     90                                                 FA9010
+0238 O                                    4 'COST'                        FA9010
+0239 O                         COST  J   18                               FA9010
+0240 O                                   27 'SALVAGE'                     FA9010
+0241 O                         SALV  J   41                               FA9010
+0242 O                                   48 'BONUS'                       FA9010
+0243 O                         BONUS J   62                               FA9010
+0244 O        E  2     90                                                 FA9010
+0245 O                                    5 'BASIS'                       FA9010
+0246 O                         BASIS J   18                               FA9010
+0247 O                                   26 'METHOD'                      FA9010
+0248 O                         METHOD    29                               FA9010
+0249 O                                   35 'LIFE'                        FA9010
+0250 O                         LIFE  J   40                               FA9010
+0251 O                                   47 'MONTHS'                      FA9010
+0252 O                         YRLIFEJ   56                               FA9010
+0253 O                                   62 'YEARS'                       FA9010
+0254 O        E  2     90                                                 FA9010
+0255 O                                   10 'IN SERVICE'                  FA9010
+0256 O                         BEGDT Y   16                               FA9010
+0257 O                                   27 'RETIRED'                     FA9010
+0258 O                         RETDT Y   33                               FA9010
+0259 O                                   43 'F.Y.E.'                      FA9010
+0260 O                         YEMON     46                               FA9010
+0261 O        E  1     90                                                 FA9010
+0262 O                                   34 'BEG           END'           FA9010
+0263 O                                   67 ' ANNUAL       MONTHLY '      FA9010
+0264 O        E  2     90                                                 FA9010
+0265 O                                   24 'FROM   TO     ACCUM DEPR'    FA9010
+0266 O                                   38 'ACCUM DEPR'                  FA9010
+0267 O                                   66 'EXPENSE       EXPENSE'       FA9010
+0268 O                                   84 'MONTHS'                      FA9010
+0269 O        E 23     91                                                 FA9010
+0270 O                         FRMDT Y    5                               FA9010
+0271 O                         ENDDT Y   11                               FA9010
+0272 O                         BEGACCJ   25                               FA9010
+0273 O                         ENDACCJ   39                               FA9010
+0274 O                         TDEXP J   53                               FA9010
+0275 O                         DEPMONJ   67                               FA9010
+0276 O                         SMOS  Z   84                               FA9010
+0277 O        E 23     92                                                 FA9010
+0278 O                         FRMDT Y    5                               FA9010
+0279 O                         ENDDT Y   11                               FA9010
+0280 O                         BEGACCJ   25                               FA9010
+0281 O                         ENDACCJ   39                               FA9010
+0282 O                         TDEXP J   53                               FA9010
+0283 O                         DEPMONJ   67                               FA9010
+0284 O                         RATE  J   77                               FA9010
+0285 O                       83          77 '  SL  '                      FA9010
+0286 O                         XMOS  Z   84                               FA9010
+**
+ENTER OPTION :
+  1 = NEW ITEM
+  2 = SAME ITEM - NEW DATES
+  9 = END JOB
+ENTER ITEM NUMBER
+ENTER DESCRIPTION
+ENTER ORIGINAL COST
+ENTER SALVAGE
+ENTER FIRST YEAR BONUS DEPR.
+ENTER METHOD :
+  SL = STRAIGHT LINE
+  DB = DECLINING BALANCE (150 %)
+  DD = DOUBLE DECLINING BALANCE (200 %)
+ENTER LIFE IN MONTHS
+ENTER DATE ASSET PLACED IN SERVICE(MMYY)
+ENTER RETIREMENT DATE IF RETIRED (MMYY)
+ENTER MONTH OF FISCAL YEAR END
+CONVERT TO STRAIGHT LINE?   0=YES  1=NO

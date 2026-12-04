@@ -1,0 +1,642 @@
+0001 H     029                      B       1                             ZFILXR
+0002 F*                       *****  *****  *****  *      *   *  ****
+0003 F*                           *  *        *    *      *   *  *   *
+0004 F*                          *   *        *    *       * *   *   *
+0005 F*                         *    ***      *    *        *    ****
+0006 F*                        *     *        *    *       * *   * *
+0007 F*                       *      *        *    *      *   *  *  *
+0008 F*                       *****  *      *****  *****  *   *  *   *
+0009 F*
+0010 F*
+0011 F*
+0012 F*            DEVELOPED BY COMPRO SYSTEMS SOFTWARE, INC.
+0013 F*
+0014 F*  AUTHOR - G V FIELD          DATE - 04/11/81     VERSION -  1.00
+0015 F*
+0016 F*  PROGRAM DESCRIPTION - PROCESS PROCEDURES TO BUILD FILE CROSS-REFERENCE
+0017 F*                        REPORT & FILE.
+0018 F*
+0019 F*
+0020 F*
+0021 F*  REVISION
+0022 F*    DATE    BY   VERS   CHANGES
+0023 F*  XX/XX/XX  XXX   1.1   DATA
+0024 F*
+0025 F*
+0026 F*
+0027 F*
+0028 F*
+0029 F*
+0030 F*
+0031 F*
+0032 F*
+0033 F*
+0034 F*
+0035 F*
+0036 F*
+0037 F/EJECT
+0038 FINPUT   IP   4800  96    2       DISK
+0039 FOUTPUT  O    6100 122    2       DISK
+0040 E                    CN      1   2 40
+0041 E************
+0042 E                    TABEXC  1 124  8  A            * EXCLUDE TABLE
+0043 E************
+0044 E                    INC     1  14  8  A            * INCLUDE TABLE
+0045 E************
+0046 E                    WRD     1  16 10  ALEN     2 0 * SEARCH WORDS
+0047 E************
+0048 E                    TABPAS  1  24  8               * BYPASS TABLE
+0049 E************
+0050 E                    RC         96  1
+0051 E                    WK         25  1
+0052 E                    FLD        10  1               * WORK FIELD
+0053 IINPUT   NS  01
+0054 I                                        1   2 EXCLUD
+0055 I                                        1   1 COMNT
+0056 I                                        1  96 REC
+0057 I                                        1  96 RC
+0058 I                                        1  23 CPYLNM
+0059 I                                       24  31 NAME
+0060 I                                        1   7 TSLOAD
+0061 I                                        1  12 FLNAM
+0062 I                                        1   8 OPCODE
+0063 I                                        1   4 OPCOD4
+0064 I                                        1   5 OPCOD5
+0065 I                                        1   6 OPCOD6
+0066 I                                        1   7 OPCOD7
+0067 I                                        1  80 RECORD
+0068 C********************************************
+0069 C                     MOVEACN,1      WK23   23        // COPY LIB-P,N
+0070 C                     MOVE BLANK     BLANK  96
+0071 C                     MOVE BLANK     SVLABL
+0072 C                     MOVE BLANK     SVFLNM
+0073 C*****
+0074 C                     SETOF                     808182
+0075 C                     SETOF                     686960
+0076 C                     SETOF                     8485
+0077 C                     SETOF                     868788
+0078 C                     SETOF                     4142
+0079 C*****
+0080 C           COMNT     COMP '*'                      90Q COMMENT REC
+0081 C   90                GOTO END                        SKIP COMMENT
+0082 C*
+0083 C*
+0084 C*
+0085 C                     MOVEACN,2      WK12   12        // FILE NAME-
+0086 C           CPYLNM    COMP WK23                     80//COPY LIB-P,NM
+0087 C  N80                GOTO PROCRC                     NOT // COPY LIB
+0088 C*
+0089 C*
+0090 C*
+0091 C*       ** FOLLOWS- INPUT RECORD IS // COPY LIBRARY-P,NAME-    REC
+0092 C*
+0093 C                     SETOF                     35    NOT USE PRC-OFF
+0094 C                     MOVELNAME      PRCNAM  8        SV PROC NAME
+0095 C                     MOVELNAME      NM1     1        1ST POS NM
+0096 C           NM1       COMP '#'                      35NOT USE PROC
+0097 C     N35   PRCNAM    LOKUPTABEXC                   35NOT USE PROC
+0098 C   35      PRCNAM    LOKUPINC,1                    36* EQ
+0099 C   35 36             SETOF                     35
+0100 C*****
+0101 C*****
+0102 C                     GOTO END                        THRU // COPY LI
+0103 C********************************************
+0104 C/SPACE 3
+0105 C********************************************
+0106 C           PROCRC    TAG
+0107 C*****
+0108 C      35             GOTO END                        NOT USE THIS PR
+0109 C*****
+0110 C           TSLOAD    COMP '// LOAD'                81PROG NAME
+0111 C   81                EXSR $LOAD
+0112 C   81                GOTO END                        THRU // LOAD
+0113 C*
+0114 C*
+0115 C*          BYPASS OCL'S
+0116 C*
+0117 C           OPCODE    LOKUPTABPAS                   91Q SKIP OCL REC
+0118 C   91                GOTO END
+0119 C                     MOVELBLANK     TEST
+0120 C                     MOVELOPCOD4    TEST
+0121 C           TEST      LOKUPTABPAS                   91
+0122 C   91                GOTO END
+0123 C                     MOVELOPCOD7    TEST
+0124 C           TEST      LOKUPTABPAS                   91
+0125 C   91                GOTO END
+0126 C*****
+0127 C*
+0128 C*
+0129 C           FLNAM     COMP WK12                     82// FILE NAME-
+0130 C   82                EXSR FLNM
+0131 C   82                GOTO END
+0132 C*****
+0133 C/SPACE 3
+0134 C********************************************
+0135 C*    LOOK FOR INCLUDE COMMANDS STARTING IN POSTION 1
+0136 C******************************************
+0137 C           OTHER     TAG
+0138 C*****
+0139 C                     MOVEAREC       RC               MV OCL TO ARRAY
+0140 C*
+0141 C                     MOVELBLANK     TEST
+0142 C                     MOVELOPCOD4    TEST
+0143 C           TEST      LOKUPINC,1                    69SAVE PROC
+0144 C   69                MOVEARC,6      SVFLNM           FILE NAME
+0145 C   69                GOTO END
+0146 C*****
+0147 C                     MOVELOPCOD5    TEST
+0148 C           TEST      LOKUPINC,1                    69SAVE PROC
+0149 C   69                MOVEARC,7      SVFLNM           FILE NAME
+0150 C   69                GOTO END
+0151 C*****
+0152 C                     MOVELOPCOD6    TEST
+0153 C           TEST      LOKUPINC,1                    69* EQ
+0154 C   69                MOVEARC,8      SVFLNM           FILE NAME
+0155 C   69                GOTO END
+0156 C*****
+0157 C                     MOVELOPCOD7    TEST    8
+0158 C           TEST      LOKUPINC,1                    69* EQ
+0159 C   69                MOVEARC,9      SVFLNM           FILE NAME
+0160 C   69                GOTO END
+0161 C*****
+0162 C                     MOVELOPCODE    TEST
+0163 C           TEST      LOKUPINC,1                    69* EQ
+0164 C   69                MOVEARC,10     SVFLNM           FILE NAME
+0165 C   69                GOTO END
+0166 C*****
+0167 C           EXCLUD    COMP '//'                 9191  * N EQ
+0168 C   91                GOTO END
+0169 C******************************************
+0170 C/SPACE 3
+0171 C******************************************
+0172 C*
+0173 C*        BYPASS IF COMMENT LINE // *
+0174 C*
+0175 C                     MOVE ' '       WK
+0176 C                     MOVEA'* '''    WK               CONST TO FIND
+0177 C                     Z-ADD3         CL      30       CONSTANT LENGTH
+0178 C                     Z-ADD1         I                SEARCH FROM PS1
+0179 C                     EXSR FINDCN                     FIND INIT
+0180 C      68             GOTO END
+0181 C*
+0182 C*        BYPASS IF GOTO STMNT
+0183 C*
+0184 C                     MOVE ' '       WK
+0185 C                     MOVEA' GOTO '  WK               CONST TO FIND
+0186 C                     Z-ADD6         CL      30       CONSTANT LENGTH
+0187 C                     Z-ADD1         I                SEARCH FROM PS1
+0188 C                     EXSR FINDCN                     FIND INIT
+0189 C      68             GOTO END
+0190 C*
+0191 C*        BYPASS IF TAG STMNT
+0192 C*
+0193 C                     MOVE ' '       WK
+0194 C                     MOVEA' TAG '   WK               CONST TO FIND
+0195 C                     Z-ADD5         CL      30       CONSTANT LENGTH
+0196 C                     Z-ADD1         I                SEARCH FROM PS1
+0197 C                     EXSR FINDCN                     FIND INIT
+0198 C      68             GOTO END
+0199 C********
+0200 C*
+0201 C*          FIND COMMAND IF IN  OCL RECORD
+0202 C*
+0203 C                     EXSR $INCL                      FIND ORGANIZE
+0204 C   40N42N41          MOVE BLANK     OPCODE           FOUND INIT
+0205 C   40N42N41          MOVE BLANK     SVFLNM
+0206 C   40N42N41          MOVEAWRD,Y     FLD
+0207 C   40N42N41          MOVEAFLD,2     KYWORD  8
+0208 C   40N42             SETON                     6960
+0209 C   40N42N41          MOVEARC,NI     SVFLNM           INIT FL NAME
+0210 C****  68N51          MOVEARC,WF     SVFLNM           INIT FL NAME
+0211 C*
+0212 C******************************************
+0213 C/SPACE 3
+0214 C********************************************
+0215 C*
+0216 C           END       TAG
+0217 C*
+0218 C         69          EXSR CMBLNK                     REMOVE ,INFO
+0219 C   69N60             MOVEL'        'KYWORD
+0220 C   69N60             MOVELTEST      KYWORD
+0221 C********************************************
+0222 C/SPACE 3
+0223 C********************************************************************
+0224 C* FIND GIVEN CONSTANT IN RC RECORD--- OCL RECORD
+0225 C******************************************
+0226 CSR         FINDCN    BEGSR                           FIND GIVEN CONS
+0227 C*****
+0228 CSR                   SETOF                     68    OFF FOUND CONST
+0229 CSR                   SETOF                     50
+0230 CSR                   Z-ADD1         F       30       INDEX
+0231 CSR                   Z-ADDI         WF      30       START POSN ARRY
+0232 CSR                   Z-ADDI         SF      30       SV ARRY START
+0233 CSR         FINDLP    TAG
+0234 CSR         WK,F      COMP RC,WF                9090
+0235 CSR    90             GOTO NOTEQL                     NOT EQL
+0236 CSR         F         ADD  1         F
+0237 CSR         F         COMP CL                   68    DONE-STILL EQL
+0238 CSR    68             GOTO FOUND                      FOUND CONSTANT
+0239 CSR         WF        ADD  1         WF
+0240 CSR                   GOTO FINDLP
+0241 C*
+0242 C*
+0243 C*
+0244 C*
+0245 CSR         NOTEQL    TAG
+0246 CSR         SF        ADD  1         SF
+0247 CSR         SF        ADD  CL        SF               ADD CONSTANT LG
+0248 CSR         SF        COMP 96                   90    DONE RC-NOT FIN
+0249 CSR    90             GOTO ENDFND                     NOT FIND CONST
+0250 CSR         SF        SUB  CL        SF
+0251 CSR                   Z-ADDSF        WF               STRT SERCH ARPS
+0252 CSR                   Z-ADD1         F                CONST INDEX
+0253 CSR                   GOTO FINDLP
+0254 C*
+0255 C*
+0256 C*
+0257 CSR         FOUND     TAG                             *FOUND CONSTN*
+0258 CSR         WF        ADD  1         NI      30       ADR NXT BYT AFT
+0259 C*
+0260 CSR         NXBYLP    TAG                             FIND NONBLANK
+0261 CSR         RC,NI     COMP ' '                  9090  NXT BYTE BLANK
+0262 CSR    90             GOTO ENDFND                     FOUND NOT BLNK
+0263 CSR         NI        ADD  1         NI               NXT BYTE
+0264 CSR         NI        COMP 96                   50    THUR NO NONBLNK
+0265 CSR    50             GOTO ENDFND                     NOT FIND NONBLK
+0266 CSR                   GOTO NXBYLP
+0267 C*
+0268 CSR         ENDFND    ENDSR
+0269 C********************************************************************
+0270 C/SPACE 3
+0271 C******************************************
+0272 C           CMBLNK    BEGSR                           REMOVE ,INFO
+0273 C*****
+0274 C                     MOVEASVFLNM    RC               FILE NAME
+0275 C                     Z-ADD1         C       30       INDEX
+0276 C           CMLP      TAG
+0277 C           RC,C      COMP ','                      92COMMA
+0278 C      92             MOVEA'        'RC,C             BLANK ,INFO
+0279 C      92             GOTO CMBLEN                     THRU
+0280 C           C         ADD  1         C
+0281 C           C         COMP 8                    93    THRU
+0282 C     N93             GOTO CMLP                       NOT THRU
+0283 C           CMBLEN    TAG
+0284 C                     MOVEARC,1      SVFLNM           MV FL NAME BACK
+0285 C                     ENDSR
+0286 C******************************************
+0287 C/SPACE 3
+0288 C********************************************
+0289 C*
+0290 C* PROCESS   // FILE NAME-   OCL RECORD
+0291 C* GET THE FILE NAME
+0292 C********************************************
+0293 C           FLNM      BEGSR
+0294 C*****
+0295 C   82                Z-ADD14        I       30       ADDR STRT FLNAM
+0296 C   41                Z-ADDNI        I
+0297 C*
+0298 C           NMLOOP    TAG
+0299 C           RC,I      COMP ','                      90END FILE NAME
+0300 C  N90      RC,I      COMP ' '                      90BLANK END FLNAM
+0301 C   90                EXSR HVFLNM                     HAV END FL NAME
+0302 C   90                GOTO ENDSR
+0303 C*****
+0304 C           I         ADD  1         I                NXT BYTE OF OCL
+0305 C   82      I         COMP 25                   90    Q NOT FIND END
+0306 C   41      I         COMP 80                   90    Q NOT FIND END
+0307 C      90             SETOF                     82    NOT FIND ENDFLN
+0308 C      90             GOTO ENDSR                      NOT FIND ENDFLN
+0309 C*
+0310 C*
+0311 C                     GOTO NMLOOP                     TST NXT BYTE RC
+0312 C*
+0313 C           ENDSR     ENDSR
+0314 C******************************************
+0315 C/SPACE 3
+0316 C********************************************
+0317 C* FOUND END OF FILE NAME INOCL RECORD
+0318 C*        CALLED FROM SUBR 'FLNM'
+0319 C******************************************
+0320 C           HVFLNM    BEGSR
+0321 C*****
+0322 C                     MOVEABLANK     RC,I             CLEAR REST RC
+0323 C   82                MOVEARC,14     SVFLNM  8        SV FILE NAME
+0324 C   41                MOVEARC,NI     SVFLNM
+0325 C*
+0326 C*
+0327 C*
+0328 C* TEST IF IS   LABEL-   PARAMETER IN OCL RECORD
+0329 C                     MOVEAREC       RC               MV REC TO ARRAY
+0330 C           TSTLAB    TAG
+0331 C                     MOVEARC,I      LABLWK  6        NXT 6 POS OF RC
+0332 C           LABLWK    COMP 'LABEL-'                 84LABEL- KEYWORD
+0333 C      84             GOTO HVLABL                     FOUND LABEL-
+0334 C*
+0335 C           I         ADD  1         I                NXT RC POSITION
+0336 C           I         COMP 90                   85    THRU OCL-NO LAB
+0337 C   85                GOTO OUTPUT
+0338 C*
+0339 C                     GOTO TSTLAB                     TST NXT RC POSN
+0340 C           HVLABL    TAG
+0341 C           I         ADD  6         I                1ST POSN LABEL
+0342 C                     Z-ADDI         L       30       SV ADDR 1ST PSN
+0343 C*
+0344 C* FIND END OF LABEL
+0345 C           ENDLAB    TAG
+0346 C           RC,I      COMP ','                      86END POSN LABEL
+0347 C     N86   RC,I      COMP ' '                      86BLNK END LABLE
+0348 C      86             GOTO MVLABL                     HV END LABEL
+0349 C           I         ADD  1         I
+0350 C           I         COMP 96                   87    AT END OCL-NOLB
+0351 C   87                GOTO OUTPUT                     NO LABEL
+0352 C                     GOTO ENDLAB
+0353 C*
+0354 C*
+0355 C*
+0356 C           MVLABL    TAG
+0357 C                     MOVEABLANK     RC,I             CLEAR REST RC
+0358 C                     MOVEARC,L      SVLABL  8
+0359 C                     SETON                     88    HAVE LABEL
+0360 C*****
+0361 C           OUTPUT    TAG
+0362 C*****
+0363 C                     ENDSR                           NOT DO BLK/REC
+0364 C******************************************
+0365 C/SPACE 3
+0366 C******************************************
+0367 C           $INCL     BEGSR
+0368 C*****
+0369 C                     Z-ADD4         X       20
+0370 C                     Z-ADD1         Y       20
+0371 C*****
+0372 C           LOOP      TAG
+0373 C**
+0374 C           X         ADD  1         X
+0375 C                     MOVEARC,X      FLD
+0376 C                     MOVEAFLD       LOKNM  10
+0377 C           LOKNM     LOKUPWRD,Y                    40* EQ
+0378 C   40      LEN,Y     COMP 10                       40* CORRECT LENGTH
+0379 C   40                GOTO HIT
+0380 C**
+0381 C  N40                MOVEABLANK     FLD,10
+0382 C  N40                MOVEAFLD       LOKNM
+0383 C  N40      LOKNM     LOKUPWRD,Y                    40* EQ
+0384 C   40      LEN,Y     COMP 9                        40*CORRECT LENGTH
+0385 C   40                GOTO HIT
+0386 C**
+0387 C  N40                MOVEABLANK     FLD,9
+0388 C  N40                MOVEAFLD       LOKNM
+0389 C  N40      LOKNM     LOKUPWRD,Y                    40* EQ
+0390 C   40      LEN,Y     COMP 8                        40*CORRECT LENGTH
+0391 C   40                GOTO HIT
+0392 C**
+0393 C  N40                MOVEABLANK     FLD,8
+0394 C  N40                MOVEAFLD       LOKNM
+0395 C  N40      LOKNM     LOKUPWRD,Y                    40* EQ
+0396 C   40      LEN,Y     COMP 7                        40*CORRECT LENGTH
+0397 C   40                GOTO HIT
+0398 C**
+0399 C  N40                MOVEABLANK     FLD,7
+0400 C  N40                MOVEAFLD       LOKNM
+0401 C  N40      LOKNM     LOKUPWRD,Y                    40* EQ
+0402 C   40      LEN,Y     COMP 6                        40*CORRECT LENGTH
+0403 C*****
+0404 C           HIT       TAG
+0405 C**
+0406 C   40      WRD,Y     COMP WRD,16                   41* FILE NAME-
+0407 C**
+0408 C   40      WRD,Y     COMP WRD,7                    42* LOAD
+0409 C**
+0410 C   40                GOTO SREND
+0411 C*****
+0412 C           X         COMP 79                   43  43* H/EQ
+0413 C  N43                GOTO LOOP
+0414 C*****
+0415 C           SREND     TAG
+0416 C*****
+0417 C   40      X         ADD  LEN,Y     NI
+0418 C*****
+0419 C   40 41             EXSR FLNM
+0420 C   40 42             EXSR $LOAD
+0421 C*****
+0422 C                     ENDSR
+0423 C******************************************
+0424 C/SPACE 3
+0425 C******************************************
+0426 C           $LOAD     BEGSR
+0427 C******
+0428 C  N42                MOVEARC,9      SVPROG  8
+0429 C  N42                MOVEARC,9      KYWORD
+0430 C   42                MOVEARC,NI     KYWORD
+0431 C*****
+0432 C                     ENDSR
+0433 C******************************************
+0434 OOUTPUT  D        82
+0435 O                         SVPROG     8
+0436 O                         PRCNAM    16
+0437 O                         SVFLNM    24
+0438 O                    88   SVLABL    32
+0439 O                   N88   SVFLNM    32
+0440 O                         RECORD   112
+0441 O                                  122 'F'
+0442 OOUTPUT  D        69
+0443 O                         KYWORD     8
+0444 O                         PRCNAM    16
+0445 O                         SVFLNM    24
+0446 O                   N41   SVFLNM    32
+0447 O                    41   SVLABL    32
+0448 O                 41N88   SVFLNM    32
+0449 O                         RECORD   112
+0450 O                                  122 'F'
+0451 O*
+0452 O*
+0453 O*
+0454 O*  *** OUTPUT LOAD OR PROGRAM NAME RECORD ***
+0455 O*
+0456 OOUTPUT  D        81
+0457 O                         SVPROG     8
+0458 O                         PRCNAM    16
+0459 O                                  122 'L'
+** CN ARRAY
+// COPY LIBRARY-P,NAME-
+// FILE NAME-
+**         EXCLUDE PROCEDURES IF LIBRARY IS #LIBRARY - REL 7
+ALTERBSC
+ALTERSDL
+APAR
+APPLYPTF
+ASM
+AUTO
+BACKUP
+BASIC
+BASICP
+BASICR
+BASICS
+BLDFILE
+BLDLIBR
+BLDMENU
+BUILD
+CATALOG
+CGU
+COBMOVE
+COBOL
+COBOLCG
+COBOLG
+COBOLP
+COBSYSIN
+COMPRESS
+CONDENSE
+COPYI1
+COPYPRT
+CREATE
+CRESTART
+DATE
+DCFORMS
+DCPRINT
+DEFINEID
+DEFINELU
+DEFINEPN
+DELETE
+DFA
+DFU
+DISABLE
+DISPLAY
+DUMP
+EM3270
+ENABLE
+ENTER
+ERAP
+ES3270
+EXTRACT
+FORMAT
+FORTC
+FORTCG
+FORTG
+FORTGO
+FORTMOVE
+FORTP
+FORTPRNT
+FROMLIBR
+HELP
+HISTORY
+ICFDEBUG
+INIT
+INQUIRY
+JOBSTR
+KEYSORT
+LIBRLIBR
+LINES
+LIST
+LISTFILE
+LISTLIBR
+LOAD3601
+LOG
+MRJE
+OLINK
+ORGANIZE
+OVERRIDE
+PATCH
+POST
+PRESTOR
+PRLIST
+PRMENU
+PROF
+PRSAVE
+PRSRC
+PRSRCID
+REBLD
+RELOAD
+REMOVE
+RENAME
+RESTORE
+RPG
+RPGR
+RPGX
+SAVE
+SAVELIBR
+SDA
+SDAH
+SEC
+SETDUMP
+SETFILE
+SEU
+SMF
+SMFPRINT
+SMFSTART
+SMFSTOP
+SORT
+SPECIFY
+SRJE
+SRTX
+SRTXBLD
+STATEST
+STOPM
+SYSLIST
+TIME
+TOLIBR
+TRACE
+TRANSFER
+UPDATE
+WSU
+WSUTXCR
+WSUTXEX
+WSUTXRV
+XREST
+XSAVE
+**    SSP INCLUDE PROC'S IN X-REF - REL 7
+BLDFILE
+DELETE
+ENTER
+EXTRACT
+KEYSORT
+LIST
+ORGANIZE
+REBLD
+RENAME
+RESTORE
+SAVE
+SORT
+TRANSFER
+UPDATE
+**    SSP INCLUDE PROC'S IN X-REF - REL 7
+ BLDFILE  09
+ DELETE   08
+ ENTER    07
+ EXTRACT  09
+ KEYSORT  09
+ LIST     06
+ LOAD     06
+ ORGANIZE 10
+ REBLD    07
+ RENAME   08
+ RESTORE  09
+ SAVE     06
+ SORT     06
+ TRANSFER 10
+ UPDATE   08
+FILE NAME-10
+**               BYPASS OCL TABLE
+// RUN
+// TAG
+// LOAD
+// SWITC
+// PRINT
+// GOTO
+// ELSE
+// PAUSE
+// PROMP
+// *
+// **
+// CEND
+// MEMBE
+// SOURC
+// COPYF
+// END
+     HSO
+0001 HSO
+SYSLIST
+     I C
+     IAC
+     FNC
+     FOC
+// INCLU

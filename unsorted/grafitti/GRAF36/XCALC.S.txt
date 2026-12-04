@@ -1,0 +1,114 @@
+0001 H                              B       1                             XCALC
+0002 F*                       *   *    **     *    *        **
+0003 F*                       *   *   *  *   * *   *       *  *
+0004 F*                        * *   *      *   *  *      *
+0005 F*                         *    *      *****  *      *
+0006 F*                        * *   *      *   *  *      *
+0007 F*                       *   *   *  *  *   *  *       *  *
+0008 F*                       *   *    **   *   *  *****    **
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 06/10/80     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - LDA CALCULATOR
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 E                    LDA       256  1               LDA CONTENTS
+0029 E                    WRK         8  1               WORK AREA
+0030 I           UDS
+0031 I                                        1 256 LDA
+0032 I                                      201 201 OPER
+0033 I                                      202 2020LENGTH
+0034 I                                      203 2050ADDR1
+0035 I                                      206 2080ADDR2
+0036 I                                      209 2110ADDR3
+0037 C           OPER      COMP '+'                  999921
+0038 C   99      OPER      COMP '-'                  999922
+0039 C   99      OPER      COMP 'X'                  999923
+0040 C   99      OPER      COMP '/'                  999924
+0041 C   99      OPER      COMP 'I'                  999925
+0042 C   99      OPER      COMP 'D'                  999926
+0043 C   99                GOTO END
+0044 C*
+0045 C           LENGTH    COMP 1                      99
+0046 C  N99      LENGTH    COMP 8                    99
+0047 C   99                GOTO END
+0048 C*
+0049 C           257       SUB  LENGTH    MAX     30
+0050 C*
+0051 C           ADDR1     COMP 1                      99
+0052 C  N99      ADDR1     COMP MAX                  99
+0053 C   99                GOTO END
+0054 C*
+0055 C   25
+0056 COR 26                GOTO UNARY
+0057 C*
+0058 C           ADDR2     COMP 1                      99
+0059 C  N99      ADDR2     COMP MAX                  99
+0060 C   99                GOTO END
+0061 C*
+0062 C           ADDR3     COMP 1                      99
+0063 C  N99      ADDR3     COMP MAX                  99
+0064 C   99                GOTO END
+0065 C*
+0066 C                     MOVE ADDR1     P       30
+0067 C                     EXSR GET
+0068 C                     MOVE NUMBER    VALUE1  80
+0069 C                     MOVE ADDR2     P
+0070 C                     EXSR GET
+0071 C                     MOVE NUMBER    VALUE2  80
+0072 C                     MOVE ADDR3     P
+0073 C                     EXSR GET
+0074 C                     MOVE NUMBER    VALUE3  80
+0075 C*
+0076 C   21      VALUE1    ADD  VALUE2    VALUE3  80
+0077 C   22      VALUE1    SUB  VALUE2    VALUE3
+0078 C   23      VALUE1    MULT VALUE2    VALUE3
+0079 C   24      VALUE1    DIV  VALUE2    VALUE3
+0080 C*
+0081 C                     MOVE ADDR3     P
+0082 C                     MOVE VALUE3    NUMBER
+0083 C                     EXSR PUT
+0084 C                     GOTO END
+0085 C*
+0086 C           UNARY     TAG
+0087 C                     MOVE ADDR1     P       30
+0088 C                     EXSR GET
+0089 C                     MOVE NUMBER    VALUE1  80
+0090 C*
+0091 C   25      VALUE1    ADD  1         VALUE1
+0092 C   26      VALUE1    SUB  1         VALUE1
+0093 C*
+0094 C                     MOVE ADDR1     P
+0095 C                     MOVE VALUE1    NUMBER
+0096 C                     EXSR PUT
+0097 C*
+0098 C           END       TAG
+0099 C                     SETON                     LR
+0100 C********************************************************************
+0101 C           GET       BEGSR
+0102 C                     MOVE ' '       WRK
+0103 C           9         SUB  LENGTH    W       10
+0104 C                     MOVEALDA,P     WRK,W
+0105 C                     MOVEAWRK       WORK    8
+0106 C                     MOVE WORK      NUMBER  80
+0107 C                     ENDSR
+0108 C********************************************************************
+0109 C           PUT       BEGSR
+0110 C                     MOVE NUMBER    WORK
+0111 C                     MOVEAWORK      WRK
+0112 C           9         SUB  LENGTH    W       10
+0113 C                     MOVEAWRK,W     LDA,P
+0114 C                     ENDSR

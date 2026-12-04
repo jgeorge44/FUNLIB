@@ -1,0 +1,65 @@
+*        *************************************************************
+*        *  'RPGCRT' PROCEDURE             MODIFIED FROM IBM SSP-RPG *
+*        *                                  BY DAVE WESTON, JAN 1982 *
+*        *************************************************************
+*
+*  (DERIVED FROM: 5726-RG1 LICENSED PROPERTY COPYRIGHT IBM CORP 1977)
+*
+*  EXECUTES RPG COMPILER ...
+*  OUTPUT IS DISPLAYED ON TERMINAL SCREEN.
+*        OPTIONAL HARDCOPY PRINTOUT MAY BE REQUESTED FROM THE TERMINAL.
+*        PARAMETERS AND DATA AREA USAGE ARE SAME AS SSP 'RPG' PROCEDURE...
+*        JOBQ OR EVOKED ARE NOT ALLOWED, WILL 'CANCEL' BY RETURN.
+*        LOCAL DATA AREA BYTES 201 - 256 ARE USED.
+*
+//  IF JOBQ-YES         RETURN
+//    IF EVOKED-YES     RETURN
+//  LIBRARY NAME-#RPGLIB
+//       MEMBER USER1-#RP#CPL1
+//  TAG PROMPT
+//  IFF ?1?/  GOTO NAMEP
+//       PROMPT FORMAT-RPG,                                SCREEN FORMAT
+//       IF DSPLY-IGC MEMBER-#RP$HELP
+//       ELSE MEMBER-#RP@HELP
+//  TAG NAMEP
+//  IFF ?1?/  GOTO NAMPRES
+//       * 1016
+//       GOTO PROMPT
+//  TAG NAMPRES
+//       LOCAL OFFSET-201,DATA-'00000                       '   INIT 28 BYTES
+//       LOCAL OFFSET-229,DATA-'                            '   INIT 28 BYTES
+//       LOCAL OFFSET-201,DATA-'1'
+//       LOCAL OFFSET-204,DATA-'1'
+//       IF ?9?/NOGEN LOCAL OFFSET-202,DATA-'1'            NOGEN
+//       IF ?9?/GEN960 LOCAL OFFSET-202,DATA-'2'           GEN960
+//       LOCAL OFFSET-206,DATA-'?1?'                       PGM NAME
+//       LOCAL OFFSET-214,DATA-'?5'#LIBRARY'?'             INPUT LIBRARY
+//       LOCAL OFFSET-222,DATA-'?10'00000000'?'            SPECIAL PARAMETERS
+//  * 'RPGcrt is compiling ?1? ....'
+//  * 'Compilation listing will come onto this screen when done.'
+//  LOAD #RPG
+//       FILE NAME-$SOURCE,RETAIN-S,BLOCKS-?2'20'?
+//       FILE NAME-$WORK,RETAIN-S,BLOCKS-?3'20'?
+//       PRINTER NAME-RPGPRINT,PRIORITY-0,FORMSNO-$RPG
+//       MEMBER PROGRAM1-#RP#CPL1
+//       MEMBER PROGRAM2-#RP#CPL2
+//       COMPILE INLIB-?5?,OUTLIB-?6'#LIBRARY'?,MRTMAX-?7'00'?,NEP-?8'NO'?,
+//       SOURCE-?1?
+//       RUN
+//  IFF ?L'203,1'?/1 IF ?L'223,1'?/1   INCLUDE RPGX ?1?,?2?,?5?
+//  IF ?L'202,1'?/1     GOTO EXIT
+//  IF ?4?/NOSTOP            INCLUDE RPGR ?1?,?2?,NOSAVE,?5?,?6?,?9?,REPLACE
+//    ELSE IF ?4?/REPLACE    INCLUDE RPGR ?1?,?2?,NOSAVE,?5?,?6?,?9?,?4?
+//      ELSE                 INCLUDE RPGR ?1?,?2?,NOSAVE,?5?,?6?,?9?
+//  TAG EXIT
+//  * ' '
+//  * 'When header is displayed, just push "ENTER" to view compilation.'
+//  * ' '
+//  * 'WARNING: If printout wanted ... PRINT=Y BEFORE ending with CMD-7.'
+//  LOAD $UASF
+//       RUN
+//       SPOOL SPOOLID-F$RPG,NAME-RPGCRT?WS?,RETAIN-J,RELCANS-CANCEL
+//       END
+//  LOAD $UASC
+//       FILE NAME-RPGCRT?WS?
+//       RUN

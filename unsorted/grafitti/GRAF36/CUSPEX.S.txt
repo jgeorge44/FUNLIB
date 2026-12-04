@@ -1,0 +1,12 @@
+0001 FCMAST   IC        256R 6AI     3 DISK
+0002 ICMAST   NS  01   1 CM   2 CA
+0003 I                                        1   2 RECODE
+0004 I                                        3   80CUSTNO
+0005 I                                        9  33 CNAME
+0006 I                                       34  58 CADDR1
+0007 I                                       59  83 CADDR2
+0008 I                                       84 103 CADDR3
+0009 I                                      104 1080CUSZIP
+0010 I                                      136 1400CREDIT
+0011 I                                      171 1772CUSBAL
+0012 I                                      178 178 STCODE

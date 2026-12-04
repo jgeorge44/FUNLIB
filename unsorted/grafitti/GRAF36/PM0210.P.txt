@@ -1,0 +1,33 @@
+* PROC - PM0210              ALPHABETIC VTOC LISTING
+*   last change G Duncan 08/12/82  to select a single file
+*
+// SYSLIST PRINTER
+//             TAG START
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0210
+//       IF   ?CD?/2007      CANCEL
+//                 LOCAL OFFSET-1,DATA-'    '
+//                 LOCAL OFFSET-1,DATA-'?2?'
+// IF DATAF1-?WS?T0210   IF SWITCH8-1  GOTO BYPASS
+// * 'Catalog being run'
+//                 SWITCH XXXXXXX1
+//                 LOAD $LABEL
+//                 PRINTER NAME-$SYSLIST,FORMSNO-VTOC,PRIORITY-0
+//                 RUN
+//  IF ?1?/        DISPLAY UNIT-F1,LABEL-ALL,SORT-NAME
+//  ELSE           DISPLAY UNIT-F1,LABEL-?1?
+//                 END
+// IF DATAF1-?WS?T0210 DELETE ?WS?T0210,F1
+//       INCLUDE   COPYPRT FVTOC,?WS?T0210,CANCEL
+*
+//             TAG BYPASS
+// IF ?3?/Y        SWITCH 1XXXXXXX
+// ELSE            SWITCH 0XXXXXXX
+*
+//       TAG AGAIN
+//                 LOAD PM0239
+//                 FILE NAME-CATLG,LABEL-?WS?T0210
+//                 RUN
+// IF ?1?/ * 'Do you want to take another look at the catalog - Y/N'
+// ELSE  * 'Do you want to take another look at file ?1? - Y/N'
+// IF ?R?/Y        GOTO START
+//                 DELETE ?WS?T0210,F1

@@ -1,0 +1,7 @@
+        *ENT/UPD*NOLIST X,1     *COLUMNS
+        *KEY            FILE LABEL
+3    132*TITLE  FILE LOCATION #1
+01      *RECORD
+        *       DRIVE   DRIVE 1,2,3,4
+        *       SEQ     SEQUENCE
+        *       ID      BLANK OR 'B'

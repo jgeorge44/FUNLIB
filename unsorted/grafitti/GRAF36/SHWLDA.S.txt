@@ -1,0 +1,95 @@
+0001 H                                      1                             SHWLDA
+0002  *  PROGRAM TO PRINT THE LDA...                                      SHWLDA
+0003 FWORKSTN CP  F     260            WORKSTN                            SHWLDA
+0004 F                                              KID    WSID           SHWLDA
+0005 FPRINT   O   F 132 132    2       PRINTER                            SHWLDA
+0006 E                    L         256  1                                SHWLDA
+0007 IWORKSTN NS  01                                                      SHWLDA
+0008 I           UDS                                                      SHWLDA
+0009 I                                        1 256 L                     SHWLDA
+0010 I                                        1  64 LDA1                  SHWLDA
+0011 I                                       65 128 LDA2                  SHWLDA
+0012 I                                      129 192 LDA3                  SHWLDA
+0013 I                                      193 256 LDA4                  SHWLDA
+0014 I                                        1 100 PRT1                  SHWLDA
+0015 I                                      101 200 PRT2                  SHWLDA
+0016 I                                      201 256 PRT3                  SHWLDA
+0017 C                     BITOF'1'       HEXAD   1                       SHWLDA
+0018 C                     BITON'02457'   HEXAD                           SHWLDA
+0019 C                     Z-ADD0.        I       30                      SHWLDA
+0020 C           TAG01     TAG                                            SHWLDA
+0021 C           I         ADD  1.        I                               SHWLDA
+0022 C           I         COMP 256.                 50    GREATER        SHWLDA
+0023 C   50                GOTO TAG02                                     SHWLDA
+0024 C*                                                                   SHWLDA
+0025 C*  TEST FOR ALL BYTES WITH FIRST FOUR BITS OFF...                   SHWLDA
+0026 C                     TESTB'0123'    L,I        51    OFF            SHWLDA
+0027 C   51                MOVE HEXAD     L,I                             SHWLDA
+0028 C*                                                                   SHWLDA
+0029 C*  REPLACE ALL ATTRIBUTE CHARACTERS WITHIN LDA DATA...              SHWLDA
+0030 C                     TESTB'013'     L,I        51      OFF          SHWLDA
+0031 C   51                TESTB'2'       L,I            51  ON           SHWLDA
+0032 C   51                MOVE HEXAD     L,I                             SHWLDA
+0033 C                     TESTB'01'      L,I        51      OFF          SHWLDA
+0034 C   51                TESTB'23'      L,I            51               SHWLDA
+0035 C   51                MOVE HEXAD     L,I                             SHWLDA
+0036 C*                                                                   SHWLDA
+0037 C*  TEST FOR BIT CONFIGS OF X'1A', X'1B', X'1D', X'FF'...            SHWLDA
+0038 C                     TESTB'012'     L,I        51    OFF            SHWLDA
+0039 C   51                TESTB'3'       L,I            51ON             SHWLDA
+0040 C   51                TESTB'46'      L,I            52               SHWLDA
+0041 C   51 52             TESTB'57'      L,I        52    OFF            SHWLDA
+0042 C   51 52             MOVE HEXAD     L,I                             SHWLDA
+0043 C                     SETOF                     52                   SHWLDA
+0044 C   51                TESTB'467'     L,I            52  ON           SHWLDA
+0045 C   51 52             TESTB'5'       L,I        52      OFF          SHWLDA
+0046 C   51 52             MOVE HEXAD     L,I                             SHWLDA
+0047 C                     SETOF                     52                   SHWLDA
+0048 C   51                TESTB'457'     L,I            52  ON           SHWLDA
+0049 C   51 52             TESTB'6'       L,I        52      OFF          SHWLDA
+0050 C   51 52             MOVE HEXAD     L,I                             SHWLDA
+0051 C*  TEST FOR X'FF'...                                                SHWLDA
+0052 C                     TESTB'01234567'L,I            51  ON           SHWLDA
+0053 C   51                MOVE HEXAD     L,I                             SHWLDA
+0054 C*                                                                   SHWLDA
+0055 C  N50                GOTO TAG01                                     SHWLDA
+0056 C           TAG02     TAG                                            SHWLDA
+0057 C                     SETON                     LR                   SHWLDA
+0058 OPRINT   T  106   LR                                                 SHWLDA
+0059 O                                   61 'L O C A L   D A T A'         SHWLDA
+0060 O                                   87 'A R E A   D I S P L A Y'     SHWLDA
+0061 O        T  3     LR                                                 SHWLDA
+0062 O                                   68 'WORK STATION:'               SHWLDA
+0063 O                         WSID      71                               SHWLDA
+0064 O        T  112   LR                                                 SHWLDA
+0065 O                                   54 '1...5...10....5...20....'    SHWLDA
+0066 O                                   78 '5...30....5...40....5...'    SHWLDA
+0067 O                                  102 '50....5...60....5...70..'    SHWLDA
+0068 O                                  126 '..5...80....5...90....5.'    SHWLDA
+0069 O                                  130 '.100'                        SHWLDA
+0070 O        T  3     LR                                                 SHWLDA
+0071 O                                   14 'BYTES 1 - 100:'              SHWLDA
+0072 O                         PRT1     130                               SHWLDA
+0073 O        T  1     LR                                                 SHWLDA
+0074 O                                   54 '1...5...10....5...20....'    SHWLDA
+0075 O                                   78 '5...30....5...40....5...'    SHWLDA
+0076 O                                  102 '50....5...60....5...70..'    SHWLDA
+0077 O                                  126 '..5...80....5...90....5.'    SHWLDA
+0078 O                                  130 '.200'                        SHWLDA
+0079 O        T  3     LR                                                 SHWLDA
+0080 O                                   16 'BYTES 101 - 200:'            SHWLDA
+0081 O                         PRT2     130                               SHWLDA
+0082 O        T  1     LR                                                 SHWLDA
+0083 O                                   54 '1...5...10....5...20....'    SHWLDA
+0075 O                                   78 '5...30....5...40....5...'    SHWLDA
+0076 O                                   86 '50....5.'                    SHWLDA
+0085 O        T  3     LR                                                 SHWLDA
+0086 O                                   16 'BYTES 201 - 256:'            SHWLDA
+0087 O                         PRT3      86                               SHWLDA
+0088 OWORKSTN DR       01                                                 SHWLDA
+0089 O                                   K8 'SHWLDAFM'                    SHWLDA
+0090 O                         WSID       2                               SHWLDA
+0091 O                         LDA1      66                               SHWLDA
+0092 O                         LDA2     130                               SHWLDA
+0093 O                         LDA3     194                               SHWLDA
+0094 O                         LDA4     258                               SHWLDA

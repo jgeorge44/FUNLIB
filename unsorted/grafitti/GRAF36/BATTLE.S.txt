@@ -1,0 +1,520 @@
+0001 H      16                      B              02                     BATTLE
+0002 U**                                                                 *BATTLE
+0003 U********************************************************************BATTLE
+0004 U********************************************************************BATTLE
+0005 U**  G A M E S                                                      *BATTLE
+0006 U**  A U T H O R S ----  Jerry Sprout  and  Dave Holland            *BATTLE
+0007 U********************************************************************BATTLE
+0008 U********************************************************************BATTLE
+0009 U**  P R O G R A M   T Y P E  -- SRT                                *BATTLE
+0010 U********************************************************************BATTLE
+0011 U********************************************************************BATTLE
+0012 U**          P R O G R A M   D E S C R I P T I O N                  *BATTLE
+0013 U**********------------------------------------------------**********BATTLE
+0014 U** THIS PROGRAM USES TWO WORK STATIONS TO PLAY BATTLESHIP          *BATTLE
+0015 U** EACH PLAYER MUST FIRST SET UP HIS SCREEN. AFTER INPUT IS EDITED *BATTLE
+0016 U** FOR ERRORS AND NO ERRORS FOUND THE PLAYERS NOW ENTER COORDINATES*BATTLE
+0017 U** FOR FIRING AT EACH OTHER. DUPLICATE FIRING IS NOT ALLOWED       *BATTLE
+0018 U** THE FIRST PLAYER TO COMPLETE HIS PLAY FIELD GOES FIRST          *BATTLE
+0019 U********************************************************************BATTLE
+0020 U********************************************************************BATTLE
+0021 U**                   C H A N G E   L O G                           *BATTLE
+0022 U**********------------------------------------------------**********BATTLE
+0023 U**  DD MTH YY  INTL    REASON FOR CHANGE                           *BATTLE
+0024 U**  31 JUL 80  JLS     PROGRAM FIRST RELEASED TO PRODUCTION        *BATTLE
+0025 U**                                                                 *BATTLE
+0026 U********************************************************************BATTLE
+0027 U********************************************************************BATTLE
+0028 U**   IN-IN   I N D I C A T O R   S U M M A R Y                     *BATTLE
+0029 U**********------------------------------------------------**********BATTLE
+0030 U**   01-10   INPUT IDENTIFICATION                                  *BATTLE
+0031 U**   11-25   INPUT FIELDS                                          *BATTLE
+0032 U**   26-40   RESULT CONTROL OUTSIDE CURRENT SUBROUTINE             *BATTLE
+0033 U**   41-50   RESULT CONTROL INSIDE CURRENT SUBROUTINE              *BATTLE
+0034 U**   51-60   ERROR CONDITIONS                                      *BATTLE
+0035 U**   61-70   OUTPUT DISK FILES                                     *BATTLE
+0036 U**   71-90   PRINTED OUTPUT EXCEPTION TIME                         *BATTLE
+0037 U**   91-99   CALC FILE READ INDICATORS                             *BATTLE
+0038 U********************************************************************BATTLE
+0039 U********************************************************************BATTLE
+0040 U*                                                                  *BATTLE
+0041 FCRT     CP  F    0500            WORKSTN                            BATTLE
+0042 F                                              KNUM       02         BATTLE
+0043 F                                              KID    TUB            BATTLE
+0044 E                    SHP    18  18  2                                BATTLE
+0045 E                    CNT    18  18  1 0                              BATTLE
+0046 E                    MTX       100  2                                BATTLE
+0047 E                    YOU         2200                                BATTLE
+0048 E                    TUBE    2   2  2                                BATTLE
+0049 E                    RDY         2  1 0                              BATTLE
+0050 E                    MTY        10 20                                BATTLE
+0051 E                    MTO        10 20                                BATTLE
+0052 E                    ARA        10  2                                BATTLE
+0053 E                    HIS         2200                                BATTLE
+0054 E                    OPC        18  3 0                              BATTLE
+0055 E                    RMN         2 54                                BATTLE
+0056 E                    OPD        18  3 0                              BATTLE
+0057 E                    OPA         8  3                                BATTLE
+0058 E                    OPS         8  3 0                              BATTLE
+0059 E                    OPN        18  3                                BATTLE
+0060 E                    MSG     1  13 80                                BATTLE
+0061 E                    MES        80  1                                BATTLE
+0062 E                    DIR        18  1                                BATTLE
+0063 E                    SDR         2 18                                BATTLE
+0064 I************************************                               *BATTLE
+0065 I*       CRT                        *********************************BATTLE
+0066 I************************************  INPUT FROM WORKSTATION       *BATTLE
+0067 I*                                  *********************************BATTLE
+0068 ICRT     NS  01 203 CA                                               BATTLE
+0069 I                                        1 200 MTX                   BATTLE
+0070 I                                      201 2020COORD                 BATTLE
+0071 I                                      201 202 FIRE                  BATTLE
+0072 I************************************                               *BATTLE
+0073 I*       CRT                        *********************************BATTLE
+0074 I************************************  INPUT NOT FROM SCREEN        *BATTLE
+0075 I*                                  *********************************BATTLE
+0076 I        NS  02                                                      BATTLE
+0077 C********************************************************************BATTLE
+0078 C*                     M A I N   R O U T I N E                      *BATTLE
+0079 C********************************************************************BATTLE
+0080 C   35                EXSR $DONE                                     BATTLE
+0081 C   35                GOTO ENDALL                                    BATTLE
+0082 C   02                EXSR $INITL                                    BATTLE
+0083 C   02                GOTO ENDALL                                    BATTLE
+0084 C                     SETOF                     417140               BATTLE
+0085 C                     Z-ADD1         T       10                      BATTLE
+0086 C           TUB       LOKUPTUBE,T                   41               BATTLE
+0087 C           RDY,T     COMP 0                        32               BATTLE
+0088 C           T         SUB  1         T2      10     43               BATTLE
+0089 C   43      T         ADD  1         T2                              BATTLE
+0090 C   32                EXSR $BUILD                                    BATTLE
+0091 C   32                GOTO ENDJOB                                    BATTLE
+0092 C           RDY,T2    COMP 0                        44               BATTLE
+0093 C   44                SETON                     7140                 BATTLE
+0094 C   44                MOVEAMSG,3     MES                             BATTLE
+0095 C   40                GOTO ENDJOB                                    BATTLE
+0096 C           RDY,T     COMP 1                    4545                 BATTLE
+0097 C   45                SETON                     7140                 BATTLE
+0098 C   45                MOVEAMSG,4     MES                             BATTLE
+0099 C   40                GOTO ENDJOB                                    BATTLE
+0100 C                     EXSR $BATTL                                    BATTLE
+0101 C           ENDJOB    TAG                                            BATTLE
+0102 C                     TIME           TIME    60                      BATTLE
+0103 C                     EXSR $SCRYR                                    BATTLE
+0104 C   32                MOVEAMESG      MES                             BATTLE
+0105 C   32N34N40                                                         BATTLE
+0106 CORN32N40             EXSR $SCRHS                                    BATTLE
+0107 C           ENDALL    TAG                                            BATTLE
+0108 C********************************************************************BATTLE
+0109 C**                                                                 *BATTLE
+0110 C**        F U N C T I O N S   O F   S U B R O U T I N E S          *BATTLE
+0111 C**                                                                 *BATTLE
+0112 C********************************************************************BATTLE
+0113 C**                                                                 *BATTLE
+0114 C*  $ALRDY    EXTERNAL INDICATORS USED -- N/A                       *BATTLE
+0115 C*            CHECK TO SEE IF COORDINATES HAVE ALREADY BEEN FIRED   *BATTLE
+0116 C*  $BATTL    EXTERNAL INDICATORS USED -- 40                        *BATTLE
+0117 C*            MAIN SUBROUTINE FOR BATTLE FIGHT                      *BATTLE
+0118 C*  $BUILD    EXTERNAL INDICATORS USED -- 34 40                     *BATTLE
+0119 C*            EDIT BATTLE FIELD INPUT OUTPUT ERRORS IF ANY          *BATTLE
+0120 C*  $CLEAN    EXTERNAL INDICATORS USED -- N/A                       *BATTLE
+0121 C*            CLEAN INPUT MATRIX                                    *BATTLE
+0122 C*  $COUNT    EXTERNAL INDICATORS USED -- 32 40                     *BATTLE
+0123 C*            COUNT REMAINING SHIPS FOR PLAYER REQUESTED            *BATTLE
+0124 C*  $DONE     EXTERNAL INDICATORS USED -- N/A                       *BATTLE
+0125 C*            AFTER ALL SHIPS ARE SUNK FOR A PLAYER REL ACQ TUB     *BATTLE
+0126 C*  $FIRE     EXTERNAL INDICATORS USED -- 31                        *BATTLE
+0127 C*            FIRE AT OPPONENT CHECK FOR HIT OR MISS                *BATTLE
+0128 C*  $HIT      EXTERNAL INDICATORS USED -- 33                        *BATTLE
+0129 C*            HIT ON OPPONENT COORDINATE CHECK FOR SHIP AND SUNK    *BATTLE
+0130 C*  $INITL    EXTERNAL INDICATORS USED -- N/A                       *BATTLE
+0131 C*            OUTPUT INITIAL SCREENS                                *BATTLE
+0132 C*  $MISS     EXTERNAL INDICATORS USED -- N/A                       *BATTLE
+0133 C*            MISS ON OPPONENT COORDINATE MARK AND END TURN         *BATTLE
+0134 C*  $NSINK    EXTERNAL INDICATORS USED -- N/A                       *BATTLE
+0135 C*            SHIP HIT MARK HIT WHETHER SUNK OR NOT                 *BATTLE
+0136 C*  $SCRHS    EXTERNAL INDICATORS USED -- 35                        *BATTLE
+0137 C*            CREATE SCREEN FOR 'OPPONENT' WORKSTATION              *BATTLE
+0138 C*  $SCRYR    EXTERNAL INDICATORS USED -- 35                        *BATTLE
+0139 C*            CREATE SCREEN FOR 'YOU' WORKSTATION                   *BATTLE
+0140 C*  $SUNK     EXTERNAL INDICATORS USED -- N/A                       *BATTLE
+0141 C*            SUNK SHIP GO BACK AND FILL MATRIX WITH SHIP SUNK      *BATTLE
+0142 C********************************************************************BATTLE
+0143 C*                                                     **************BATTLE
+0144 C********************************************************************BATTLE
+0145 C*  CHECK TO SEE IF COORDINATES HAVE ALREADY BEEN FIRED*   $ALRDY   *BATTLE
+0146 C*   40 - ERROR CONDITION FOUND                        *            *BATTLE
+0147 C********************************************************************BATTLE
+0148 C*                                                     **************BATTLE
+0149 CSR         $ALRDY    BEGSR                                          BATTLE
+0150 C                     MOVEAHIS,T     MTY                             BATTLE
+0151 C                     MOVEAMTY,RW    ARA                             BATTLE
+0152 C           ARA,CM    COMP '  '                 4141                 BATTLE
+0153 C   41                SETON                     7140                 BATTLE
+0154 C   41                MOVEAMSG,5     MES                             BATTLE
+0155 CSR                   ENDSR                                          BATTLE
+0156 C*                                                     **************BATTLE
+0157 C********************************************************************BATTLE
+0158 C*  MAIN SUBROUTINE FOR BATTLE FIGHT                   *   $BATTL   *BATTLE
+0159 C*   40 - ERROR CONDITION FOUND                        *            *BATTLE
+0160 C********************************************************************BATTLE
+0161 C*                                                     **************BATTLE
+0162 CSR         $BATTL    BEGSR                                          BATTLE
+0163 C                     SETON                     72                   BATTLE
+0164 C                     MOVELCOORD     ROW     10                      BATTLE
+0165 C                     MOVE COORD     COLUMN  10                      BATTLE
+0166 C           ROW       ADD  1         RW      20                      BATTLE
+0167 C           COLUMN    ADD  1         CM      20                      BATTLE
+0168 C                     EXSR $ALRDY                                    BATTLE
+0169 C   40                GOTO ENDBTL                                    BATTLE
+0170 C                     EXSR $FIRE                                     BATTLE
+0171 C                     MOVE '1'       RDY,T2                          BATTLE
+0172 C                     MOVE '2'       RDY,T                           BATTLE
+0173 CSR         ENDBTL    ENDSR                                          BATTLE
+0174 C*                                                     **************BATTLE
+0175 C********************************************************************BATTLE
+0176 C*  EDIT BATTLE FIELD INPUT OUTPUT ERRORS IF ANY       *   $BUILD   *BATTLE
+0177 C*   34 - THIS WORKSTATION IS THE FIRST TO BUILD       *            *BATTLE
+0178 C*   40 - ERROR CONDITION FOUND                        *            *BATTLE
+0179 C********************************************************************BATTLE
+0180 C*                                                     **************BATTLE
+0181 CSR         $BUILD    BEGSR                                          BATTLE
+0182 C                     EXSR $CLEAN                                    BATTLE
+0183 C                     Z-ADD0         S       20                      BATTLE
+0184 C                     SETON                     34                   BATTLE
+0185 C************************************************************        BATTLE
+0186 C           UNTL01    TAG                                *  *        BATTLE
+0187 C           S         ADD  1         S                   *  *        BATTLE
+0188 C                     MOVE SHP,S     LKPMTX  2           *  *        BATTLE
+0189 C                     Z-ADD0         C       20     42   *  *        BATTLE
+0190 C                     Z-ADD0         L       30          *  *        BATTLE
+0191 C*********************************************************  *        BATTLE
+0192 C*  WHILE SHIP CHARACTERS EXIST EDIT PLACEMENT AND COUNT *  *        BATTLE
+0193 C******************************************************  *  *        BATTLE
+0194 C           WHIL01    TAG                             *  *  *        BATTLE
+0195 C                     SETOF                     4145  *  *  *        BATTLE
+0196 C           L         ADD  1         L                *  *  *        BATTLE
+0197 C           LKPMTX    LOKUPMTX,L                    41*  *  *        BATTLE
+0198 C  N41                GOTO EWHL01                     *  *  *        BATTLE
+0199 C           L         SUB  1         L1      30       *  *  *        BATTLE
+0200 C           L1        DIV  10        LROW    10       *  *  *        BATTLE
+0201 C                     MVR            LCOL    10       *  *  *        BATTLE
+0202 C   42                MOVE LROW      LROWS   10       *  *  *        BATTLE
+0203 C   42                MOVE LCOL      LCOLS   10       *  *  *        BATTLE
+0204 C   42                Z-ADDL         OPC,S            *  *  *        BATTLE
+0205 C   42                GOTO SKIP                       *  *  *        BATTLE
+0206 C   43      LROW      COMP LROWS                464644*  *  *        BATTLE
+0207 C   43 44             MOVE 'H'       DIR,S            *  *  *        BATTLE
+0208 C   43 46             MOVE 'V'       DIR,S            *  *  *        BATTLE
+0209 C   44      LROW      COMP LROWS                4545  *  *  *        BATTLE
+0210 C   46      LCOL      COMP LCOLS                4545  *  *  *        BATTLE
+0211 C           L         SUB  OLDL      DIFRNC  30       *  *  *        BATTLE
+0212 C   44N45   DIFRNC    COMP 1                    4545  *  *  *        BATTLE
+0213 C   46N45   DIFRNC    COMP 10                   4545  *  *  *        BATTLE
+0214 C           SKIP      TAG                             *  *  *        BATTLE
+0215 C                     Z-ADDL         OLDL    30       *  *  *        BATTLE
+0216 C           C         ADD  1         C              42*  *  *        BATTLE
+0217 C  N42      C         COMP 1                        43*  *  *        BATTLE
+0218 C   45                SETON                     7140  *  *  *        BATTLE
+0219 C   45                MOVEAMSG,1     MES              *  *  *        BATTLE
+0220 C   45                MOVEALKPMTX    MES,78           *  *  *        BATTLE
+0221 C   40                GOTO ENDBLD                     *  *  *        BATTLE
+0222 C           L         COMP 100                    41  *  *  *        BATTLE
+0223 C   41                GOTO WHIL01                     *  *  *        BATTLE
+0224 C*********************************************************  *        BATTLE
+0225 C           EWHL01    TAG                                *  *        BATTLE
+0226 C           C         COMP CNT,S                4444     *  *        BATTLE
+0227 C   44                SETON                     7140     *  *        BATTLE
+0228 C   44                MOVE CNT,S     CNTMES  1           *  *        BATTLE
+0229 C   44                MOVEAMSG,2     MES                 *  *        BATTLE
+0230 C   44                MOVEALKPMTX    MES,52              *  *        BATTLE
+0231 C   44                MOVEACNTMES    MES,68              *  *        BATTLE
+0232 C   40                GOTO ENDBLD                        *  *        BATTLE
+0233 C           S         COMP 18                     45     *  *        BATTLE
+0234 C   45                GOTO UNTL01                        *  *        BATTLE
+0235 C*********************************************************  *        BATTLE
+0236 C* UNTIL ALL SHIPS HAVE BEEN CHECK CHECK FOR ERRORS         *        BATTLE
+0237 C************************************************************        BATTLE
+0238 C           EUNT01    TAG                                            BATTLE
+0239 C                     MOVEAMTX       YOU,T                           BATTLE
+0240 C                     MOVE OPC       OPN                             BATTLE
+0241 C                     MOVEAOPN       RMN,T                           BATTLE
+0242 C                     MOVEADIR       SDR,T                           BATTLE
+0243 C           Z         ADD  1         Z       10                      BATTLE
+0244 C           Z         COMP 1                    72  34               BATTLE
+0245 C                     MOVE Z         RDY,T                           BATTLE
+0246 C   34                MOVEAMSG,9     MES                             BATTLE
+0247 C  N34                MOVEAMSG,10    MES                             BATTLE
+0248 C  N34                MOVEAMSG,13    MESG   80                       BATTLE
+0249 CSR         ENDBLD    ENDSR                                          BATTLE
+0250 C*                                                     **************BATTLE
+0251 C********************************************************************BATTLE
+0252 C*  CLEAN INPUT MATRIX                                 *   $CLEAN   *BATTLE
+0253 C********************************************************************BATTLE
+0254 C*                                                     **************BATTLE
+0255 CSR         $CLEAN    BEGSR                                          BATTLE
+0256 C                     Z-ADD0         L                               BATTLE
+0257 C*********************************************************           BATTLE
+0258 C           UNTL02    TAG                             *  *           BATTLE
+0259 C           L         ADD  1         L                *  *           BATTLE
+0260 C                     SETOF                     41    *  *           BATTLE
+0261 C           MTX,L     LOKUPSHP                      41*  *           BATTLE
+0262 C  N41                MOVE '  '      MTX,L            *  *           BATTLE
+0263 C           L         COMP 100                    42  *  *           BATTLE
+0264 C   42                GOTO UNTL02                     *  *           BATTLE
+0265 C******************************************************  *           BATTLE
+0266 C* UNTIL INPUT MATRIX IS FINISHED CLEAN MATRIX           *           BATTLE
+0267 C*********************************************************           BATTLE
+0268 C                     MOVEAMTX       YOU,T                           BATTLE
+0269 CSR                   ENDSR                                          BATTLE
+0270 C*                                                     **************BATTLE
+0271 C********************************************************************BATTLE
+0272 C*  COUNT REMAINING SHIPS FOR PLAYER REQUESTED         *   $COUNT   *BATTLE
+0273 C*   35 - THERE ARE NOT ANY SHIPS REMAINING FOR TUB    *            *BATTLE
+0274 C*   40 - ERROR CONDITION FOUND                        *            *BATTLE
+0275 C********************************************************************BATTLE
+0276 C*                                                     **************BATTLE
+0277 CSR         $COUNT    BEGSR                                          BATTLE
+0278 C           OPC       ADD  1         OPD                             BATTLE
+0279 C           OPC       DIV  OPD       OPD       H                     BATTLE
+0280 C                     Z-ADDOPD,1     BSHIP   10                      BATTLE
+0281 C                     Z-ADDOPD,2     CRUIS   10                      BATTLE
+0282 C           CRUIS     ADD  OPD,3     CRUIS                           BATTLE
+0283 C                     Z-ADDOPD,4     DESTR   10                      BATTLE
+0284 C           DESTR     ADD  OPD,5     DESTR                           BATTLE
+0285 C           DESTR     ADD  OPD,6     DESTR                           BATTLE
+0286 C                     Z-ADDOPD,7     FRGTE   10                      BATTLE
+0287 C           FRGTE     ADD  OPD,8     FRGTE                           BATTLE
+0288 C           FRGTE     ADD  OPD,9     FRGTE                           BATTLE
+0289 C           FRGTE     ADD  OPD,10    FRGTE                           BATTLE
+0290 C                     MOVE OPD       OPN                             BATTLE
+0291 C                     MOVEAOPN,11    OPA                             BATTLE
+0292 C                     MOVE OPA       OPS                             BATTLE
+0293 C                     XFOOTOPS       SUBMR   10                      BATTLE
+0294 C  N32N40N35          XFOOTOPC       ALSUNK  50     35               BATTLE
+0295 CSR                   ENDSR                                          BATTLE
+0296 C*                                                     **************BATTLE
+0297 C********************************************************************BATTLE
+0298 C*  AFTER ALL SHIPS ARE SUNK FOR A PLAYER REL ACQ TUB  *   $DONE    *BATTLE
+0299 C********************************************************************BATTLE
+0300 C*                                                     **************BATTLE
+0301 CSR         $DONE     BEGSR                                          BATTLE
+0302 C                     MOVE TUBE,2    TUB                             BATTLE
+0303 C           TUB       REL  CRT                                       BATTLE
+0304 C                     SETON                     LR                   BATTLE
+0305 C                     MOVE TUBE,1    TUB                             BATTLE
+0306 CSR                   ENDSR                                          BATTLE
+0307 C*                                                     **************BATTLE
+0308 C********************************************************************BATTLE
+0309 C*  FIRE AT OPPONENT CHECK FOR HIT OR MISS             *   $FIRE    *BATTLE
+0310 C*   31 - A SHIP HAS BEEN HIT AT FIRE COORDINATES      *            *BATTLE
+0311 C********************************************************************BATTLE
+0312 C*                                                     **************BATTLE
+0313 CSR         $FIRE     BEGSR                                          BATTLE
+0314 C                     MOVEAYOU,T2    MTO                             BATTLE
+0315 C                     MOVEAMTO,RW    ARA                             BATTLE
+0316 C                     MOVE ARA,CM    SHIP    2                       BATTLE
+0317 C                     SETOF                     31                   BATTLE
+0318 C                     Z-ADD1         S                               BATTLE
+0319 C           SHIP      LOKUPSHP,S                    31               BATTLE
+0320 C   31                EXSR $HIT                                      BATTLE
+0321 C  N31                EXSR $MISS                                     BATTLE
+0322 CSR                   ENDSR                                          BATTLE
+0323 C*                                                     **************BATTLE
+0324 C********************************************************************BATTLE
+0325 C*  HIT ON OPPONENT COORDINATE CHECK FOR SHIP AND SUNK *   $HIT     *BATTLE
+0326 C*   33 - THE HIT SHIP HAS NOT BEEN SUNK YET           *            *BATTLE
+0327 C********************************************************************BATTLE
+0328 C*                                                     **************BATTLE
+0329 CSR         $HIT      BEGSR                                          BATTLE
+0330 C                     MOVE 'X'       ARA,CM                          BATTLE
+0331 C                     MOVEAARA       MTO,RW                          BATTLE
+0332 C                     MOVEAMTO       MTX                             BATTLE
+0333 C                     MOVEAMTX       YOU,T2                          BATTLE
+0334 C                     SETOF                     33                   BATTLE
+0335 C                     Z-ADD1         SS      30                      BATTLE
+0336 C           SHIP      LOKUPMTX,SS                   33               BATTLE
+0337 C                     EXSR $NSINK                                    BATTLE
+0338 C  N33                EXSR $SUNK                                     BATTLE
+0339 CSR                   ENDSR                                          BATTLE
+0340 C*                                                     **************BATTLE
+0341 C********************************************************************BATTLE
+0342 C*  OUTPUT INITIAL SCREENS                             *   $INITL   *BATTLE
+0343 C********************************************************************BATTLE
+0344 C*                                                     **************BATTLE
+0345 CSR         $INITL    BEGSR                                          BATTLE
+0346 C                     MOVE TUBE,2    TUB                             BATTLE
+0347 C           TUB       ACQ  CRT                                       BATTLE
+0348 C                     MOVE TUBE,1    TUB                             BATTLE
+0349 C                     SETON                     82                   BATTLE
+0350 C                     EXCPT                                          BATTLE
+0351 C                     MOVE TUBE,2    TUB                             BATTLE
+0352 C                     EXCPT                                          BATTLE
+0353 C                     SETOF                     82                   BATTLE
+0354 CSR                   ENDSR                                          BATTLE
+0355 C*                                                     **************BATTLE
+0356 C********************************************************************BATTLE
+0357 C*  MISS ON OPPONENT COORDINATE MAKE AND END TURN      *   $MISS    *BATTLE
+0358 C********************************************************************BATTLE
+0359 C*                                                     **************BATTLE
+0360 CSR         $MISS     BEGSR                                          BATTLE
+0361 C                     MOVEAMTY,RW    ARA                             BATTLE
+0362 C                     MOVE '--'      ARA,CM                          BATTLE
+0363 C                     MOVEAARA       MTY,RW                          BATTLE
+0364 C                     MOVEAMTY       HIS,T                           BATTLE
+0365 C                     MOVEAMSG,6     MES                             BATTLE
+0366 C                     MOVEAFIRE      MES,23                          BATTLE
+0367 CSR                   ENDSR                                          BATTLE
+0368 C*                                                     **************BATTLE
+0369 C********************************************************************BATTLE
+0370 C*  SHIP HIT MARK HIT WHETHER SUNK OR NOT              *   $NSINK   *BATTLE
+0371 C********************************************************************BATTLE
+0372 C*                                                     **************BATTLE
+0373 CSR         $NSINK    BEGSR                                          BATTLE
+0374 C                     MOVEAMTY,RW    ARA                             BATTLE
+0375 C                     MOVE SHIP      ARA,CM                          BATTLE
+0376 C                     MOVE 'X'       ARA,CM                          BATTLE
+0377 C                     MOVEAARA       MTY,RW                          BATTLE
+0378 C                     MOVEAMTY       HIS,T                           BATTLE
+0379 C                     MOVEAMSG,7     MES                             BATTLE
+0380 C                     MOVEAFIRE      MES,22                          BATTLE
+0381 CSR                   ENDSR                                          BATTLE
+0382 C*                                                     **************BATTLE
+0383 C********************************************************************BATTLE
+0384 C*  CREATE SCREEN FOR 'OPPONENT' WORKSTATION           *   $SCRHS   *BATTLE
+0385 C*   35 - THERE ARE NOT ANY SHIPS REMAINING FOR TUB    *            *BATTLE
+0386 C********************************************************************BATTLE
+0387 C*                                                     **************BATTLE
+0388 CSR         $SCRHS    BEGSR                                          BATTLE
+0389 C                     MOVE TUBE,T2   TUB                             BATTLE
+0390 C                     MOVEAYOU,T2    MTY                             BATTLE
+0391 C                     MOVEAHIS,T2    MTO                             BATTLE
+0392 C                     MOVEARMN,T2    OPN                             BATTLE
+0393 C                     MOVE OPN       OPC                             BATTLE
+0394 C                     EXSR $COUNT                                    BATTLE
+0395 C   35                MOVEAMSG,12    MES                             BATTLE
+0396 C                     MOVE BSHIP     BSHIPY  10                      BATTLE
+0397 C                     MOVE CRUIS     CRUISY  10                      BATTLE
+0398 C                     MOVE DESTR     DESTRY  10                      BATTLE
+0399 C                     MOVE FRGTE     FRGTEY  10                      BATTLE
+0400 C                     MOVE SUBMR     SUBMRY  10                      BATTLE
+0401 C                     MOVEARMN,T     OPN                             BATTLE
+0402 C                     MOVE OPN       OPC                             BATTLE
+0403 C                     EXSR $COUNT                                    BATTLE
+0404 C                     SETON                     81                   BATTLE
+0405 C                     EXCPT                                          BATTLE
+0406 C                     SETOF                     81                   BATTLE
+0407 CSR                   ENDSR                                          BATTLE
+0408 C*                                                     **************BATTLE
+0409 C********************************************************************BATTLE
+0410 C*  CREATE SCREEN FOR 'YOU' WORKSTATION                *   $SCRYR   *BATTLE
+0411 C*   35 - THERE ARE NOT ANY SHIPS REMAINING FOR TUB    *            *BATTLE
+0412 C********************************************************************BATTLE
+0413 C*                                                     **************BATTLE
+0414 CSR         $SCRYR    BEGSR                                          BATTLE
+0415 C                     MOVEAYOU,T     MTY                             BATTLE
+0416 C                     MOVEAHIS,T     MTO                             BATTLE
+0417 C                     MOVEARMN,T     OPN                             BATTLE
+0418 C                     MOVE OPN       OPC                             BATTLE
+0419 C                     EXSR $COUNT                                    BATTLE
+0420 C                     MOVE BSHIP     BSHIPY                          BATTLE
+0421 C                     MOVE CRUIS     CRUISY                          BATTLE
+0422 C                     MOVE DESTR     DESTRY                          BATTLE
+0423 C                     MOVE FRGTE     FRGTEY                          BATTLE
+0424 C                     MOVE SUBMR     SUBMRY                          BATTLE
+0425 C                     MOVEARMN,T2    OPN                             BATTLE
+0426 C                     MOVE OPN       OPC                             BATTLE
+0427 C                     EXSR $COUNT                                    BATTLE
+0428 C   35                MOVEAMSG,11    MES                             BATTLE
+0429 C   35                SETON                     71                   BATTLE
+0430 C                     SETON                     81                   BATTLE
+0431 C                     EXCPT                                          BATTLE
+0432 C                     SETOF                     81                   BATTLE
+0433 CSR                   ENDSR                                          BATTLE
+0434 C*                                                     **************BATTLE
+0435 C********************************************************************BATTLE
+0436 C*  SUNK SHIP GO BACK AND FILL MATRIX WITH SHIP SUNK   *   $SUNK    *BATTLE
+0437 C********************************************************************BATTLE
+0438 C*                                                     **************BATTLE
+0439 CSR         $SUNK     BEGSR                                          BATTLE
+0440 C                     MOVE SHIP      CHECK   2                       BATTLE
+0441 C                     MOVE 'X'       CHECK                           BATTLE
+0442 C                     Z-ADD0         C                               BATTLE
+0443 C                     MOVEASDR,T2    DIR                             BATTLE
+0444 C                     MOVEARMN,T2    OPN                             BATTLE
+0445 C                     MOVE OPN       OPC                             BATTLE
+0446 C                     MOVE OPC,S     X       30                      BATTLE
+0447 C                     MOVEAHIS,T     MTX                             BATTLE
+0448 C*********************************************************           BATTLE
+0449 C* WHILE SHIP IS NOT ALL CHANGED CHANGE TO SHOW SHIP SUNK*           BATTLE
+0450 C******************************************************  *           BATTLE
+0451 C           WHIL02    TAG                             *  *           BATTLE
+0452 C           C         ADD  1         C                *  *           BATTLE
+0453 C           MTX,X     COMP CHECK                4141  *  *           BATTLE
+0454 C   41                GOTO EWHL02                     *  *           BATTLE
+0455 C                     MOVE SHIP      MTX,X            *  *           BATTLE
+0456 C           DIR,S     COMP 'H'                  444443*  *           BATTLE
+0457 C   44      X         ADD  10        X                *  *           BATTLE
+0458 C   43      X         ADD  1         X                *  *           BATTLE
+0459 C           C         COMP CNT,S                  41  *  *           BATTLE
+0460 C   41                GOTO WHIL02                     *  *           BATTLE
+0461 C*********************************************************           BATTLE
+0462 C           EWHL02    TAG                                            BATTLE
+0463 C                     MOVEAMTX       HIS,T                           BATTLE
+0464 C                     MOVEAMSG,8     MES                             BATTLE
+0465 C                     MOVEAFIRE      MES,31                          BATTLE
+0466 C                     Z-ADD0         OPC,S                           BATTLE
+0467 C                     MOVE OPC       OPN                             BATTLE
+0468 C                     MOVEAOPN       RMN,T2                          BATTLE
+0469 CSR                   ENDSR                                          BATTLE
+0470 O**************************                                         *BATTLE
+0471 O*       CRT              *******************************************BATTLE
+0472 O**************************  OUTPUT SCREENS                         *BATTLE
+0473 O*                        *******************************************BATTLE
+0474 OCRT     E        81                                                 BATTLE
+0475 O                                   K8 'BATTLE01'                    BATTLE
+0476 O                         TIME    0008 '  :  :  '                    BATTLE
+0477 O                         MTY      208                               BATTLE
+0478 O                         MTO      408                               BATTLE
+0479 O                         BSHIPY  0409                               BATTLE
+0480 O                         BSHIP   0410                               BATTLE
+0481 O                         CRUISY  0411                               BATTLE
+0482 O                         CRUIS   0412                               BATTLE
+0483 O                         DESTRY  0413                               BATTLE
+0484 O                         DESTR   0414                               BATTLE
+0485 O                         FRGTEY  0415                               BATTLE
+0486 O                         FRGTE   0416                               BATTLE
+0487 O                         SUBMRY  0417                               BATTLE
+0488 O                         SUBMR   0418                               BATTLE
+0489 O                         MES     0498                               BATTLE
+0490 O**************************                                         *BATTLE
+0491 O*       CRT              *******************************************BATTLE
+0492 O**************************  OUTPUT INITIAL SCREEN                  *BATTLE
+0493 O*                        *******************************************BATTLE
+0494 O        E        82                                                 BATTLE
+0495 O                                   K8 'BATTLE01'                    BATTLE
+0496 O**************************                                         *BATTLE
+0497 O*       CRT              *******************************************BATTLE
+0498 O**************************  RELEASE TERMINAL AT LR                 *BATTLE
+0499 O*                        *******************************************BATTLE
+0500 O        DR       LR                                                 BATTLE
+**
+B1C1C2D1D2D3F1F2F3F4S1S2S3S4S5S6S7S8
+**
+544333222211111111
+**
+W5W4
+**
+ERROR ON PLACEMENT OF SHIP. DIRECTION MUST BE HORIZONTAL OR VERTICAL. SHIP - XX
+ERROR ON PLACEMENT OF SHIP. COUNT OF POSITIONS FOR XX SHIP MUST BE X
+YOUR OPPONENT IS NOT YET READY. PLEASE WAIT UNTIL YOU GET GO AHEAD
+IT IS NOT YOUR TURN TO FIRE. PLEASE WAIT UNTIL YOUR OPPONENT HAS FIRED
+YOU HAVE ALREADY FIRED AT THE COORDINATES ENTERED. ENTER ANOTHER COORDINATE
+A MISS AT COORDINATES XX
+A HIT AT COORDINATES XX
+A HIT AND SINK AT COORDINATES XX
+CONGRADULATIONS FOR BEING FIRST ON CREATING YOU BATTLE FIELD YOU GO FIRST
+WELL YOU GOT ALL YOUR SHIPS ENTERED CORRECTLY BUT YOUR OPPONENT GOES FIRST
+ALL OF YOUR OPPONENTS SHIPS HAVE BEEN SUNK. YOU ARE THE WINNER
+ALL OF YOUR SHIPS HAVE BEEN SUNK. TOO BAD YOU LOSE
+OKAY YOUR SLOW OPPONENT IS FINNALY FINISHED YOU MAY GO ANY TIME YOU LIKE NOW

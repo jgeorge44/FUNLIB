@@ -1,0 +1,114 @@
+0001 SD1        0124NYY N N N
+0002 DA          20102Y  Y          Y     Y             10
+0003 DCUST      40 220Y               Y                M0600
+0004 DFLD0000108790418Y                                 WELCOME TO A FUNCTIONALX
+0005 D DEMONSTRATION OF THE                                                    X
+0006 D                                                                         X
+0007 D IBM 5251 DISPLAY STATION                                                X
+0008 D                                                                         X
+0009 D                                                                         X
+0010 D WE WOULD LIKE TO SHOW YOU EXAMPLES OF THE MANY DISPLAY STATION FUNCTIONSX
+0011 D  THAT WILL HELP THE OPERATOR DETECT AND CORRECT ERRORS EASILY AND.......X
+0012 D.......  ALLOW THE TAILORING OF SCREEN ORIENTED APPLICATIONS THAT BEST FIX
+0013 DT YOUR NEEDS.                                                            X
+0014 D                             TO CONTINUE, PLEASE KEY YOUR NAME IN THE SPAX
+0015 DCE BELOW, THEN PRESS 'ENTER'.                                            X
+0016 D                                                NAME:
+0017 DFLD0000200251518   Y     Y      40
+0018 SD2        0124NYY Y N N
+0019 DB          20102Y  Y          Y     Y             20
+0020 DFLD00001 447 2 7Y                                 THE CLICK JUST HEARD ISX
+0021 D ONE WAY OF NOTIFYING THE OPERATOR THAT A SPECIAL        SITUATION EXISTSX
+0022 D ------                                                                  X
+0023 D                                                                       PLX
+0024 DEASE VERIFY THAT WE HAVE YOUR NAME CORRECTLY.                            X
+0025 D                                                                         X
+0026 D            IF THERE ARE ERRORS, PLEASE RE-KEY YOUR NAME...
+0027 DFLD0000200250913Y               41
+0028 DFLD0000300251113   Y     Y      41      41
+0029 DFLD0000400951307Y                                 NOTE THAT THIS AND ALL X
+0030 DFOLLOWING SCREENS ARE EXITED BY PRESSING THE KEY         MARKED 'ENTER'.
+0031 SD3        0124YYY N N Y
+0032 DC          20102Y  Y          Y     Y             30
+0033 DFLD0000100950106Y                                 ONE OF THE HIGHLIGHTINGX
+0034 D FEATURES OF THE IBM 5251 DISPLAY STATION WAS JUST  DEMONSTRATED TO YOU:
+0035 DFLD0000200150222Y               Y                 HIGH INTENSITY.
+0036 DFLD0000302030238Y                                 THE PROGRAM CAN ALERT TX
+0037 DHE OPERATOR TO      CONDITIONS THAT REQUIRE ATTENTION THROUGH THE USE OF X
+0038 DANY OF THE HIGHLIGHTING    TECHNIQUES SHOWN BELOW. COMBINATIONS OF HIGHLIX
+0039 DGHTING FUNCTIONS MAY ALSO BE USED.
+0040 DFLD0000400140631Y               Y                 HIGH INTENSITY
+0041 DFLD0000500130731Y                     42          REVERSE IMAGE
+0042 DFLD0000600100832Y                       42        UNDERSCORE
+0043 DFLD0000700050934Y                 42              BLINK
+0044 DFLD0000807301106Y                                 As you have also noticeX
+0045 Dd, the IBM 5251 DISPLAY STATION can display any of  96 upper and lower caX
+0046 Dse graphics. This character set has been CAREFULLY designedto be easily RX
+0047 DEADABLE in many display presentation modes.                              X
+0048 D                                                                         X
+0049 D     AS A SECURITY MEASURE YOU MAY WISH TO REQUIRE PASSWORDS FOR ACCESS TX
+0050 DO      SENSITIVE DATA. THE IBM 5251 DISPLAY STATION CAN ACCEPT THESE CODEX
+0051 DS IN A        NON-DISPLAY MODE. THIS HELPS PREVENT UNAUTHORIZED DISCLOSURX
+0052 DE OF DATA. TO        ILLUSTRATE, PLEASE KEY ANY FIVE CHARACTER SEQUENCE IX
+0053 DNTO THE AREA DEFINED BELOW:                                              X
+0054 D                                             CODE:
+0055 DFLD0000900052017   Y     Y          Y     Y
+0056 DFLD0001001222206Y                                 THE COLUMN SEPARATOR FUX
+0057 DNCTION CAN BE COMBINED WITH ANY OF THE HIGHLIGHTING FUNCTIONS TO BETTER DX
+0058 DEFINE AN INPUT FIELD SIZE.
+0059 SD4        0124NYY N N N
+0060 DD          20102Y  Y          Y     Y             40
+0061 DFLD0000100390206Y                                 THE CODE SEQUENCE YOU JX
+0062 DUST ENTERED WAS:
+0063 DFLD0000200050431Y               Y       43
+0064 DFLD0000305120606Y                                 THIS DATA COULD HAVE BEX
+0065 DEN EXAMINED BY A PROCESSING PROGRAM TO ENSURE       AUTHORIZATION BEFORE X
+0066 DALLOWING FURTHER ACCESS TO DATA.                                         X
+0067 D                                                                         X
+0068 D                                                                         X
+0069 D     NOW THAT WE HAVE SHOWN YOU A SAMPLE OF THE HIGHLIGHTING CAPABILITIESX
+0070 D OF    THE IBM 5251 DISPLAY STATION WE WOULD LIKE TO REMIND YOU OF THE EDX
+0071 DITING         CAPABILITIES THAT ARE ALSO AVAILABLE:
+0072 DFLD0000401011239Y               Y                 ALPHA/NUMERIC SHIFT, ALX
+0073 DPHA ONLY, SIGNED NUMERIC, CONTROLLED FIELD EXIT, RIGHT ADJUST, MANDATORY X
+0074 DFILL.
+0075 DFLD0000505871506Y                                 THESE HIGHLIGHTING AND X
+0076 DEDITING FUNCTIONS SHOULD ASSIST YOUR OPERATORS TO   BE MORE PRODUCTIVE THX
+0077 DROUGH ERROR REDUCTION AND EASIER ERROR CORRECTION. OPERATORPRODUCTIVITY WX
+0078 DILL ALSO BE IMPROVED BY THE DESIGN OF THE IBM 5251 DISPLAY STATIONINCLUDIX
+0079 DNG THE LARGE 15 INCH DISPLAY SCREEN AND THE TACTILE FEEDBACK PROVIDED BY X
+0080 DTHE TYPEWRITER-LIKE KEYBOARD.                                            X
+0081 D                                                                         X
+0082 D                   THE FOLLOWING SCREEN WILL DEMONSTRATE THE COMPLETE HIGX
+0083 DHLIGHTING CAPABILITY OF THE IBM 5251 DISPLAY STATION.
+0084 SD5        0124YYY Y N N
+0085 DE          20102Y  Y          Y     Y             50
+0086 DCUST      400118Y               Y                M0600
+0087 D          240226Y                                 IBM 5251 DISPLAY STATIOX
+0088 DN
+0089 D          25 426Y                                 HIGHLIGHTING CAPABILITIX
+0090 DES
+0091 D          73 6 1Y                                 normal intensity  abcdeX
+0092 Dfghijklmnopqrstuvwxyz 0123456789 ¢.<(+|!$*);¬¦,%_
+0093 D          44 8 1Y               44                HIGH INTENSITY    ABCDEX
+0094 DFGHIJKLMNOPQRSTUVWXYZ
+0095 D          10 846Y               Y                 0123456789
+0096 D          15 857Y               Y                 >?:#@'="&-/{}\`
+0097 D          161001Y                                CNORMAL INTENSITY
+0098 D          121019Y               44               CHI INTENSITY
+0099 D          151034Y                     44         C reverse IMAGE
+0100 D          181057Y               44    44         C HI REVERSE IMAGE
+0101 D          1012 1Y                         Y      CSEPARATORS
+0102 D          131219Y               Y         Y      CHI SEPARATORS
+0103 D          231257Y               Y     Y   Y      C HI REVERSE SEPARATORS
+0104 D          201234Y                     Y   Y      C REVERSE SEPARATORS
+0105 D        000514 1Y                 44             CBlink
+0106 D        00081419Y               4444             CHI BLINK
+0107 D          151434Y                 44  44         C Reverse Blink
+0108 D          181457Y               4444  Y          C HI REVERSE BLINK
+0109 D        001016 1Y                       44       CUNDERSCORE
+0110 D        00131619Y               44      44       CHi Underscore
+0111 D          201634Y                     4444       C REVERSE UNDERSCORE
+0112 DFLD00015  482006Y                                 Press command key 1 to X
+0113 Dbegin the sequence again.
+0114 DFLD00016  222106Y                                CPress 'ENTER' to end.

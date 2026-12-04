@@ -1,0 +1,3 @@
+     FFLY     I     128 128            DISK
+     IFLY     NS  01
+     I                                        1   1 STATUS

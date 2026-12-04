@@ -1,0 +1,33 @@
+0001 H                                                                    BANKWS
+0002 FAMOUNTS CP     80  80            WORKSTN                            BANKWS
+0003 IAMOUNTS NS                                                          BANKWS
+0004 I                                        1   92PRINC                 BANKWS
+0005 I                                       10  133ANNINT                BANKWS
+0006 I                                       14  222DEPOST                BANKWS
+0007 I                                       23  260NUMBNO                BANKWS
+0008 C   KG                GOTO END                                       BANKWS
+0009 C                     Z-ADD0         PRINC1                          BANKWS
+0010 C                     Z-ADD0         INT                             BANKWS
+0011 C                     Z-ADD0         COUNT                           BANKWS
+0012 C                     MOVE PRINC     PRINC1  92                      BANKWS
+0013 C           ANNINT    DIV  12        MOINT   76H                     BANKWS
+0014 C           1         ADD  MOINT     FACTOR  76                      BANKWS
+0015 C           START     TAG                                            BANKWS
+0016 C           1         ADD  COUNT     COUNT   40                      BANKWS
+0017 C           PRINC1    MULT FACTOR    PRINC1                          BANKWS
+0018 C           DEPOST    ADD  PRINC1    PRINC1                          BANKWS
+0019 C           COUNT     COMP NUMBNO                   99               BANKWS
+0020 C  N99                GOTO START                                     BANKWS
+0021 C   99      DEPOST    MULT NUMBNO    TOTDEP  92                      BANKWS
+0022 C   99      PRINC1    SUB  PRINC     INT     92                      BANKWS
+0023 C   99      INT       SUB  TOTDEP    INT     92                      BANKWS
+0024 C           END       TAG                                            BANKWS
+0025 OAMOUNTS DR       KG                                                 BANKWS
+0026 OAMOUNTS D        99NKG                                              BANKWS
+0027 O                                   K7 'AMOUNTS'                     BANKWS
+0028 O                         PRINC Z    9                               BANKWS
+0029 O                         ANNINTZ   13                               BANKWS
+0030 O                         DEPOSTZ   22                               BANKWS
+0031 O                         NUMBNOZ   26                               BANKWS
+0032 O                         PRINC11   39 '$'                           BANKWS
+0033 O                         INT   1   52 '$'                           BANKWS

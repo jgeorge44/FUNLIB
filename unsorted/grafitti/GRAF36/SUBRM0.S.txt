@@ -1,0 +1,15 @@
+* THIS SUBROUTINE FILLS A FIELD WITH X'00'.
+*
+*   RLABL    #1  (FIELD TO BE FILLED)
+*
+SUBRM0   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         ALC   @RTN(2,1),@0003
+         MVC   $001+1(1),0(,2)
+         L     2(,2),2
+$001     SLC   0(1,2),0(,2)
+$END     L     @RTN(,1),X'10'
+@0003    DC    XL2'03'
+@RTN     EQU   X'FF'
+         END

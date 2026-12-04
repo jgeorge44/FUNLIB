@@ -1,0 +1,12 @@
+     SZMRTDS                Y
+     DFL0001  00310420Y                                CBULIDING MRT DATA STRUCX
+     DTURE FOR
+     DPROGNM  00060452Y
+     DFL0003  00100830Y                                CFIELD NAME
+     DFLDNAM  00060842Y
+     DFL0005  00060930Y                                CLENGTH
+     DFLDLEN  00040942Y
+     DFL0007  00071030Y                                CDEC POS
+     DDECPOS  00011042Y
+     DFL0009  00231320Y                                CSAVE THIS FIELD?  (Y/N)
+     DANSWER  00011346   Y         Y            Y

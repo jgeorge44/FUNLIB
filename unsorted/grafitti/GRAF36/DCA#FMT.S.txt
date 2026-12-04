@@ -1,0 +1,65 @@
+0001 S#CONTROL
+0002 D********************************************************************
+0003 D****  DATA CONVERSION AID                                       ****
+0004 D****  PROMPTS                                                   ****
+0005 D****  CONTROL INFORMATION                                       ****
+0006 D********************************************************************
+0007 D          25 1 2Y               Y                CDATA CONVERSION AID
+0008 D          19 161Y                                CCONTROL INFORMATION
+0009 D          20 511Y                                CINPUT OPTION
+0010 D          20 611Y                                CUSER FILE NAME
+0011 D          20 711Y                                CUPDATE?
+0012 D          20 811Y                                CDELETE AT EOJ?
+0013 D          201011Y                                CVERIFICATION REPORT?
+0014 DIOPTION    5 54101 YA    Y      Y     Y   Y       ENTRY
+0015 D           3 54780 Y          Y     Y
+0016 DFNAME      8 64102 Y            Y     Y   Y
+0017 DFUPDATE    3 74103 YA           Y     Y   Y       YES
+0018 D           5 74783 Y          Y     Y
+0019 DFDELETE    3 84104 YA           Y     Y   Y
+0020 D           5 84784 Y          Y     Y
+0021 DVERIFY     3104105 YA           Y     Y   Y       YES
+0022 D           5104785 Y          Y     Y
+0023 D          20 556Y                                C(ENTRY/DISK)
+0024 D          20 756Y                                C(YES)
+0025 D          20 856Y                                C(YES)
+0026 D          201056Y                                C(YES)
+     D          232440Y                                CPRESS CK24 TO CANCEL
+0027 S#INPUT
+0028 D********************************************************************
+0029 D****  DATA CONVERSION AID                                       ****
+0030 D****  PROMPTS                                                   ****
+0031 D****  INPUT INFORMATION                                         ****
+0032 D********************************************************************
+0033 D          25 1 2Y               Y                CDATA CONVERSION AID
+0034 D          19 161Y                                CINPUT INFORMATION
+0035 D          20 511Y                                CFORM OF INPUT
+0036 D          20 611Y                                CNAME OF LIBRARY/FILE
+0037 D          20 711Y                                CTYPE LIBR ENTRY
+0038 D          20 811Y                                CLIBRARY ENTRY
+0039 DIFORM      4 54101 YA    Y      Y     Y   Y       LIBR
+0040 D           4 54780 Y          Y     Y
+0041 DFNAME      8 64102 Y            Y     Y   Y      M0020U1
+0042 DLTYPE      1 74103 YA           Y     Y   Y       S
+0043 D           7 74783 Y          Y     Y
+0044 DLENTRY     8 84104 Y            Y     Y   Y
+0045 D          20 556Y                                C(LIBR/DISK/DSKT)
+0046 D          20 756Y                                C(S/P)
+0047 S#OUTPUT
+0048 D********************************************************************
+0049 D****  DATA CONVERSION AID                                       ****
+0050 D****  PROMPTS                                                   ****
+0051 D****  OUTPUT INFORMATION                                        ****
+0052 D********************************************************************
+0053 D          25 1 2Y               Y                CDATA CONVERSION AID
+0054 D          19 161Y                                COUTPUT INFORMATION
+0055 D          20 511Y                                CFORM OF OUTPUT
+0056 D          20 611Y                                CNAME OF LIBRARY/FILE
+0057 D          20 711Y                                CDELETE EXISTING?
+0058 DOFORM      5 54101 YA    Y      Y     Y   Y       LIBR
+0059 D           3 54781 Y          Y     Y
+0060 DFNAME      8 64102 Y            Y     Y   Y      M0020U1
+0061 DDELEXST    3 74103 YA           Y     Y   Y       YES
+0062 D           5 74783 Y          Y     Y
+0063 D          24 556Y                                C(LIBR/DISK/DSKT/ABORT)
+0064 D          20 756Y                                C(YES)

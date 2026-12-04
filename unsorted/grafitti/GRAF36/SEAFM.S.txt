@@ -1,0 +1,441 @@
+0001 SST01      0124
+0002 D           50316Y                                CSPACE
+0003 D           30422Y                                C...
+0004 D          190526Y                                CTHE FINAL FRONTIER.
+0005 D          490711Y                                CTHESE ARE THE VOYAGES OX
+0006 DF THE STARSHIP ENTERPRISE.
+0007 D          560911Y                                CIT'S FIVE YEAR MISSION:X
+0008 D  TO EXPLORE STRANGE NEW WORLDS--
+0009 D          441136Y                                CTO SEEK OUT NEW LIFE ANX
+0010 DD NEW CIVILIZATIONS--
+0011 D          421521Y                                CTO BOLDLY GO WHERE NO MX
+0012 DAN HAS GONE BEFORE.
+0013 D          461931Y                                CSTARFLEET COMMAND IS PRX
+0014 DEPARING YOUR ORDERS....
+0015 D          182138Y                                C....IT IS STARDATE
+0016 DCURDT      62157Y
+0017 DRCDCD      12403Y  Y          Y     Y            CA
+0018 SST02      0124                                                                        0014
+0019 D        00250228Y                                CINTER-GALACTIC MEMORANDX            0015
+0020 DUM                                                                                    0016
+0021 D        00260406Y                                CTO:  CAPTAIN JAMES T. KX            0017
+0022 DIRK                                                                                   0018
+0023 D        00080456Y                                CSTARDATE                            0019
+0024 DCURDT   00060465Y               Y                                                     0020
+0025 D        00240606Y                                CFROM:  STARFLEET COMMANX            0021
+0026 DD                                                                                     0022
+0027 D        00560806Y                                CSUBJECT:  UPCOMING MISSX            0023
+0028 DION OF UNITED STARSHIP ENTERPRISE                                                     0024
+0029 D        00221011Y                                CYOU ARE TO DESTROY THE              0025
+0030 DTOTKL   00021034Y               Y                                                     0026
+0031 D        00331037Y                                CKLINGON BATTLECRUISERS X            0027
+0032 DWHICH HAVE                                                                            0028
+0033 D        00661206Y                                CINVADED THE GALAXY BEFOX            0029
+0034 DRE THEY CAN ATTACK FEDERATION HEADQUARTERS.                                           0030
+0035 D        00611406Y                                CSTARFLEET COMPUTERS AREX            0031
+0036 D FORECASTING THEIR ATTACK FOR STARDATE                                                0032
+0037 DENDDT   00061468Y               Y                                                     0033
+0038 D           41475Y                                C--                                  0034
+0039 D        00141606Y                                CTHIS GIVES YOU                      0035
+0040 DNBRDT      41621Y               Y                                                     0036
+0041 D        00211626Y                                CSTARDATES.  THERE ARE               0037
+0042 DTOTBS      11648Y               Y                                                     0038
+0043 D        00271650Y                                CSTARBASES IN THE GALAXYX            0039
+0044 D FOR                                                                                  0040
+0045 D        00551806Y                                CRESUPPLYING YOUR SHIP WX            0041
+0046 DITH ENERGY AND PHOTON TORPEDOES.                                                      0042
+0047 D        00212025Y                                CGOOD LUCK, CAPTAIN!!!               0043
+0048 D        00532206Y               Y                CP.S. YOU MAY POSSIBLY EX
+0049 DNCOUNTER A ROMULIN SCOUT SHIP.
+0050 DRCDCD   000124 3Y  Y          Y     Y            CB                                   0044
+0051 D        00232452Y                                CPRESS ENTER TO CONTINUE             0045
+0052 SST03      0124                                                                        0046
+0053 D        00080417Y                                CQUADRANT                            0047
+0054 DQDROW   00010426Y                                                                     0048
+0055 D        00010428Y                                C,                                   0049
+0056 DQDCOL   00010430Y                                                                     0050
+0057 D        00290509Y                                C1   2   3   4   5   6  X            0051
+0058 D 7   8                                                                                0052
+0059 D        00310608Y                                C-----------------------X            0053
+0060 D--------                                                                              0054
+0061 D        00010706Y                                C1                                   0055
+0062 DQOUT,1  00310708Y                                                                     0056
+0063 D        00010806Y                                C2                                   0057
+0064 DQOUT,2  00310808Y                                                                     0058
+0065 D        00080850Y                                CSTARDATE                            0059
+0066 DCURDT   00060863Y                                                                     0060
+0067 D        00010906Y                                C3                                   0061
+0068 DQOUT,3  00310908Y                                                                     0062
+0069 D        00090950Y                                CCONDITION                           0063
+0070 DCOND    00060963Y               6061  62                                              0064
+0071 D        00011006Y                                C4                                   0065
+0072 DQOUT,4  00311008Y                                                                     0066
+0073 D        00061050Y                                CSECTOR                              0067
+0074 DSCROW   00011064Y                                                                     0068
+0075 D        00011066Y                                C,                                   0069
+0076 DSCCOL   00011068Y                                                                     0070
+0077 D        00011106Y                                C5                                   0071
+0078 DQOUT,5  00311108Y                                                                     0072
+0079 D        00121150Y                                CTOTAL ENERGY                        0073
+0080 DENERGY  00041165Y                                                                     0074
+0081 D        00011206Y                                C6                                   0075
+0082 DQOUT,6  00311208Y                                                                     0076
+0083 D        00131250Y                                CSHIELD ENERGY                       0077
+0084 DSHLDS   00041265Y                                                                     0078
+0085 D        00011306Y                                C7                                   0079
+0086 DQOUT,7  00311308Y                                                                     0080
+0087 D        00161350Y                                CPHOTON TORPEDOES                    0081
+0088 DPHOTON  00021367Y                                                                     0082
+0089 D        00011406Y                                C8                                   0083
+0090 DQOUT,8  00311408Y                                                                     0084
+0091 D        00311508Y                                C-----------------------X            0085
+0092 D--------                                                                              0086
+0093 DLIN18     501831Y               6262  62                                              0087
+0094 DLIN19     501931Y               63                                                    0088
+0095 DLIN20     502031Y                                                                     0089
+0096 DLIN21     502131Y                                                                     0090
+0097 DLIN22     502231Y                                                                     0091
+0098 DLIN23     502331Y                                                                     0092
+0099 DLIN24     502431Y                                                                     0093
+0100 D        00182106Y                                CENTER YOUR COMMAND                  0094
+0101 DRCDCD   00012403Y  Y          Y     Y            CC                                   0095
+0102 DCOMD    00012126   Y                                                                  0096
+0103 SST04      0124                                                                        0097
+0104 D        00220630Y                                CLONG RANGE SENSOR SCAN              0098
+0105 D        00130731Y                                CFROM QUADRANT                       0099
+0106 DQDROW   00010745Y                                                                     0100
+0107 D        00010747Y                                C,                                   0101
+0108 DQDCOL   00010749Y                                                                     0102
+0109 D        00190931Y                                C-------------------                 0103
+0110 D        00011031Y                                C¦                                   0104
+0111 DOUT,1   00031033Y                                                                     0105
+0112 D        00011037Y                                C¦                                   0106
+0113 DOUT,2   00031039Y                                                                     0107
+0114 D        00011043Y                                C¦                                   0108
+0115 DOUT,3   00031045Y                                                                     0109
+0116 D        00011049Y                                C¦                                   0110
+0117 D        00191131Y                                C-------------------                 0111
+0118 D        00011231Y                                C¦                                   0112
+0119 DOUT,4   00031233Y                                                                     0113
+0120 D        00011237Y                                C¦                                   0114
+0121 DOUT,5   00031239Y                 Y                                                   0115
+0122 D        00011243Y                                C¦                                   0116
+0123 DOUT,6   00031245Y                                                                     0117
+0124 D        00011249Y                                C¦                                   0118
+0125 D        00191331Y                                C-------------------                 0119
+0126 D        00011431Y                                C¦                                   0120
+0127 DOUT,7   00031433Y                                                                     0121
+0128 D        00011437Y                                C¦                                   0122
+0129 DOUT,8   00031439Y                                                                     0123
+0130 D        00011443Y                                C¦                                   0124
+0131 DOUT,9   00031445Y                                                                     0125
+0132 D        00011449Y                                C¦                                   0126
+0133 D        00191531Y                                C-------------------                 0127
+0134 D        00182106Y                                CENTER YOUR COMMAND                  0128
+0135 DRCDCD   00012403Y  Y          Y     Y            CD                                   0129
+0136 DCOMD    00012126   Y                                                                  0130
+0137 SST05      0100
+0138 DHIT41     271544Y               Y
+0139 DHIT42     281649Y               Y
+0140 SST06      0100                                                                        0131
+0141 D          31 144Y                                C**** TORPEDO TRACK ****X            0132
+0142 D  COURSE                                                                              0133
+0143 DCOURSE     4 176Y                                                                     0134
+0144 DTRK1      12 250Y                                                                     0135
+0145 DTRK2      12 350Y                                                                     0136
+0146 DTRK3      12 450Y                                                                     0137
+0147 DTRK4      12 550Y                                                                     0138
+0148 DTRK5      12 650Y                                                                     0139
+0149 DTRK6      12 750Y                                                                     0140
+0150 DTRK7      12 850Y                                                                     0141
+0151 DHIT11     271044Y                                                                     0142
+0152 DHIT12     151149Y                                                                     0143
+0153 DHIT13     281249Y                                                                     0144
+0154 DHIT21     271444Y                                                                     0145
+0155 DHIT22     151549Y                                                                     0146
+0156 DHIT23     281649Y                                                                     0147
+0157 DHIT31     271844Y                                                                     0148
+0158 DHIT32     151949Y                                                                     0149
+0159 DHIT33     282049Y                                                                     0150
+0160 D          182106Y                                CENTER YOUR COMMAND                  0151
+0161 DRCDCD      12403Y  Y          Y     Y            CF                                   0152
+0162 DCOMD       12126   Y                                                                  0153
+0163 SST07      0124                                                                        0154
+0164 D        00130334Y                                CSTATUS REPORT                       0155
+0165 D           20518Y                                C1)                                  0156
+0166 DTOTKL   00020521Y                                                                     0157
+0167 D          330524Y                                CKLINGONS REMAIN TO BE AX            0158
+0168 DNNIHILATED                                                                            0159
+0169 D        00310618Y                                C2) MISSION MUST BE COMPX            0160
+0170 DLETED IN                                                                              0161
+0171 DNBRDT   00040650Y                                                                     0162
+0172 D        00090655Y                                CSTARDATES                           0163
+0173 D        00320718Y                                C3) THE FEDERATION IS MAX            0164
+0174 DINTAINING                                                                             0165
+0175 DTOTBS   00010751Y                                                                     0166
+0176 D        00230753Y                                CSTARBASES IN THE GALAXY             0167
+0177 D        00260930Y                                CDEVICE     STATE OF REPX            0168
+0178 DAIR                                                                                   0169
+0179 D        00121127Y                                CWARP ENGINES                        0170
+0180 DDMG,1   00101143Y                                                                     0171
+0181 D        00121227Y                                CS.R. SENSORS                        0172
+0182 DDMG,2   00101243Y                                                                     0173
+0183 D        00121327Y                                CL.R. SENSORS                        0174
+0184 DDMG,3   00101343Y                                                                     0175
+0185 D        00141427Y                                CPHASER CONTROL                      0176
+0186 DDMG,4   00101443Y                                                                     0177
+0187 D          121527Y                                CPHOTON TUBES                        0178
+0188 DDMG,5   00101543Y                                                                     0179
+0189 D        00141627Y                                CSHIELD CONTROL                      0180
+0190 DDMG,6   00101643Y                                                                     0181
+0191 D          141727Y                                CDAMAGE CONTROL                      0182
+0192 DDMG,7     101743Y                                                                     0183
+0193 D        00081827Y                                CCOMPUTER                            0184
+0194 DDMG,8   00101843Y                                                                     0185
+0195 D        00182106Y                                CENTER YOUR COMMAND                  0186
+0196 DRCDCD   00012403Y  Y          Y     Y            CG                                   0187
+0197 DCOMD    00012126   Y                                                                  0188
+0198 SST08      0124                                                                        0189
+0199 D        00100235Y                                CTHE GALAXY                          0190
+0200 D        00430319Y                                C1     2     3     4    X            0191
+0201 D 5     6     7     8                                                                  0192
+0202 D        00470417Y                                C----- ----- ----- -----X            0193
+0203 D ----- ----- ----- -----                                                              0194
+0204 D        00010515Y                                C1                                   0195
+0205 DGOUT,1  00450518Y                                                                     0196
+0206 D        00470617Y                                C----- ----- ----- -----X            0197
+0207 D ----- ----- ----- -----                                                              0198
+0208 D        00010715Y                                C2                                   0199
+0209 DGOUT,2  00450718Y                                                                     0200
+0210 D        00470817Y                                C----- ----- ----- -----X            0201
+0211 D ----- ----- ----- -----                                                              0202
+0212 D        00010915Y                                C3                                   0203
+0213 DGOUT,3  00450918Y                                                                     0204
+0214 D        00471017Y                                C----- ----- ----- -----X            0205
+0215 D ----- ----- ----- -----                                                              0206
+0216 D        00011115Y                                C4                                   0207
+0217 DGOUT,4  00451118Y                                                                     0208
+0218 D        00471217Y                                C----- ----- ----- -----X            0209
+0219 D ----- ----- ----- -----                                                              0210
+0220 D        00011315Y                                C5                                   0211
+0221 DGOUT,5  00451318Y                                                                     0212
+0222 D        00471417Y                                C----- ----- ----- -----X            0213
+0223 D ----- ----- ----- -----                                                              0214
+0224 D        00011515Y                                C6                                   0215
+0225 DGOUT,6  00451518Y                                                                     0216
+0226 D        00471617Y                                C----- ----- ----- -----X            0217
+0227 D ----- ----- ----- -----                                                              0218
+0228 D        00011715Y                                C7                                   0219
+0229 DGOUT,7  00451718Y                                                                     0220
+0230 D        00471817Y                                C----- ----- ----- -----X            0221
+0231 D ----- ----- ----- -----                                                              0222
+0232 D        00011915Y                                C8                                   0223
+0233 DGOUT,8  00451918Y                                                                     0224
+0234 D        00472017Y                                C----- ----- ----- -----X            0225
+0235 D ----- ----- ----- -----                                                              0226
+0236 D        00182106Y                                CENTER YOUR COMMAND                  0227
+0237 DRCDCD   00012403Y  Y          Y     Y            CH                                   0228
+0238 DCOMD    00012126   Y                                                                  0229
+0239 SST09      2005                                                                        0230
+0240 DRCDCD   00010503Y  Y          Y     Y            CI                                   0231
+0241 D        00120307Y                                CCOURSE (1-9)                        0232
+0242 DAL4     00040320   Y                      Y                                           0233
+0243 D        00100407Y                                CWARP (0-8)                          0234
+0244 DAL3     00030418   Y                      Y                                           0235
+0245 DLIN21     500131Y                                                                     0236
+0246 DLIN22     500231Y                                                                     0237
+0247 DLIN23     500331Y                                                                     0238
+0248 SST10      2005                                                                        0239
+0249 DRCDCD   00010403Y  Y          Y     Y            CJ                                   0240
+0250 D          240207Y                                CPHASERS LOCKED ON TARGEX
+0251 DT
+0252 D        00180307Y                                CENERGY AVAILABLE =                  0241
+0253 DENERGY  00040326Y                                                                     0242
+0254 D        00230407Y                                CNUMBER OF UNITS TO FIRE             0243
+0255 DFIRE    00040431   YN   Z                 Y                                           0244
+0256 SST11      2005                                                                        0245
+0257 DRCDCD   00010403Y  Y          Y     Y            CK                                   0246
+0258 D          200207Y                                CTORPEDO COURSE (1-9)                0247
+0259 DCOURSE  00040228   Y                      Y                                           0248
+0260 SST12      2005                                                                        0249
+0261 DRCDCD   00010503Y  Y          Y     Y            CL                                   0250
+0262 D        00180307Y                                CENERGY AVAILABLE =                  0251
+0263 DWORK04  00040326Y                                                                     0252
+0264 D        00310407Y                                CNUMBER OF UNITS FOR THEX            0253
+0265 D SHIELDS                                                                              0254
+0266 DSHDIN   00040439   YN   Z                 Y                                           0255
+0267 DLIN21     500131Y                                                                     0256
+0268 DLIN22     500231Y                                                                     0257
+0269 DLIN23     500331Y                                                                     0258
+0270 DLIN24     300451Y                                                                     0259
+0271 SST13      0124                                                                        0260
+0272 D        00410619Y                                CCOMPUTER ACTIVE AND AWAX            0261
+0273 DITING YOUR COMMAND                                                                    0262
+0274 D          160824Y                                C1  GALAXY REPORT
+0275 D        00160924Y                                C2  STATUS REPORT                    0265
+0276 D        00221024Y                                C3  PHOTON TORPEDO DATA              0266
+0277 D        00291124Y                                C4  STARBASE NAVIGATIONAX            0267
+0278 DL DATA                                                                                0268
+0279 D          311224Y                                C5  DIRECTION/DISTANCE SX            0269
+0280 DUBSYSTEM                                                                              0270
+0281 D          341324Y                                C6  RETURN TO STARSHIP CX
+0282 DOMMAND MENU
+0283 D          272106Y                                CENTER YOUR COMPUTER COMX            0277
+0284 DMAND                                                                                  0278
+0285 DRCDCD   00012403Y  Y          Y     Y            CM                                   0279
+0286 DCOMD    00012135   Y                                                                  0280
+0287 SST14      2005                                                                        0281
+0288 D        00180206Y                                CENTER YOUR COMMAND                  0282
+0289 DRCDCD   00010503Y  Y          Y     Y            CN                                   0283
+0290 DCOMD    00010226   Y                                                                  0284
+0291 DLIN21     500131Y               7374  75                                              0285
+0292 DLIN22     500231Y               7374  75                                              0286
+0293 DLIN23     500331Y               7374  75                                              0287
+0294 DLIN24     500431Y               7374  75                                              0288
+0295 SST15      0100                                                                        0289
+0296 DBLK1      400141Y                                                                     0290
+0297 DBLK2      400241Y                                                                     0291
+0298 DBLK3      400341Y                                                                     0292
+0299 DBLK4      400441Y                                                                     0293
+0300 DBLK5      400541Y                                                                     0294
+0301 DBLK6      400641Y                                                                     0295
+0302 DBLK7      400741Y                                                                     0296
+0303 DBLK8      400841Y                                                                     0297
+0304 DBLK9      400941Y                                                                     0298
+0305 DBLK10     401041Y                                                                     0299
+0306 DBLK11     401141Y                                                                     0300
+0307 DBLK12     401241Y                                                                     0301
+0308 DBLK13     401341Y                                                                     0302
+0309 DBLK14     401441Y                                                                     0303
+0310 DBLK15     401541Y                                                                     0304
+0311 DBLK16     401641Y                                                                     0305
+0312 DBLK17     401741Y                                                                     0306
+0313 DBLK18     501831Y                                                                     0307
+0314 DBLK19     501931Y                                                                     0308
+0315 DBLK20     502031Y                                                                     0309
+0316 DBLK21     502131Y                                                                     0310
+0317 DBLK22     502231Y                                                                     0311
+0318 DBLK23     502331Y                                                                     0312
+0319 DBLK24     502431Y                                                                     0313
+0320 SST16      V 00                                                                        0314
+0321 DQDROW      10115Y                                                                     0315
+0322 DGROW,1     30118Y               0101                                                  0316
+0323 DGROW,2     30124Y               0202                                                  0317
+0324 DGROW,3     30130Y               0303                                                  0318
+0325 DGROW,4     30136Y               0404                                                  0319
+0326 DGROW,5     30142Y               0505                                                  0320
+0327 DGROW,6     30148Y               0606                                                  0321
+0328 DGROW,7     30154Y               0707                                                  0322
+0329 DGROW,8     30160Y               0808                                                  0323
+0330 SST17      0124                                                                        0324
+0331 D          250226Y               Y Y              C****   FATAL ERROR   **X            0325
+0332 D**                                                                                    0326
+0333 DLIN06     600611Y               Y                                                     0327
+0334 DLIN07     600711Y               Y                                                     0328
+0335 DLIN08     600811Y                                                                     0329
+0336 DLIN09     600911Y                                                                     0330
+0337 D          501115Y                                CHOPEFULLY ONE OF YOUR FX
+0338 DELLOW OFFICERS WILL BE ABLE
+0339 D          331215Y                                CTO SAVE THE FEDERATION X
+0340 D(AND YOU).
+0341 D          531415Y                                CYOU ARE HEREBY ORDERED X
+0342 DTO REPORT TO STARFLEET COMMAND
+0343 D          321515Y                                CFOR FURTHER TACTICAL INX
+0344 DSTRUCTION
+0345 D          291720Y                                C(WHEN OR IF YOU ARE RESX
+0346 DCUED).
+0347 SST18      0124                                                                        0331
+0348 D          190530Y                                CSTARSHIP ENTERPRISE                 0332
+0349 D          120633Y                                CCOMMAND MENU                        0333
+0350 D          340825Y                                C0  SET COURSE--WARP ENGX            0334
+0351 DINE CONTROL                                                                           0335
+0352 D          260925Y                                C1  SHORT RANGE SENSOR SX            0336
+0353 DCAN                                                                                   0337
+0354 D          251025Y                                C2  LONG RANGE SENSOR SCX            0338
+0355 DAN                                                                                    0339
+0356 D          171125Y                                C3  PHASER CONTROL                   0340
+0357 D          181225Y                                C4  TORPEDO CONTROL                  0341
+0358 D          171325Y                                C5  SHIELD CONTROL                   0342
+0359 D          171425Y                                C6  DAMAGE CONTROL                   0343
+0360 D          111525Y                                C7  COMPUTER                         0344
+0361 D          241725Y                                CH  HELP--COMMAND SUMMARX            0345
+0362 DY                                                                                     0346
+0363 SST19      0124                                                                        0347
+0364 D          300416Y                                CMAIN ONBOARD COMPUTER RX            0348
+0365 DEPORTS:                                                                               0349
+0366 DKL11      500621Y                                                                     0350
+0367 DKL12      500721Y                                                                     0351
+0368 DKL13      500821Y                                                                     0352
+0369 DKL21      501021Y                                                                     0353
+0370 DKL22      501121Y                                                                     0354
+0371 DKL23      501221Y                                                                     0355
+0372 DKL31      501421Y                                                                     0356
+0373 DKL32      501521Y                                                                     0357
+0374 DKL33      501621Y                                                                     0358
+0375 D          182106Y                                CENTER YOUR COMMAND                  0359
+0376 DRCDCD      12403Y  Y          Y     Y            CO                                   0360
+0377 DCOMMD      12126   Y                                                                  0361
+0378 SST20      0124                                                                        0362
+0379 DRCDCD      12403Y  Y          Y     Y            CP                                   0363
+0380 D          280421Y                                CDIRECTION/DISTANCE SUBSX            0364
+0381 DYSTEM                                                                                 0365
+0382 D          310626Y                                CCAPTAIN KIRK, YOU ARE AX            0366
+0383 DT SECTOR                                                                              0367
+0384 DCURLOC     50658Y                                                                     0368
+0385 D          200826Y                                CENTER YOUR START ROW                0369
+0386 DSTROW      10847Y  YN                                                                 0370
+0387 D          120937Y                                CSTART COLUMN                        0371
+0388 DSTCOL      10950Y  YN                                                                 0372
+0389 D          101037Y                                CTARGET ROW                          0373
+0390 DFNROW      11048   YN Y  Y                                                            0374
+0391 D          131137Y                                CTARGET COLUMN                       0375
+0392 DFNCOL      11151   YN Y                                                               0376
+0393 SST21      0124                                                                        0377
+0394 D        00270224Y               Y     Y          CCOURSE AND WARP INFORMAX            0378
+0395 DTION                                                                                  0379
+0396 D        00660406Y                                CTHE COURSE CONTROLS THEX            0380
+0397 D DIRECTION TO MOVE THE ENTERPRISE.  IT IS A                                           0381
+0398 D        00190506Y                                CNUMBER FROM 1 TO 9.                 0382
+0399 D        00010630Y               Y Y              C3                                   0383
+0400 D        00010724Y               Y Y              C4                                   0384
+0401 D        00010730Y                                C*                                   0385
+0402 D        00010736Y               Y Y              C2                                   0386
+0403 D        00090826Y                                C*   *   *                           0387
+0404 D        00050928Y                                C* * *                               0388
+0405 D        00270948Y                                CTHUS, COURSE 4.5 IS HALX            0389
+0406 DFWAY                                                                                  0390
+0407 D        00011020Y               Y Y              C5                                   0391
+0408 D        00171022Y                                C* * * * * * * * *                   0392
+0409 D        00011040Y               Y Y              C1                                   0393
+0410 D        00161048Y                                CBETWEEN 4 AND 5.                    0394
+0411 D        00051128Y                                C* * *                               0395
+0412 D        00091226Y                                C*   *   *                           0396
+0413 D        00011324Y               Y Y              C6                                   0397
+0414 D        00011330Y                                C*                                   0398
+0415 D        00011336Y               Y Y              C8                                   0399
+0416 D        00011430Y               Y Y              C7                                   0400
+0417 D        00541606Y                                CONE WARP FACTOR WILL MOX            0401
+0418 DVE THE ENTERPRISE ONE QUADRANT.                                                       0402
+0419 D        00691806Y                                CSO, TO MOVE THE ENTERPRX            0403
+0420 DISE FROM QUADRANT (1,1) TO (2,2), USE COURSE 8                                        0404
+0421 D          471906Y                                CAND WARP 1.  DECIMAL POX            0405
+0422 DINTS NEED TO BE ENTERED.                                                              0406
+0423 SST22      0124                                                                        0407
+0424 D          510316Y               Y Y   Y          CCONGRATULATIONS CAPTAINX            0408
+0425 D KIRK FOR A JOB WELL DONE!!!                                                          0409
+0426 D          700506Y                                CTHE LAST KLINGON BATTLEX            0410
+0427 DCRUISER MENACING THE GALAXY HAS BEEN DESTROYED.                                       0411
+0428 D          130717Y                     Y          CTHANKS TO YOU                       0412
+0429 D          340731Y                                C THE FEDERATION HAS BEEX            0413
+0430 DN SAVED!!!                                                                            0414
+0431 D          260922Y                                CYOUR EFFICIENCY RATING X            0415
+0432 DWAS                                                                                   0416
+0433 DEFFIC      90949Y               Y Y                                                   0417
+0434 D           10959Y                                C.                                   0418
+0435 D          661608Y                                C(UNFORTUNATELY THERE ARX            0419
+0436 DE RUMORS THAT A LARGE FLEET OF KLINGONS ARE                                           0420
+0437 D          621810Y                                CAPPROACHING FROM HYPERSX            0421
+0438 DPACE IN THEIR NEW MODEL C-34 CRUISERS.)                                               0422
+0439 D          602008Y                                C(ALSO LONG RANGE SCANNEX
+0440 DRS HAVE DETECTED A ROMULIN SCOUT SHIP
+0441 D          152210Y                                CIN OUR GALAXY.)

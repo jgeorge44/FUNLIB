@@ -1,0 +1,982 @@
+00010SSCRN01    0124
+00020DFL0010  00080711Y                     0102
+00030DFL0020  00150724Y                     0102
+00040DFL0030  00050745Y                     0102
+00050DFL0040  00050764Y                     0102
+00060DFL0050  00080811Y                     0102
+00070DFL0060    160824Y                     0102
+00080DFL0070     7 845Y                     0102
+00090DFL0080     7 862Y                     0102
+00100DFL0090  00040913Y                     0102
+00110DFL0100     40925Y                     0102
+00120DFL0110     5 935Y                     0102
+00130DFL0120     80946Y                     0102
+00140DFL0130     8 960Y                     0102
+00150DFL0140  00041013Y                     0102
+00160DFL0150     41025Y                     0102
+00170DFL0160     41035Y                     0102
+00180DFL0170    101046Y                     0102
+00190DFL0180    101058Y                     0102
+00200DFL0190  00041113Y                     0102
+00210DFL0200  00131125Y                     0102
+00220DFL0210  00041146Y                     0102
+00230DFL0220    101152Y                     0102
+00240DFL0230     41164Y                     0102
+00250DFL0240  00041213Y                     0102
+00260DFL0250     41225Y                     0102
+00270DFL0255     41235Y                     0102
+00280DFL0260  00041246Y                     0102
+00290DFL0270  00061254Y                     0102
+00300DFL0280  00041264Y                     0102
+00310DFL0290  00041313Y                     0102
+00320DFL0300     41325Y                     0102
+00330DFL0310     51335Y                     0102
+00340DFL0320  00041346Y                     0102
+00350DFL0330  00021356Y                     0102
+00360DFL0340  00041364Y                     0102
+00370DFL0350  00081411Y                     0102
+00380DFL0370    161424Y                     0102
+00390DFL0380  00051445Y                     0102
+00400DFL0390  00051464Y                     0102
+00410DFL0400  00081511Y                     0102
+00420DFL0410  00151524Y                     0102
+00430DFL0420  00051545Y                     0102
+00440DFL0430  00051564Y                     0102
+00450SSOFT
+00460DFL0001  00250424Y               Y       Y        CSYSTEM SOFTWARE FUNCTIOX
+00470DNS
+00480DFL0002  00190710Y               Y                CMULTI-PROGRAMMING->
+00490DFL0003  01390730Y                                CExecutes multiple progrX
+00500Dams concurrently.                                                        X
+00510D
+00520DFL0004  00100910Y               Y                CSPOOLING->
+00530DFL0005  01450921Y                                CSimultaneous PeripheralX
+00540D Operations On Line.                                                     X
+00550D
+00560DFL0006  00181110Y               Y                CPROGRAM SWAPPING->
+00570DFL0007  01401129Y                                CAbility to over-commit X
+00580Dmain memory.                                                             X
+00590D
+00600DFL0008  00171310Y               Y                CINPUT JOB QUEUE->
+00610DFL0009  01411328Y                                CAbility to stack jobs aX
+00620Dwaiting execution.                                                       X
+00630D
+00640DFL0010  00191510Y               Y                CPASSWORD SECURITY->
+00650DFL0011  00701530Y                                CLimits file/library accX
+00660Dess to authorized users.
+00670DFL0012  00201710Y               Y                CMULTIPLE LIBRARIES->
+00680DFL0013  01381731Y                                CEach user may have his X
+00690D own program library.                                                    X
+00700D
+00710DFL0014  00271910Y               Y                COPERATOR CONTROL LANGUAX
+00720DGE->
+00730DFL0015  01311938Y                                CVery powerful job contrX
+00740Dol functions.                                                            X
+00750D
+00760DFL0016  00162110Y               Y                CMENU OPERATION->
+00770DFL0017  00312127Y                                CBuilt in ease-of-use fuX
+00780Dnctions.
+00790SGEORG8    0124  Y
+00800DCUST      400124Y               Y                CS/34 VARIABLE STARTING X
+00810DLINE
+00820D          010108Y                         Y
+00830D        00010208Y                         Y
+00840D        00010308Y                         Y
+00850D        00010408Y                         Y
+00860D        00010508Y                         Y
+00870D        00010608Y                         Y
+00880D        00010708Y                         Y
+00890D        00010808Y                         Y
+00900D        00010908Y                         Y
+00910D        00011008Y                         Y
+00920D        00011108Y                         Y
+00930D        00011208Y                         Y
+00940D        00011308Y                         Y
+00950D        00011408Y                         Y
+00960D        00011508Y                         Y
+00970D        00011608Y                         Y
+00980D        00011708Y                         Y
+00990D        00011808Y                         Y
+01000D        00011908Y                         Y
+01010D        00012008Y                         Y
+01020D        00012108Y                         Y
+01030D        00012208Y                         Y
+01040D        00012308Y                         Y
+01050DYEARS   00712310Y                       Y
+01060DFLD0002400692411Y                                 JAN   FEB   MAR   APR  X
+01070D MAY   JUN   JUL   AUG   SPT   OCT   NOV   DEC
+01080SGEORG9    V 00
+01090DAMOUNT     501 2Y
+01100DFLD01      2011011              10    11
+01110DFLD02      2011313              12    13
+01120DFLD03      2011615              14    15
+01130DFLD04      2011917              16    17
+01140DFLD05      2 12219              18    19
+01150DFLD06      2 12521              20    21
+01160DFLD07      2 12823              22    23
+01170DFLD08      2 13125              24    25
+01180DFLD09      2 13427              26    27
+01190DFLD10      2 13729              28    29
+01200DFLD11      2 14031              30    31
+01210DFLD12      2 14333              32    33
+01220DFLD13      2 14635              34    35
+01230DFLD14      2 14937              36    37
+01240DFLD15      2 15239              38    39
+01250DFLD16      2 15541              40    41
+01260DFLD17      2 15843              42    43
+01270DFLD18      2 16145              44    45
+01280DFLD19      2 16447              46    47
+01290DFLD20      2 16749              48    49
+01300DFLD21      2 17051              50    51
+01310DFLD22      2 17353              52    53
+01320DFLD23      2 17655              54    55
+01330DFLD24      2 17957              56    57
+01340SHARD
+01350DFL0001  01860201Y                     Y          C                       X
+01360D                                                                         X
+01370D                                                                         X
+01380D
+01390DFL0002  00180428Y               Y       Y        CSYSTEM/34 HARDWARE
+01400DFL0003  01180447Y                     Y          C                       X
+01410D              ___________________________________________________________X
+01420D______________       |
+01430DFL0004  00090676Y                     Y          C|       |
+01440DFL0005  00150713Y               Y                CMAIN MEMORY  ->
+01450DFL0006  00460729Y                                C 32, 64, 96,  128, or 2X
+01460D56 KILO/bytes
+01470DFL0007  00090776Y                     Y          C|       |
+01480DFL0008  00090876Y                     Y          C|       |
+01490DFL0009  00150913Y               Y                CDISK STORAGE ->
+01500DFL0010  00450930Y                                C8.6, 13.2, 27.1, 63.9, X
+01510D128.4, 192.9, 257.4,
+01520DFL0011  00090976Y                     Y          C|       |
+01500DFA0002  00311034Y                                CMEGA/bytes of secondaryX
+     D storage
+01530DFL0012  00091076Y                     Y          C|       |
+01540DFL0013  00151113Y               Y                CDISKETTES    ->
+01550DFL0014  00461129Y                                C300 KILO or 1.2 MEGA/byX
+01560Dtes or MAGAZINE.
+01570DFL0015  00091176Y                     Y          C|       |
+01580DFL0016  00091276Y                     Y          C|       |
+01590DFL0017  00151313Y               Y                CWORK STATIONS->
+01600DFL0018  00371329Y                                C1-16 LOCAL ATTACH  up tX
+01610Do 64 REMOTE,
+01620DFL0019  00091376Y                     Y          C|       |
+01630DFA0001  00291434Y                                C960 or 1920 Character sX
+01640Dcreens
+01650DFL0020  00091476Y                     Y          C|       |
+01660DFL0021  00151513Y               Y                CLINE PRINTERS->
+01670DFL0022  00461529Y                                C160 or 300 or 650 LINESX
+01680D per MINUTE.
+01690DFL0023  00091576Y                     Y          C|       |
+01700DFL0024  00091676Y                     Y          C|       |
+01710DFL0025  00171713Y               Y                CMATRIX PRINTERS->
+01720DFL0026  00441731Y                                C40,80,120 CHARACTERS/seX
+01730Dc 300,475 LINES/min
+01740DFL0027  00091776Y                     Y          C|       |
+01750DFL0028  00091876Y                     Y          C|       |
+01760DFL0029  00161913Y               Y                CCOMMUNICATIONS->
+01770DFL0030  00441931Y                                COne to Four LINES SDLC X
+01780Dor BSCA 56k/b max
+01790DFL0031  04051976Y                     Y          C|       |______________X
+01800D_________________________________________________________|               X
+01810D                                                                         X
+01820D                KILO = 1,024     BYTE = 8 binary BITS                    X
+01830D                                                                         X
+01840D                                                                         X
+01850D
+01860SS34         00
+01870DFL0001  01860201Y                     Y          C                       X
+01880D                                                                         X
+01890D                                                                         X
+01900D
+01910DFL0002  00180428Y               Y       Y        C   WELCOME TO
+01920DFL0003  01180447Y                     Y          C                       X
+01930D                                                                         X
+01940D
+01950DFL0004  00090676Y                     Y          C
+01960DFL0007  00090776Y                     Y          C
+01970DFL0008  00090876Y                     Y          C
+01980DFL0011  00090976Y                     Y          C
+01990DFL0012  00091076Y                     Y          C
+02000DFL0015  00091176Y                     Y          C
+02010DFL0016  00091276Y                     Y          C
+02020DFL0019  00091376Y                     Y          C
+02030DFL0020  00091476Y                     Y          C
+02040DFL0023  00091576Y                     Y          C
+02050DFL0024  00091676Y                     Y          C
+02060DFL0027  00091776Y                     Y          C
+02070DFL0028  00091876Y                     Y          C
+02080DFL0031  04051976Y                     Y          C                       X
+02090D                                                                         X
+02100D                                                                         X
+02110D                                                                         X
+02120D                                                                         X
+02130D                                                                         X
+02140D
+02150SB34
+02160DFL0001  00540914Y               Y Y              C  ########           ##X
+02170D#    ########     ###   ###
+02180DFL0002  00541014Y               Y Y              C ###    ###         ###X
+02190D    ###    ###    ###   ###
+02200DFL0003  00541114Y               Y Y              C ##                ### X
+02210D            ##    ###   ###
+02220DFL0004  00541214Y               Y Y              C ###              ###  X
+02230D           ###    ###   ###
+02240DFL0005  00541314Y               Y Y              C  ########       ###   X
+02250D       ######     ############
+02260DFL0006  00541414Y               Y Y              C       ####     ###    X
+02270D           ###          ###
+02280DFL0007  00541514Y               Y Y              C         ##    ###     X
+02290D            ##          ###
+02300DFL0008  00541614Y               Y Y              C ###    ###   ###      X
+02310D   ###     ###          ###
+02320DFL0009  00541714Y               Y Y              C  ########   ###       X
+02330D    #########           ###
+02340SFING
+02350DFL0001  04740235Y               Y                C                       X
+02360D             .. .   ...                                                  X
+02370D          ...   ....   ....                                              X
+02380D        ..  .........  ......                                            X
+02390D           ........    .    ..                                           X
+02400D               ...,                                                      X
+02410D                      ..                                                 X
+02420D
+02430DFL0002  00040830Y               Y Y              C#++#
+02440DFL0003  02220843Y               Y                C/%%%/                  X
+02450D                                             \/        c/   /            X
+02460D                                                  |¬¬¬¬\      /   /      X
+02470D
+02480DFL0004  00241126Y               Y       Y Y      CIOOOOHHHH\____/___/____X
+02490D_
+02500DFL0005  00801211Y               Y                C<----__________|__ o..oX
+02510D..o..o..o..o..o|____   \/          /~/
+02520DFL0006  00801312Y               Y                C\ ::SS/34::::::::\===mmX
+02530Dmmm=mmmm=mmmm=mmmm|___II_________/~~
+02540DFL0007  00561413Y               Y                C\:::::::::::o::o::o::o:X
+02550D:o::o::o::o::o::o::o::o:::::::: )
+02560DFL0008  00121501Y                     Y          C~~~~~~~~~~~~
+02570DFL0088  00551514Y               Y                C\::::::::::::::::::::::X
+02580D:::::::::::::::::::::::::::::::)
+02590DWATER     241570Y                     Y          C ~~~~~~~~~~~~~~
+02600DFL0009  00531615Y               Y                C\::::::::::::::::::::::X
+02610D:::::::::::::::::::::::::::::/
+02620DFL0010  06521669Y                     Y          C    ~       ~~         X
+02630D    ~~~~~~ ~~ ~~~~~~~~~~~~~ ~~~~~~~~~~~~  ~~~~~~~~ ~~~~~~ ~~~ ~~         X
+02640D ` ~              `~~    ~    ~~~~~      ~       ~~      ~~      ~~      X
+02650D~  ~~           ~~~~~        `  ~~   ~    ~~~  ~~        ~~     ~        X
+02660D               ~~       ~  ~              ~~ ~~~     ~  ~~~~            ~X
+02670D~~~        ~~                   ~~~             ~~       ~         ~~~   X
+02680D          ~~~                             ~~~~~~         ~      ~~~  ~~  X
+02690D          ~~    ~                           ~          ~~~     ~~~       X
+02700D      ~        ~~~                           ~~                ~         X
+02710D
+02720SWAVE      V 00    Y
+02730DLINE01  00790102Y                     Y
+02740SRPG
+02750DFL0001  00080711Y               Y     Y
+02760DFL0002  00080726Y               Y     Y
+02770DFL0003  00080741Y               Y     Y
+02780DFL0004  00080754Y               Y     Y
+02790DFL0005  00080763Y               Y     Y
+02800DFL0006  00020811Y               Y     Y
+02810DFL0007  00020818Y               Y     Y
+02820DFL0008  00020826Y               Y     Y
+02830DFL0009  00020833Y               Y     Y
+02840DFL0010  00020840Y               Y     Y
+02850DFL0011  00020848Y               Y     Y
+02860DFL0012  00020857Y               Y     Y
+02870DFL0013  00020866Y               Y     Y
+02880DFL0014  00020911Y               Y     Y
+02890DFL0015  00020918Y               Y     Y
+02900DFL0016  00020926Y               Y     Y
+02910DFL0017  00020933Y               Y     Y
+02920DFL0018  00020940Y               Y     Y
+02930DFL0019  00020957Y               Y     Y
+02940DFL0020  00020966Y               Y     Y
+02950DFL0021  00021011Y               Y     Y
+02960DFL0022  00021018Y               Y     Y
+02970DFL0023  00021026Y               Y     Y
+02980DFL0024  00021033Y               Y     Y
+02990DFL0025  00021040Y               Y     Y
+03000DFL0026  00021057Y               Y     Y
+03010DFL0027  00021066Y               Y     Y
+03020DFL0028  00081111Y               Y     Y
+03030DFL0029  00081126Y               Y     Y
+03040DFL0030  00021140Y               Y     Y
+03050DFL0031  00041146Y               Y     Y
+03060DFL0032  00021157Y               Y     Y
+03070DFL0033  00021166Y               Y     Y
+03080DFL0034  00021211Y               Y     Y
+03090DFL0035  00021217Y               Y     Y
+03100DFL0036  00021226Y               Y     Y
+03110DFL0037  00021240Y               Y     Y
+03120DFL0038  00041246Y               Y     Y
+03130DFL0039  00021257Y               Y     Y
+03140DFL0040  00021266Y               Y     Y
+03150DFL0041  00021311Y               Y     Y
+03160DFL0042  00021318Y               Y     Y
+03170DFL0043  00021326Y               Y     Y
+03180DFL0044  00021340Y               Y     Y
+03190DFL0045  00021348Y               Y     Y
+03200DFL0046  00021357Y               Y     Y
+03210DFL0047  00021366Y               Y     Y
+03220DFL0048  00021411Y               Y     Y
+03230DFL0049  00021419Y               Y     Y
+03240DFL0050  00021426Y               Y     Y
+03250DFL0051  00021440Y               Y     Y
+03260DFL0052  00021448Y               Y     Y
+03270DFL0053  00021457Y               Y     Y
+03280DFL0054  00021466Y               Y     Y
+03290DFL0055  00021511Y               Y     Y
+03300DFL0056  00021520Y               Y     Y
+03310DFL0057  00021526Y               Y     Y
+03320DFL0058  00081541Y               Y     Y
+03330DFL0059  00081554Y               Y     Y
+03340DFL0060  00081563Y               Y     Y
+03350SCOBOL
+03360DFL0001  00070710Y               51617181
+03370DFL0002  00070723Y               52627282
+03380DFL0003  00080735Y               53637383
+03390DFL0004  00070749Y               54647484
+03400DFL0005  00020762Y               55657585
+03410DFL0006  00020809Y               51617181
+03420DFL0007  00020816Y               51617181
+03430DFL0008  00020822Y               52627282
+03440DFL0009  00020829Y               52627282
+03450DFL0010  00020835Y               53637383
+03460DFL0011  00020842Y               53637383
+03470DFL0012  00020848Y               54647484
+03480DFL0013  00020855Y               54647484
+03490DFL0014  00020862Y               55657585
+03500DFL0015  00020909Y               51617181
+03510DFL0016  00020922Y               52627282
+03520DFL0017  00020929Y               52627282
+03530DFL0018  00020935Y               53637383
+03540DFL0019  00020942Y               53637383
+03550DFL0020  00020948Y               54647484
+03560DFL0021  00020955Y               54647484
+03570DFL0022  00020962Y               55657585
+03580DFL0023  00021009Y               51617181
+03590DFL0024  00021022Y               52627282
+03600DFL0025  00021029Y               52627282
+03610DFL0026  00021035Y               53637383
+03620DFL0027  00021042Y               53637383
+03630DFL0028  00021048Y               54647484
+03640DFL0029  00021055Y               54647484
+03650DFL0030  00021062Y               55657585
+03660DFL0031  00021109Y               51617181
+03670DFL0032  00021122Y               52627282
+03680DFL0033  00021129Y               52627282
+03690DFL0034  00081135Y               53637383
+03700DFL0035  00021148Y               54647484
+03710DFL0036  00021155Y               54647484
+03720DFL0037  00021162Y               55657585
+03730DFL0038  00021209Y               51617181
+03740DFL0039  00021222Y               52627282
+03750DFL0040  00021229Y               52627282
+03760DFL0041  00021235Y               53637383
+03770DFL0042  00021242Y               53637383
+03780DFL0043  00021248Y               54647484
+03790DFL0044  00021255Y               54647484
+03800DFL0045  00021262Y               55657585
+03810DFL0046  00021309Y               51617181
+03820DFL0047  00021322Y               52627282
+03830DFL0048  00021329Y               52627282
+03840DFL0049  00021335Y               53637383
+03850DFL0050  00021342Y               53637383
+03860DFL0051  00021348Y               54647484
+03870DFL0052  00021355Y               54647484
+03880DFL0053  00021362Y               55657585
+03890DFL0054  00021409Y               51617181
+03900DFL0055  00021416Y               51617181
+03910DFL0056  00021422Y               52627282
+03920DFL0057  00021429Y               52627282
+03930DFL0058  00021435Y               53637383
+03940DFL0059  00021442Y               53637383
+03950DFL0060  00021448Y               54647484
+03960DFL0061  00021455Y               54647484
+03970DFL0062  00021462Y               55657585
+03980DFL0063  00071510Y               51617181
+03990DFL0064  00071523Y               52627282
+04000DFL0065  00081535Y               53637383
+04010DFL0066  00071549Y               54647484
+04020DFL0067  00081562Y               55657585
+04030SFORTRAN
+04040DFL0001  00080701Y               Y     Y
+04050DFL0002  00060712Y               Y     Y
+04060DFL0003  00080723Y               Y     Y
+04070DFL0004  00100735Y               Y     Y
+04080DFL0005  00080748Y               Y     Y
+04090DFL0006  00010764Y               Y     Y
+04100DFL0007  00020772Y               Y     Y
+04110DFL0008  00040779Y               Y     Y
+04120DFL0009  00020811Y               Y     Y
+04130DFL0010  00020817Y               Y     Y
+04140DFL0011  00020823Y               Y     Y
+04150DFL0012  00020830Y               Y     Y
+04160DFL0013  00020839Y               Y     Y
+04170DFL0014  00020848Y               Y     Y
+04180DFL0015  00020855Y               Y     Y
+04190DFL0016  00030863Y               Y     Y
+04200DFL0017  00020872Y               Y     Y
+04210DFL0018  00040879Y               Y     Y
+04220DFL0019  00020911Y               Y     Y
+04230DFL0020  00020917Y               Y     Y
+04240DFL0021  00020923Y               Y     Y
+04250DFL0022  00020930Y               Y     Y
+04260DFL0023  00020939Y               Y     Y
+04270DFL0024  00020948Y               Y     Y
+04280DFL0025  00020955Y               Y     Y
+04290DFL0026  00020962Y               Y     Y
+04300DFL0027  00020965Y               Y     Y
+04310DFL0028  00030972Y               Y     Y
+04320DFL0029  00040979Y               Y     Y
+04330DFL0030  00021011Y               Y     Y
+04340DFL0031  00021017Y               Y     Y
+04350DFL0032  00021023Y               Y     Y
+04360DFL0033  00021030Y               Y     Y
+04370DFL0034  00021039Y               Y     Y
+04380DFL0035  00021048Y               Y     Y
+04390DFL0036  00021055Y               Y     Y
+04400DFL0037  00021061Y               Y     Y
+04410DFL0038  00021066Y               Y     Y
+04420DFL0039  00041072Y               Y     Y
+04430DFL0040  00081079Y               Y     Y
+04440DFL0041  00021111Y               Y     Y
+04450DFL0042  00021117Y               Y     Y
+04460DFL0043  00081123Y               Y     Y
+04470DFL0044  00021139Y               Y     Y
+04480DFL0045  00081148Y               Y     Y
+04490DFL0046  00081161Y               Y     Y
+04500DFL0047  00021172Y               Y     Y
+04510DFL0048  00021175Y               Y     Y
+04520DFL0049  00041179Y               Y     Y
+04530DFL0050  00021211Y               Y     Y
+04540DFL0051  00021217Y               Y     Y
+04550DFL0052  00021223Y               Y     Y
+04560DFL0053  00021230Y               Y     Y
+04570DFL0054  00021239Y               Y     Y
+04580DFL0055  00021248Y               Y     Y
+04590DFL0056  00021255Y               Y     Y
+04600DFL0057  00021261Y               Y     Y
+04610DFL0058  00021267Y               Y     Y
+04620DFL0059  00021272Y               Y     Y
+04630DFL0060  00021276Y               Y     Y
+04640DFL0061  00041279Y               Y     Y
+04650DFL0062  00021311Y               Y     Y
+04660DFL0063  00021317Y               Y     Y
+04670DFL0064  00021323Y               Y     Y
+04680DFL0065  00021331Y               Y     Y
+04690DFL0066  00021339Y               Y     Y
+04700DFL0067  00021348Y               Y     Y
+04710DFL0068  00021356Y               Y     Y
+04720DFL0069  00021361Y               Y     Y
+04730DFL0070  00021367Y               Y     Y
+04740DFL0071  00021372Y               Y     Y
+04750DFL0072  00061377Y               Y     Y
+04760DFL0073  00021411Y               Y     Y
+04770DFL0074  00021417Y               Y     Y
+04780DFL0075  00021423Y               Y     Y
+04790DFL0076  00021431Y               Y     Y
+04800DFL0077  00021439Y               Y     Y
+04810DFL0078  00021448Y               Y     Y
+04820DFL0079  00021456Y               Y     Y
+04830DFL0080  00021461Y               Y     Y
+04840DFL0081  00021467Y               Y     Y
+04850DFL0082  00021472Y               Y     Y
+04860DFL0083  00051478Y               Y     Y
+04870DFL0084  00061512Y               Y     Y
+04880DFL0085  00021523Y               Y     Y
+04890DFL0086  00021531Y               Y     Y
+04900DFL0087  00021539Y               Y     Y
+04910DFL0088  00021548Y               Y     Y
+04920DFL0089  00021556Y               Y     Y
+04930DFL0090  00021561Y               Y     Y
+04940DFL0091  00021567Y               Y     Y
+04950DFL0092  00021572Y               Y     Y
+04960DFL0093  00021579Y               Y     Y
+04970*****  LANGUAGES AND APPLICATION SCREENS    PPPPPPPPPPPPPPPPPPPPP
+04980SAPPS
+04990DFL0001  00310226Y               Y       Y        C TYPICAL BUSINESS APPLIX
+05000DCATIONS
+05010DFL0002  00130518Y               Y       Y        CDISTRIBUTION
+05020DFL0003  00130545Y               Y       Y        CPUBLIC SECTOR
+05030DFL0004  05560621Y                                CORDER PROCESSING       X
+05040D    PROPERTY MANAGEMENT                                  INVENTORY CONTROX
+05050DL          BUDGETING                                            ACCOUNTS X
+05060DRECEIVABLE        UTILITIES MANAGEMENT                                 ACX
+05070DCOUNTS PAYABLE           STUDENT RECORDS                                 X
+05080D     GENERAL LEDGER             STUDENT SCHEDULING                       X
+05090D            SALES ANALYSIS             HOTEL MANAGEMENT                  X
+05100D                                                                         X
+05110D
+05120DFL0005  00131318Y               Y       Y        CMANUFACTURING
+05130DFL0006  00091345Y               Y       Y        CFINANCE
+05140DFL0007  03961421Y                                CPRODUCTION CONTROL     X
+05150D    BANKING APPLICATIONS                                 REQUIREMENTS PLAX
+05160DNNING      CREDIT UNION MANAGEMENT                              COST ACCOX
+05170DUNTING            FINANCIAL MODELING                                   BIX
+05180DLL OF MATERIALS          PROBLEM SOLVING                                 X
+05190D                                                                         X
+05200D
+05210DFL0008  00091918Y               Y       Y        CMEDICAL
+05220DFL0009  00121945Y               Y       Y        CCONTRUCTION
+05230DFL0010  03802021Y                                CHOSPITAL ADMISSIONS    X
+05240D    JOB COSTING                                          CLINIC ACCOUNTINX
+05250DG          FORECASTING                                          PURCHASINX
+05260DG                 PAYROLL                                                X
+05270D                                                                         X
+05280D
+05290SRPGF
+05300DFL0001  00330318Y               Y       Y        CRPG II REPORT PROGRAM GX
+05310DENERATOR
+05320DFL0002  00610610Y                                CRPG II LANGUAGE LEVEL  X
+05330D        EASY TO LEARN
+05340DFL0003  00610810Y                                CAUTO REPORT OPTIONS    X
+05350D        BREVITY OF CODING REQUIRED
+05360DFL0004  00611010Y                                CRANDOM/SEQUENTIAL DISK X
+05370D        PROGRAM / OCL COMMUNICATION
+05380DFL0005  00611210Y                                CDATA STRUCTURES        X
+05390D        COMPATABILITY SYSTEMS 3 AND 32
+05400DFL0006  00611410Y                                CMULTIPLE PRINTERS      X
+05410D        ACCESS TO SYSTEM TIME/DATE
+05420DFL0007  00641610Y                                CWORKSTATION SUPPORT    X
+05430D        BINARY SYNCHRONOUS COMMUNICATIONS
+05440DFL0008  00621810Y                                CMANY AVAILABLE PROGRAMSX
+05450D        PROGRAMMING PRODUCTIVITY
+05460SCOBOLF
+05470DFL0001  00390317Y               Y       Y        CCOBOL COMMON BUSINESS OX
+05480DRIENTED LANGUAGE
+05490DFL0002  00630608Y                                CAMERICAN NATIONAL STANDX
+05500DARD 1974     COMPATIBILITY MANY VENDORS
+05510DFL0003  00630808Y                                CENGLISH LIKE LANGUAGE  X
+05520D             EASE OF PROGRAM MAINTENANCE
+05530DFL0004  00631008Y                                CSUB-PROGRAM ABILITY    X
+05540D             STRUCTURED PROGRAMMING
+05550DFL0005  00631208Y                                CSEGMENTATION  ABILITY  X
+05560D             PROGRAMMER OVERLAY CONTROL
+05570DFL0006  00631408Y                                CMATHEMATICAL COMPUTATIOX
+05580DNS           DYNAMIC FILE CONTROL
+05590DFL0007  00631608Y                                CPOWERFUL CONDITIONAL TEX
+05600DSTS          EASY INTERATIVE PROCESSING
+05610DFL0008  00631808Y                                CMULTIPLE DEFINITIONS OFX
+05620D DATA        PROGRAM SORT/MERGE CAPABILITY
+05630SFORTRANF
+05640DFL0001  00360320Y               Y       Y        CBASIC FORTRAN IV FORMULX
+05650DA TRANSLATION
+05660DFL0002  00690605Y                                CAMERICAN NATIONAL STANDX
+05670DARD X3.10      COMPATIBILITY SYSTEM 3 AND 32
+05680DFL0003  00690805Y                                CMATHEMATICAL TYPE LANGUX
+05690DAGE            EASY FOR ENGINEERS, SCIENTISTS
+05700DFL0004  00691005Y                                CWORKSTATION SUPPORT    X
+05710D               FLEXIBILITY OF USE
+05720DFL0005  00691205Y                                CMATHEMATICAL SUBPROGRAMX
+05730D LIBRARY       READY TO USE ROUTINES
+05740DFL0006  00691405Y                                CCOMMERCIAL SUBROUTINE PX
+05750DACKAGE         BUSINESS APPLICATIONS
+05760DFL0007  00691605Y                                CSCIENTIFIC INSTRUCTION X
+05770DSET            FAST EXECUTION SPEED
+05780SD5        0124YYY Y N N
+05790DE          20102Y  Y          Y     Y             50
+05800D          240226Y                                 IBM 5251 DISPLAY STATIOX
+05810DN
+05820D          25 426Y                                 HIGHLIGHTING CAPABILITIX
+05830DES
+05840D          73 6 1Y                                 normal intensity  abcdeX
+05850Dfghijklmnopqrstuvwxyz 0123456789 ¢.<(+|!$*);¬¦,%_
+05860D          44 8 1Y               44                HIGH INTENSITY    ABCDEX
+05870DFGHIJKLMNOPQRSTUVWXYZ
+05880D          10 846Y               Y                 0123456789
+05890D          15 857Y               Y                 >?:#@'="&-/{}\`
+05900D          161001Y                                CNORMAL INTENSITY
+05910D          121019Y               44               CHI INTENSITY
+05920D          151034Y                     44         C reverse IMAGE
+05930D          181057Y               44    44         C HI REVERSE IMAGE
+05940D          1012 1Y                         Y      CSEPARATORS
+05950D          131219Y               Y         Y      CHI SEPARATORS
+05960D          231257Y               Y     Y   Y      C HI REVERSE SEPARATORS
+05970D          201234Y                     Y   Y      C REVERSE SEPARATORS
+05980D        000514 1Y                 44             CBlink
+05990D        00081419Y               4444             CHI BLINK
+06000D          151434Y                 44  44         C Reverse Blink
+06010D          181457Y               4444  Y          C HI REVERSE BLINK
+06020D        001016 1Y                       44       CUNDERSCORE
+06030D        00131619Y               44      44       CHi Underscore
+06040D          201634Y                     4444       C REVERSE UNDERSCORE
+06050**********  CPU DIAGRAM DISPLAY  ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+06060STUBE
+06070DFL0001  00220227Y               Y       Y        CSYSTEM/34 INPUT/OUTPUT
+06080DFL0002  00110305Y               Y       Y        CWORKSTATION
+06090DFL0003  00140404Y               Y                C ____________
+06100DFL0004  00150431Y               Y       Y        CPROCESSING UNIT
+06110DFL0005  00110461Y               Y       Y        CWORKSTATION
+06120DFL0006  00160502Y               Y                C/ |  ________  |
+06130DFL0007  00170530Y               Y                C ________________
+06140DFL0008  00140560Y               Y                C _____________
+06150DFL0009  00060602Y               Y                C| | (
+06160DFL0010  00040609Y               Y Y
+06170DFL0011  00030615Y               Y                C) |
+06180DFL0012  00170630Y               Y                C/| _________    |
+06190DFL0013  00160659Y               Y                C/ |  ________  |
+06200DFL0014  00160702Y               Y                C| | ( INPUT  ) |
+06210DFL0015  00040721Y               Y Y
+06220DJGFJJ   00080819Y                 45             C------->
+06230DFL0016  00030729Y               Y                C| |
+06240DFL0017  00100733Y                     Y          C|      : |
+06250DFL0018  00010746Y               Y                C|
+06260DFL0019  00040752Y               Y Y
+06270DFL0020  00060759Y               Y                C| | (
+06280DFL0021  00040766Y               Y Y
+06290DFL0022  00030772Y               Y                C) |
+06300DFL0023  00160802Y               Y                C| | (________) |
+06310DFL0024  00030829Y               Y                C| |
+06320DFL0025  00100833Y                     Y          C|________|
+06330DFL0026  00010846Y               Y                C|
+06340DFL0027  00090849Y                 45             C-------->
+06350DFL0028  00160859Y               Y                C| | ( OUTPUT ) |
+06360DFL0029  00160902Y               Y                C|_|____________|
+06370DFL0030  00180929Y               Y                C| |______________|
+06380DFL0031  00160959Y               Y                C| | (________) |
+06390DFL0032  00161002Y               Y                C|  \ TTTTTTTTT \
+06400DFL0033  00181029Y               Y                C| |              |
+06410DFL0034  00161059Y               Y                C|_|____________|
+06420DFL0035  00171102Y               Y       Y        C|___\ TTTTTTTTT \
+06430DFL0036  00181129Y               Y                C| |    PROCESS   |
+06440DFL0037  00171159Y               Y                C|  \ TTTTTTTTTT \
+06450DFL0038  00081229Y               Y                C| |
+06460DFL0040  00011246Y               Y                C|
+06470DFL0041  00181259Y               Y       Y        C|___\ TTTTTTTTTT \
+06480DFL0042  00031329Y               Y                C| |
+06490DDATAP   00041336Y               Y Y
+06500DFLDDAT  00011346Y               Y                C|
+06510DFL0043  00181429Y               Y                C| |              |
+06520DFL0044  00121455Y               Y   44  Y        CLINE PRINTER
+06530DFL0045  00171530Y               Y                C\|______________|
+06540DFL0046  00191552Y               Y   44           C___________________
+06550DFL0047  00111640Y                   44           C|
+06560DFL0048  00201652Y               Y   44           C|\   ----------    \
+06570DFL0049  00031740Y                   44           C|
+06580DFL0050  00041744Y               Y Y 44
+06590DFL0051  00211752Y               Y   44           C| \   \ OUTPUT  \   \
+06600DFL0052  00101841Y                 4544           C--------->
+06610DFL0053  00221852Y               Y   44           C|  \___\_________\___\
+06620DFL0054  00221952Y               Y   44           C|  |   |__________|  |
+06630DFL0055  00222052Y               Y   44           C|  |                 |
+06640DFL0056  00222152Y               Y   44           C|  |   ------------  |
+06650DFL0057  00222252Y               Y   44           C\  |   |          |  |
+06660DFL0058  00212353Y               Y   44           C\ |   |__________|  |
+06670DFL0059  00202454Y               Y   44           C\|_________________|
+06680***************************DISKETTES HERE ********
+06690DFL0001  00111707Y               Y   43  Y        CDISKETTE(S)
+06700DFL0002  00201807Y               Y   43           C_________
+06710DFL0003  00091907Y               Y   43           C|  .-.  |
+06720DDATA    00041922Y               Y Y 43
+06730DFL0004  00031934Y                   43           C|
+06740DKJHGK   00011834Y                   43           C|
+06750DKJDZK   00011734Y                   43           C|
+06760DKJDZS   00011634Y                   43           C|
+06770DFL0005  00112006Y               Y   43           C | ( O ) |
+06780DFL0006  00022034Y                   43           C|
+06790DFL0007  00132105Y                   43Y          C|\==========\
+06800DFL0008  00132121Y                 4543           C<------------
+06810DFL0009  00132205Y                   43Y          C|| IBM      |
+06820DFL0010  00132305Y                   43Y          C||          |
+06830DFL0011  00132405Y                   43Y          C\|__________|
+06840SS5251
+06850DFL0001  00290325Y               Y       Y        C5251 DISPLAY STATION FEX
+06860DATURES
+06870DFL0002  00150632Y               Y                CHIGH INTENSITY
+06880DFL0003  00150832Y                     Y          CREVERSE IMAGE
+06890DFL0004  00151032Y                       Y        C  UNDERSCORE
+06900DFL0005  00151232Y                 Y              C    BLINK
+06910DFL0006  00191432Y                         Y      CCOLUMN SEPARATORS
+06920DFL0007  06641632Y                                C24 COMMAND KEYS        X
+06930D                                                                         X
+06940D                                                                EDITING CX
+06950DAPABILITY                                                                X
+06960D                                                                     AlphX
+06970Da/Numeric          Numeric ONLY                                          X
+06980D                                                                         X
+06990D          Controlled EXIT        Right ADJUST                            X
+07000D                                                                         X
+07010D                        Mandatory FILL         Alpha ONLY
+07020SICF
+07030DFL0001  00340220Y               Y     Y          CINTERACTIVE COMMUNICATIX
+07040DONS SSP-ICF
+07050DFL0002  00350519Y               Y       Y        CCONTROLS INTERACTIVE COX
+07060DMMUNICATIONS
+07070DFL0003  00300623Y                                CS/34 to S/34 or S/34'S X
+07080D
+07090DFL0004  00300723Y                                CS/34 to IMS IRSS       X
+07100D
+07110DFL0005  00300823Y                                CS/34 to S/32, 3740, 511X
+07120D0, S/1
+07130DFL0006  00300923Y                                CS/34 to S/3 CCP        X
+07140D
+07150DFL0007  00301023Y                                CS/34 to CICS           X
+07160D
+07170DFL0008  00301123Y                                COTHER programs in same X
+07180DS/34
+07190DFL0009  00081319Y               Y       Y        CBENEFITS
+07200DFL0010  00441423Y                                CCOMMON program level INX
+07210DTERFACE
+07220DFL0011  00441523Y                                CHIGH LEVEL LANGUAGE SUPX
+07230DPORT COBOL, RPG II
+07240DFL0012  00441623Y                                CCODING similar to S/34 X
+07250DWORKSTATION SUPPORT
+07260DFL0013  00441723Y                                CINTRA SUBSYSTEM to TESTX
+07270D programs
+07280DFL0014  00441823Y                                CESTABLISHES and MAINTAIX
+07290DNS LINE PROTOCOL
+07300DFL0015  00441923Y                                CABILITY to EVOKE PROCEDX
+07310DURES on remote system
+07320DFL0016  00442023Y                                CRUNS CONCURRENTLY with X
+07330DREMOTE WORKSTATIONS
+07340DFL0017  00442123Y                                CMULTIPLE CONCURRENT SECX
+07350DESSIONS on same line
+07360SICF1      0120
+07370DFL0001  00220225Y               Y     Y          CSSP-ICF COMMUNICATIONS
+07380DFL0002  00300727Y                                C#                #     X
+07390D
+07400DFL0003  00040758Y               Y                CS/34
+07410DFL0004  00070824Y                                C####### ~~~~~~~~`######
+07420DHHHH    00080832Y                 Y
+07430DJHGJHG  00080841Y                                C#######`
+07440DFL0005  00150853Y                                C---------------
+07450DFL0006  00090910Y               Y                CHOST S/34
+07460DFL0007  00090922Y                                C/ ####### ~~~~~~~~`####
+07470DJJJJJ   00100941Y                                C#######  \
+07480DHHHHHH  00080932Y                 Y
+07490DFL0008  00150953Y                                C|    ICF      |
+07500DFL0009  00131009Y                                C------------/
+07510DFL0010  00051027Y                                C#
+07520DFL0012  00081042Y                                C\ #
+07530DFL0013  00171051Y                                C~~| subsystem   |
+07540DFL0014  00131109Y                                C|   ICF     |
+07550DFL0015  00051127Y                                C#
+07560DFL0017  00091143Y                                C\#
+07570DFL0018  00151153Y                                C|-------------|
+07580DFL0019  00131209Y                                C| subsystem |
+07590DFL0020  00271227Y                                C#                #\    X
+07600D   |
+07610DFL0021  00091255Y               Y 13  Y 03        PROGRAM B
+07620DFL0022  00211267Y                                C|
+07630DFL0023  00131309Y                                C|-----------|
+07640DFL0024  00631327Y                                C#                # \   X
+07650D   ---------------                     |
+07660DFL0025  00091411Y               Y 11  Y 01        PROGRAM A
+07670DDDDD    00011421Y                                C|
+07680DFL0026  00301427Y                                C#                #  \  X
+07690D
+07700DFL0027  00041458Y               Y                CS/34
+07710DFL0028  00811509Y                                C|-----------|          X
+07720D                \     --------------                     |
+07730DFL0029  00091611Y               Y 1202Y           PROGRAM C
+07740DDD      00011621Y                                C|
+07750DFL0030  02451650Y                                C~~~~|   ICF      |     X
+07760D                -------------                                | subsystem X
+07770D |                                                                  |----X
+07780D--------|                                                                X
+07790D  |
+07800DFL0031  00091956Y               Y 1404Y           PROGRAM D
+07810DFL0032  00341967Y                                C|                      X
+07820D
+07830DFL0034  00152054Y                                C--------------
+07840SLINE24    2300
+07850DLINE01  00510215Y               Y
+07860SOPTION
+07870DFL0001  00470314Y                     Y          CTHE ORGINAL "RUNS BY ITX
+07880DSELF" S/34 DEMONSTRATION
+07890DFL0002  00110630Y               Y       Y        CNEW OPTIONS
+07900DFL0003  00290922Y                                C1 - CYCLE THRU SCREENS X
+07910DFASTER
+07920DFL0004  00291122Y                                C2 - CYCLE THRU SCREENS X
+07930DSLOWER
+07940DFL0005  00391322Y                                C3 - PRESS ENTER ON EACHX
+07950D SCREEN TO CYCLE
+07960DFL0006  00201728Y                                CENTER YOUR OPTION-->
+07970DFL0007  00011749Y  YN    Y   Y        Y
+07980DFL0008  00302025Y                 Y              CYOU HAVE 8 SECONDS TO RX
+07990DESPOND!
+08000SEASE
+08010DFL0001  00250126Y               Y     Y          CS/34 EASE OF USE FEATURX
+08020DES
+08030DFL0002  00100307Y               Y                COPERATION:
+08040DFL0003  00160512Y               Y   01           CMENU OPERATION->
+08050DFL0004  01130529Y               11  01           COperator selects optionX
+08060D number from MENU                              SCREEN to execute JOB(S), X
+08070Dno OCL to key in.
+08080DFL0005  00160712Y               Y   02           CHELP FACILITY-->
+08090DFL0006  01190729Y               12  02           CTutorial and prompting X
+08100Dfacility for SYSTEM                            COMMANDS and UTILITIES, reX
+08110Dduces manual "lookups".
+08120DFL0007  00260912Y               Y   03           CTWO LEVEL ERROR MESSAGEX
+08130DS->
+08140DFL0008  01110939Y               13  03           CReduces manual lookups X
+08150Dfor message                          text and probable cause of operationX
+08160D/program error.
+08170DFL0009  00121206Y               Y   04           CPROGRAMMING:
+08180DFL0010  00251412Y               Y   04           CDFU (DATA FILE UTILITY)X
+08190D->
+08200DFL0011  01091438Y               14  04           CNON-PROGRAMMER utility X
+08210Dto ENTER, SORT,                       UPDATE, and CREATE REPORTS from youX
+08220Dr data files.
+08230DFL0012  00281612Y               Y   05           CSEU (SOURCE ENTRY UTILIX
+08240DTY)->
+08250DFL0013  01091641Y               15  05           CSyntax checking, SCAN, X
+08260DINCLUDE, MOVE,                     and DISPLAY features for program SOURCX
+08270DE statements.
+08280DFL0014  00251812Y               Y   06           CSDA (SCREEN DESIGN AID)X
+08290D->
+08300DFL0015  01031838Y               16  06           CUtility for DESIGNING, X
+08310DUPDATING, and                        DISPLAYING SCREEN FORMATS and MENUS X
+08320Deasily.
+08330DFL0016  00292012Y               Y   07           CPROGRAMMABLE SCREEN FORX
+08340DMATS->
+08350DFL0017  01132042Y               17  07           CScreen formats have LOGX
+08360DIC CAPABILITY                    outside user program, FIELD LOGIC and SWX
+08370DITCH controlable.
+08380DFL0018  00272212Y               Y   08           CPROGRAMMABLE OCL LANGUAX
+08390DGE->
+08400DFL0019  01762240Y               18  08           CParameter passing, subsX
+08410Dtitutions,                         conditional statements, branching, nesX
+08420Dting, and                                 limited screen input/output abiX
+08430Dlities.
+08440SSMF
+08450DFL0001  00270225Y               Y     Y          CSYSTEM MEASUREMENT FACIX
+08460DLITY
+08470DFL0002  00450516Y                                CCOMPREHENSIVE REPORTINGX
+08480D OF SYSTEM UTILIZATION
+08490DFL0003  00520716Y                                CSNAPSHOT INTERVAL, CONFX
+08500DIGURATION AND SUMMARY REPORTS
+08510DFL0004  02010916Y                                CMAIN STORE PROCESSOR, CX
+08520DONTROL STORE PROCESSOR, DISK,                               COMMUNICATIONX
+08530DS LINES, SYSTEM AREAS, PROGRAMS,                                   PRIORIX
+08540DTIES, SWAPPING ECT. ARE REPORTED
+08550DFL0005  00411316Y                                CAID IN TUNING SYSTEM FOX
+08560DR BEST PERFORMANCE
+08570DFL0006  00471516Y                                CAID IN DETERMINING NEEDX
+08580D FOR ADDITIONAL HARDWARE
+08590DFL0007  00401716Y                                CEASY TO USE: SMFSTART. X
+08600DSMFSTOP, SMFPRINT
+08610DFL0008  00501916Y                                CLOW SYSTEM OVERHEAD WHEX
+08620DN USING.. 2 OR 4K SWAPPABLE
+08630DFL0009  00362116Y                                CUSER VARIABLE SNAPSHOT X
+08640DINTERVAL TIME
+08650SLANG
+08660DFL0001  00190328Y               Y       Y        C L A N G U A G E S
+08670DFA0001  00090516Y               Y                CBASIC -->
+08680DFA0002  00460528Y                                CBeginners Allpurpose SyX
+08690Dmbolic Instruction Code
+08700DFL0002  00090716Y               Y                CRPG II ->
+08710DFL0003  00250728Y                                CReport Program GeneratoX
+08720Dr.
+08730DFL0004  00090916Y               Y                CCOBOL -->
+08740DFL0005  00340928Y                                CCOmmon Business OrienteX
+08750Dd Language.
+08760DFL0006  00111116Y               Y                CFORTRAN->
+08770DFL0007  00201128Y                                CFORmula TRANslation.
+08780DFL0008  00111316Y               Y                CASSEMBLER->
+08790DFL0009  00331328Y                                CMachine level instructiX
+08800Don macros.
+08810DFL0010  00081516Y               Y                CWSU --->
+08820DFL0011  00211528Y                                CWork Station Utility.
+08830DFL0012  00081716Y               Y                CDFU --->
+08840DFL0013  00181728Y                                CData File Utility.
+08850DFL0014  00081916Y               Y                CSORT -->
+08860DFL0015  00211928Y                                CFile SORT Utility.
+08870SBASICF
+08880DFL0001  00470317Y               Y       Y        CBeginners All-purpose SX
+08890Dymbolic Instruction Code
+08900DFL0002  00370602Y                                CAMERICAN NATIONAL STANDX
+08910DARD X3.60-1978
+08920DFL0003  00330644Y                                CNEW IBM STANDARD BASIC X
+08930DEXTENSIONS
+08940DFL0004  00370802Y                                CEASY TO LEARN and EASY X
+08950DTO USE
+08960DFL0005  00330844Y                                CSUPPORTS ALL S/34 FILESX
+08970D and DATA
+08980DFL0006  00371002Y                                CINTERACTIVE ENTRY and DX
+08990DEBUG
+09000DFL0007  00311044Y                                CVIRTUAL TYPE INTERPRETIX
+09010DVE LOGIC
+09020DFL0008  00371202Y                                CPOWERFUL HELP FACILITY X
+09030DSUPPORT
+09040DFL0009  00291244Y                                CNO COMPILE AFTER SOURCEX
+09050D ENTRY
+09060DFL0010  00371402Y                                CMANY INTRINSIC FUNCTIONX
+09070DS
+09080DFL0011  00311444Y                                CWORKSTATION FORMATING SX
+09090DUPPORTED
+09100DFL0012  00371602Y                                CSTRING CONCATENATION anX
+09110Dd SUBSTRING
+09120DFL0013  00271644Y                                CMATRIX OPERATIONS SUPPOX
+09130DRTED
+09140DFL0014  00371802Y                                CLOCAL DATA AREA and SWIX
+09150DTCH SUPPORT
+09160DFL0015  00251844Y                                CINTERACTIVE or BATCH MOX
+09170DDE
+09180SBASIC
+09190DFL0001  00080711Y               Y     Y
+09200DFA0009  00020729Y               Y     Y
+09210DFL0003  00080741Y               Y     Y
+09220DFL0004  00080754Y               Y     Y
+09230DFA0003  00060767Y               Y     Y
+09240DFL0006  00020811Y               Y     Y
+09250DFL0007  00020818Y               Y     Y
+09260DFL0008  00020827Y               Y     Y
+09270DFL0009  00020831Y               Y     Y
+09280DFL0010  00020840Y               Y     Y
+09290DFL0011  00020848Y               Y     Y
+09300DFL0012  00020857Y               Y     Y
+09310DFL0013  00020866Y               Y     Y
+09320DFA0010  00020872Y               Y     Y
+09330DFL0014  00020911Y               Y     Y
+09340DFL0015  00020918Y               Y     Y
+09350DFL0016  00020926Y               Y     Y
+09360DFL0017  00020932Y               Y     Y
+09370DFL0018  00020940Y               Y     Y
+09380DFL0019  00020957Y               Y     Y
+09390DFL0020  00020966Y               Y     Y
+09400DFL0021  00021011Y               Y     Y
+09410DFL0022  00021018Y               Y     Y
+09420DFL0023  00021026Y               Y     Y
+09430DFL0024  00021032Y               Y     Y
+09440DFL0025  00021040Y               Y     Y
+09450DFL0026  00021057Y               Y     Y
+09460DFL0027  00021066Y               Y     Y
+09470DFL0028  00081111Y               Y     Y
+09480DFL0029  00081126Y               Y     Y
+09490DFA0003  00061142Y               Y     Y
+09500DFL0032  00021157Y               Y     Y
+09510DFL0033  00021166Y               Y     Y
+09520DFL0034  00021211Y               Y     Y
+09530DFL0035  00021218Y               Y     Y
+09540DFL0036  00021226Y               Y     Y
+09550DFA0004  00021232Y               Y     Y
+09560DFA0001  00021248Y               Y     Y
+09570DFL0039  00021257Y               Y     Y
+09580DFL0040  00021266Y               Y     Y
+09590DFL0041  00021311Y               Y     Y
+09600DFL0042  00021318Y               Y     Y
+09610DFL0043  00021326Y               Y     Y
+09620DFA0005  00021332Y               Y     Y
+09630DFL0045  00021348Y               Y     Y
+09640DFL0046  00021357Y               Y     Y
+09650DFL0047  00021366Y               Y     Y
+09660DFL0048  00021411Y               Y     Y
+09670DFL0049  00021418Y               Y     Y
+09680DFL0050  00021426Y               Y     Y
+09690DFA0006  00021432Y               Y     Y
+09700DFL0051  00021440Y               Y     Y
+09710DFL0052  00021448Y               Y     Y
+09720DFL0053  00021457Y               Y     Y
+09730DFL0054  00021466Y               Y     Y
+09740DFA0011  00021472Y               Y     Y
+09750DFA0002  00081511Y               Y     Y
+09760DFL0057  00021526Y               Y     Y
+09770DFA0007  00021532Y               Y     Y
+09780DFL0058  00081541Y               Y     Y
+09790DFL0059  00081554Y               Y     Y
+09800DFA0008  00061567Y               Y     Y

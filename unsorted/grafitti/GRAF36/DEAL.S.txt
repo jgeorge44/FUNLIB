@@ -1,0 +1,258 @@
+0001 H      14                      B                                     DEAL
+0002 F*         BLACKJACK
+0003 F*
+0004 F********************************************
+0005 F*    THIS PROGRAM IS THE PROPERTY OF       *
+0006 F*          R D DAVIS                       *
+0007 F*          OHIO GEAR                       *
+0008 F*          LIBERTY, S. C.                  *
+0009 F********************************************
+0010 F* AUTHOR - R. D. DAVIS                     *
+0011 F* DATE WRITTEN - 06/02/76                  *
+0012 F* DATE REVISED - 11/14/78 BY RDD           *
+0013 F********************************************
+0014 F*
+0015 FKEY     IP  F  40  40            KEYBORD
+0016 FCRT     O   F  40  40            CRT
+0017 E                    CRD    13  52  3   VAL     2 0
+0018 E                    B       1  13 40
+0019 E                    D           5  3
+0020 E                    P           5  3
+0021 E                    USE        52  1 0
+0022 C  N02      B,9       SET
+0023 C  N02      B,10      SET
+0024 C  N02      B,11      SET
+0025 C  N02      B,12      SET
+0026 C  N02      B,7       KEY            BET     30   03
+0027 C   03                Z-SUBBET       BET
+0028 C   KAN04             SETON                     0405
+0029 C   KA 04N05          SETOF                     04
+0030 C   KA                SETOF                     05
+0031 C           BET       COMP 10                   06
+0032 C   06N04             Z-ADD10        BET
+0033 C                     XFOOTUSE       WORK    20
+0034 C           WORK      COMP 42                   06
+0035 C  N02
+0036 COR 06                EXSR MIX
+0037 C  N02                SETON                     02
+0038 C                     SETON                     07
+0039 C                     SETOF                     080910
+0040 C                     SETOF                     111213
+0041 C                     SETOF                     141516
+0042 C                     MOVE '   '     D
+0043 C                     MOVE '   '     P
+0044 C                     Z-ADD1         DC      10
+0045 C                     Z-ADD1         PC      10
+0046 C                     Z-ADD0         DCRDS   20
+0047 C                     Z-ADD0         PCRDS   20
+0048 C                     Z-ADD1         X       20
+0049 C                     EXSR DEAL
+0050 C                     EXSR MARK
+0051 C                     EXSR DEAL
+0052 C                     EXSR HOUSE
+0053 C                     EXSR DEAL
+0054 C                     EXSR MARK
+0055 C                     EXSR DEAL
+0056 C                     EXSR HOUSE
+0057 C                     SETON                     16
+0058 C   17                SETOF                     18
+0059 C   17
+0060 COR 18                GOTO WIN
+0061 C                     SETOF                     16
+0062 C           HITP      TAG
+0063 C                     EXCPT
+0064 C           B,2       KEY            YES     1      06
+0065 C   06                GOTO HITH
+0066 C                     EXSR DEAL
+0067 C                     EXSR MARK
+0068 C   19                SETON                     17
+0069 C   19                GOTO WIN
+0070 C  N20                GOTO HITP
+0071 C                     SETON                     18
+0072 C                     GOTO WIN
+0073 C           HITH      TAG
+0074 C                     SETON                     21
+0075 C           DCRDS     COMP 16                   06
+0076 C   06                GOTO TEST
+0077 C                     EXSR DEAL
+0078 C                     EXSR HOUSE
+0079 C                     SETON                     22
+0080 C  N23                EXCPT
+0081 C  N23                GOTO HITH
+0082 C           TEST      TAG
+0083 C                     SETOF                     22
+0084 C   24                SETON                     18
+0085 C   17                SETOF                     18
+0086 C  N18N17   PCRDS     COMP DCRDS                181717
+0087 C           WIN       TAG
+0088 C   18                Z-ADD3         X
+0089 C   18 20
+0090 COR 18 16   BET       ADD  MONEY     MONEY
+0091 C   18      BET       ADD  MONEY     MONEY   70
+0092 C   17      MONEY     SUB  BET       MONEY
+0093 C   17                Z-ADD4         X
+0094 C                     SETON                     21
+0095 C                     EXCPT
+0096 C                     SETOF                     21
+0097 C                     SET99                     KA
+0098 C           B,5       KEY99          BET          03LR
+0099 CSR         MARK      BEGSR
+0100 CSR                   MOVE DOG       P,PC
+0101 CSR         COUNT     ADD  PCRDS     PCRDS
+0102 CSR         PCRDS     COMP 21                   19  18
+0103 CSRN08      DOG       COMP ' AH'                    08
+0104 CSRN09      DOG       COMP ' AD'                    09
+0105 CSRN10      DOG       COMP ' AS'                    10
+0106 CSRN11      DOG       COMP ' AC'                    11
+0107 CSR 19 08   PCRDS     SUB  10        PCRDS
+0108 CSR 19 08             SETOF                     1908
+0109 CSR 19 09   PCRDS     SUB  10        PCRDS
+0110 CSR 19 09             SETOF                     1909
+0111 CSR 19 10   PCRDS     SUB  10        PCRDS
+0112 CSR 19 10             SETOF                     1910
+0113 CSR 19 11   PCRDS     SUB  10        PCRDS
+0114 CSR 19 11             SETOF                     1911
+0115 CSR         PCRDS     COMP 21                   19  18
+0116 CSR         PC        ADD  1         PC
+0117 CSR         PC        COMP 6                        20
+0118 CSR                   ENDSR
+0119 CSR         HOUSE     BEGSR
+0120 CSR                   MOVE DOG       D,DC
+0121 CSR         COUNT     ADD  DCRDS     DCRDS
+0122 CSR         DCRDS     COMP 21                   24  17
+0123 CSRN12      DOG       COMP ' AH'                    12
+0124 CSRN13      DOG       COMP ' AD'                    13
+0125 CSRN14      DOG       COMP ' AS'                    14
+0126 CSRN15      DOG       COMP ' AC'                    15
+0127 CSR 24 12   DCRDS     SUB  10        DCRDS
+0128 CSR 24 12             SETOF                     2412
+0129 CSR 24 13   DCRDS     SUB  10        DCRDS
+0130 CSR 24 13             SETOF                     2413
+0131 CSR 24 14   DCRDS     SUB  10        DCRDS
+0132 CSR 24 14             SETOF                     2414
+0133 CSR 24 15   DCRDS     SUB  10        DCRDS
+0134 CSR 24 15             SETOF                     2415
+0135 CSR         DCRDS     COMP 21                   24  17
+0136 CSR         DC        ADD  1         DC
+0137 CSR         DC        COMP 6                        23
+0138 CSR                   ENDSR
+0139 CSR         DEAL      BEGSR
+0140 CSRN26                TIME           RN     120
+0141 CSRN26                TIME           HHMMSS  60
+0142 CSRN26      RN        MULT HHMMSS    RN
+0143 CSRN26                SETON                     26
+0144 CSR         LOOP      TAG
+0145 CSR         RN        MULT 91735867  RN
+0146 CSR                   MOVELRN        IT      20
+0147 CSR         IT        COMP 53                   06  06
+0148 CSRN06      IT        COMP 0                      0606
+0149 CSRN06      USE,IT    COMP 1                        06
+0150 CSR 06                GOTO LOOP
+0151 CSR                   Z-ADD1         USE,IT
+0152 CSR                   MOVE CRD,IT    DOG     3
+0153 CSR                   Z-ADDVAL,IT    COUNT   20
+0154 CSR                   ENDSR
+0155 CSR         MIX       BEGSR
+0156 CSR                   SETOF                     07
+0157 CSR                   SETON                     27
+0158 CSR         B,1       SET
+0159 CSR         B,1       SET
+0160 CSR         B,1       SET
+0161 CSR         B,1       SET
+0162 CSR         B,6       SET
+0163 CSR         B,1       SET
+0164 CSR                   Z-ADD20        WORK
+0165 CSR                   SETON                     28
+0166 CSR         SPIN      TAG
+0167 CSR                   EXSR SLOW
+0168 CSR                   SETOF                     28
+0169 CSR         WORK      SUB  1         WORK           06
+0170 CSRN06                GOTO SPIN
+0171 CSR                   SETOF                     272930
+0172 CSR         BURN      TAG
+0173 CSR                   Z-ADD0         USE
+0174 CSR                   EXSR DEAL
+0175 CSR         COUNT     COMP 9                    06
+0176 CSR 06                MOVELDOG       ALPHA   2
+0177 CSR 06      ALPHA     COMP '10'                     31
+0178 CSR 06N31             GOTO BURN
+0179 CSR                   SETON                     32
+0180 CSR                   EXCPT
+0181 CSR                   SETOF                     32
+0182 CSR                   Z-ADD1500      WN40    40
+0183 CSR         HOLD      TAG
+0184 CSR         WN40      SUB  1         WN40           06
+0185 CSRN06                GOTO HOLD
+0186 CSR                   ENDSR
+0187 CSR         SLOW      BEGSR
+0188 CSR 30                SETON                     27
+0189 CSR 29                SETON                     30
+0190 CSR 27N30             SETON                     29
+0191 CSR 30 27             SETOF                     2930
+0192 CSR 29 30             SETOF                     2927
+0193 CSR 27 29             SETOF                     2730
+0194 CSR                   Z-ADD20        IT
+0195 CSR         DRAG      TAG
+0196 CSR         IT        SUB  1         IT             06
+0197 CSRN06                GOTO DRAG
+0198 CSR                   EXCPT
+0199 CSR                   ENDSR
+0200 OCRT     E   03   07
+0201 O                                   13 'DEALER''S HAND'
+0202 O                N21                18 ' ? '
+0203 O                 21      D,1       18
+0204 O                         D,2       22
+0205 O                         D,3       26
+0206 O                         D,4       30
+0207 O                         D,5       34
+0208 O                 21                37 '='
+0209 O                 21      DCRDS Z   40
+0210 O        E 1      07
+0211 O                                   13 'PLAYER''S HAND'
+0212 O                         P,1       18
+0213 O                         P,2       22
+0214 O                         P,3       26
+0215 O                         P,4       30
+0216 O                         P,5       34
+0217 O                                   37 '='
+0218 O                         PCRDS Z   40
+0219 O        E 1      07
+0220 O                         B,X       40
+0221 O        E 1      07   N22
+0222 O                 18 16   B,8       40
+0223 O                 18 20   B,13      40
+0224 O                         MONEY     11 '     $0 &CR'
+0225 O        E 0003   32
+0226 O                                    2 '**'
+0227 O                                   20 'BURN A'
+0228 O                         DOG       24
+0229 O                                   40 '**'
+0230 O        E 0001   27 28
+0231 O       OR 00     27
+0232 O                                   20 '-> -> -> -> -> -> ->'
+0233 O                                   40 '<- <- <- <- <- <- <-'
+0234 O        E 00     29
+0235 O                                   20 ' -> -> -> -> -> -> -'
+0236 O                                   40 '- <- <- <- <- <- <- '
+0237 O        E 00     30
+0238 O                                   20 '  -> -> -> -> -> -> '
+0239 O                                   40 ' <- <- <- <- <- <-  '
+**
+ 3H03 2C02 AC11 QH10 6S06 JC10 KS10 6H06 6C0610S10 2D02 4C04 6D06
+ KD10 AH11 7S07 JS10 8H08 JD10 9H0910D10 JH10 KC10 8S08 4H04 3S03
+ 8C08 4D04 5D05 2H02 5S05 3D0310C10 4S04 3C0310H10 AD11 5H05 2S02
+ 8D08 7C07 AS11 QC10 7D07 9C09 7H07 QD10 9S09 5C05 9D09 QS10 KH10
+** ARRAY A
+
+DO YOU WANT A HIT?  ENTER Y FOR YES.
++ + + +      Y O U   W I N      + + + +
+% %   Y O U   A R E   A   L O S E R  % %
+WANT TO PLAY AGAIN?  PLACE YOUR BET!
+      <   N E W   D E C K   >
+PLACE YOUR BET, SUCKER!
+                 BLACKJACK PAID DOUBLE.
+HOUSE RULES FOR BLACKJACK:
+ BLACKJACK OR 5 CARDS & UNDER PAYS
+ DOUBLE YOUR BET.  DEALER WINS A TIE.
+ MAXIMUM BET $10.  DEALER STANDS ON 17.
+                 5 & UNDER PAID DOUBLE.

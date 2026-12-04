@@ -1,0 +1,104 @@
+**********************************************************************
+**********************************************************************
+**                                                                  **
+**   DOC34 -  PROGRAMS & PROCEDURES ON -S34LIB- LIBRARY.   070784   **
+**                                                                  **
+**            ALL PROCEDURES CONTAIN EXTENSIVE DOCUMENTATION AND    **
+**            TESTS FOR VALID INPUT.                                **
+**            PROCEDURES WILL PROMPT YOU FOR ALL THE PARAMETERS     **
+**               EXCEPT 'CAT', 'EV', AND 'LIB' PROCEDURES.          **
+**                                                                  **
+**            TO INSTALL THESE PROCEDURES - - -                     **
+**                                                                  **
+**               INSERT -S34LIB- DISKETTE IN S1                     **
+**               ENTER 'TOLIBR S34LOAD'                             **
+**               ENTER 'S34LOAD'                                    **
+**                                                                  **
+**            THE -S34LIB- WILL BE BUILT AND YOU WILL BE THEN       **
+**            SIGNED ON TO -S34- MENU.                              **
+**                                                                  **
+**            SINCE A NUMBER OF THESE PROCEDURES ARE UTILITIES,     **
+**            I RECOMMEND YOU RUN 'LIBR#' PROCEDURE TO LIBRLIBR     **
+**            THE FOLLOWING INTO #LIBRARY FOR GENERAL PURPOSE USE-  **
+**                 ALLOC, CAT, CHKLDA, COPY, CRTMEN, DISPKEY, EV,   **
+**                 FACTUAL, FCHANGE, LIB, LISTCRT, ORGDEL, PRTMEN,  **
+**                 RECFIT, AND STDEMO.                              **
+**                                                                  **
+**            IF YOU HAVE ANY QUESTIONS CONTACT - - -               **
+**                                                                  **
+**                           TOM TERESI,CDP      612-473-4985       **
+**                           PRESIDENT                              **
+**                           TOM TERESI, INC.                       **
+**                           17335 28TH AVE NO                      **
+**                           MINNEAPOLIS, MN  55447-1753            **
+**                                                                  **
+**            THESE PROGRAMS AND PROCEDURES ARE DISTRIBUTED ON AN   **
+**            'AS IS' BASIS, WITHOUT WARRANTY EITHER EXPRESS OR     **
+**            IMPLIED.                                              **
+**                                                                  **
+**********************************************************************
+**********************************************************************
+
+PROCEDURE     DESCRIPTION
+----------------------------------------------------------------------
+
+ALLOC         RE-ALLOCATE LIBRARY SIZES -INCREASE OR DECREASE-. THIS
+              PROCEDURE MUST RESIDE IN #LIBRARY.
+
+AMORT         AMORTIZATION SCHEDULE.
+
+CAT P1,P2....      JUST LIKE CATALOG EXCPT F1-SORTED BY FILE NAME,
+                   I1-NOAUTO. USES THE SAME PARAMETERS AS 'CATALOG'.
+                   EVOKES CATALOG TO FREE UP WORKSTATION.
+
+CHKLDA        DISPLAY AND OPTIONALLY UPDATE LOCAL DATA AREA.
+
+COPY          MAKE A DUPLICATE COPY OF A FILE. USES $COPY.
+
+CRTMEN        DISPLAY UP TO 22 MENU NAMES FROM A GIVEN LIBRARY ON CRT.
+
+DISPKEY       DISPLAY A RECORD FOR A GIVEN KEY OR RANGE OF KEYS IN AN
+              INDEXED FILE.
+
+EV P1 P2,P3....    CALL EVOKE. THIS SUPPLIES '// EVOKE' OCL. YOU MAY
+                   PASS UP TO 10 PARAMETERS TO THE EVOKED PROCEDURE.
+                   P1 - PROCEDURE TO EVOKE.
+                   P2 - 1ST PARAMETER OF EVOKED PROCEDURE
+                   P3 - 2ND PARAMETER OF EVOKED PROCEDURE
+
+FACTUAL       CHANGE THE ALLOCATION FOR A FILE TO ACTUAL RECORDS IN
+              THE FILE.
+
+FCHANGE       CHANGE THE SIZE -RECORD ALLOCATION- FOR A FILE.
+
+LDA           DISPLAY THE LDA ON CRT. SEE 'CHKLDA' ABOVE FOR A BETTER
+              LDA DISPLAY.
+
+LIB P1,P2     CHANGE SESSION LIBRARY. MENU IS OPTIONAL.
+              P1 - LIBRARY NAME YOU WISH TO SWITCH TO.
+              P2 - MENU NAME IN LIBRARY YOU ARE SWITCHING TO. OPTIONAL
+
+LIBR#         LIBRLIBR UTILITY PROGRAMS FROM S34LIB TO #LIBRARY.
+              SEE ABOVE LIST.
+
+LISTCRT       DFU LIST ON CRT. USES -LIST & COPYPRT- PROCEDURES.
+
+LUNAR2        NEW LUNAR LANDER.
+
+ORGDEL        REORGANIZE A FILE & DELETE RECORDS WITH A 'D' IN
+              POSITION 1.
+
+PRTMEN        PRINT A MENU AND THE PROCEDURES BEHIND MENU ON 1-PAGE.
+
+PSYCH         PSYCHIATRIST DR. U.R. NUTTZ HELPS YOU SOLVE PROBLEMS.
+
+RECFIT        TEST TO SEE IF THERE IS ENOUGH ROOM IN A FILE TO ADD
+              RECORDS FROM ANOTHER FILE. IF NOT, RUN *FCHANGE* TO
+              INCREASE THE SIZE OF THE FIRST FILE.
+
+SAV34LIB      FROMLIBR S34LOAD & SAVELIBR S34LIB ONTO DISKETTE
+              VOLID-S34LIB.
+
+STDEMO        SYSTEM/34 BAR CHART STATUS ON CRT EVERY 10 SECONDS.
+
+STREK         STAR TREK. SEE MENU STAR.

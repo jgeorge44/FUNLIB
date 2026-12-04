@@ -1,0 +1,40 @@
+     SMENU      0124 Y    NY
+     DFL0001  00050131Y                                CMENU:
+     DFA0001  00050137Y                                CCMENU
+     DWSID    00020179Y
+     DFA0002  00310322Y               Y                CC U S T O M I Z E D   MX
+     D E N U S
+     DFA0003  01480501Y                                CThis utility is used toX
+     D create/maintain customized menus.  The menu display     screen is maintaX
+     Dined via Screen Design Aid.  This permits the use of
+     D        00100670Y                       Y        Cunderline,
+     D        00060701Y                 Y              Cblink,
+     D        00130708Y                     Y          Creverse image
+     DFA0007  00250722Y                                Cand other $SFGR featureX
+     Ds.
+     DFA0008  01590901Y                                CSSP Screen usage: OutpuX
+     Dt 2 bytes.  Input 120 bytes.  Indicator 05 is on except    during inquiryX
+     D mode.  Column 1 of lines 21, 23, 24 and all of 22 is reserved.
+     DFA0009  00771303Y                                C            1  Create sX
+     Dkeleton menu source for screen & text
+     DFA0001  00781403Y                                C                 Use thX
+     Dis option for the first time creation of a custom menu.
+     DFA0010  00771503Y                                C            2  MaintainX
+     D menu display screen (FORMAT named "MENU") using SDA
+     DFA0002  00771603Y                                C            3  MaintainX
+     D menu command text (message member) using SEU
+     DFA0011  00771703Y                                C            4. Create mX
+     Dessage member from source for command text using
+     DFA0003  00771803Y                                C                 CREATEX
+     D procedure                                 .
+     DFA0001  00771903Y                                C            5  RETURN TX
+     DO ALTERNATE MENU SELECTION
+     DINQUIRY 00242103Y                 Y 05Y          C INQUIRY MODE IS ACTIVEX
+     D
+     DFA0001  00412129Y                   05           CPress CMD KEY 1 to resuX
+     Dme interrupted job
+     DFA0012  00202302Y                                CEnter menu selection
+     D        00012323   YN        Y            Y
+     DFA0014  00102325Y                                Cor command
+     D        00452336   Y
+     D        00742402   Y

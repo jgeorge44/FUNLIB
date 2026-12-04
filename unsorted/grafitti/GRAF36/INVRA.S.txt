@@ -1,0 +1,218 @@
+0001 H                                             03                     INVRA
+0002 F*  TRANSACTION FILE                                                 INVRA
+0003 FRPGTRA  UC  F      35R           DISK                               INVRA
+0004 F*  MASTER FILE                                                      INVRA
+0005 FITEMMST UC  F     249R 8AI     4 DISK                               INVRA
+0006 F*  WORKSTATION MRT DEFINITION                                       INVRA
+0007 FSCREEN  CP  F     111            WORKSTN                            INVRA
+0008 F                                              KNUM        6         INVRA
+0009 F                                              KIND       23         INVRA
+0010 F                                              KID    WSID           INVRA
+0011 F                                              KSAVDS DSTRUC         INVRA
+0012 I*  MASTER FILE                                                      INVRA
+0013 IITEMMST NS  10   1 CM   2 CB                                        INVRA
+0014 I                                        1   2 RCDCD                 INVRA
+0015 I                                        4  110ITNBR                 INVRA
+0016 I                                       32  58 ITDSC                 INVRA
+0017 I                                    P 109 1110QTYOH                 INVRA
+0018 I*  TRANSACTION FILE                                                 INVRA
+0019 IRPGTRA  NS  30                                                      INVRA
+0020 I                                        1   1 W                     INVRA
+0021 I*  WORKSTATION FILE                                                 INVRA
+0022 ISCREEN  NS  01                                                      INVRA
+0023 I                                        1  22 ALL                   INVRA
+0024 I* DATA STRUCTURE DEFINITION                                         INVRA
+0025 IDSTRUC      DS                                                      INVRA
+0026 I*  INPUT FROM SCREEN INV010                                         INVRA
+0027 I                                        1   4 SC010                 INVRA
+0028 I                                        1   3 OPID                  INVRA
+0029 I                                        4   4 RCD                   INVRA
+0030 I*  INPUT FROM SCREEN INV020                                         INVRA
+0031 I                                        5  26 SC020                 INVRA
+0032 I                                        5   80TRAMT                 INVRA
+0033 I                                        9  160ITNBR                 INVRA
+0034 I                                       17  26 REFER                 INVRA
+0035 I*  DEFINING BLANK  CONSTANTS                                        INVRA
+0036 IBLANK       DS                                                      INVRA
+0037 I                                        1   3 BLANK1                INVRA
+0038 I                                        1  10 BLANK2                INVRA
+0039 C********************************************************************INVRA
+0040 C   02                GOTO CHOSE                                     INVRA
+0041 C********************************************************************INVRA
+0042 C*  ROUTINE TO BE EXECUTED ONLY BEFORE THE FIRST INPUT OF EACH WS    INVRA
+0043 C                     SETON                     0221                 INVRA
+0044 C                     GOTO END                                       INVRA
+0045 C*                                                                   INVRA
+0046 C           CHOSE     TAG                                            INVRA
+0047 C                     SETOF                     030405               INVRA
+0048 C                     SETOF                     080911               INVRA
+0049 C                     SETOF                     121314               INVRA
+0050 C                     SETOF                     151617               INVRA
+0051 C                     SETOF                     20                   INVRA
+0052 C   22                GOTO INV020                                    INVRA
+0053 C   23                GOTO INV030                                    INVRA
+0054 C********************************************************************INVRA
+0055 C*  TO BE EXECUTED WITH  THE SCREEN INV010                           INVRA
+0056 C********************************************************************INVRA
+0057 C           INV010    TAG                                            INVRA
+0058 C                     MOVELALL       SC010                           INVRA
+0059 C*  TEST FOR VALID COMMAND KEY PRESSED OR EOJ                        INVRA
+0060 C   KL                SETON                     14                   INVRA
+0061 C   14                GOTO END                                       INVRA
+0062 C                     EXSR CKTEST                                    INVRA
+0063 C   03                GOTO END                                       INVRA
+0064 C*  TEST FOR VALID OPERATOR IDENTIFICATION                           INVRA
+0065 C           OPID      COMP BLANK1                   05               INVRA
+0066 C   05                SETON                     20                   INVRA
+0067 C   05                GOTO END                                       INVRA
+0068 C*  TEST FOR VALID FUNCTION                                          INVRA
+0069 C                     SETOF                     07                   INVRA
+0070 C           RCD       COMP '2'                  080806               INVRA
+0071 C   08      RCD       COMP '1'                  080807               INVRA
+0072 C   08                SETON                     20                   INVRA
+0073 C   08                GOTO END                                       INVRA
+0074 C*                                                                   INVRA
+0075 C*  PREPARATION FOR THE NEXT CICLE                                   INVRA
+0076 C                     SETOF                     21                   INVRA
+0077 C                     SETON                     22                   INVRA
+0078 C                     GOTO END                                       INVRA
+0079 C********************************************************************INVRA
+0080 C*  TO BE EXECUTED WITH THE SCREEN INV020                            INVRA
+0081 C********************************************************************INVRA
+0082 C           INV020    TAG                                            INVRA
+0083 C                     MOVELALL       SC020                           INVRA
+0084 C*  TEST FOR EOJ OR INVALID COMMAND KEY PRESSED                      INVRA
+0085 C   KL                SETON                     14                   INVRA
+0086 C   14                GOTO END                                       INVRA
+0087 C                     EXSR CKTEST                                    INVRA
+0088 C   03                GOTO END                                       INVRA
+0089 C*  TEST FOR TRANSACTION AMOUNT                                      INVRA
+0090 C           TRAMT     COMP 0000                   1609               INVRA
+0091 C   09                SETON                     200417               INVRA
+0092 C   09                GOTO END                                       INVRA
+0093 C*  READ THE ITEM MASTER FILE                                        INVRA
+0094 C           ITNBR     CHAINITEMMST              12                   INVRA
+0095 C   12                SETON                     2004                 INVRA
+0096 C   12                GOTO END                                       INVRA
+0097 C*  TEST FOR NEGATIVE ON HAND QUANTITY                               INVRA
+0098 C   07 16             SETON                     200417               INVRA
+0099 C   07 16             GOTO END                                       INVRA
+0100 C*  TEST FOR EXISTING REFERENCE                                      INVRA
+0101 C           REFER     COMP BLANK2                   11               INVRA
+0102 C   11                SETON                     2004                 INVRA
+0103 C   11                GOTO END                                       INVRA
+0104 C*                                                                   INVRA
+0105 C*  PREPARATION FOR THE NEXT CICLE                                   INVRA
+0106 C                     SETOF                     22                   INVRA
+0107 C                     SETON                     23                   INVRA
+0108 C                     GOTO END                                       INVRA
+0109 C********************************************************************INVRA
+0110 C*  TO BE EXECUTED WITH THE SCREEN INV030                            INVRA
+0111 C********************************************************************INVRA
+0112 C           INV030    TAG                                            INVRA
+0113 C*  RETRY ROUTINE                                                    INVRA
+0114 C   KG                SETOF                     23                   INVRA
+0115 C   KG                SETON                     2204                 INVRA
+0116 C   KG                GOTO END                                       INVRA
+0117 C*  CANCEL ENTRY                                                     INVRA
+0118 C   KK                SETOF                     23                   INVRA
+0119 C   KK                SETON                     22                   INVRA
+0120 C   KK                GOTO END                                       INVRA
+0121 C*  TEST FOR INVALID COMMAND KEY                                     INVRA
+0122 C                     EXSR CKTEST                                    INVRA
+0123 C   03                GOTO END                                       INVRA
+0124 C*                                                                   INVRA
+0125 C           ITNBR     CHAINITEMMST              12                   INVRA
+0126 C*  TEST FOR NEGATIVE QUANTITY ON HAND                               INVRA
+0127 C           QTYOH     ADD  TRAMT     QTYOH        13                 INVRA
+0128 C   13      QTYOH     SUB  TRAMT     QTYOH                           INVRA
+0129 C   13                SETON                     200422               INVRA
+0130 C                     SETOF                     23                   INVRA
+0131 C   13                GOTO END                                       INVRA
+0132 C*  ROUTINE FOR NO ERROR FOUND                                       INVRA
+0133 C                     SETON                     1522                 INVRA
+0134 C                     SETOF                     23                   INVRA
+0135 C*  LOOP TO FIND THE FIRST BLANK RECORD ON THE TRANSACTION FILE      INVRA
+0136 C           NEWRRN    TAG                                            INVRA
+0137 C           1         ADD  RRN       RRN     40                      INVRA
+0138 C           RRN       CHAINRPGTRA               32                   INVRA
+0139 C           W         COMP 'W'                      18               INVRA
+0140 C   18                GOTO NEWRRN                                    INVRA
+0141 C           END       TAG                                            INVRA
+0142 C********************************************************************INVRA
+0143 C*  TESTE FOR INVALID COMAND KEY PRESSED                             INVRA
+0144 C********************************************************************INVRA
+0145 CSR         CKTEST    BEGSR                                          INVRA
+0146 CSR KA                                                               INVRA
+0147 COR KB                                                               INVRA
+0148 COR KC                                                               INVRA
+0149 COR KD                                                               INVRA
+0150 COR KE                                                               INVRA
+0151 COR KF                                                               INVRA
+0152 COR KG                                                               INVRA
+0153 COR KH                SETON                     030420               INVRA
+0154 CSR    03             GOTO CKEND                                     INVRA
+0155 CSR KI                                                               INVRA
+0156 COR KJ                                                               INVRA
+0157 COR KK                                                               INVRA
+0158 COR KL                                                               INVRA
+0159 COR KM                                                               INVRA
+0160 COR KN                                                               INVRA
+0161 COR KP                                                               INVRA
+0162 COR KQ                SETON                     030420               INVRA
+0163 CSR    03             GOTO CKEND                                     INVRA
+0164 CSR KR                                                               INVRA
+0165 COR KS                                                               INVRA
+0166 COR KT                                                               INVRA
+0167 COR KU                                                               INVRA
+0168 COR KV                                                               INVRA
+0169 COR KW                                                               INVRA
+0170 COR KX                                                               INVRA
+0171 COR KY                SETON                     030420               INVRA
+0172 CSR         CKEND     ENDSR                                          INVRA
+0173 O*  TRANSACTION FILE                                                 INVRA
+0174 ORPGTRA  D        15                                                 INVRA
+0175 O                         WSID       2                               INVRA
+0176 O                         OPID       5                               INVRA
+0177 O                         REFER     15                               INVRA
+0178 O                         UDATE     21                               INVRA
+0179 O                         ITNBR     29                               INVRA
+0180 O                         TRAMT     32P                              INVRA
+0181 O                         RCD       34                               INVRA
+0182 O*  ITEM MASTER FILE                                                 INVRA
+0183 OITEMMST D        15                                                 INVRA
+0184 O                         QTYOH    111P                              INVRA
+0185 O*  OUTPUT IN THE SCREEN                                             INVRA
+0186 O*  FIRST SCREEN                                                     INVRA
+0187 OSCREEN  D        21N14                                              INVRA
+0188 O                                   K6 'INV010'                      INVRA
+0189 O                 20      OPID       3                               INVRA
+0190 O                 20      RCD        4                               INVRA
+0191 O                 03                10 '0010U1'                      INVRA
+0192 O                 05                10 '0030U1'                      INVRA
+0193 O                 08                10 '0020U1'                      INVRA
+0194 O*  SECOND SCREEN                                                    INVRA
+0195 O        D        22N14                                              INVRA
+0196 O                                   K6 'INV020'                      INVRA
+0197 O                 06                 6 '0280U1'                      INVRA
+0198 O                 07                 6 '0290U1'                      INVRA
+0199 O                 04      TRAMT     10                               INVRA
+0200 O                 04      ITNBR     18                               INVRA
+0201 O                         REFER     28                               INVRA
+0202 O                 03                34 '0010U1'                      INVRA
+0203 O                 09                34 '0040U1'                      INVRA
+0204 O                 11                34 '0060U1'                      INVRA
+0205 O                 12                34 '0050U1'                      INVRA
+0206 O                 13                34 '0070U1'                      INVRA
+0207 O                 16 07             34 '0015U1'                      INVRA
+0208 O*  THIRD SCREEN                                                     INVRA
+0209 O        D        23N14                                              INVRA
+0210 O                                   K6 'INV030'                      INVRA
+0211 O                 06                 6 '0280U1'                      INVRA
+0212 O                 07                 6 '0290U1'                      INVRA
+0213 O                         TRAMT     10                               INVRA
+0214 O                         ITNBR     18                               INVRA
+0215 O                         REFER     28                               INVRA
+0216 O                         ITDSC     55                               INVRA
+0217 O                 03                61 '0010U1'                      INVRA
+0218 OSCREEN  DR       14                                                 INVRA

@@ -1,0 +1,716 @@
+0001 H      16                      B       1                             CUBE34
+0002 F**************************************************************************
+0003 F*                                                                        *
+0004 F*       PROGRAM NAME =====> CUBE34                                       *
+0005 F*@@     DESCRIPTIVE NAME => RUBIKS CUBE SIMULATION                       *
+0006 F*                           -------------------------------              *
+0007 F*                                                                        *
+0008 F*            COPYRIGHT   -   1982                                        *
+0009 F*                                                                        *
+0010 F*                                                                        *
+0011 F*                                                                        *
+0012 F*            AUTHOR OF PROGRAM - BILL MCLEAN                             *
+0013 F*            DATE WRITTEN -----> 02-15-82                                *
+0014 F*                                                                        *
+0015 F*            VERSION - 01        MODIFICATION LEVEL - 01                 *
+0016 F*            LAST MODIFICATION DATE - 05-06-82                           *
+0017 F*            LAST MODIFICATION BY --- BILL MCLEAN                        *
+0018 F*                                     (ELAPSE TIME COUNTER INSTALLED)    *
+0019 F*                                     (SCREEN SPECS OUT OF SEQ.)         *
+0020 F**************************************************************************
+0021 F*            FUNCTION OF INDICATORS :                                    *
+0022 F*  01 - 03   INPUT INDICATORS FROM WORKSTATION.                          *
+0023 F*  11 - 19   RANDOM SCRAMBLE INDICATORS                                  *
+0024 F*  20 -      ERROR ON MOVE # ENTERED.                                    *
+0025 F*  21 - 26   INDICATORS USED TO BLINK SCREEN FOR COMPLETED SIDE.         *
+0026 F*  31 - 48   INDICATORS FOR CORRESPONDING MOVE # (1-18)                  *
+0027 F*  90 - 96   NUMBER OF SIDES CORRECT (0 - 6) FOR MESSAGES                *
+0028 F*                                                                        *
+0029 F*                                                                        *
+0030 F*                                                                        *
+0031 F*                                                                        *
+0032 F*                                                                        *
+0033 F*                                                                        *
+0034 F*                                                                        *
+0035 F*                                                                        *
+0036 F*                                                                        *
+0037 F*                                                                        *
+0038 F*                                                                        *
+0039 F*                                                                        *
+0040 F*                                                                        *
+0041 F*                                                                        *
+0042 F*                                                                        *
+0043 F*                                                                        *
+0044 F*                                                                        *
+0045 F*                                                                        *
+0046 F**************************************************************************
+0047 FWK      CP        600            WORKSTN
+0048 E                    DESC    1   7 80               * DESCRIPTION OF MOVES
+0049 E                    M       1   7 40               * MESSAGES ISSUED TO PLAYER.
+0050 E                    U           8  1               * USER ID ARRAY FOR SCRAMBLE
+0051 E                    A1          9  1               * DISPLAY ARRAY
+0052 E                    A2          9  1               * DISPLAY ARRAY
+0053 E                    A3          9  1               * DISPLAY ARRAY
+0054 E                    A4          9  1               * DISPLAY ARRAY
+0055 E                    A5          9  1               * DISPLAY ARRAY
+0056 E                    A6          9  1               * DISPLAY ARRAY
+0057 E                    W1          9  1               * WORK ARRAY
+0058 E                    W2          9  1               * WORK ARRAY
+0059 E                    W3          9  1               * WORK ARRAY
+0060 E                    W4          9  1               * WORK ARRAY
+0061 E                    W5          9  1               * WORK ARRAY
+0062 E                    W6          9  1               * WORK ARRAY
+0063 IWK      NS  01   1 C1
+0064 I        NS  02   1 C2
+0065 I                                        2   30MOVE#
+0066 I        NS  03
+0067 I           UDS
+0068 I                                      101 102 WSID
+0069 I                                      103 110 USERID
+0070 C   03                GOTO END                        * PUT UP DESCRIPTION SCREEN
+0071 C   KG                SETOF                     010203
+0072 C   KG                SETON                     LR
+0073 C   KG                GOTO END
+0074 C   01                GOTO TAG01
+0075 C   02                GOTO TAG02
+0076 C**
+0077 C           TAG01     TAG
+0078 C                     EXSR SCRAM
+0079 C                     SETOF                     01
+0080 C                     SETON                     02
+0081 C                     TIME           STIME   60
+0082 C                     GOTO END                        * PUT UP SCREEN 1 ST. TIME
+0083 C**
+0084 C           TAG02     TAG
+0085 C                     EXSR VERIFY
+0086 C   20                GOTO END                        * MOVE # ERROR
+0087 C   31                EXSR M01
+0088 C   32                EXSR M02
+0089 C   33                EXSR M03
+0090 C   34                EXSR M04
+0091 C   35                EXSR M05
+0092 C   36                EXSR M06
+0093 C   37                EXSR M07
+0094 C   38                EXSR M08
+0095 C   39                EXSR M09
+0096 C   40                EXSR M10
+0097 C   41                EXSR M11
+0098 C   42                EXSR M12
+0099 C   43                EXSR M13
+0100 C   44                EXSR M14
+0101 C   45                EXSR M15
+0102 C   46                EXSR M16
+0103 C   47                EXSR M17
+0104 C   48                EXSR M18
+0105 C                     EXSR CHECK
+0106 C**
+0107 C           END       TAG
+0108 C                     EXSR ELAPSE
+0109 C*********** SET-UP COLORS & SCRAMBLE CUBE.
+0110 C           SCRAM     BEGSR
+0111 C                     MOVE 'O'       A1
+0112 C                     MOVE 'Y'       A2
+0113 C                     MOVE 'G'       A3
+0114 C                     MOVE 'W'       A4
+0115 C                     MOVE 'B'       A5
+0116 C                     MOVE 'R'       A6
+0117 C                     TIME           TIME    60
+0118 C                     MOVELTIME      HOURS   20
+0119 C                     MOVE TIME      MINSEC  40
+0120 C                     MOVELMINSEC    MINUTE  20
+0121 C                     MOVE MINSEC    SECOND  20
+0122 C                     Z-ADDSECOND    STTIME  60
+0123 C           MINUTE    MULT 60        EMIN    40
+0124 C           STTIME    ADD  EMIN      STTIME
+0125 C           HOURS     MULT 60        EHOURS  60
+0126 C           EHOURS    MULT 60        EHOURS
+0127 C           STTIME    ADD  EHOURS    STTIME
+0128 C*                    GOTO BYPASS
+0129 C                     EXSR M01
+0130 C                     EXSR M18
+0131 C                     EXSR M02
+0132 C                     EXSR M09
+0133 C                     EXSR M01
+0134 C                     EXSR M07
+0135 C                     EXSR M04
+0136 C                     EXSR M08
+0137 C                     EXSR M11
+0138 C                     EXSR M16
+0139 C                     EXSR M17
+0140 C                     EXSR M03
+0141 C                     EXSR M02
+0142 C                     EXSR M02
+0143 C                     EXSR M06
+0144 C           HOURS     COMP 12                   111213
+0145 C   11                EXSR M10
+0146 C   12                EXSR M06
+0147 C   13                EXSR M17
+0148 C           MINUTE    COMP 30                   141516
+0149 C   14                EXSR M01
+0150 C   15                EXSR M02
+0151 C   16                EXSR M03
+0152 C           SECOND    COMP 15                   171819
+0153 C   17                EXSR M05
+0154 C   18                EXSR M14
+0155 C   19                EXSR M15
+0156 C                     MOVEAUSERID    U
+0157 C           'A'       LOKUPU                        11
+0158 C   11                EXSR M02
+0159 C   11                EXSR M16
+0160 C           'S'       LOKUPU                        11
+0161 C   11                EXSR M17
+0162 C  N11                EXSR M06
+0163 C           ' '       LOKUPU                        11
+0164 C   11                EXSR M10
+0165 C                     MOVELWSID      PREFIX  1
+0166 C                     MOVE WSID      SUFFIX  1
+0167 C           PREFIX    COMP 'W'                      12
+0168 C   12                EXSR M11
+0169 C   12                EXSR M18
+0170 C  N12                EXSR M03
+0171 C           SUFFIX    COMP '1'                      11
+0172 C   11                EXSR M05
+0173 C   11 15             EXSR M16
+0174 C           'E'       LOKUPU                        11
+0175 C   11                EXSR M04
+0176 C           'L'       LOKUPU                        11
+0177 C   11 14             EXSR M08
+0178 C   11N14             EXSR M14
+0179 C           UDAY      COMP 15                   111212
+0180 C   11                EXSR M18
+0181 C   11                EXSR M05
+0182 C  N11                EXSR M05
+0183 C  N11                EXSR M09
+0184 C  N11                EXSR M02
+0185 C           UMONTH    COMP 06                   151414
+0186 C   14 12             EXSR M10
+0187 C   14N12             EXSR M15
+0188 C  N14 12             EXSR M06
+0189 C   15 12             EXSR M17
+0190 C  N15 12             EXSR M02
+0191 C   15 12             EXSR M09
+0192 C           'I'       LOKUPU                        11
+0193 C   11                EXSR M08
+0194 C   11                EXSR M08
+0195 C           'E'       LOKUPU                        11
+0196 C  N11                EXSR M12
+0197 C  N11                EXSR M15
+0198 C  N11                EXSR M15
+0199 C   11                EXSR M11
+0200 C   11                EXSR M13
+0201 C   11                EXSR M03
+0202 C   11                EXSR M07
+0203 C  N11                EXSR M07
+0204 C  N11                EXSR M02
+0205 C           UYEAR     DIV  UMONTH    ANS     40
+0206 C                     MVR            ANS1    40
+0207 C           ANS1      COMP 5                    111213
+0208 C   11                EXSR M10
+0209 C   12                EXSR M01
+0210 C   13                EXSR M17
+0211 C           UYEAR     MULT HOURS     ANS
+0212 C           ANS       DIV  SECOND    ANS1
+0213 C           ANS1      COMP 15                   1112
+0214 C   11                EXSR M17
+0215 C   11                EXSR M02
+0216 C   11                EXSR M09
+0217 C   12                EXSR M09
+0218 C   12                EXSR M09
+0219 C   12                EXSR M16
+0220 C   12                EXSR M01
+0221 C           'J'       LOKUPU                        11
+0222 C           PREFIX    COMP 'W'                      12
+0223 C   11 12             EXSR M05
+0224 C  N11 12             EXSR M06
+0225 C   11N12             EXSR M12
+0226 C   11N12             EXSR M13
+0227 C           PREFIX    LOKUPU                        12
+0228 C   12                EXSR M18
+0229 C                     MOVE SUFFIX    TESTSF  10
+0230 C           TESTSF    COMP 5                    111213
+0231 C   11                EXSR M10
+0232 C   12                EXSR M11
+0233 C   13                EXSR M12
+0234 C                     EXSR M09
+0235 C                     EXSR M02
+0236 C  N11                EXSR M02
+0237 C  N11                EXSR M08
+0238 C  N11                EXSR M04
+0239 C   12                EXSR M16
+0240 C           BYPASS    ENDSR
+0241 C*********** VERIFY ENTRY & SET INDICATORS FOR MOVE #.
+0242 C           VERIFY    BEGSR
+0243 C           MOVE#     COMP 1                      20
+0244 C  N20      MOVE#     COMP 18                   20
+0245 C   20                GOTO ERROR
+0246 C                     Z-ADDMOVE#     LAST#   20
+0247 C           MOVECT    ADD  1         MOVECT  30
+0248 C           MOVE#     COMP 1                        31
+0249 C           MOVE#     COMP 2                        32
+0250 C           MOVE#     COMP 3                        33
+0251 C           MOVE#     COMP 4                        34
+0252 C           MOVE#     COMP 5                        35
+0253 C           MOVE#     COMP 6                        36
+0254 C           MOVE#     COMP 7                        37
+0255 C           MOVE#     COMP 8                        38
+0256 C           MOVE#     COMP 9                        39
+0257 C           MOVE#     COMP 10                       40
+0258 C           MOVE#     COMP 11                       41
+0259 C           MOVE#     COMP 12                       42
+0260 C           MOVE#     COMP 13                       43
+0261 C           MOVE#     COMP 14                       44
+0262 C           MOVE#     COMP 15                       45
+0263 C           MOVE#     COMP 16                       46
+0264 C           MOVE#     COMP 17                       47
+0265 C           MOVE#     COMP 18                       48
+0266 C           ERROR     ENDSR
+0267 C*********** INITIALIZE WORK ARRAYS
+0268 C           WORK      BEGSR
+0269 C                     MOVE A1        W1
+0270 C                     MOVE A2        W2
+0271 C                     MOVE A3        W3
+0272 C                     MOVE A4        W4
+0273 C                     MOVE A5        W5
+0274 C                     MOVE A6        W6
+0275 C                     ENDSR
+0276 C***********
+0277 C           M01       BEGSR
+0278 C                     EXSR WORK
+0279 C                     MOVE A4,1      W1,1
+0280 C                     MOVE A4,4      W1,4
+0281 C                     MOVE A4,7      W1,7
+0282 C                     MOVE A1,1      W2,7
+0283 C                     MOVE A1,4      W2,4
+0284 C                     MOVE A1,7      W2,1
+0285 C                     MOVE A2,7      W6,1
+0286 C                     MOVE A2,4      W6,4
+0287 C                     MOVE A2,1      W6,7
+0288 C                     MOVE A6,1      W4,1
+0289 C                     MOVE A6,4      W4,4
+0290 C                     MOVE A6,7      W4,7
+0291 C                     MOVE A3,1      W3,7
+0292 C                     MOVE A3,2      W3,4
+0293 C                     MOVE A3,3      W3,1
+0294 C                     MOVE A3,4      W3,8
+0295 C                     MOVE A3,6      W3,2
+0296 C                     MOVE A3,7      W3,9
+0297 C                     MOVE A3,8      W3,6
+0298 C                     MOVE A3,9      W3,3
+0299 C                     EXSR SET
+0300 C                     ENDSR
+0301 C***********
+0302 C           M02       BEGSR
+0303 C                     EXSR WORK
+0304 C                     MOVE A4,2      W1,2
+0305 C                     MOVE A4,5      W1,5
+0306 C                     MOVE A4,8      W1,8
+0307 C                     MOVE A1,2      W2,8
+0308 C                     MOVE A1,5      W2,5
+0309 C                     MOVE A1,8      W2,2
+0310 C                     MOVE A2,2      W6,8
+0311 C                     MOVE A2,5      W6,5
+0312 C                     MOVE A2,8      W6,2
+0313 C                     MOVE A6,2      W4,2
+0314 C                     MOVE A6,5      W4,5
+0315 C                     MOVE A6,8      W4,8
+0316 C                     EXSR SET
+0317 C                     ENDSR
+0318 C***********
+0319 C           M03       BEGSR
+0320 C                     EXSR WORK
+0321 C                     MOVE A4,3      W1,3
+0322 C                     MOVE A4,6      W1,6
+0323 C                     MOVE A4,9      W1,9
+0324 C                     MOVE A1,3      W2,9
+0325 C                     MOVE A1,6      W2,6
+0326 C                     MOVE A1,9      W2,3
+0327 C                     MOVE A2,3      W6,9
+0328 C                     MOVE A2,6      W6,6
+0329 C                     MOVE A2,9      W6,3
+0330 C                     MOVE A6,3      W4,3
+0331 C                     MOVE A6,6      W4,6
+0332 C                     MOVE A6,9      W4,9
+0333 C                     MOVE A5,1      W5,3
+0334 C                     MOVE A5,2      W5,6
+0335 C                     MOVE A5,3      W5,9
+0336 C                     MOVE A5,4      W5,2
+0337 C                     MOVE A5,6      W5,8
+0338 C                     MOVE A5,7      W5,1
+0339 C                     MOVE A5,8      W5,4
+0340 C                     MOVE A5,9      W5,7
+0341 C                     EXSR SET
+0342 C                     ENDSR
+0343 C***********
+0344 C           M04       BEGSR
+0345 C                     EXSR M01
+0346 C                     EXSR M01
+0347 C                     EXSR M01
+0348 C                     ENDSR
+0349 C***********
+0350 C           M05       BEGSR
+0351 C                     EXSR M02
+0352 C                     EXSR M02
+0353 C                     EXSR M02
+0354 C                     ENDSR
+0355 C***********
+0356 C           M06       BEGSR
+0357 C                     EXSR M03
+0358 C                     EXSR M03
+0359 C                     EXSR M03
+0360 C                     ENDSR
+0361 C***********
+0362 C           M07       BEGSR
+0363 C                     EXSR WORK
+0364 C                     MOVE A5,1      W1,7
+0365 C                     MOVE A5,4      W1,8
+0366 C                     MOVE A5,7      W1,9
+0367 C                     MOVE A1,7      W3,9
+0368 C                     MOVE A1,8      W3,6
+0369 C                     MOVE A1,9      W3,3
+0370 C                     MOVE A3,3      W6,1
+0371 C                     MOVE A3,6      W6,2
+0372 C                     MOVE A3,9      W6,3
+0373 C                     MOVE A6,1      W5,7
+0374 C                     MOVE A6,2      W5,4
+0375 C                     MOVE A6,3      W5,1
+0376 C                     MOVE A4,1      W4,7
+0377 C                     MOVE A4,2      W4,4
+0378 C                     MOVE A4,3      W4,1
+0379 C                     MOVE A4,4      W4,8
+0380 C                     MOVE A4,6      W4,2
+0381 C                     MOVE A4,7      W4,9
+0382 C                     MOVE A4,8      W4,6
+0383 C                     MOVE A4,9      W4,3
+0384 C                     EXSR SET
+0385 C                     ENDSR
+0386 C***********
+0387 C           M08       BEGSR
+0388 C                     EXSR WORK
+0389 C                     MOVE A5,2      W1,4
+0390 C                     MOVE A5,5      W1,5
+0391 C                     MOVE A5,8      W1,6
+0392 C                     MOVE A1,4      W3,8
+0393 C                     MOVE A1,5      W3,5
+0394 C                     MOVE A1,6      W3,2
+0395 C                     MOVE A3,2      W6,4
+0396 C                     MOVE A3,5      W6,5
+0397 C                     MOVE A3,8      W6,6
+0398 C                     MOVE A6,4      W5,8
+0399 C                     MOVE A6,5      W5,5
+0400 C                     MOVE A6,6      W5,2
+0401 C                     EXSR SET
+0402 C                     ENDSR
+0403 C***********
+0404 C           M09       BEGSR
+0405 C                     EXSR WORK
+0406 C                     MOVE A5,3      W1,1
+0407 C                     MOVE A5,6      W1,2
+0408 C                     MOVE A5,9      W1,3
+0409 C                     MOVE A1,1      W3,7
+0410 C                     MOVE A1,2      W3,4
+0411 C                     MOVE A1,3      W3,1
+0412 C                     MOVE A3,1      W6,7
+0413 C                     MOVE A3,4      W6,8
+0414 C                     MOVE A3,7      W6,9
+0415 C                     MOVE A6,7      W5,9
+0416 C                     MOVE A6,8      W5,6
+0417 C                     MOVE A6,9      W5,3
+0418 C                     MOVE A2,1      W2,7
+0419 C                     MOVE A2,2      W2,4
+0420 C                     MOVE A2,3      W2,1
+0421 C                     MOVE A2,4      W2,8
+0422 C                     MOVE A2,6      W2,2
+0423 C                     MOVE A2,7      W2,9
+0424 C                     MOVE A2,8      W2,6
+0425 C                     MOVE A2,9      W2,3
+0426 C                     EXSR SET
+0427 C                     ENDSR
+0428 C***********
+0429 C           M10       BEGSR
+0430 C                     EXSR M07
+0431 C                     EXSR M07
+0432 C                     EXSR M07
+0433 C                     ENDSR
+0434 C***********
+0435 C           M11       BEGSR
+0436 C                     EXSR M08
+0437 C                     EXSR M08
+0438 C                     EXSR M08
+0439 C                     ENDSR
+0440 C***********
+0441 C           M12       BEGSR
+0442 C                     EXSR M09
+0443 C                     EXSR M09
+0444 C                     EXSR M09
+0445 C                     ENDSR
+0446 C***********
+0447 C           M13       BEGSR
+0448 C                     EXSR WORK
+0449 C                     MOVE A5,1      W4,1
+0450 C                     MOVE A5,2      W4,2
+0451 C                     MOVE A5,3      W4,3
+0452 C                     MOVE A4,1      W3,1
+0453 C                     MOVE A4,2      W3,2
+0454 C                     MOVE A4,3      W3,3
+0455 C                     MOVE A3,1      W2,3
+0456 C                     MOVE A3,2      W2,2
+0457 C                     MOVE A3,3      W2,1
+0458 C                     MOVE A2,1      W5,3
+0459 C                     MOVE A2,2      W5,2
+0460 C                     MOVE A2,3      W5,1
+0461 C                     MOVE A1,1      W1,3
+0462 C                     MOVE A1,2      W1,6
+0463 C                     MOVE A1,3      W1,9
+0464 C                     MOVE A1,4      W1,2
+0465 C                     MOVE A1,6      W1,8
+0466 C                     MOVE A1,7      W1,1
+0467 C                     MOVE A1,8      W1,4
+0468 C                     MOVE A1,9      W1,7
+0469 C                     EXSR SET
+0470 C                     ENDSR
+0471 C***********
+0472 C           M14       BEGSR
+0473 C                     EXSR WORK
+0474 C                     MOVE A5,4      W4,4
+0475 C                     MOVE A5,5      W4,5
+0476 C                     MOVE A5,6      W4,6
+0477 C                     MOVE A4,4      W3,4
+0478 C                     MOVE A4,5      W3,5
+0479 C                     MOVE A4,6      W3,6
+0480 C                     MOVE A3,4      W2,6
+0481 C                     MOVE A3,5      W2,5
+0482 C                     MOVE A3,6      W2,4
+0483 C                     MOVE A2,4      W5,6
+0484 C                     MOVE A2,5      W5,5
+0485 C                     MOVE A2,6      W5,4
+0486 C                     EXSR SET
+0487 C                     ENDSR
+0488 C***********
+0489 C           M15       BEGSR
+0490 C                     EXSR WORK
+0491 C                     MOVE A5,7      W4,7
+0492 C                     MOVE A5,8      W4,8
+0493 C                     MOVE A5,9      W4,9
+0494 C                     MOVE A4,7      W3,7
+0495 C                     MOVE A4,8      W3,8
+0496 C                     MOVE A4,9      W3,9
+0497 C                     MOVE A3,7      W2,9
+0498 C                     MOVE A3,8      W2,8
+0499 C                     MOVE A3,9      W2,7
+0500 C                     MOVE A2,7      W5,9
+0501 C                     MOVE A2,8      W5,8
+0502 C                     MOVE A2,9      W5,7
+0503 C                     MOVE A6,1      W6,7
+0504 C                     MOVE A6,2      W6,4
+0505 C                     MOVE A6,3      W6,1
+0506 C                     MOVE A6,4      W6,8
+0507 C                     MOVE A6,6      W6,2
+0508 C                     MOVE A6,7      W6,9
+0509 C                     MOVE A6,8      W6,6
+0510 C                     MOVE A6,9      W6,3
+0511 C                     EXSR SET
+0512 C                     ENDSR
+0513 C***********
+0514 C           M16       BEGSR
+0515 C                     EXSR M13
+0516 C                     EXSR M13
+0517 C                     EXSR M13
+0518 C                     ENDSR
+0519 C***********
+0520 C           M17       BEGSR
+0521 C                     EXSR M14
+0522 C                     EXSR M14
+0523 C                     EXSR M14
+0524 C                     ENDSR
+0525 C***********
+0526 C           M18       BEGSR
+0527 C                     EXSR M15
+0528 C                     EXSR M15
+0529 C                     EXSR M15
+0530 C                     ENDSR
+0531 C***********
+0532 C           SET       BEGSR
+0533 C                     MOVE W1        A1
+0534 C                     MOVE W2        A2
+0535 C                     MOVE W3        A3
+0536 C                     MOVE W4        A4
+0537 C                     MOVE W5        A5
+0538 C                     MOVE W6        A6
+0539 C                     ENDSR
+0540 C***********
+0541 C           CHECK     BEGSR
+0542 C                     MOVE A1,1      CHECK   1
+0543 C           CHECK     COMP A1,2                     21
+0544 C   21      CHECK     COMP A1,3                     21
+0545 C   21      CHECK     COMP A1,4                     21
+0546 C   21      CHECK     COMP A1,5                     21
+0547 C   21      CHECK     COMP A1,6                     21
+0548 C   21      CHECK     COMP A1,7                     21
+0549 C   21      CHECK     COMP A1,8                     21
+0550 C   21      CHECK     COMP A1,9                     21
+0551 C                     MOVE A2,1      CHECK   1
+0552 C           CHECK     COMP A2,2                     22
+0553 C   22      CHECK     COMP A2,3                     22
+0554 C   22      CHECK     COMP A2,4                     22
+0555 C   22      CHECK     COMP A2,5                     22
+0556 C   22      CHECK     COMP A2,6                     22
+0557 C   22      CHECK     COMP A2,7                     22
+0558 C   22      CHECK     COMP A2,8                     22
+0559 C   22      CHECK     COMP A2,9                     22
+0560 C                     MOVE A3,1      CHECK   1
+0561 C           CHECK     COMP A3,2                     23
+0562 C   23      CHECK     COMP A3,3                     23
+0563 C   23      CHECK     COMP A3,4                     23
+0564 C   23      CHECK     COMP A3,5                     23
+0565 C   23      CHECK     COMP A3,6                     23
+0566 C   23      CHECK     COMP A3,7                     23
+0567 C   23      CHECK     COMP A3,8                     23
+0568 C   23      CHECK     COMP A3,9                     23
+0569 C                     MOVE A4,1      CHECK   1
+0570 C           CHECK     COMP A4,2                     24
+0571 C   24      CHECK     COMP A4,3                     24
+0572 C   24      CHECK     COMP A4,4                     24
+0573 C   24      CHECK     COMP A4,5                     24
+0574 C   24      CHECK     COMP A4,6                     24
+0575 C   24      CHECK     COMP A4,7                     24
+0576 C   24      CHECK     COMP A4,8                     24
+0577 C   24      CHECK     COMP A4,9                     24
+0578 C                     MOVE A5,1      CHECK   1
+0579 C           CHECK     COMP A5,2                     25
+0580 C   25      CHECK     COMP A5,3                     25
+0581 C   25      CHECK     COMP A5,4                     25
+0582 C   25      CHECK     COMP A5,5                     25
+0583 C   25      CHECK     COMP A5,6                     25
+0584 C   25      CHECK     COMP A5,7                     25
+0585 C   25      CHECK     COMP A5,8                     25
+0586 C   25      CHECK     COMP A5,9                     25
+0587 C                     MOVE A6,1      CHECK   1
+0588 C           CHECK     COMP A6,2                     26
+0589 C   26      CHECK     COMP A6,3                     26
+0590 C   26      CHECK     COMP A6,4                     26
+0591 C   26      CHECK     COMP A6,5                     26
+0592 C   26      CHECK     COMP A6,6                     26
+0593 C   26      CHECK     COMP A6,7                     26
+0594 C   26      CHECK     COMP A6,8                     26
+0595 C   26      CHECK     COMP A6,9                     26
+0596 C                     Z-ADD0         CT      10
+0597 C   21      CT        ADD  1         CT
+0598 C   22      CT        ADD  1         CT
+0599 C   23      CT        ADD  1         CT
+0600 C   24      CT        ADD  1         CT
+0601 C   25      CT        ADD  1         CT
+0602 C   26      CT        ADD  1         CT
+0603 C           CT        COMP 0                        90
+0604 C           CT        COMP 1                        91
+0605 C           CT        COMP 2                        92
+0606 C           CT        COMP 3                        93
+0607 C           CT        COMP 4                        94
+0608 C           CT        COMP 5                        95
+0609 C           CT        COMP 6                        96
+0610 C                     ENDSR
+0611 C***********
+0612 C           ELAPSE    BEGSR
+0613 C                     TIME           TIME
+0614 C                     MOVELTIME      CHOURS  20
+0615 C                     MOVE TIME      CMINSC  40
+0616 C                     MOVE CMINSC    CSEC    20
+0617 C                     MOVELCMINSC    CMIN    20
+0618 C                     Z-ADDCSEC      CTIME   60
+0619 C           CMIN      MULT 60        XMIN    40
+0620 C           CTIME     ADD  XMIN      CTIME
+0621 C           CHOURS    MULT 60        XHOURS  60
+0622 C           XHOURS    MULT 60        XHOURS
+0623 C           CTIME     ADD  XHOURS    CTIME
+0624 C           CTIME     SUB  STTIME    ELSEC   60
+0625 C           ELSEC     DIV  3600      #HOURS  20
+0626 C                     MVR            #RMD    60
+0627 C           #RMD      DIV  60        #MIN    20
+0628 C                     MVR            #SEC    20
+0629 C                     MOVEL#HOURS    ELAPSE  60
+0630 C                     MOVEL#MIN      #EL     40
+0631 C                     MOVE #SEC      #EL
+0632 C                     MOVE #EL       ELAPSE
+0633 C                     ENDSR
+0634 C***********
+0635 OWK      D        03
+0636 O                                   K7 'CUBE34A'
+0637 O                                    1 '1'
+0638 O                         DESC     561
+0639 O        D        02
+0640 O                                   K7 'CUBE34B'
+0641 O                                    1 '2'
+0642 O                         A1,1       2
+0643 O                         A1,2       3
+0644 O                         A1,3       4
+0645 O                         STIME     12 '  :  :  '
+0646 O                         A1,4      13
+0647 O                         A1,5      14
+0648 O                         A1,6      15
+0649 O                         MOVECTZ   18
+0650 O                         A1,7      19
+0651 O                         A1,8      20
+0652 O                         A1,9      21
+0653 O                         A2,1      22
+0654 O                         A2,2      23
+0655 O                         A2,3      24
+0656 O                         A3,1      25
+0657 O                         A3,2      26
+0658 O                         A3,3      27
+0659 O                         A4,1      28
+0660 O                         A4,2      29
+0661 O                         A4,3      30
+0662 O                         A5,1      31
+0663 O                         A5,2      32
+0664 O                         A5,3      33
+0665 O                         A2,4      34
+0666 O                         A2,5      35
+0667 O                         A2,6      36
+0668 O                         A3,4      37
+0669 O                         A3,5      38
+0670 O                         A3,6      39
+0671 O                         A4,4      40
+0672 O                         A4,5      41
+0673 O                         A4,6      42
+0674 O                         A5,4      43
+0675 O                         A5,5      44
+0676 O                         A5,6      45
+0677 O                         A2,7      46
+0678 O                         A2,8      47
+0679 O                         A2,9      48
+0680 O                         A3,7      49
+0681 O                         A3,8      50
+0682 O                         A3,9      51
+0683 O                         A4,7      52
+0684 O                         A4,8      53
+0685 O                         A4,9      54
+0686 O                         A5,7      55
+0687 O                         A5,8      56
+0688 O                         A5,9      57
+0689 O                         LAST# Z   59
+0690 O                         A6        68
+0691 O                       20MOVE#     70
+0692 O                       20          85 'INVALID MOVE #.'
+0693 O                       90M,1      125
+0694 O                       91M,2      125
+0695 O                       92M,3      125
+0696 O                       93M,4      125
+0697 O                       94M,5      125
+0698 O                       95M,6      125
+0699 O                       96M,7      125
+0700 O                         ELAPSE   133 '  :  :  '
+** DESC
+1- MOVES ROW A TO TOP      7- MOVES ROW D TO TOP    13- MOVES ROW G TO FRONT
+2- MOVES ROW B TO TOP      8- MOVES ROW E TO TOP    14- MOVES ROW H TO FRONT
+3- MOVES ROW C TO TOP      9- MOVES ROW F TO TOP    15- MOVES ROW I TO FRONT
+4- MOVES ROW A TO BOTTOM  10- MOVES ROW D TO BOTTOM 16- MOVES ROW G TO BACK
+5- MOVES ROW B TO BOTTOM  11- MOVES ROW E TO BOTTOM 17- MOVES ROW H TO BACK
+6- MOVES ROW C TO BOTTOM  12- MOVES ROW F TO BOTTOM 18- MOVES ROW I TO BACK
+PRINTING THIS SCREEN IS SUGGESTED (SO YOU WILL HAVE MOVE # REFERENCE) - B.M.
+** M
+YOU CAN'T PRY THIS ONE APART , CAN YOU ?
+NOW YOU THINK YOU ARE SMART. RIGHT ?
+COME ON NOW. MERE CHILDREN CAN WORK THIS
+WISH YOU HAD QUIT 10 MOVES AGO ?
+YOU ARE GETTING THERE; JUST 2 MORE SIDES
+YOU NEVER REALLY EXPECT THIS MESSAGE !!!
+(USE PRINT KEY) NO ONE WILL BELIEVE YOU!

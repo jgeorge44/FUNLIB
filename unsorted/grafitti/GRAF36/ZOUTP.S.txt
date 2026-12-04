@@ -1,0 +1,60 @@
+0001 H                              B       1                             ZOUTP
+0002 F*                       *****   ***   *   *  *****  ****
+0003 F*                           *  *   *  *   *    *    *   *
+0004 F*                          *   *   *  *   *    *    *   *
+0005 F*                         *    *   *  *   *    *    ****
+0006 F*                        *     *   *  *   *    *    *
+0007 F*                       *      *   *  *   *    *    *
+0008 F*                       *****   ***    ***     *    *
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 07/22/80     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - CREATES RPG OUTPUT SPECS FROM INPUT SPECS
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FSOURCE  IP    960  96    2       DISK
+0029 FOUTPUT  O     960  96    2       DISK
+0030 ISOURCE  NS  01   6 CF   7NC*
+0031 I                                        6  74 FSPEC
+0032 I        NS  02   6 CI   7NC*  15NC
+0033 I                                        7  14 FILNAM
+0034 I                                       19  20 RECID
+0035 I        NS  03   6 CI   7NC*  15 C
+0036 I                                       43  43 PACKED
+0037 I                                       48  510ENDPOS
+0038 I                                       53  58 FLDNAM
+0039 I        NS  09
+0040 I           UDS
+0041 I                                      201 202 WSID
+0042 OOUTPUT  D        01
+0043 O                                   18 '// COPY LIBRARY-S,'
+0044 O                                   29 'NAME-OUTPUT'
+0045 O                         WSID      31
+0046 O        D        01
+0047 O                         FSPEC     74
+0048 O                                   16 'O '
+0049 O        D        02
+0050 O                                    6 'O'
+0051 O                         FILNAM    14
+0052 O                                   15 'D'
+0053 O                         RECID     25
+0054 O        D        03
+0055 O                                    6 'O'
+0056 O                         FLDNAM    37
+0057 O                         ENDPOSZ   43
+0058 O                         PACKED    44
+0059 O        T        LR
+0060 O                                    7 '// CEND'

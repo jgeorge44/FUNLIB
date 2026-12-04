@@ -1,0 +1,165 @@
+0001 H                                             03                     TXT01
+0002 FCRT     CP  F    1332            WORKSTN
+0003 FTXTAB   ID  F  40  40            DISK
+0004 FTXTABO  O   F  40  40            DISK
+0005 E                    M          36  7
+0006 E                    MN         36 30
+0007 ICRT     NS  01   1 C0   2 C1
+0008 I                                        1   2 CODE
+0009 I                                        3   3 OPTION
+0010 I        NS  02   1 C0   2 C2
+0011 I                                        1   2 CODE
+0012 I                                        3   4 APPL
+0013 I                                        5  34 TITLE1
+0014 I        NS  03   1 C0   2 C3
+0015 I                                        1   2 CODE
+0016 I        NS  99
+0017 ITXTAB   NS
+0018 I                                        1   7 FILE
+0019 I                                        8  37 DESC
+0020 C   KG                SETON                     LR
+0021 C   LR                GOTO OUT
+0022 C   99                Z-ADD1         X       20
+0023 C   99                MOVE ' '       CLR    30
+0024 C           TAGA      TAG
+0025 C   99                READ TXTAB
+0026 C   99                MOVE FILE      M,X
+0027 C   99                MOVE DESC      MN,X
+0028 C   99      X         COMP 36                       36
+0029 C   99N36   1         ADD  X         X
+0030 C   99N36             GOTO TAGA
+0031 C   99                EXCPT
+0032 C   99                GOTO OUT
+0033 C   01                GOTO N1
+0034 C   02                GOTO N2
+0035 C   03                GOTO N3
+0036 C                     SETON                     99
+0037 C                     EXCPT
+0038 C                     GOTO OUT
+0039 C           N1        TAG
+0040 C           OPTION    COMP '3'                      30
+0041 C           OPTION    COMP '4'                      31
+0042 C           OPTION    COMP '5'                      32
+0043 C   30
+0044 COR 32                SETON                     33
+0045 C   33                EXCPT
+0046 C                     SETOF                     33
+0047 C   31                EXCPT
+0048 C                     SETOF                     31
+0049 C                     GOTO OUT
+0050 C           N2        TAG
+0051 C                     MOVEL'X$'      CHECK   7
+0052 C                     MOVE APPL      CHECK
+0053 C                     Z-ADD1         X
+0054 C           CHECK     LOKUPM,X                      69
+0055 C   69 30             MOVE CLR       M,X
+0056 C   69 30             MOVE CLR       MN,X
+0057 C   69 32             MOVE TITLE1    MN,X
+0058 C   69 30
+0059 COR 69 32             GOTO N2A
+0060 C   69                SETON                     33
+0061 C   69                EXCPT
+0062 C                     SETOF                     33
+0063 C   69                GOTO OUT
+0064 C                     Z-ADD1         X
+0065 C           '       ' LOKUPM,X                      69
+0066 C   69                MOVE CHECK     M,X
+0067 C   69                MOVE TITLE1    MN,X
+0068 C           N2A       TAG
+0069 C   69                SETON                     31
+0070 C   69 31             EXCPT
+0071 C                     SETOF                     31
+0072 C                     GOTO OUT
+0073 C           N3        TAG
+0074 C                     SETON                     99
+0075 C                     EXCPT
+0076 C           OUT       TAG
+0077 CLR                   SETOF                     36
+0078 CLR                   Z-ADD1         X
+0079 CLR         TAGB      TAG
+0080 CLR                   SETON                     44
+0082 CLR 44                EXCPT
+0083 CLR         X         COMP 36                       36
+0084 CLRN36      1         ADD  X         X
+0085 CLRN36                GOTO TAGB
+0086 OCRT     E        99
+0087 O                                   K8 'FUNCTION'
+0088 O        E        33
+0089 O                                   K8 'NEWA    '
+0090 O        E        31
+0091 O                                   K8 'ASSIGN  '
+0092 O                         M,1     0007
+0093 O                         MN,1    0037
+0094 O                         M,2     0044
+0095 O                         MN,2    0074
+0096 O                         M,3     0081
+0097 O                         MN,3    0111
+0098 O                         M,4     0118
+0099 O                         MN,4    0148
+0100 O                         M,5     0155
+0101 O                         MN,5    0185
+0102 O                         M,6     0192
+0103 O                         MN,6    0222
+0104 O                         M,7     0229
+0105 O                         MN,7    0259
+0106 O                         M,8     0266
+0107 O                         MN,8    0296
+0108 O                         M,9     0303
+0109 O                         MN,9    0333
+0110 O                         M,10    0340
+0111 O                         MN,10   0370
+0112 O                         M,11    0377
+0113 O                         MN,11   0407
+0114 O                         M,12    0414
+0115 O                         MN,12   0444
+0116 O                         M,13    0451
+0117 O                         MN,13   0481
+0118 O                         M,14    0488
+0119 O                         MN,14   0518
+0120 O                         M,15    0525
+0121 O                         MN,15   0555
+0122 O                         M,16    0562
+0123 O                         MN,16   0592
+0124 O                         M,17    0599
+0125 O                         MN,17   0629
+0126 O                         M,18    0636
+0127 O                         MN,18   0666
+0128 O                         M,19    0673
+0129 O                         MN,19   0703
+0130 O                         M,20    0710
+0131 O                         MN,20   0740
+0132 O                         M,21    0747
+0133 O                         MN,21   0777
+0134 O                         M,22    0784
+0135 O                         MN,22   0814
+0136 O                         M,23    0821
+0137 O                         MN,23   0851
+0138 O                         M,24    0858
+0139 O                         MN,24   0888
+0140 O                         M,25    0895
+0141 O                         MN,25   0925
+0142 O                         M,26    0932
+0143 O                         MN,26   0962
+0144 O                         M,27    0969
+0145 O                         MN,27   0999
+0146 O                         M,28    1006
+0147 O                         MN,28   1036
+0148 O                         M,29    1043
+0149 O                         MN,29   1073
+0150 O                         M,30    1080
+0151 O                         MN,30   1110
+0152 O                         M,31    1117
+0153 O                         MN,31   1147
+0154 O                         M,32    1154
+0155 O                         MN,32   1184
+0156 O                         M,33    1191
+0157 O                         MN,33   1221
+0158 O                         M,34    1228
+0159 O                         MN,34   1258
+0160 O                         M,35    1265
+0161 O                         MN,35   1295
+0162 O                         M,36    1302
+0163 O                         MN,36   1332
+0164 OTXTABO  E        44
+0165 O                         M,X        7
+0166 O                         MN,X      37

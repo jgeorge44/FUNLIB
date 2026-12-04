@@ -1,0 +1,566 @@
+0001 H      20                              1      10                     JUSTFY
+0002 FCRT     CD  F     300            WORKSTN                            JUSTFY
+0003 FPRINT   O     132 132     OF     PRINTER                            JUSTFY
+0004 F********************************************************************JUSTFY
+0005 F*     - ARAGE -  PRESENT INVESTMENT IN A/R                          JUSTFY
+0006 F*     - ARDAYS-  REDUCED A/R COLLECTION PERIOD BY                   JUSTFY
+0007 F*     - CBRWP -  COST OF BORROWING PERCENTAGE                       JUSTFY
+0008 F*     - CCSTP -  CARRYING COST OF INVENTRY PERCENTAGE               JUSTFY
+0009 F*     - COGS  -  COST OF GOODS SOLD                                 JUSTFY
+0010 F*     - DAYS  -  CALCULATED COLLECTION PERIOD                       JUSTFY
+0011 F*     - GPSAL -  GROSS PROFIT ON SALES                              JUSTFY
+0012 F*     - GROSS -  GROSS PROFIT BEFORE SALES                          JUSTFY
+0013 F*     - INVD  -  INVENTORY INVESTMENT CHANGE                        JUSTFY
+0014 F*     - INVRP -  REDUCED INVENTORY PERCENTAGE                       JUSTFY
+0015 F*     - IPSALS-  SALES WORK FIELD                                   JUSTFY
+0016 F*     - NAME  -  COMPANY NAME 30 ALPHA                              JUSTFY
+0017 F*     - NCOGS -  PROJECTED COST OF GOODS SOLD                       JUSTFY
+0018 F*     - NCOGSP-  PROJECTED COST OF GOODS SOLD PERCENT OF SALES      JUSTFY
+0019 F*     - NDAYS -  PROJECTED NEW COLLECTION PERIOD                    JUSTFY
+0020 F*     - NET   -  NET INCOME                                         JUSTFY
+0021 F*     - NETCHG-  NET INCOME CHANGE                                  JUSTFY
+0022 F*     - NGPSAL-  PROJECTED GROSS PROFIT ON SALES                    JUSTFY
+0023 F*     - NGROSP-  PROJECTED NET PROFIT BEFORE TAXES PERCENT OF SALES JUSTFY
+0024 F*     - NGROSS-  PROJECTED NET PROFIT BEFORE SALES                  JUSTFY
+0025 F*     - NINV  -  PROJECTED INVENTORY INVESTMENT                     JUSTFY
+0026 F*     - NNET  -  PROJECTED NET INCOME                               JUSTFY
+0027 F*     - NNETP -  PROJECTED NET INCOME PERCENT OF SALES              JUSTFY
+0028 F*     - NPGPSL-  PROJECTED GROSS PROFIT PERCENT ON SALES            JUSTFY
+0029 F*     - NSAEPP-  PROJECTED SALLING AND ADM. EXP. PERCENT OF SALES   JUSTFY
+0030 F*     - NSAEXP-  PROJECTED SELLING AND ADM. EXPENCE                 JUSTFY
+0031 F*     - NSALES-  PROJECTED GROSS SALES                              JUSTFY
+0032 F*     - NSTAX -  PROJECRED STATE TAX                                JUSTFY
+0033 F*     - NSTXPG-  PROJECTED STATE TAX PERCENT OF SALES               JUSTFY
+0034 F*     - NTAX  -  PROJECTED FEDERAL TAX                              JUSTFY
+0035 F*     - NTAXP -  PROJECTED FEDERAL TAX PERCENT OF SALES             JUSTFY
+0036 F*     - PGPSAL-  GROSS PROFIT PERCENT OF SALES                      JUSTFY
+0037 F*     - PGROSS-  GROSS PROFIT PERCENT OF SALES                      JUSTFY
+0038 F*     - PINV  -  ORIGINAL INVENTORY INVESTMENT                      JUSTFY
+0039 F*     - PINVP -  INVENTORY WORK FIELD                               JUSTFY
+0040 F*     - PNET  -  NET INCOME PERCENT OF SALES                        JUSTFY
+0041 F*     - PSAEXP-  SELLING AND ADM. EXP. PERCENT OF SALES             JUSTFY
+0042 F*     - PSCOGS-  COST OF GOODS SOLD PERCENT OF SALES                JUSTFY
+0043 F*     - PTAX  -  FEDERAL TAX PERCENT OF SALES                       JUSTFY
+0044 F*     - SAEXP -  SELLING AND ADMIN EXPENCE                          JUSTFY
+0045 F*     - SALES -  GROSS SALES                                        JUSTFY
+0046 F*     - SALNP -  INCREASED SALES DOLLARS PERCENTAGE                 JUSTFY
+0047 F*     - SLP   -  PRESENT ESTIMATED SERVICE LEVEL                    JUSTFY
+0048 F*     - SLPN  -  NEW SERVICE LEVELEXPECTED                          JUSTFY
+0049 F*     - SLP1  -  SALES WORK FIELD                                   JUSTFY
+0050 F*     - SLP2  -  SALES WORK FIELD                                   JUSTFY
+0051 F*     - STAX  -  STATE / LOCAL TAX                                  JUSTFY
+0052 F*     - STAXP -  STATE / LOCAL TAX PERCENT                          JUSTFY
+0053 F*     - STAXPG-  STATE TAX PERCENT OF SALES                         JUSTFY
+0054 F*     - SYSEXP-  SYSTEM EXPENCE                                     JUSTFY
+0055 F*     - TAX   -  FEDERAL TAX                                        JUSTFY
+0056 F*     - TAXT  -  TOTAL TAX                                          JUSTFY
+0057 F*     - TURNS -  SALES DIVIDED BY ARAVG                             JUSTFY
+0058 F********************************************************************JUSTFY
+0059 E                    NAM        30  1                                JUSTFY
+0060 E                    AR1        30  1                                JUSTFY
+0061 E                    AR2         4  1                                JUSTFY
+0062 ICRT     NS  20   1 C0   2 C1                                        JUSTFY
+0063 I                                        3  32 NAM                   JUSTFY
+0064 I        NS  21   1 C0   2 C2                                        JUSTFY
+0065 I                                        3  100SALES                 JUSTFY
+0066 I                                       11  180COGS                  JUSTFY
+0067 I                                       19  260SAEXP                 JUSTFY
+0068 I                                       27  340PINV                  JUSTFY
+0069 I                                       35  362CCSTP                 JUSTFY
+0070 I                                       37  382CBRWP                 JUSTFY
+0071 I                                       39  402SLP                   JUSTFY
+0072 I                                       41  480ARAVG                 JUSTFY
+0073 I                                       49  52 AR2                   JUSTFY
+0074 I        NS  23   1 C0   2 C3                                        JUSTFY
+0075 I                                        3  100SYSEXP                JUSTFY
+0076 I                                       11  122SLPN                  JUSTFY
+0077 I                                       13  142INVRP                 JUSTFY
+0078 I                                       15  162SALNP                 JUSTFY
+0079 I                                       17  180ARDAYS                JUSTFY
+0080 I        NS  98                                                      JUSTFY
+0081 C                     Z-ADD2000000   SALES                           JUSTFY
+0082 C                     Z-ADD600000    SAEXP                           JUSTFY
+0083 C                     Z-ADD300000    PINV                            JUSTFY
+0084 C                     Z-ADD.25       CCSTP                           JUSTFY
+0085 C                     Z-ADD.08       CBRWP                           JUSTFY
+0086 C                     Z-ADD.80       SLP                             JUSTFY
+0087 C                     Z-ADD250000    ARAVG                           JUSTFY
+0088 C                     Z-ADD1.25      STAXP                           JUSTFY
+0089 C                     Z-ADD1200000   COGS                            JUSTFY
+0090 C                     Z-ADD28000     SYSEXP                          JUSTFY
+0091 C                     Z-ADD.82       SLPN                            JUSTFY
+0092 C                     Z-ADD.10       INVRP                           JUSTFY
+0093 C                     Z-ADD.05       SALNP                           JUSTFY
+0094 C                     Z-ADD6         ARDAYS                          JUSTFY
+0095 C                     READ CRT                                       JUSTFY
+0096 C                     SETON                     10                   JUSTFY
+0097 C                     EXCPT                                          JUSTFY
+0098 C                     SETOF                     10                   JUSTFY
+0099 C                     READ CRT                                       JUSTFY
+0100 C                     Z-ADD30        I       20                      JUSTFY
+0101 C           TAGA      TAG                                            JUSTFY
+0102 C   20      NAM,I     COMP ' '                      03               JUSTFY
+0103 C   20 03   I         SUB  1         I          03                   JUSTFY
+0104 C   20 03             GOTO TAGA                                      JUSTFY
+0105 C   20      30        SUB  I         I          03                   JUSTFY
+0106 C   20 03   I         DIV  2         I                               JUSTFY
+0107 C   20      I         ADD  1         I                               JUSTFY
+0108 C   20                MOVEANAM,1     AR1,I                           JUSTFY
+0109 C   20                MOVEAAR1       NAME   30                       JUSTFY
+0110 C                     SETON                     0102                 JUSTFY
+0111 C           TAG1      TAG                                            JUSTFY
+0112 C                     SETON                     22                   JUSTFY
+0113 C                     EXCPT                                          JUSTFY
+0114 C                     SETOF                     010222               JUSTFY
+0115 C                     READ CRT                                       JUSTFY
+0116 C           TAG2      TAG                                            JUSTFY
+0117 C                     SETOF                     KA                   JUSTFY
+0118 C                     MOVE '%'       WORK    3                       JUSTFY
+0119 C                     MOVELCBRWP     WORK                            JUSTFY
+0120 C           AR2,1     COMP '.'                      03               JUSTFY
+0121 C   03                MOVE '0'       AR2,1                           JUSTFY
+0122 C           AR2,2     COMP '.'                      03               JUSTFY
+0123 C   03                MOVE AR2,1     AR2,2                           JUSTFY
+0124 C   03                MOVE '0'       AR2,1                           JUSTFY
+0125 C           AR2,3     COMP '.'                      03               JUSTFY
+0126 C   03                MOVE AR2,2     AR2,3                           JUSTFY
+0127 C   03                MOVE AR2,1     AR2,2                           JUSTFY
+0128 C   03                MOVE '0'       AR2,1                           JUSTFY
+0129 C           AR2,4     COMP '.'                      03               JUSTFY
+0130 C   03                MOVEAAR2       W       3                       JUSTFY
+0131 C   03                MOVE W         STAXP   42                      JUSTFY
+0132 C  N03                MOVEAAR2       W1      4                       JUSTFY
+0133 C  N03                MOVE W1        STAXP                           JUSTFY
+0134 C                     Z-ADDARAVG     ARAVG          09               JUSTFY
+0135 C  N09      SALES     DIV  ARAVG     TURNS   73     09               JUSTFY
+0136 C  N09      365       DIV  TURNS     DAYS    53H                     JUSTFY
+0137 C                     SETON                     24                   JUSTFY
+0138 C                     EXCPT                                          JUSTFY
+0139 C                     SETOF                     24                   JUSTFY
+0140 C                     READ CRT                                       JUSTFY
+0141 C   KA                GOTO TAG2                                      JUSTFY
+0142 C                     Z-ADDSALES     SALES          09               JUSTFY
+0143 C  N09      COGS      DIV  SALES     WRK2    44                      JUSTFY
+0144 C           WRK2      MULT 100       PSCOGS  42                      JUSTFY
+0145 C  N09      SAEXP     DIV  SALES     WRK2    44                      JUSTFY
+0146 C           WRK2      MULT 100       PSAEXP  42                      JUSTFY
+0147 C           SALES     SUB  COGS      GROSS   80                      JUSTFY
+0148 C                     Z-ADDGROSS     GPSAL   80                      JUSTFY
+0149 C  N09      GPSAL     DIV  SALES     WRK2                            JUSTFY
+0150 C           WRK2      MULT 100       PGPSAL  42                      JUSTFY
+0151 C           GROSS     SUB  SAEXP     GROSS                           JUSTFY
+0152 C  N09      GROSS     DIV  SALES     WRK2                            JUSTFY
+0153 C           WRK2      MULT 100       PGROSS  42                      JUSTFY
+0154 C           GROSS     SUB  25000     WORK1   80   9999               JUSTFY
+0155 C   99      GROSS     MULT .22       TAX     80                      JUSTFY
+0156 C  N99      WORK1     MULT .48       TAX                             JUSTFY
+0157 C  N99      TAX       ADD  5500.00   TAX                             JUSTFY
+0158 C  N09      TAX       DIV  SALES     WRK2                            JUSTFY
+0159 C           WRK2      MULT 100       PTAX    42                      JUSTFY
+0160 C           STAXP     DIV  100       WRK2                            JUSTFY
+0161 C           GROSS     MULT WRK2      STAX    80H                     JUSTFY
+0162 C           TAX       ADD  STAX      TAXT    80                      JUSTFY
+0163 C  N09      STAX      DIV  SALES     WRK2                            JUSTFY
+0164 C           WRK2      MULT 100       STAXPG  42                      JUSTFY
+0165 C           GROSS     SUB  TAXT      NET     80                      JUSTFY
+0166 C  N09      NET       DIV  SALES     WRK2                            JUSTFY
+0167 C           WRK2      MULT 100       PNET    42                      JUSTFY
+0168 C                     SETON                     1125                 JUSTFY
+0169 C                     EXCPT                                          JUSTFY
+0170 C                     SETOF                     1125                 JUSTFY
+0171 C                     READ CRT                                       JUSTFY
+0172 C           TAG4      TAG                                            JUSTFY
+0173 C                     SETON                     26                   JUSTFY
+0174 C                     EXCPT                                          JUSTFY
+0175 C                     SETOF                     26                   JUSTFY
+0176 C                     READ CRT                                       JUSTFY
+0177 C                     Z-ADDSLP       SLP            09               JUSTFY
+0178 C  N09      SALES     DIV  SLP       SLP1   100                      JUSTFY
+0179 C           SLP1      MULT SLPN      SLP2    80     13               JUSTFY
+0180 C           SLP2      MULT SALNP     IPSALS  80                      JUSTFY
+0181 C           IPSALS    ADD  SLP2      NSALES  80                      JUSTFY
+0182 C   13      IPSALS    ADD  SALES     NSALES  80                      JUSTFY
+0183 C           PSCOGS    DIV  100       WRK3    42                      JUSTFY
+0184 C           WRK3      MULT NSALES    NCOGS   80                      JUSTFY
+0185 C                     Z-ADDSALES     SALES          09               JUSTFY
+0186 C  N09      PINV      DIV  SALES     PINVP   44                      JUSTFY
+0187 C           PINVP     MULT NSALES    NINV    80                      JUSTFY
+0188 C           NINV      MULT INVRP     WRK1    80                      JUSTFY
+0189 C           NINV      SUB  WRK1      NINV                            JUSTFY
+0190 C           NINV      SUB  PINV      INVD    80                      JUSTFY
+0191 C           WRK1      MULT CCSTP     WRK1                            JUSTFY
+0192 C           NCOGS     SUB  WRK1      NCOGS                           JUSTFY
+0193 C           DAYS      SUB  ARDAYS    NDAYS   53     09               JUSTFY
+0194 C  N09      365       DIV  NDAYS     NDAYS          09               JUSTFY
+0195 C  N09      NSALES    DIV  NDAYS     WRK1                            JUSTFY
+0196 C                     Z-ADDTURNS     TURNS          09               JUSTFY
+0197 C  N09      NSALES    DIV  TURNS     WRK5    80                      JUSTFY
+0198 C           WRK5      SUB  WRK1      WRK1                            JUSTFY
+0199 C           WRK1      MULT CBRWP     WRK1                            JUSTFY
+0200 C           SAEXP     SUB  WRK1      WRK1                            JUSTFY
+0201 C           SYSEXP    ADD  WRK1      NSAEXP  80                      JUSTFY
+0202 C           NSALES    SUB  NCOGS     NGROSS                          JUSTFY
+0203 C                     Z-ADDNGROSS    NGPSAL  80                      JUSTFY
+0204 C                     Z-ADDNSALES    NSALES         09               JUSTFY
+0205 C  N09      NGPSAL    DIV  NSALES    WRK2                            JUSTFY
+0206 C           WRK2      MULT 100       NPGPSL  42                      JUSTFY
+0207 C           NGROSS    SUB  NSAEXP    NGROSS  80                      JUSTFY
+0208 C           NGROSS    SUB  25000     WORK1        9999               JUSTFY
+0209 C   99      NGROSS    MULT .22       NTAX    80                      JUSTFY
+0210 C  N99      WORK1     MULT .48       NTAX                            JUSTFY
+0211 C  N99      NTAX      ADD  5500.00   NTAX                            JUSTFY
+0212 C  N09      NTAX      DIV  NSALES    WRK2                            JUSTFY
+0213 C           WRK2      MULT 100       NTAXP   42                      JUSTFY
+0214 C   03                MOVE '0'       AR2,1                           JUSTFY
+0215 C           STAXP     DIV  100       WRK2                            JUSTFY
+0216 C           NGROSS    MULT WRK2      NSTAX   80                      JUSTFY
+0217 C           NSTAX     DIV  NSALES    WRK2                            JUSTFY
+0218 C           WRK2      MULT 100       NSTXPG  42                      JUSTFY
+0219 C           NGROSS    SUB  NTAX      NNET    80                      JUSTFY
+0220 C           NNET      SUB  NSTAX     NNET                            JUSTFY
+0221 C           NNET      DIV  NSALES    WRK2                            JUSTFY
+0222 C           WRK2      MULT 100       NNETP   42                      JUSTFY
+0223 C           NCOGS     DIV  NSALES    WRK2                            JUSTFY
+0224 C           WRK2      MULT 100       NCOGSP  42                      JUSTFY
+0225 C           NSAEXP    DIV  NSALES    WRK2                            JUSTFY
+0226 C           WRK2      MULT 100       NSAEPP  42                      JUSTFY
+0227 C           NGROSS    DIV  NSALES    WRK2                            JUSTFY
+0228 C           WRK2      MULT 100       NGROSP  42                      JUSTFY
+0229 C           NNET      SUB  NET       NETCHG  80                      JUSTFY
+0230 C                     SETON                     27                   JUSTFY
+0231 C                     EXCPT                                          JUSTFY
+0232 C                     SETOF                     27                   JUSTFY
+0233 C                     READ CRT                                       JUSTFY
+0234 C                     SETON                     111228               JUSTFY
+0235 C                     EXCPT                                          JUSTFY
+0236 C                     SETOF                     111228               JUSTFY
+0237 C                     READ CRT                                       JUSTFY
+0238 C   KA                GOTO TAG1                                      JUSTFY
+0239 C   KG                SETON                     LR                   JUSTFY
+0240 C  NLR                GOTO TAG4                                      JUSTFY
+0241 OCRT     E        10                                                 JUSTFY
+0242 O                                   K6 'ROBERT'                      JUSTFY
+0243 O        E        22                                                 JUSTFY
+0244 O                                   K8 'DONALSON'                    JUSTFY
+0245 O                         SALES Z    8                               JUSTFY
+0246 O                         COGS  Z   16                               JUSTFY
+0247 O                         SAEXP Z   24                               JUSTFY
+0248 O                         PINV  Z   32                               JUSTFY
+0249 O                         CCSTP Z   34                               JUSTFY
+0250 O                         CBRWP Z   36                               JUSTFY
+0251 O                         SLP   Z   38                               JUSTFY
+0252 O                         ARAVG Z   46                               JUSTFY
+0253 O                         STAXP Z   50                               JUSTFY
+0254 O        E        24                                                 JUSTFY
+0255 O                                   K7 'ROBERT1'                     JUSTFY
+0256 O                         DAYS  1    6                               JUSTFY
+0257 O        E        25                                                 JUSTFY
+0258 O                                   K7 'ROBERT2'                     JUSTFY
+0259 O                         NAME      30                               JUSTFY
+0260 O                         SALES 1   40                               JUSTFY
+0261 O                         COGS  1   50                               JUSTFY
+0262 O                         PSCOGS1   56                               JUSTFY
+0263 O                         GPSAL 1   66                               JUSTFY
+0264 O                         PGPSAL1   72                               JUSTFY
+0265 O                         SAEXP 1   82                               JUSTFY
+0266 O                         PSAEXP1   88                               JUSTFY
+0267 O                         GROSS 1   98                               JUSTFY
+0268 O                         PGROSS1  104                               JUSTFY
+0269 O                         TAX   1  114                               JUSTFY
+0270 O                         PTAX  1  120                               JUSTFY
+0271 O                         STAX  1  130                               JUSTFY
+0272 O                         STAXP 1  136                               JUSTFY
+0273 O                         NET   1  146                               JUSTFY
+0274 O                         PNET  1  152                               JUSTFY
+0275 O        E        26                                                 JUSTFY
+0276 O                                   K5 'MCCAW'                       JUSTFY
+0277 O                         SYSEXPZ    8                               JUSTFY
+0278 O                         SLPN  Z   10                               JUSTFY
+0279 O                         INVRP Z   12                               JUSTFY
+0280 O                         SALNP Z   14                               JUSTFY
+0281 O                         ARDAYSZ   16                               JUSTFY
+0282 O        E        27                                                 JUSTFY
+0283 O                                   K6 'MCCAW1'                      JUSTFY
+0284 O                         NINV  1   10                               JUSTFY
+0285 O                         PINV  1   20                               JUSTFY
+0286 O                         INVD  J   31                               JUSTFY
+0287 O        E        28                                                 JUSTFY
+0288 O                                   K4 'GLEN'                        JUSTFY
+0289 O                         NAME      30                               JUSTFY
+0290 O                         SALES 1   40                               JUSTFY
+0291 O                         COGS  1   50                               JUSTFY
+0292 O                         PSCOGS1   56                               JUSTFY
+0293 O                         GPSAL 1   66                               JUSTFY
+0294 O                         PGPSAL1   72                               JUSTFY
+0295 O                         SAEXP 1   82                               JUSTFY
+0296 O                         PSAEXP1   88                               JUSTFY
+0297 O                         GROSS 1   98                               JUSTFY
+0298 O                         PGROSS1  104                               JUSTFY
+0299 O                         TAX   1  114                               JUSTFY
+0300 O                         PTAX  1  120                               JUSTFY
+0301 O                         STAX  1  130                               JUSTFY
+0302 O                         STAXP 1  136                               JUSTFY
+0303 O                         NET   1  146                               JUSTFY
+0304 O                         PNET  1  152                               JUSTFY
+0305 O                         NSALES1  162                               JUSTFY
+0306 O                         NCOGS 1  172                               JUSTFY
+0307 O                         NCOGSP1  178                               JUSTFY
+0308 O                         NGPSAL1  188                               JUSTFY
+0309 O                         NPGPSL1  194                               JUSTFY
+0310 O                         NSAEXP1  204                               JUSTFY
+0311 O                         NSAEPP1  210                               JUSTFY
+0312 O                         NGROSS1  220                               JUSTFY
+0313 O                         NGROSP1  226                               JUSTFY
+0314 O                         NTAX  1  236                               JUSTFY
+0315 O                         NTAXP 1  242                               JUSTFY
+0316 O                         NSTAX 1  252                               JUSTFY
+0317 O                         NSTXPG1  258                               JUSTFY
+0318 O                         NNET  1  268                               JUSTFY
+0319 O                         NNETP 1  274                               JUSTFY
+0320 O                         NETCHGJ  285                               JUSTFY
+0321 OPRINT   E  306   01                                                 JUSTFY
+0322 O                         NAME      55                               JUSTFY
+0323 O                         UDATE Y   75                               JUSTFY
+0324 O        E  1     02                                                 JUSTFY
+0325 O                                   30 'INDUSTRY AND TRADE A'        JUSTFY
+0326 O                                   50 'SSOCIATION STUDIES S'        JUSTFY
+0327 O                                   70 'HOW THAT AN INVESTME'        JUSTFY
+0328 O                                   75 'NT IN'                       JUSTFY
+0329 O        E  1     02                                                 JUSTFY
+0330 O                                   30 'A DATA PROCESSING SY'        JUSTFY
+0331 O                                   50 'STEM WILL ENABLE A B'        JUSTFY
+0332 O                                   61 'USINESS TO-'                 JUSTFY
+0333 O        E 11     02                                                 JUSTFY
+0334 O                                   30 '. INCREASE SERVIC'           JUSTFY
+0335 O                                   50 'E LEVEL - NUMBER OF '        JUSTFY
+0336 O                                   70 'ITEMS FILLED AS A PE'        JUSTFY
+0337 O                                   76 'R CENT'                      JUSTFY
+0338 O        E  1     02                                                 JUSTFY
+0339 O                                   30 'OF NUMBER OF IT'             JUSTFY
+0340 O                                   50 'EMS ORDERED- WITHOUT'        JUSTFY
+0341 O                                   70 ' AN ADDITIONAL INCRE'        JUSTFY
+0342 O                                   76 'ASE IN'                      JUSTFY
+0343 O        E  2     02                                                 JUSTFY
+0344 O                                   30 'OPERATING EXPEN'             JUSTFY
+0345 O                                   34 'SES.'                        JUSTFY
+0346 O        E  1     02                                                 JUSTFY
+0347 O                                   30 '. REDUCE INVENTOR'           JUSTFY
+0348 O                                   50 'Y DOLLAR INVESTMENT '        JUSTFY
+0349 O                                   70 'WHILE MAINTAINING OR'        JUSTFY
+0350 O                                   75 'EVEN'                        JUSTFY
+0351 O        E  1     02                                                 JUSTFY
+0352 O                                   30 'INCREASING SALE'             JUSTFY
+0353 O                                   50 'S VOLUME.  THIS INVE'        JUSTFY
+0354 O                                   70 'NTORY INVESTMENT RED'        JUSTFY
+0355 O                                   76 'UCTION'                      JUSTFY
+0356 O        E  2     02                                                 JUSTFY
+0357 O                                   30 'BRINGS A CORRES'             JUSTFY
+0358 O                                   50 'PONDING REDUCTION IN'        JUSTFY
+0359 O                                   70 ' INVENTORY CARRYING '        JUSTFY
+0360 O                                   76 'COSTS.'                      JUSTFY
+0361 O        E  2     02                                                 JUSTFY
+0362 O                                   30 '. INCREASE THEIR '           JUSTFY
+0363 O                                   50 'MARKET PENETRATION A'        JUSTFY
+0364 O                                   70 'ND THEREBY INCREASE '        JUSTFY
+0365 O                                   76 'SALES.'                      JUSTFY
+0366 O        E  1     02                                                 JUSTFY
+0367 O                                   30 '. REDUCE ACCOUNTS'           JUSTFY
+0368 O                                   50 'RECEIVABLE COLECTIO'         JUSTFY
+0369 O                                   70 'N PERIOD BY A SUBSTA'        JUSTFY
+0370 O                                   75 'NTIAL'                       JUSTFY
+0371 O        E  1     02                                                 JUSTFY
+0372 O                                   30 'NUMBER OF DAYS.'             JUSTFY
+0373 O                                   50 'THIS REDUCES OUTST'          JUSTFY
+0374 O                                   70 'ANDING RECEIVABLES I'        JUSTFY
+0375 O                                   79 'NVESTMENT'                   JUSTFY
+0376 O        E  3     02                                                 JUSTFY
+0377 O                                   30 'AND IN TURN RED'             JUSTFY
+0378 O                                   50 'UCES OPERATING EXPEN'        JUSTFY
+0379 O                                   54 'SES.'                        JUSTFY
+0380 O        E  202   11                                                 JUSTFY
+0381 O                         NAME      62                               JUSTFY
+0382 O        E  2     11                                                 JUSTFY
+0383 O                                   56 'PROFIT AND LOSS STATEMEN'    JUSTFY
+0384 O                                   57 'T'                           JUSTFY
+0385 O        E  3     11                                                 JUSTFY
+0386 O                         UDATE Y   48                               JUSTFY
+0387 O        E  1     11                                                 JUSTFY
+0388 O                                   52 '- PRESENT -'                 JUSTFY
+0389 O                       12          77 '- PROJECTED -'               JUSTFY
+0390 O        E  1     11                                                 JUSTFY
+0391 O                                   45 'AMOUNT'                      JUSTFY
+0392 O                                   56 '% SALES'                     JUSTFY
+0393 O                       12          69 'AMOUNT'                      JUSTFY
+0394 O                       12          80 '% SALES'                     JUSTFY
+0395 O        E  2     11                                                 JUSTFY
+0396 O                                   46 '--------'                    JUSTFY
+0397 O                                   57 '---------'                   JUSTFY
+0398 O                       12          70 '--------'                    JUSTFY
+0399 O                       12          81 '---------'                   JUSTFY
+0400 O        E  3     11                                                 JUSTFY
+0401 O                                   14 'GROSS SALES'                 JUSTFY
+0402 O                         SALES J   47                               JUSTFY
+0403 O                                   55 '100.00'                      JUSTFY
+0404 O                       12NSALESJ   71                               JUSTFY
+0405 O                       12          79 '100.00'                      JUSTFY
+0406 O        E  1     11                                                 JUSTFY
+0407 O                                   21 'COST OF GOODS SOLD'          JUSTFY
+0408 O                         COGS  J   47                               JUSTFY
+0409 O                         PSCOGSJ   56                               JUSTFY
+0410 O                       12NCOGS J   71                               JUSTFY
+0411 O                       12NCOGSPJ   80                               JUSTFY
+0412 O        E  2     11                                                 JUSTFY
+0413 O                                   46 '---------'                   JUSTFY
+0414 O                                   55 '------'                      JUSTFY
+0415 O                       12          70 '---------'                   JUSTFY
+0416 O                       12          79 '------'                      JUSTFY
+0417 O        E  3     11                                                 JUSTFY
+0418 O                                   24 'GROSS PROFIT ON SALES'       JUSTFY
+0419 O                         GPSAL J   47                               JUSTFY
+0420 O                         PGPSALJ   56                               JUSTFY
+0421 O                       12NGPSALJ   71                               JUSTFY
+0422 O                       12NPGPSLJ   80                               JUSTFY
+0423 O        E  1     11                                                 JUSTFY
+0424 O                                   20 'SELLING AND ADMIN'           JUSTFY
+0425 O                                   34 'ISTRATION EXP.'              JUSTFY
+0426 O                         SAEXP J   47                               JUSTFY
+0427 O                         PSAEXPJ   56                               JUSTFY
+0428 O                       12NSAEXPJ   71                               JUSTFY
+0429 O                       12NSAEPPJ   80                               JUSTFY
+0430 O        E  2     11                                                 JUSTFY
+0431 O                                   46 '---------'                   JUSTFY
+0432 O                                   55 '------'                      JUSTFY
+0433 O                       12          70 '---------'                   JUSTFY
+0434 O                       12          79 '------'                      JUSTFY
+0435 O        E  3     11                                                 JUSTFY
+0436 O                                   24 'NET PROFIT BEFORE TAX'       JUSTFY
+0437 O                         GROSS J   47                               JUSTFY
+0438 O                         PGROSSJ   56                               JUSTFY
+0439 O                       12NGROSSJ   71                               JUSTFY
+0440 O                       12NGROSPJ   80                               JUSTFY
+0441 O        E  3     11                                                 JUSTFY
+0442 O                                   17 'FEDERAL TAX'                 JUSTFY
+0443 O                         TAX   J   47                               JUSTFY
+0444 O                         PTAX  J   56                               JUSTFY
+0445 O                       12NTAX  J   71                               JUSTFY
+0446 O                       12NTAXP J   80                               JUSTFY
+0447 O        E  1     11                                                 JUSTFY
+0448 O                                   25 'STATE AND LOCAL TAX'         JUSTFY
+0449 O                         STAX  J   47                               JUSTFY
+0450 O                         STAXPGJ   56                               JUSTFY
+0451 O                       12NSTAX J   71                               JUSTFY
+0452 O                       12NSTXPGJ   80                               JUSTFY
+0453 O        E  2     11                                                 JUSTFY
+0454 O                                   46 '---------'                   JUSTFY
+0455 O                                   55 '------'                      JUSTFY
+0456 O                       12          70 '---------'                   JUSTFY
+0457 O                       12          79 '------'                      JUSTFY
+0458 O        E  3     11                                                 JUSTFY
+0459 O                                   13 'NET INCOME'                  JUSTFY
+0460 O                         NET   J   47                               JUSTFY
+0461 O                         PNET  J   56                               JUSTFY
+0462 O                       12NNET  J   71                               JUSTFY
+0463 O                       12NNETP J   80                               JUSTFY
+0464 O        E  2     11N12                                              JUSTFY
+0465 O                                   32 'PRESENT FINANCIAL'           JUSTFY
+0466 O                                   51 'STATEMENT FIGURES:'          JUSTFY
+0467 O        E  1     11N12                                              JUSTFY
+0468 O                                   35 'A - SALES IN DOLLARS'        JUSTFY
+0469 O                         SALES J   56                               JUSTFY
+0470 O        E  1     11N12                                              JUSTFY
+0471 O                                   37 'B - COST OF GOODS SOLD'      JUSTFY
+0472 O                         COGS  J   56                               JUSTFY
+0473 O        E  3     11N12                                              JUSTFY
+0474 O                                   36 'C - SELLING AND ADMIN'       JUSTFY
+0475 O                                   44 'EXPENSE'                     JUSTFY
+0476 O                         SAEXP J   56                               JUSTFY
+0477 O        E  1     11N12                                              JUSTFY
+0478 O                                   36 'D - PRESENT INVENTORY'       JUSTFY
+0479 O                                   47 'INVESTMENT'                  JUSTFY
+0480 O                         PINV  J   56                               JUSTFY
+0481 O        E  1     11N12                                              JUSTFY
+0482 O                                   35 'E - CARRYING COST OF'        JUSTFY
+0483 O                                   45 'INVENTORY'                   JUSTFY
+0484 O                         CCSTP     55                               JUSTFY
+0485 O                                   56 '%'                           JUSTFY
+0486 O        E  1     11N12                                              JUSTFY
+0487 O                                   36 'F - COST OF BORROWING'       JUSTFY
+0488 O                         CBRWP Z   55                               JUSTFY
+0489 O                                   56 '%'                           JUSTFY
+0490 O        E  1     11N12                                              JUSTFY
+0491 O                                   36 'G - PRESENT ESTIMATED'       JUSTFY
+0492 O                                   50 'SERVICE LEVEL'               JUSTFY
+0493 O                         SLP   Z   55                               JUSTFY
+0494 O                                   56 '%'                           JUSTFY
+0495 O        E  1     11N12                                              JUSTFY
+0496 O                                   38 'H - PRESENT AVG. AMOUNT'     JUSTFY
+0497 O                                   49 'OF CAPITOL'                  JUSTFY
+0498 O        E  1     11N12                                              JUSTFY
+0499 O                                   34 'INVESTED IN A/R'             JUSTFY
+0500 O                         ARAVG J   56                               JUSTFY
+0501 O        E  2     11N12                                              JUSTFY
+0502 O                                   37 'I - STATE &/ OR COUNTY'      JUSTFY
+0503 O                                   43 'TAX %'                       JUSTFY
+0504 O                                   56 '%'                           JUSTFY
+0505 O                         STAXP 1   55                               JUSTFY
+0506 O        E  3     11N12                                              JUSTFY
+0507 O                         DAYS  1   55                               JUSTFY
+0508 O                                   43 'YOUR COLLECTION PERIOD'      JUSTFY
+0509 O                                   46 'IS'                          JUSTFY
+0510 O        E  3     12                                                 JUSTFY
+0511 O                                   20 'NET INCOME CHANGE'           JUSTFY
+0512 O                         NETCHGJ   71                               JUSTFY
+0513 O        E 21     12                                                 JUSTFY
+0514 O                                   35 'LETS INVEST IN A SYSTEM'     JUSTFY
+0515 O                                   51 'AND PROJECT THE'             JUSTFY
+0516 O        E  1     12                                                 JUSTFY
+0517 O                                   31 'BOTTOM LINE EFFECT.'         JUSTFY
+0518 O                                   49 'PLEASE ANSWER THE'           JUSTFY
+0519 O        E  2     12                                                 JUSTFY
+0520 O                                   32 'FOLLOWING QUESTIONS.'        JUSTFY
+0521 O        E  3     12                                                 JUSTFY
+0522 O                                   39 '-SYSTEM YEARLY EXPENSE'      JUSTFY
+0523 O                         SYSEXPJ   56                               JUSTFY
+0524 O        E  1     12                                                 JUSTFY
+0525 O                                   37 'THE USE OF THIS SYSTEM'      JUSTFY
+0526 O                                   55 'SHOULD ENABLE YOU'           JUSTFY
+0527 O        E  1     12                                                 JUSTFY
+0528 O                                   36 'TO BETTER MANAGE YOUR'       JUSTFY
+0529 O                                   55 'TWO LARGEST ASSETS'          JUSTFY
+0530 O        E  1     12                                                 JUSTFY
+0531 O                                   40 '- INVENTORY AND ACCOUNTS'    JUSTFY
+0532 O                                   52 'RECEIVABLE'                  JUSTFY
+0533 O        E  1     12                                                 JUSTFY
+0534 O                                   36 'TO WHAT % WOULD YOU'         JUSTFY
+0535 O                                   46 'EXPECT TO'                   JUSTFY
+0536 O        E  1     12                                                 JUSTFY
+0537 O                                   41 'INCREASE SERVICE LEVEL?'     JUSTFY
+0538 O                                   55 '%'                           JUSTFY
+0539 O                         SLPN  Z   54                               JUSTFY
+0540 O        E  1     12                                                 JUSTFY
+0541 O                                   36 'BY WHAT % WOULD YOU'         JUSTFY
+0542 O                                   47 'EXPECT TO:'                  JUSTFY
+0543 O        E  1     12                                                 JUSTFY
+0544 O                                   42 'REDUCE INVENTORY DOLLARS'    JUSTFY
+0545 O                                   43 '?'                           JUSTFY
+0546 O                         INVRP Z   54                               JUSTFY
+0547 O                                   55 '%'                           JUSTFY
+0548 O        E  1     12                                                 JUSTFY
+0549 O                                   41 'INCREASE SALES DOLLARS?'     JUSTFY
+0550 O                         SALNP Z   54                               JUSTFY
+0551 O                                   55 '%'                           JUSTFY
+0552 O        E  3     12                                                 JUSTFY
+0553 O                                   41 'REDUCE YOUR A/R COLLECTI'    JUSTFY
+0554 O                                   51 'ON PERIOD?'                  JUSTFY
+0555 O                         ARDAYSZ   55                               JUSTFY
+0556 O        E  1     12                                                 JUSTFY
+0557 O                                   39 'NEW INVENTORY INVESTMENT'    JUSTFY
+0558 O                         NINV  J   56                               JUSTFY
+0559 O        E  1     12                                                 JUSTFY
+0560 O                                   33 'ORIGINAL INVENTORY'          JUSTFY
+0561 O                                   44 'INVESTMENT'                  JUSTFY
+0562 O                         PINV  J   56                               JUSTFY
+0563 O        E  3     12                                                 JUSTFY
+0564 O                                   35 'INVENTORY INVESTMENT'        JUSTFY
+0565 O                                   42 'CHANGE'                      JUSTFY
+0566 O                         INVD  J   56                               JUSTFY

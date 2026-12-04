@@ -1,0 +1,168 @@
+0149 C********************************************************************
+0150 C********************************************************************
+0151 C* ***      JULIAN SUBRTN---                                      ***
+0152 C********************************************************************
+0153 CSR         JULIAN    BEGSR
+0154 CSR                   MOVELJULIAN    $@JULM  20       GET MONTH
+0155 CSR                   MOVE JULIAN    $@JUL1  40       MOVE DAY-YEAR
+0156 CSR                   MOVE $@JUL1    $@JULY  20       GET YEAR
+0157 CSR                   MOVEL$@JUL1    $@JULD  20       GET DAY
+0158 C*
+0159 C*          BASE IS JAN 1, 1940
+0160 C*
+0161 CSR         $@JULY    SUB  40        $@JUL1       90   NO. OF YEARS
+0162 CSR 90      $@JUL1    ADD  100       $@JUL1            SINCE 1940
+0163 C*
+0164 C*          GET NO. OF DAYS TO JAN 1, CURRENT YEAR
+0165 C*
+0166 CSR         $@JUL1    MULT 365       $@JUL2  50
+0167 C*
+0168 C*          COMPUTE NO. OF LEAP YEARS
+0169 C*
+0170 CSR         $@JUL1    DIV  4         $@JUL1           WORK SPACE
+0171 CSR                   MVR            $@JUL3  20       REMAINDER
+0172 C*
+0173 C*          IF REMAINDER IS 0, YEAR IS LEAD YEAR,
+0174 C*          AND IF MONTH IS JAN OF FEB, SUB 1.
+0175 C*
+0176 CSR         $@JUL3    COMP 0                        90
+0177 CSR 90      $@JULM    COMP 03                     90
+0178 CSR 90      $@JUL1    SUB  1         $@JUL1
+0179 C*
+0180 C*          SUM DAYS FROM YEARS & LEAP YEARS
+0181 C*
+0182 CSR         $@JUL1    ADD  $@JUL2    $@JUL2
+0183 C*
+0184 C*          GET NO.OF DAYS, THIS YEAR
+0185 C*
+0186 CSR         $@JULM    COMP 02                       90  FEB
+0187 CSR 90      $@JUL2    ADD  31        $@JUL2
+0188 C*
+0189 CSR         $@JULM    COMP 03                       90  MARCH
+0190 CSR 90      $@JUL2    ADD  59        $@JUL2
+0191 C*
+0192 CSR         $@JULM    COMP 04                       90  APRIL
+0193 CSR 90      $@JUL2    ADD  90        $@JUL2
+0194 C*
+0195 CSR         $@JULM    COMP 05                       90  MAY
+0196 CSR 90      $@JUL2    ADD  120       $@JUL2
+0197 C*
+0198 CSR         $@JULM    COMP 06                       90  JUNE
+0199 CSR 90      $@JUL2    ADD  151       $@JUL2
+0200 C*
+0201 CSR         $@JULM    COMP 07                       90  JULY
+0202 CSR 90      $@JUL2    ADD  181       $@JUL2
+0203 C*
+0204 CSR         $@JULM    COMP 08                       90  AUGUST
+0205 CSR 90      $@JUL2    ADD  212       $@JUL2
+0206 C*
+0207 CSR         $@JULM    COMP 09                       90  SEPT
+0208 CSR 90      $@JUL2    ADD  243       $@JUL2
+0209 C*
+0210 CSR         $@JULM    COMP 10                       90  OCTOBER
+0211 CSR 90      $@JUL2    ADD  273       $@JUL2
+0212 C*
+0213 CSR         $@JULM    COMP 11                       90  NOV
+0214 CSR 90      $@JUL2    ADD  304       $@JUL2
+0215 C*
+0216 CSR         $@JULM    COMP 12                       90  DEC
+0217 CSR 90      $@JUL2    ADD  334       $@JUL2
+0218 C*
+0219 C*          SUM DAYS FROM YEARS & MONTHS & DAYS
+0220 C*
+0221 CSR         $@JUL2    ADD  $@JULD    JULIAN
+0222 C*
+0223 C*          END OF SUBROUTINE
+0224 C*
+0225 CSR                   ENDSR
+0226 C********************************************************************
+0227 C/SPACE 3
+0228 C******************************************
+0229 C*
+0230 C*            SUBROUTINE CONVERTS JULIAN DATE TO MMDDYY DATE FORMAT
+0231 C*
+0232 C*****
+0233 C           JULDAT    BEGSR
+0234 C*****
+0235 C           JULIAN    DIV  365       NYR     20
+0236 C           NYR       DIV  4         LEAPYR  20
+0237 C                     MVR            LEAP    20
+0238 C           LEAP      COMP 0                        90
+0239 C   90      MM        COMP 03                     90
+0240 C   90      LEAPYR    SUB  1         LEAPYR
+0241 C*****
+0242 C           JULIAN    SUB  LEAPYR    JULIAN
+0243 C*****
+0244 C           JULIAN    DIV  365       NYR     20
+0245 C           NYR       MULT 365       JDAYS   60
+0246 C           JULIAN    SUB  JDAYS     JULIAN  60
+0247 C*****
+0248 C*
+0249 C*
+0250 C*
+0251 C*          GET NO.OF DAYS, THIS YEAR
+0252 C*
+0253 CSR         JULIAN    COMP 31                     9090  FEB
+0254 CSR 90                Z-ADD1         NMTH    20
+0255 C   90                Z-ADDJULIAN    NDAY    20
+0256 C   90                GOTO ENDJUL
+0257 C*
+0258 CSR         JULIAN    COMP 59                     9090  MARCH
+0259 CSR 90                Z-ADD2         NMTH
+0260 C   90      JULIAN    SUB  31        NDAY
+0261 C   90                GOTO ENDJUL
+0262 C*
+0263 CSR         JULIAN    COMP 90                     9090  APRIL
+0264 CSR 90                Z-ADD3         NMTH
+0265 C   90      JULIAN    SUB  59        NDAY
+0266 C   90                GOTO ENDJUL
+0267 C*
+0268 CSR         JULIAN    COMP 120                    9090  MAY
+0269 CSR 90                Z-ADD4         NMTH
+0270 C   90      JULIAN    SUB  90        NDAY
+0271 C   90                GOTO ENDJUL
+0272 C*
+0273 CSR         JULIAN    COMP 151                    9090  JUNE
+0274 CSR 90                Z-ADD5         NMTH
+0275 C   90      JULIAN    SUB  120       NDAY
+0276 C   90                GOTO ENDJUL
+0277 C*
+0278 CSR         JULIAN    COMP 181                    9090  JULY
+0279 CSR 90                Z-ADD6         NMTH
+0280 C   90      JULIAN    SUB  151       NDAY
+0281 C   90                GOTO ENDJUL
+0282 C*
+0283 CSR         JULIAN    COMP 212                    9090  AUGUST
+0284 CSR 90                Z-ADD7         NMTH
+0285 C   90      JULIAN    SUB  181       NDAY
+0286 C   90                GOTO ENDJUL
+0287 C*
+0288 CSR         JULIAN    COMP 243                    9090  SEPT
+0289 CSR 90                Z-ADD8         NMTH
+0290 C   90      JULIAN    SUB  212       NDAY
+0291 C   90                GOTO ENDJUL
+0292 C*
+0293 CSR         JULIAN    COMP 273                    9090  OCTOBER
+0294 CSR 90                Z-ADD9         NMTH
+0295 C   90      JULIAN    SUB  243       NDAY
+0296 C   90                GOTO ENDJUL
+0297 C*
+0298 CSR         JULIAN    COMP 304                    9090  NOV
+0299 CSR 90                Z-ADD10        NMTH
+0300 C   90      JULIAN    SUB  273       NDAY
+0301 C   90                GOTO ENDJUL
+0302 C*
+0303 CSR         JULIAN    COMP 334                    9090  DEC
+0304 CSR 90                Z-ADD11        NMTH
+0305 C   90      JULIAN    SUB  304       NDAY
+0306 C   90                GOTO ENDJUL
+0307 C*
+0308 C                     Z-ADD12        NMTH
+0309 C           JULIAN    SUB  334       NDAY
+0310 C*****
+0311 C           ENDJUL    TAG
+0312 C*****
+0313 C           NYR       ADD  40        NYR
+0314 C*****
+0315 C                     ENDSR
+0316 C******************************************

@@ -1,0 +1,93 @@
+*  UTLTXT - TEXT PROCESSING PROCEDURE
+*  PARAMETERS: NAME,(NEWNAME),(LIBRARY),(REGION),(PRINTER)
+*
+// MEMBER      USER1-UTETXT  ?3'#LIBRARY'?  ?5'P1'?
+// PROMPT MEMBER-PROMPT,FORMAT-UTLTXT
+// IF ?CD?/2024 CANCEL
+// IFF DATAF1-?3? BLDLIBR ?3?,25,20,A1
+*
+// IFF         ?1?/  GOTO PROCESS
+*
+// *           'Document Not Specified'
+// IF          ?1R?/  CANCEL
+*
+// TAG     PROCESS
+// *           'Text Processor Executing'
+*
+// LOCAL       OFFSET-1,DATA-'                '
+*
+// IFF         DATAF1-T.#?WS?TXT  GOTO BLDFILE
+*
+// IF          ?R'1010'?/N  GOTO DELETE
+*
+// LOCAL       OFFSET-1,DATA-'        @?1?'
+// GOTO        EXECUTE
+*
+// TAG     DELETE
+// LOAD        $DELET
+// RUN
+// SCRATCH     UNIT-F1,LABEL-T.#?WS?TXT
+// END
+*
+// TAG     BLDFILE
+*
+// LOAD        $FBLD
+// RUN
+// FILE        LABEL-T.#?WS?TXT,ATTRIB-D,RECL-256,BLOCKS-25,RETAIN-T,DFILE-YES
+// END
+*
+// IFF         SOURCE-'@?1?,?3?'  GOTO NEWNAME
+*
+// LOCAL       OFFSET-1,DATA-'@?1?'
+*
+// TAG     NEWNAME
+*
+// LOCAL       OFFSET-9,DATA-'@?2'?1?'?'
+*
+// IF          ?L'1,8'?/  GOTO EXECUTE
+*
+// *           'Copying ?L'2,7'? from ?3?'
+*
+// LOAD        $MAINT
+// FILE        NAME-SYSUT1,BLOCKS-25,RETAIN-J
+// RUN
+// COPY        FROM-?3?,TO-DISK,FILE-SYSUT1,NAME-?L'1,8'?,LIBRARY-S
+// END
+*
+// TAG     EXECUTE
+// IF ?4?/ REGION SIZE-24
+// ELSE REGION SIZE-?4?
+// LOAD        UTPTXT
+// PRINTER     NAME-SYSPRINT,DEVICE-?5?,DEFER-NO
+// FILE        NAME-SYSUT1,BLOCKS-25,RETAIN-J
+// FILE        NAME-SYSUT2,LABEL-T.#?WS?TXT,DISP-OLD
+// RUN
+*
+// IFF         ?CD?/0000 GOTO ERROR
+*
+// IF          ?L'9,1'?/  * 'Copying ?L'2,7'? into ?3?'
+// ELSE                   * 'Copying ?L'10,7'? into ?3?'
+*
+// LOAD        $MAINT
+// FILE        NAME-SYSUT1,RETAIN-S
+// RUN
+// COPY        FROM-DISK,TO-?3?,FILE-SYSUT1,RETAIN-R
+// END
+*
+// LOAD        $DELET
+// RUN
+// SCRATCH     UNIT-F1,LABEL-T.#?WS?TXT
+// END
+*
+// RETURN
+*
+// TAG     ERROR
+// *          ?CD?
+// PAUSE
+*
+// LOAD        $DELET
+// RUN
+// SCRATCH     UNIT-F1,LABEL-T.#?WS?TXT
+// END
+*
+// CANCEL

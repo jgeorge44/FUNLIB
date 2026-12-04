@@ -1,0 +1,53 @@
+0001 H     012                      B       1                             ZFULL
+0002 F*                       *****  *****  *   *  *      *               ZFULL
+0003 F*                           *  *      *   *  *      *               ZFULL
+0004 F*                          *   *      *   *  *      *               ZFULL
+0005 F*                         *    ***    *   *  *      *               ZFULL
+0006 F*                        *     *      *   *  *      *               ZFULL
+0007 F*                       *      *      *   *  *      *               ZFULL
+0008 F*                       *****  *       ***   *****  *****           ZFULL
+0009 F*                                                                   ZFULL
+0010 F*                                                                   ZFULL
+0011 F*  AUTHOR -  G V FIELD         DATE - 06/18/81     VERSION -  1.00  ZFULL
+0012 F*                                                                   ZFULL
+0013 F*  PROGRAM DESCRIPTION -   PRINT A REPORT OF FILES THAT ARE XX% FULLZFULL
+0014 F*   WHERE XX IS SUPPLIED BY THE USER.                               ZFULL
+0015 F*  REVISION                                                         ZFULL
+0016 F*    DATE    BY   VERS   CHANGES                                    ZFULL
+0017 F*  XX/XX/XX  XXX   1.1   DATA                                       ZFULL
+0018 F*                                                                   ZFULL
+0019 FZVTOC   IP  F 400  40  8AI     1 DISK                               ZFULL
+0020 F/SPACE 2                                                            ZFULL
+0021 FREPORT  O   F 132 132     OF     PRINTER                            ZFULL
+0022 IZVTOC   NS  01  27NCD                                               ZFULL
+0023 I                                        1   8 LABEL                 ZFULL
+0024 I                                       15  200RUSED       10        ZFULL
+0025 I                                       21  260RAVAIL                ZFULL
+     I                                       33  370ALLOC
+0026 I        NS  99                                                      ZFULL
+0027 I           UDS                                                      ZFULL
+0028 I                                        1   22XX                    ZFULL
+     I                                        1   2 XX0
+0030 I********                                                            ZFULL
+0031 C   10      RUSED     DIV  ALLOC     PCT     52H                     ZFULL
+0032 C                     SETOF                     2021                 ZFULL
+0034 C           PCT       COMP XX                   20  21* L/EQ         ZFULL
+0035 C   21                SETON                     20                   ZFULL
+0036 OREPORT  H  204   1P                                                 ZFULL
+0037 O       OR        OF                                                 ZFULL
+0038 O                                   10 'ZFULL    '                   ZFULL
+0039 O                                   65 'FILES THAT ARE '             ZFULL
+0040 O                         XX0       68                               ZFULL
+0041 O                                   74 '% FULL'                      ZFULL
+0042 O                         UDATE Y   98                               ZFULL
+0043 O        H  2     1P                                                 ZFULL
+0044 O       OR        OF                                                 ZFULL
+0045 O                                   25 'FILE LABEL'                  ZFULL
+0046 O                                   40 'RECORDS USED'                ZFULL
+0047 O                                   60 'RECORDS AVAIL.'              ZFULL
+     O                                   80 'RECORDS ALLOC.'
+0048 O        D  2     01 20 10                                           ZFULL
+0049 O                         LABEL     22                               ZFULL
+0050 O                         RUSED 1   40                               ZFULL
+0051 O                         RAVAIL1   60                               ZFULL
+     O                         ALLOC 1   80

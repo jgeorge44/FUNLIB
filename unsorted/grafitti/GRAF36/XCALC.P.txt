@@ -1,0 +1,26 @@
+* PROC- XCALC                LDA CALCULATOR
+*
+*        USAGE-         XCALC ADD,LEN,ADDEND1,ADDEND2,RESULT
+*                       XCALC SUB,LEN,MINUEND,SUBTRAH,RESULT
+*                       XCALC MULT,LEN,MULTCAND,MULTPLIR,PRODUCT
+*                       XCALC DIV,LEN,DIVIDEND,DIVISOR,QUOTIENT
+*                       XCALC INCR,LEN,VARIABLE
+*                       XCALC DECR,LEN,VARIABLE
+*
+************************************************************
+* CLEAR LDA FOR PARAMETER PASSING
+// LOCAL OFFSET-201,DATA-'0000000000'
+* PASS PARAMETERS
+// IF    ?1?/ADD      LOCAL OFFSET-201,DATA-'+'
+// IF    ?1?/SUB      LOCAL OFFSET-201,DATA-'-'
+// IF    ?1?/MULT     LOCAL OFFSET-201,DATA-'X'
+// IF    ?1?/DIV      LOCAL OFFSET-201,DATA-'/'
+// IF    ?1?/INCR     LOCAL OFFSET-201,DATA-'I'
+// IF    ?1?/DECR     LOCAL OFFSET-201,DATA-'D'
+// LOCAL OFFSET-202,DATA-'?2?'
+// LOCAL OFFSET-203,DATA-'?3?'
+// LOCAL OFFSET-206,DATA-'?4?'
+// LOCAL OFFSET-209,DATA-'?5?'
+*
+// LOAD XCALC
+// RUN

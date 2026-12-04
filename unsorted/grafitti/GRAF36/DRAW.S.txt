@@ -1,0 +1,19 @@
+0001 H      14                      B       1                             DRAW
+0002 F* PRINT A PICTURE FILE
+0003 F* U1 - PRINT FULL RECORD
+0004 FCA      IPE F4096 128    2       DISK
+0005 FPRT     O   F 132 132    2OF     PRINTER
+0006 ICA      NS  01   1NCX   2NCN
+0007 I       OR   02   1NCX   2 CN
+0008 I* N IN POSITION 2 INDICATES NO SPACE AFTER PRINTING
+0009 I                                        1   7 HEADER
+0010 I                                        8 128 DATA
+0011 I        NS
+0012 C   U1      HEADER    COMP ' '                      03
+0013 C   U1      RECORD    ADD  1         RECORD  50
+0014 C   03                MOVELRECORD    HEADER
+0015 OPRT     H   01   1P
+0016 O        D  1     01
+0017 O       OR 00     02
+0018 O                 U1      HEADER     8
+0019 O                         DATA     128

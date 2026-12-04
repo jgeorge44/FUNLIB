@@ -1,0 +1,65 @@
+* PROC - PM0204              DISPLAY SPOOL MEMBERS AND XEROX PRINT
+*                            LAST CHANGE G DUNCAN 12/01/81
+*                            LAST CHANGE G DUNCAN 10/15/82
+*                                                SKIP COPYPRT FOR XEROX PRT
+*
+//       LOCAL     OFFSET-255,DATA-'  '
+*
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0204
+*
+//       IF   ?CD?/2007      CANCEL
+*
+// IF DATAF1-?WS?PRT         GOTO TAGNC
+*
+//  IF ?3?/Y  IF ?2?/Y     GOTO SKIPCRT
+*
+// IF ?1?/C        COPYPRT ALL,?WS?PRT,CANCEL,CRT
+// ELSE            COPYPRT ALL,?WS?PRT,,CRT
+//                 GOTO TAG2
+*
+*-------------------
+*
+//       TAG       SKIPCRT
+*
+// IF ?1?/C        COPYPRT ALL,?WS?PRT,CANCEL
+// ELSE            COPYPRT ALL,?WS?PRT
+//                 GOTO TAG2
+*-------------------
+//             TAG TAGNC
+*
+//                 COPYPRT NOCOPY,?WS?PRT,,CRT
+*
+//             TAG TAG2
+*
+//  IF   ?L'256,1'?/T        GOTO      ENDIT
+*
+// IFF ?2?/Y       GOTO ENDIT
+*
+//             TAG XEROX
+//                 LOCAL OFFSET-9,DATA-'        '
+//                 LOCAL OFFSET-1,DATA-'        '
+//                 LOCAL OFFSET-1,DATA-'?USER?'
+//                 LOCAL OFFSET-9,DATA-'?WS?PRT'
+//                 LOCAL OFFSET-256,DATA-'T'
+//                 LOAD PM1492
+//                 FILE NAME-PROC,LABEL-PRTPROC,RETAIN-J,RECORDS-10
+//                 RUN
+//                 TOLIBR PRTPROC,F1,,REPLACE,?SLIB?
+//                 XMRJE PM0204X
+//       LOCAL     OFFSET-255,DATA-'Y'
+*
+//                 TAG ENDIT
+*
+//  LOCAL  OFFSET-200,DATA-'        '
+//  * 'Another look at the printouts OR send to Xerox printer ? (Y/N/X)'
+//  LOCAL     OFFSET-200,DATA-'?R?'
+*
+// IF ?L'200,1'?/   GOTO END99
+*
+// IF ?L'200,1'?/X  IF ?L'255,1'?/      GOTO XEROX
+// IF ?L'200,1'?/Y        GOTO TAGNC
+*
+//       TAG       END99
+*
+//       LOCAL     OFFSET-255,DATA-'  '
+//                 DELETE ?WS?PRT,F1

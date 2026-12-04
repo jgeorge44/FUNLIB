@@ -1,0 +1,14 @@
+PMMN02DT,1
+0004                        P R O G R A M I N G   A I D S
+0006  1. RPG Edit & Compile                11. Calculate disk space requirement
+0007  2. Screen Format Edit & Compile      12. Reallocate / modify files
+0008  3. Receive / Transfer Files          13. Display / change local data area
+0009  4. Display / Print Spool Entries     14. Remove library members
+0010  5. Transmit Library Members          15. Change procedure log indicator
+0011  6. Save members to diskette          16. Multiple file/library delete
+0012  7. Move / List Members
+0013  8. List Procedures (condensed)       17. OCL,MENU,SECURITY CROSS REFERENCE
+0014  9. List Library Directory
+0015 10. Catalog Display and list
+0016                                       23. RETURN TO MAIN MENU
+0018                                       24. SIGN OFF **

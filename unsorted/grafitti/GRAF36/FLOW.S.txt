@@ -1,0 +1,762 @@
+0001 H     024                                                            FLOW
+0002 F******************************************
+0003 F*  FLOWCHART CALCULATION SPECIFICATIONS  *
+0004 F*
+0005 F*   WRITTEN BY TERRY BARRETT
+0006 F*    MAGNUM GENERAL LTD.
+0007 F*    180 N. MICHIGAN
+0008 F*    CHGO., IL. 60601
+0009 F*
+0010 F******************************************
+0011 FDISK    IS  F 960  96    2       DISK
+0012 FDISKA   IP  F 960  96    2       DISK
+0013 FFLCHART O   F     132    2OF    LPRINTER
+0014 E                    TAG       300 10   TP      3 0
+0015 E                    OPR     2  16  5   INS    24
+0016 E                    L1      1   7 32
+0017 E                    CN      1   5 20
+0018 LFLCHART  88FL 88OL
+0019 IDISK    AA  01   6 CC   7NC*
+0020 I                                        1   40ST#
+0021 I                                        7   8 LEV             07
+0022 I                                        7   7 LEV1
+0023 I                                        8   8 LEV2
+0024 I                                        9  11 IND1            08
+0025 I                                       12  14 IND2            09
+0026 I                                       15  17 IND3            14
+0027 I                                        9  17 IND             06
+0028 I                                       18  27 FAC1
+0029 I                                       28  32 OP
+0030 I                                       33  42 FAC2
+0031 I                                       43  48 RES
+0032 I                                       53  53 HALF            16
+0033 I                                       54  55 RIND1           80
+0034 I                                       56  57 RIND2           81
+0035 I                                       58  59 RIND3           82
+0036 I                                       54  59 RIND            05
+0037 I                                       60  74 CMT
+0038 I        NS  02
+0039 IDISKA   VV  46   6 CC   7NC*
+0040 I                                        1   40ST#
+0041 I                                        7   8 LEV             07
+0042 I                                        7   7 LEV1
+0043 I                                        8   8 LEV2
+0044 I                                        9  11 IND1            08
+0045 I                                       12  14 IND2            09
+0046 I                                       15  17 IND3            14
+0047 I                                        9  17 IND             06
+0048 I                                       18  27 FAC1
+0049 I                                       28  32 OP
+0050 I                                       33  42 FAC2
+0051 I                                       43  48 RES
+0052 I                                       53  53 HALF            16
+0053 I                                       54  55 RIND1           80
+0054 I                                       56  57 RIND2           81
+0055 I                                       58  59 RIND3           82
+0056 I                                       54  59 RIND            05
+0057 I                                       60  74 CMT
+0058 I        NS  03   6 CH
+0059 I                                       75  80 PROGRM
+0060 I        BB  02
+0061 C   02                GOTO ENDIT
+0062 C   01                SETOF                     46
+0063 C   46                SETOF                     01
+0064 C   99 01
+0065 COR 98 46             GOTO AROND
+0066 C   46                SETON                     98
+0067 C   01                SETON                     99
+0068 C   01                SETOF                     606162
+0069 C   01                SETOF                     636455
+0070 C   01                SETOF                     9094
+0071 C                     Z-ADD1         PGCNT   40
+0072 C                     Z-ADD1         PG      30
+0073 C                     Z-ADD16        LNCNT   20
+0074 C           AROND     TAG
+0075 C   97                GOTO PASS1
+0076 C   01                SETON                     9796
+0077 C   01                EXCPT
+0078 C                     SETOF                     96
+0079 C           PASS1     TAG
+0080 C  N10 01   LEV       COMP 'SR'                     10
+0081 C  N10 01   OP        COMP 'BEGSR'                  10
+0082 C                     SETOF                     606162
+0083 C                     SETOF                     636465
+0084 C                     SETOF                     90
+0085 C   10N95 01          EXSR SUB1
+0086 C   10N95 01          SETON                     95
+0087 C   95                SETOF                     94
+0088 C           LEV1      COMP 'L'                      11
+0089 C   11                SETON                     94
+0090 C           LEV       COMP 'OR'                     12
+0091 C           LEV       COMP 'AN'                     13
+0092 C           LEV       COMP '  '                     15
+0093 C           OP        COMP 'SETON'                  20
+0094 C           OP        COMP 'SETOF'                  21
+0095 C           OP        COMP 'Z-ADD'                  22
+0096 C           OP        COMP 'Z-SUB'                  23
+0097 C           OP        COMP 'ADD  '                  24
+0098 C           OP        COMP 'SUB  '                  25
+0099 C           OP        COMP 'MULT '                  26
+0100 C           OP        COMP 'DIV  '                  27
+0101 C           OP        COMP 'MVR  '                  28
+0102 C           OP        COMP 'SQRT '                  29
+0103 C           OP        COMP 'XFOOT'                  30
+0104 C           OP        COMP 'MOVE '                  31
+0105 C           OP        COMP 'MOVEA'                  70
+0106 C           OP        COMP 'MOVEL'                  32
+0107 C           OP        COMP 'MHHZO'                  33
+0108 C           OP        COMP 'MHLZO'                  34
+0109 C           OP        COMP 'MLLZO'                  35
+0110 C           OP        COMP 'MLHZO'                  36
+0111 C           OP        COMP 'COMP '                  37
+0112 C           OP        COMP 'TESTZ'                  38
+0113 C           OP        COMP 'BITON'                  39
+0114 C           OP        COMP 'BITOF'                  40
+0115 C           OP        COMP 'TESTB'                  41
+0116 C           OP        COMP 'LOKUP'                  42
+0117 C           OP        COMP 'EXSR '                  43
+0118 C           OP        COMP 'FORCE'                  44
+0119 C           OP        COMP 'EXCPT'                  45
+0120 C           OP        COMP 'READ '                  47
+0121 C           OP        COMP 'CHAIN'                  48
+0122 C           OP        COMP 'DEBUG'                  49
+0123 C           OP        COMP 'GOTO '                  50
+0124 C           OP        COMP 'TAG  '                  51
+0125 C           OP        COMP 'BEGSR'                  52
+0126 C           OP        COMP 'ENDSR'                  53
+0127 C           OP        COMP '     '                  54
+0128 C           OP        COMP 'EXIT '                  71
+0129 C           OP        COMP 'RLABL'                  72
+0130 C           OP        COMP 'SETLL'                  73
+0131 C           OP        COMP 'ACQ  '                  19
+0132 C           OP        COMP 'REL  '                  19
+0133 C           OP        COMP 'SET  '                  19
+0134 C           OP        COMP 'KEY  '                  19
+0135 C           OP        COMP 'TIME '                  19
+0136 C           OP        COMP 'SHTDN'                  19
+0137 C           OP        COMP 'POST '                  19
+0138 C           OP        COMP 'SORTA'                  19
+0139 C   01                Z-ADD1         X       30
+0140 C   01 50
+0141 COR 01 43   FAC2      LOKUPTAG,X                    69
+0142 C   46                SETOF                     54
+0143 C   50                SETON                     60
+0144 C   71                SETON                     60
+0145 C   51                SETON                     61
+0146 C   54                SETON                     62
+0147 C  N50N51N54
+0148 CANN71                SETON                     63
+0149 C           LNCNT     COMP 69                   55
+0150 C   55      PGCNT     ADD  1         PGCNT
+0151 C   55                Z-ADD8         LNCNT
+0152 C                     Z-ADD1         Y       30
+0153 C   46 53
+0154 COR 46 51
+0155 COR 46 52             EXSR TAGS
+0156 C           OP        LOKUPOPR,Y                    69
+0157 C   01                EXCPT
+0158 C                     SETOF                     69
+0159 C   55      PG        ADD  1         PG
+0160 C                     SETOF                     55
+0161 C  N05N20N21          SETON                     64
+0162 C   60      LNCNT     ADD  9         LNCNT
+0163 C   61      LNCNT     ADD  9         LNCNT
+0164 C   62      LNCNT     ADD  1         LNCNT
+0165 C   63      LNCNT     ADD  8         LNCNT
+0166 C   64                EXSR SUB2
+0167 C           ENDIT     TAG
+0168 CLR                   SETOF                     606162
+0169 CLR                   SETOF                     6364
+0170 CLR                   SETON                     93
+0171 CLR                   EXCPT
+0172 CLR                   SETOF                     93
+0173 CSR         SUB1      BEGSR
+0174 CSR         PGCNT     ADD  1         PGCNT
+0175 CSR         PG        ADD  1         PG
+0176 CSR                   SETON                     90
+0177 CSR 01                EXCPT
+0178 CSR                   SETOF                     90
+0179 CSR                   Z-ADD12        LNCNT
+0180 CSR                   ENDSR
+0181 CSR         SUB2      BEGSR
+0182 CSR 63                SETOF                     63
+0183 CSR 80                GOTO PAS1
+0184 CSR         LNCNT     COMP 69                   55
+0185 CSR 55      PG        ADD  1         PG
+0186 CSR 55      PGCNT     ADD  1         PGCNT
+0187 CSR 55                Z-ADD8         LNCNT
+0188 CSR         LNCNT     ADD  14        LNCNT
+0189 CSR 37                SETON                     56
+0190 CSR 42                SETON                     66
+0191 CSRN37N42             SETON                     76
+0192 CSR                   MOVE RIND1     I1      2
+0193 CSR 01                EXCPT
+0194 CSR                   SETOF                     555666
+0195 CSR                   SETOF                     76
+0196 CSR         PAS1      TAG
+0197 CSR 81                GOTO PAS2
+0198 CSR         LNCNT     COMP 69                   55
+0199 CSR 55      PG        ADD  1         PG
+0200 CSR 55      PGCNT     ADD  1         PGCNT
+0201 CSR 55                Z-ADD8         LNCNT
+0202 CSR         LNCNT     ADD  14        LNCNT
+0203 CSR 37                SETON                     57
+0204 CSR 42                SETON                     67
+0205 CSRN37N42             SETON                     77
+0206 CSR                   MOVE RIND2     I2      2
+0207 CSR 01                EXCPT
+0208 CSR                   SETOF                     555767
+0209 CSR                   SETOF                     77
+0210 CSR         PAS2      TAG
+0211 CSR 82                GOTO PAS3
+0212 CSR         LNCNT     COMP 69                   55
+0213 CSR 55      PG        ADD  1         PG
+0214 CSR 55      PGCNT     ADD  1         PGCNT
+0215 CSR 55                Z-ADD8         LNCNT
+0216 CSR         LNCNT     ADD  14        LNCNT
+0217 CSR 37                SETON                     58
+0218 CSR 42                SETON                     68
+0219 CSRN37N42             SETON                     78
+0220 CSR                   MOVE RIND3     I3      2
+0221 CSR 01                EXCPT
+0222 CSR                   SETOF                     555868
+0223 CSR                   SETOF                     78
+0224 CSR         PAS3      TAG
+0225 CSR                   ENDSR
+0226 C           TAGS      BEGSR
+0227 C                     Z-ADD1         X
+0228 C           FAC1      LOKUPTAG,X                    69
+0229 C  N69                Z-ADD1         X
+0230 C  N69      *BLANKS   LOKUPTAG,X                    59
+0231 C   59                MOVE FAC1      TAG,X
+0232 C   59                Z-ADDPG        TP,X
+0233 C                     SETOF                     5969
+0234 C                     ENDSR
+0235 OFLCHART E  101   96
+0236 O                                   90 'RUN DATE -'
+0237 O                         UDATE Y   99
+0238 O                                   56 '*-----------------------'
+0239 O                                   63 '------*'
+0240 O        E  1     96
+0241 O                         L1,1      32
+0242 O                         CN,1     100
+0243 O                                   33 '*'
+0244 O                                   63 '*'
+0245 O        E  1     96
+0246 O                         L1,2      32
+0247 O                         CN,2     100
+0248 O                                   33 '*'
+0249 O                                   63 '*'
+0250 O        E  1     96
+0251 O                         L1,3      32
+0252 O                         CN,3     100
+0253 O                                   33 '*'
+0254 O                                   55 '      BEGIN      '
+0255 O                                   63 '*'
+0256 O        E  1     96
+0257 O                         L1,4      32
+0258 O                         CN,4     100
+0259 O                         PG    Z   15
+0260 O                                   55 '     PROGRAM     '
+0261 O                                   33 '*'
+0262 O                                   63 '*'
+0263 O        E  1     96
+0264 O                         L1,5      32
+0265 O                         CN,5     100
+0266 O                         PROGRM    50
+0267 O                                   33 '*'
+0268 O                                   63 '*'
+0269 O        E  1     96
+0270 O                         L1,6      32
+0271 O                                   33 '*'
+0272 O                                   63 '*'
+0273 O        E  1     96
+0274 O                         L1,7      32
+0275 O                                   33 '*'
+0276 O                                   63 '*'
+0277 O        E  1     96
+0278 O                                   56 '*-----------------------'
+0279 O                                   63 '------*'
+0280 O        E  1     96
+0281 O                                   48 '*'
+0282 O        E  1     96
+0283 O                                   48 '*'
+0284 O        E  1     96
+0285 O                                   48 '*'
+0286 O        E  1     90
+0287 O                                   56 '(END OF MAINLINE)'
+0288 O        E  102   90
+0289 O                                   90 'RUN DATE-'
+0290 O                         UDATE Y   99
+0291 O                                   56 '*---------------*'
+0292 O        E  1     90
+0293 O                                   40 '*'
+0294 O                                   56 '*'
+0295 O                         PG    Z   54
+0296 O                                   51 'PAGE'
+0297 O                         CN,1     100
+0298 O        E  1     90
+0299 O                                   40 '*'
+0300 O                                   47 'BEGIN'
+0301 O                         PROGRM    54
+0302 O                                   56 '*'
+0303 O                         CN,2     100
+0304 O        E  1     90
+0305 O                                   40 '*'
+0306 O                                   53 'SUBROUTINES'
+0307 O                                   56 '*'
+0308 O                         CN,3     100
+0309 O        E  1     90
+0310 O                                   40 '*'
+0311 O                                   56 '*'
+0312 O                         CN,4     100
+0313 O        E  1     90
+0314 O                                   56 '*---------------*'
+0315 O                         CN,5     100
+0316 O        E  1     60
+0317 O                       94          20 'ON LEVEL    BREAK'
+0318 O                       94LEV2      14
+0319 O                                   56 '   *---------*   '
+0320 O        E  1     60
+0321 O                 13                 3 'AND'
+0322 O                 12                 3 'OR '
+0323 O                    94N06           3 'AND'
+0324 O                      N06          16 'ON INDICATOR'
+0325 O                      N08IND1      20
+0326 O                      N09          21 ','
+0327 O                      N09IND2      24
+0328 O                      N14          25 ','
+0329 O                      N14IND3      28
+0330 O                                   43 '*'
+0331 O                         ST#   Z   60
+0332 O                                   53 '*'
+0333 O                                   72 '*NOTE*'
+0334 O        E  1     60
+0335 O                                   43 '*'
+0336 O                       50          50 'GO TO'
+0337 O                       71          51 'EXIT TO'
+0338 O                                   53 '*'
+0339 O                         TP,X  Z   72
+0340 O                                   64 '---------->'
+0341 O                                   69 'PAGE'
+0342 O        E  1     60
+0343 O                         FAC2      55
+0344 O                                   44 '*'
+0345 O                                   52 '*'
+0346 O        E  1     60
+0347 O                                   45 '*'
+0348 O                                   51 '*'
+0349 O        E  1     60
+0350 O                                   46 '*'
+0351 O                                   50 '*'
+0352 O        E  1     60
+0353 O                                   47 '*'
+0354 O                                   49 '*'
+0355 O                 50                63 'ELSE CONTINUE'
+0356 O        E  1     60
+0357 O                                   48 '.'
+0358 O        E  1     61
+0359 O                                   27 '   *---------*   '
+0360 O                                   48 '*'
+0361 O        E  1     61
+0362 O                                   14 '*'
+0363 O                         OP     B  22
+0364 O                                   24 '*'
+0365 O                                   48 '*'
+0366 O                         ST#   Z   30
+0367 O        E  1     61
+0368 O                                   14 '*'
+0369 O                         FAC1      23
+0370 O                                   24 '*'
+0371 O                                   28 '----'
+0372 O                                   48 '------------------>*'
+0373 O        E  1     61
+0374 O                                   15 '*'
+0375 O                                   23 '*'
+0376 O                                   48 '*'
+0377 O        E  1     61
+0378 O                                   16 '*'
+0379 O                                   22 '*'
+0380 O                                   48 '*'
+0381 O        E  1     61
+0382 O                                   17 '*'
+0383 O                                   21 '*'
+0384 O                                   48 '*'
+0385 O        E  1     61
+0386 O                                   18 '*'
+0387 O                                   20 '*'
+0388 O                                   48 '*'
+0389 O        E  1     61
+0390 O                                   19 '.'
+0391 O                                   48 '*'
+0392 O        E  1     62
+0393 O                       13           3 'AND'
+0394 O                       12           3 'OR '
+0395 O                                   16 'ON INDICATOR'
+0396 O                      N08IND1      20
+0397 O                      N09          21 ','
+0398 O                      N09IND2      24
+0399 O                      N14          25 ','
+0400 O                      N14IND3      28
+0401 O                                   48 '*'
+0402 O        E  1     63
+0403 O                       94          20 'ON LEVEL    BREAK'
+0404 O                       94LEV       14
+0405 O                                   56 '*-----------------------'
+0406 O                                   63 '------*'
+0407 O                         CMT    B  80
+0408 O        E  1     63
+0409 O                       13           3 'AND'
+0410 O                       12           3 'OR '
+0411 O                    94N06           3 'AND'
+0412 O                      N06          16 'ON INDICATOR'
+0413 O                      N08IND1      20
+0414 O                      N09          21 ','
+0415 O                      N09IND2      24
+0416 O                      N14          25 ','
+0417 O                      N14IND3      28
+0418 O                                   33 '*'
+0419 O                         ST#   Z   62
+0420 O                                   63 '*'
+0421 O                      N16          88 '*----------------*'
+0422 O        E  1     63
+0423 O                                   33 '*'
+0424 O                       20          50 'SET ON'
+0425 O                       21          51 'SET OFF'
+0426 O                       22          53 'ZERO AND ADD'
+0427 O                       23          56 'ZERO AND SUBTRACT'
+0428 O                       24          47 'ADD'
+0429 O                       24FAC2      59
+0430 O                       25          44 'SUBTRACT'
+0431 O                       25FAC2      56
+0432 O                       26          44 'MULTIPLY'
+0433 O                       26FAC1      56
+0434 O                       27          44 'DIVIDE'
+0435 O                       27FAC1      56
+0436 O                       28          54 'MOVE REMAINDER'
+0437 O                       29          56 'DERIVE THE SQUARE'
+0438 O                       30          55 'CROSSFOOT ARRAY'
+0439 O                       31          50 'MOVE'
+0440 O                       70          55 'MOVE ARRAY/FIELD'
+0441 O                       32          52 'MOVE LEFT'
+0442 O                       33          58 'MOVE HIGH TO HIGH ZONE'
+0443 O                       34          58 'MOVE HIGH TO LOW ZONE'
+0444 O                       35          58 'MOVE LOW TO LOW ZONE'
+0445 O                       36          58 'MOVE LOW TO HIGH ZONE'
+0446 O                       37          51 'COMPARE'
+0447 O                       38          52 'TEST ZONE'
+0448 O                       39          52 'SET BIT ON'
+0449 O                       40          53 'SET BIT OFF'
+0450 O                       41          51 'TEST BIT'
+0451 O                       42          57 'SEARCH TABLE/ARRAY'
+0452 O                       43          51 'EXECUTE'
+0453 O                 43                82 '*NOTE*'
+0454 O                       44          46 'SELECT FILE'
+0455 O                       44FAC2      58
+0456 O                       45          50 'PERFORM'
+0457 O                       47          54 'READ FROM FILE'
+0458 O                       48          54 'CHAIN TO FILE'
+0459 O                       49          50 'DEBUG'
+0460 O                 69      INS,Y     60
+0461 O                       72          56 'REFERENCING FIELD'
+0462 O                       73          56 'SET LOWER LIMITS OF'
+0463 O                                   63 '*'
+0464 O                      N16          71 '*'
+0465 O                      N16          88 '*'
+0466 O        E  1     63
+0467 O                                   33 '*'
+0468 O                       20          52 'INDICATOR'
+0469 O                       21          52 'INDICATOR'
+0470 O                       22FAC2      55
+0471 O                       23FAC2      55
+0472 O                       24          46 'TO'
+0473 O                       24FAC1      59
+0474 O                       25          43 'FROM'
+0475 O                       25FAC1      56
+0476 O                       26          41 'BY'
+0477 O                       26FAC2      56
+0478 O                       27          42 'BY'
+0479 O                       27FAC2      56
+0480 O                       29          46 'ROOT OF'
+0481 O                       29FAC2      58
+0482 O                       30          45 'NAMED'
+0483 O                       30FAC2      58
+0484 O                       31FAC2      53
+0485 O                       70FAC2      53
+0486 O                       32FAC2      53
+0487 O                       33          42 'FROM'
+0488 O                       33FAC2      55
+0489 O                       34          42 'FROM'
+0490 O                       34FAC2      55
+0491 O                       35          42 'FROM'
+0492 O                       35FAC2      55
+0493 O                       36          42 'FROM'
+0494 O                       36FAC2      55
+0495 O                       37FAC1      55
+0496 O                       38          48 'OF'
+0497 O                       39FAC2      52
+0498 O                       40FAC2      52
+0499 O                       41FAC2      52
+0500 O                       42          60 'NAMED              USING'
+0501 O                       42FAC2      53
+0502 O                       43          53 'SUBROUTINE'
+0503 O                 43                74 '---------->'
+0504 O                 43                79 'PAGE'
+0505 O                 43      TP,X  Z   82
+0506 O                       44          57 'FOR NEXT RECORD TO BE'
+0507 O                       45          51 'EXCEPTION'
+0508 O                       47          43 'NAMED'
+0509 O                       47FAC2      55
+0510 O                       48          43 'NAMED'
+0511 O                       48FAC2      55
+0512 O                       49          43 'NAME'
+0513 O                       49FAC1      55
+0514 O                       52          50 'BEGIN'
+0515 O                 52      FAC1      20
+0516 O                 52                32 '>>>------------->'
+0517 O                       53          49 'END'
+0518 O                       73          43 'FILE'
+0519 O                       73FAC2      55
+0520 O                       72RES       51
+0521 O                                   63 '*'
+0522 O                      N16          85 '------>*  ROUND RESULT'
+0523 O                      N16          88 '*'
+0524 O        E  1     63
+0525 O                                   33 '*'
+0526 O                       20RIND1     45
+0527 O                       20RIND2     48
+0528 O                       20RIND3     51
+0529 O                       21RIND1     45
+0530 O                       21RIND2     48
+0531 O                       21RIND3     51
+0532 O                       22          45 'INTO'
+0533 O                       22RES       53
+0534 O                       23          45 'INTO'
+0535 O                       23RES       53
+0536 O                       24          49 'GIVING'
+0537 O                       24RES       57
+0538 O                       25          44 'GIVING'
+0539 O                       25RES       52
+0540 O                       26          44 'GIVING'
+0541 O                       26RES       52
+0542 O                       27          44 'GIVING'
+0543 O                       27RES       52
+0544 O                       28          44 'TO'
+0545 O                       28RES       52
+0546 O                       29          44 'GIVING'
+0547 O                       29RES       52
+0548 O                       30          44 'GIVING'
+0549 O                       30RES       52
+0550 O                       70          54 'TO ARRAY/FIELD'
+0551 O                       31          50 'INTO'
+0552 O                       32          50 'INTO'
+0553 O                       33          41 'TO'
+0554 O                       33RES       52
+0555 O                       34          41 'TO'
+0556 O                       34RES       52
+0557 O                       35          41 'TO'
+0558 O                       35RES       52
+0559 O                       36          41 'TO'
+0560 O                       36RES       52
+0561 O                       37          48 'TO'
+0562 O                       38RES       51
+0563 O                       39          42 'IN'
+0564 O                       39RES       51
+0565 O                       40          42 'IN'
+0566 O                       40RES       51
+0567 O                       41          42 'IN'
+0568 O                       41RES       51
+0569 O                       42          47 'SEARCH WORD'
+0570 O                       42FAC1      59
+0571 O                       43FAC2      54
+0572 O                       44          51 'SELECTED'
+0573 O                       45          49 'OUTPUT'
+0574 O                       48          48 'USING KEY'
+0575 O                       48FAC1      60
+0576 O                       49          45 'OUTPUT'
+0577 O                       49FAC2      57
+0578 O                       52          52 'SUBROUTINE'
+0579 O                       53          52 'SUBROUTINE'
+0580 O                       73          48 'TO'
+0581 O                       73FAC1      51
+0582 O                      N16          71 '*'
+0583 O                      N16          88 '*'
+0584 O                                   63 '*'
+0585 O        E  1     63
+0586 O                                   33 '*'
+0587 O                       31RES       51
+0588 O                       70RES       51
+0589 O                       32RES       51
+0590 O                       37FAC2      55
+0591 O                       52FAC1      55
+0592 O                       53FAC1      55
+0593 O                                   63 '*'
+0594 O                      N16          88 '*----------------*'
+0595 O        E  1     63
+0596 O                                   56 '*-----------------------'
+0597 O                                   63 '------*'
+0598 O        E  1     63
+0599 O                                   48 '*'
+0600 O        E  1     64
+0601 O                                   46 '*'
+0602 O                                   50 '*'
+0603 O        E  1     64
+0604 O                                   44 '*'
+0605 O                                   52 '*'
+0606 O        E  1     64
+0607 O                                   42 '*'
+0608 O                                   54 '*'
+0609 O                                   90 '*------------------*'
+0610 O                      N48          49 'IS '
+0611 O                       48          49 'WAS'
+0612 O        E  1     64
+0613 O                                   40 '*'
+0614 O                       37FAC1      55
+0615 O                   N42N37RES       50
+0616 O                                   56 '*'
+0617 O                                   71 '*'
+0618 O                                   90 '*'
+0619 O        E  1     64
+0620 O                                   38 '*'
+0621 O                      N48          65 'YES'
+0622 O                       48          65 'NO '
+0623 O                                   58 '*'
+0624 O                                   71 '*'
+0625 O                                   90 '*'
+0626 O                                   82 'SET ON'
+0627 O        E  1     64
+0628 O                                   37 '<'
+0629 O                       48          54 'RECORD FOUND'
+0630 O                       42          45 'SEARCH'
+0631 O                   N48 76          55 '  PLUS      '
+0632 O                       56          54 'GREATER THAN'
+0633 O                       66          58 'HIGH        '
+0634 O                       77          55 '  MINUS     '
+0635 O                       57          55 'LESS THAN   '
+0636 O                       67          58 'LOW         '
+0637 O                       78          55 '  ZERO      '
+0638 O                       58          55 'EQUAL TO    '
+0639 O                       68          58 'EQUAL       '
+0640 O                                   82 '>---------->*  INDICATOR'
+0641 O                                   95 '*----*'
+0642 O        E  1     64
+0643 O                                   38 '*'
+0644 O                                   58 '*'
+0645 O                                   71 '*'
+0646 O                      N80I1     B  76
+0647 O                      N81I2     B  80
+0648 O                      N82I3     B  84
+0649 O                                   90 '*'
+0650 O                                   95 '*'
+0651 O        E  1     64
+0652 O                                   40 '*'
+0653 O                       37FAC2      55
+0654 O                                   56 '*'
+0655 O                                   71 '*'
+0656 O                                   90 '*'
+0657 O                                   95 '*'
+0658 O        E  1     64
+0659 O                                   42 '*'
+0660 O                                   54 '*'
+0661 O                                   90 '*------------------*'
+0662 O                                   95 '*'
+0663 O        E  1     64
+0664 O                                   44 '*'
+0665 O                                   52 '*'
+0666 O                                   95 '*'
+0667 O        E  1     64
+0668 O                                   46 '*'
+0669 O                                   50 '*'
+0670 O                                   95 '*'
+0671 O        E  1     64
+0672 O                                   48 '*'
+0673 O                       48          53 'YES'
+0674 O                      N48          53 'NO '
+0675 O                                   95 '*'
+0676 O        E  1     64
+0677 O                                   71 '*<----------------------'
+0678 O                                   95 '-----------------------*'
+0679 O        E  1     93
+0680 O                                   56 '*---------------*'
+0681 O        E  1     93
+0682 O                                   40 '*'
+0683 O                                   56 '*'
+0684 O        E  1     93
+0685 O                                   40 '*'
+0686 O                                   49 'END'
+0687 O                                   56 '*'
+0688 O        E  1     93
+0689 O                                   40 '*'
+0690 O                                   52 'FLOWCHART'
+0691 O                                   56 '*'
+0692 O        E  1     93
+0693 O                                   40 '*'
+0694 O                                   56 '*'
+0695 O        E  1     93
+0696 O                                   56 '*---------------*'
+0697 O        E  1     55
+0698 O                                   56 '      *---*      '
+0699 O        E  1     55
+0700 O                                   45 '*'
+0701 O                                   51 '*'
+0702 O        E  1     55
+0703 O                         PGCNT Z   48
+0704 O                                   45 '*'
+0705 O                                   51 '*'
+0706 O        E  1     55
+0707 O                                   46 '*'
+0708 O                                   50 '*'
+0709 O        E  1     55
+0710 O                                   47 '*'
+0711 O                                   49 '*'
+0712 O        E  1  01 55
+0713 O                                   48 '.'
+0714 O        E  1     55
+0715 O                                   17 'PROGRAM FLOW FOR:'
+0716 O                         PROGRM    24
+0717 O                                   90 'RUN DATE-'
+0718 O                         UDATE Y   99
+0719 O                                   56 '      *---*      '
+0720 O        E  1     55
+0721 O                         CN,1     100
+0722 O                                   45 '*'
+0723 O                                   51 '*'
+0724 O        E  1     55
+0725 O                         CN,2     100
+0726 O                         PGCNT Z   48
+0727 O                                   45 '*'
+0728 O                                   51 '*'
+0729 O        E  1     55
+0730 O                         CN,3     100
+0731 O                                   46 '*'
+0732 O                                   50 '*'
+0733 O        E  1     55
+0734 O                         CN,4     100
+0735 O                                   47 '*'
+0736 O                                   49 '*'
+0737 O        E  1     55
+0738 O                         CN,5     100
+0739 O                                   48 '.'
+** OPR ARRAY
+ACQ     ACQUIRE WORKSTATION
+REL     RELEASE WORKSTATION
+KEY     KEY DATA INTO FIELD
+SET  DISPLAY A MESSAGE ON CRT
+TIME   LOAD TIME INTO FIELD
+SHTDNOPERATOR REQUESTS SHUTDN
+POST   ACQUIRE SYSTEM INFO
+SORTA     SORT ARRAY
+**
+   *************
+ *****************
+*                 *
+* START PAGE       *----------->
+*                 *
+ *****************
+   *************
+**  CORPORATE NAME
+Prepared By:
+ MAGNUM GENERAL LTD
+ 180 N. MICHIGAN AVE
+ CHICAGO IL., 60601
+ (312) 641-0749

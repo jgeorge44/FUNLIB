@@ -1,0 +1,44 @@
+0001 H                                                                    BUZZER
+0002 F*  SAMPLE ROUTINE TO SHOW HOW TO USE THE WORKSTATION BUZZER
+0003 F*  IN PROGRAMS THAT USE SET & KEY INSTEAD OF SDA SCREENS
+0004 F*
+0005 F*   WRITTEN BY TERRY BARRETT, CONSOLIDATED PAGAGING CORP.
+0006 F*   COMMON #3600               111 E WACKER DRIVE
+0007 F*                              SUITE 2920
+0008 F*                              CHICAGO IL., 60601
+0009 F*                              312-565-1800
+0010 F*
+0011 FENTRY   IP  F  80  80            KEYBORD
+0012 E                    BUZZ        4  1
+0013 E                    MSG     1   5 40
+0014 C                     EXSR BUZZER
+0015 C           AGAIN     TAG
+0016 C           MSG,1     SET
+0017 C           MSG,2     SET
+0018 C           MSG,3     KEY            ERROR   4
+0019 C           ERROR     COMP 'BUZZ'                   69
+0020 C           ERROR     COMP 'OFF'                    LR
+0021 C   LR                GOTO END
+0022 C   69      BUZZER    SET
+0023 C                     GOTO AGAIN
+0024 C           END       TAG
+0025 CSR         BUZZER    BEGSR
+0026 CSR                   BITOF'01234567'NUL     1
+0027 CSR                   MOVE NUL       ESC     1
+0028 CSR                   BITON'5'       ESC
+0029 CSR                   MOVE NUL       WD      1
+0030 CSR                   BITON'37'      WD
+0031 CSR                   MOVE NUL       WCC1    1
+0032 CSR                   BITON'1'       WCC1
+0033 CSR                   MOVE NUL       WCC2    1
+0034 CSR                   BITON'345'     WCC2
+0035 CSR                   MOVEAESC       BUZZ,1
+0036 CSR                   MOVEAWD        BUZZ,2
+0037 CSR                   MOVEAWCC1      BUZZ,3
+0038 CSR                   MOVEAWCC2      BUZZ,4
+0039 CSR                   MOVEABUZZ,1    BUZZER  4
+0040 CSR                   ENDSR
+**
+TO ACTIVATE BUZZER ENTER "BUZZ"
+TO END JOB ENTER "OFF"................
+ANYTHING ELSE ENTERED WILL JUST LOOP....

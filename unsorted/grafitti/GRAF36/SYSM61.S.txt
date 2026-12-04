@@ -1,0 +1,271 @@
+0001 H     014                                                            SYSM61
+0002 FWK      CP  F     319            WORKSTN                            SYSM61
+0003 E                    COM     2  31 40                                SYSM61
+0004 E                    ERR     1   9 78                                SYSM61
+0005 IWK      NS  49   1 C    2 C                                         SYSM61
+0006 I        NS  08   1 C0   2 C7                                        SYSM61
+0007 I        NS  09   1 C0   2 C8                                        SYSM61
+0008 I       OR   11   1 C1   2 C0                                        SYSM61
+0009 I       OR   13   1 C1   2 C2                                        SYSM61
+0010 I       OR   19   1 C1   2 C8                                        SYSM61
+0011 I       OR   20   1 C1   2 C9                                        SYSM61
+0012 I       OR   24   1 C2   2 C3                                        SYSM61
+0013 I       OR   25   1 C2   2 C4                                        SYSM61
+0014 I       OR   27   1 C2   2 C6                                        SYSM61
+0015 I       OR   28   1 C2   2 C7                                        SYSM61
+0016 I       OR   29   1 C2   2 C8                                        SYSM61
+0017 I       OR   31   1 C3   2 C0                                        SYSM61
+0018 I                                        1   20SC                    SYSM61
+0019 I                                        3  42 COMAND          40    SYSM61
+0020 I        NS  14   1 C1   2 C3                                        SYSM61
+0021 I       OR   15   1 C1   2 C4                                        SYSM61
+0022 I       OR   16   1 C1   2 C5                                        SYSM61
+0023 I       OR   17   1 C1   2 C6                                        SYSM61
+0024 I       OR   21   1 C2   2 C0                                        SYSM61
+0025 I                                        1   20SC                    SYSM61
+0026 I                                        3   3 CODE                  SYSM61
+0027 I                                        4  43 COMAND          40    SYSM61
+0028 I        NS  10   1 C0   2 C9                                        SYSM61
+0029 I       OR   12   1 C1   2 C1                                        SYSM61
+0030 I       OR   18   1 C1   2 C7                                        SYSM61
+0031 I       OR   22   1 C2   2 C1                                        SYSM61
+0032 I       OR   23   1 C2   2 C2                                        SYSM61
+0033 I       OR   26   1 C2   2 C5                                        SYSM61
+0034 I       OR   30   1 C2   2 C9                                        SYSM61
+0035 I       OR   32   1 C3   2 C1                                        SYSM61
+0036 I       OR   LR   1 CL   2 CR                                        SYSM61
+0037 I                                        1   20SC                    SYSM61
+0038 I                                        3   3 CODE2                 SYSM61
+0039 C   77                MOVE 'I'       CODE                            SYSM61
+0040 C                     SETOF                     77                   SYSM61
+0041 C   08                EXSR SHTDN                                     SYSM61
+0042 C   08 54             GOTO DOWN                                      SYSM61
+0043 C   08                Z-ADD0         XYZ     40                      SYSM61
+0044 C           SLOW      TAG                                            SYSM61
+0045 C   08      XYZ       ADD  1         XYZ                             SYSM61
+0046 C   08      XYZ       COMP 9876                     44               SYSM61
+0047 C   08N44             GOTO SLOW                                      SYSM61
+0048 C   14                                                               SYSM61
+0049 COR 15                                                               SYSM61
+0050 COR 16                                                               SYSM61
+0051 COR 17                                                               SYSM61
+0052 COR 21      CODE      COMP 'I'                  7777                 SYSM61
+0053 C   15                EXSR SHTDN                                     SYSM61
+0054 C   15 54             GOTO DOWN                                      SYSM61
+0055 C   18                EXSR SHTDN                                     SYSM61
+0056 C   18 54             GOTO DOWN                                      SYSM61
+0057 C   18                Z-ADD1         ATN     50                      SYSM61
+0058 C           EX        TAG                                            SYSM61
+0059 C   18      ATN       ADD  1         ATN                             SYSM61
+0060 C   18      ATN       COMP 12345                    76               SYSM61
+0061 C   18N76             GOTO EX                                        SYSM61
+0062 C   23                EXSR SHTDN                                     SYSM61
+0063 C   23 54             GOTO DOWN                                      SYSM61
+0064 C   28                EXSR SHTDN                                     SYSM61
+0065 C   28 54             GOTO DOWN                                      SYSM61
+0066 C   27N40             MOVELCOMAND    EYE     5                       SYSM61
+0067 C   27N40   EYE       COMP 'I    '                  75               SYSM61
+0068 C   27N40 75          MOVEL' '       COMAND                          SYSM61
+0069 C   27N40 75          SETON                     40                   SYSM61
+0070 C   27 40             SETOF                     75                   SYSM61
+0071 C   27 40             MOVELCOM,26    MESAGE 40                       SYSM61
+0072 C   27N40             MOVE COMAND    MESAGE                          SYSM61
+0073 C   27                Z-ADD0         AMZ     40                      SYSM61
+0074 C           ZMA       TAG                                            SYSM61
+0075 C   27      AMZ       ADD  1         AMZ                             SYSM61
+0076 C   27      AMZ       COMP 2789                     66               SYSM61
+0077 C   27N66             GOTO ZMA                                       SYSM61
+0078 C  NLR      SC        COMP 8                    98  98               SYSM61
+0079 C   98                EXSR ERROR                                     SYSM61
+0080 C   77                MOVE CODE      ECODE   1                       SYSM61
+0081 C   77                MOVE 'I'       CODE                            SYSM61
+0082 C           DOWN      TAG                                            SYSM61
+0083 CSR         ERROR     BEGSR                                          SYSM61
+0084 CSR 10                                                               SYSM61
+0085 COR 12                                                               SYSM61
+0086 COR 18                                                               SYSM61
+0087 COR 22                                                               SYSM61
+0088 COR 23                                                               SYSM61
+0089 COR 26                                                               SYSM61
+0090 COR 30                                                               SYSM61
+0091 COR 32                SETON                     97                   SYSM61
+0092 CSR 97                MOVELCODE2     BLANKS 40                       SYSM61
+0093 CSR 97                MOVE BLANKS    COMAND                          SYSM61
+0094 CSR 97 40             SETOF                     40                   SYSM61
+0095 CSR                   SETOF                     97                   SYSM61
+0096 CSR 99                MOVE COM,SC    COMAND                          SYSM61
+0097 CSR 99                SETOF                     99                   SYSM61
+0098 CSR         COMAND    COMP COM,SC               9999                 SYSM61
+0099 CSR 99                MOVELCOMAND    MESS    8                       SYSM61
+0100 CSR 99      MESS      COMP 'MSG ALL,'               88               SYSM61
+0101 CSR 99 88             SETOF                     8899                 SYSM61
+0102 CSR 99 88             GOTO OKMESS                                    SYSM61
+0103 CSR 99N88             MOVE COMAND    M40    40                       SYSM61
+0104 CSR 99N88             MOVELM40       MESS                            SYSM61
+0105 CSR 99N88   MESS      COMP 'MSG ALL,'               88               SYSM61
+0106 CSR 99N88             MOVE M40       M39    39                       SYSM61
+0107 CSR 99N88             MOVELM39       MESS                            SYSM61
+0108 CSR 99N88   MESS      COMP 'MSG ALL,'               88               SYSM61
+0109 CSR 99N88             MOVELCOMAND    MESS9   9                       SYSM61
+0110 CSR 99N88             MOVEL'MSG  '   MS9     9                       SYSM61
+0111 CSR 99N88             MOVE 'ALL,'    MS9                             SYSM61
+0112 CSR 99N88   MESS9     COMP MS9                      88               SYSM61
+0113 CSR 99 88             SETOF                     8899                 SYSM61
+0114 CSR         OKMESS    TAG                                            SYSM61
+0115 CSR 99                MOVELCOMAND    OH      5                       SYSM61
+0116 CSR 99      OH        COMP '04,0 '                  87               SYSM61
+0117 CSR 99 87             SETOF                     8799                 SYSM61
+0118 CSR 99      OH        COMP 'D  J '                  86               SYSM61
+0119 CSR 99 86             SETOF                     8699                 SYSM61
+0120 CSR 99      OH        COMP 'D  U '                  85               SYSM61
+0121 CSR 99 85             SETOF                     8599                 SYSM61
+0122 CSR 99      OH        COMP 'D  P '                  84               SYSM61
+0123 CSR 99 84             SETOF                     8499                 SYSM61
+0124 CSR 99      OH        COMP 'P  P '                  83               SYSM61
+0125 CSR 99 83             SETOF                     8399                 SYSM61
+0126 CSR 99      OH        COMP 'S  P '                  82               SYSM61
+0127 CSR 99 82             SETOF                     8299                 SYSM61
+0128 CSR 99      OH        COMP 'D  W '                  81               SYSM61
+0129 CSR 99 81             SETOF                     8199                 SYSM61
+0130 CSR 99                MOVELCOMAND    HOLD   11                       SYSM61
+0131 CSR 99                MOVEL'H  P'    HD     11                       SYSM61
+0132 CSR 99                MOVE ',SP0006' HD                              SYSM61
+0133 CSR 99      HOLD      COMP HD                       80               SYSM61
+0134 CSR 99 80             SETOF                     8099                 SYSM61
+0135 CSR 99                MOVELCOMAND    REL    11                       SYSM61
+0136 CSR 99                MOVEL'L  P'    RL     11                       SYSM61
+0137 CSR 99                MOVE ',SP0006' RL                              SYSM61
+0138 CSR 99      REL       COMP RL                       79               SYSM61
+0139 CSR 99 79             SETOF                     7999                 SYSM61
+0140 CSR 99                MOVELCOMAND    G      18                       SYSM61
+0141 CSR 99                MOVEL'G  COPIE'GA     18                       SYSM61
+0142 CSR 99                MOVEL'S,3,'    GG     10                       SYSM61
+0143 CSR 99                MOVE 'SP0014'  GG                              SYSM61
+0144 CSR 99                MOVE GG        GA                              SYSM61
+0145 CSR 99      G         COMP GA                       78               SYSM61
+0146 CSR 99 78             SETOF                     7899                 SYSM61
+0147 CSR    77             SETON                     99                   SYSM61
+0148 CSR 99      1         ADD  ERRCT     ERRCT   20                      SYSM61
+0149 CSR 99      2         COMP ERRCT                919392               SYSM61
+0150 CSR 14 99                                                            SYSM61
+0151 COR 15 99                                                            SYSM61
+0152 COR 16 99                                                            SYSM61
+0153 COR 17 99                                                            SYSM61
+0154 COR 21 99             SETON                     77                   SYSM61
+0155 CSR 99                SETOF                     091011               SYSM61
+0156 CSR 99                SETOF                     121314               SYSM61
+0157 CSR 99                SETOF                     151617               SYSM61
+0158 CSR 99                SETOF                     181920               SYSM61
+0159 CSR 99                SETOF                     212223               SYSM61
+0160 CSR 99                SETOF                     242526               SYSM61
+0161 CSR 99                SETOF                     272829               SYSM61
+0162 CSR 99                SETOF                     3031                 SYSM61
+0163 CSR                   ENDSR                                          SYSM61
+0164 CSR         SHTDN     BEGSR                                          SYSM61
+0165 CSR                   SHTDN                     54                   SYSM61
+0166 CSR 54                SETON                     LR                   SYSM61
+0167 CSR 54                EXCPT                                          SYSM61
+0168 CSR                   ENDSR                                          SYSM61
+0169 OWK      D        49                                                 SYSM61
+0170 O                                   K6 'START6'                      SYSM61
+0171 O        D        08N54                                              SYSM61
+0172 O                                   K6 'SYS608'                      SYSM61
+0173 O        D        09                                                 SYSM61
+0174 O                                   K6 'SYS609'                      SYSM61
+0175 O        D        10                                                 SYSM61
+0176 O                                   K6 'SYS610'                      SYSM61
+0177 O        D        11                                                 SYSM61
+0178 O                                   K6 'SYS611'                      SYSM61
+0179 O        D        12                                                 SYSM61
+0180 O                                   K6 'SYS612'                      SYSM61
+0181 O        D        13                                                 SYSM61
+0182 O                                   K6 'SYS613'                      SYSM61
+0183 O        D        14                                                 SYSM61
+0184 O                                   K6 'SYS614'                      SYSM61
+0185 O        D        15N54                                              SYSM61
+0186 O                                   K6 'SYS615'                      SYSM61
+0187 O        D        16                                                 SYSM61
+0188 O                                   K6 'SYS616'                      SYSM61
+0189 O        D        17                                                 SYSM61
+0190 O                                   K6 'SYS617'                      SYSM61
+0191 O        D        18N54                                              SYSM61
+0192 O                                   K6 'SYS618'                      SYSM61
+0193 O        D        19                                                 SYSM61
+0194 O                                   K6 'SYS619'                      SYSM61
+0195 O        D        20                                                 SYSM61
+0196 O                                   K6 'SYS620'                      SYSM61
+0197 O        D        21                                                 SYSM61
+0198 O                                   K6 'SYS621'                      SYSM61
+0199 O        D        22                                                 SYSM61
+0200 O                                   K6 'SYS622'                      SYSM61
+0201 O        D        23N54                                              SYSM61
+0202 O                                   K6 'SYS623'                      SYSM61
+0203 O        D        24                                                 SYSM61
+0204 O                                   K6 'SYS624'                      SYSM61
+0205 O        D        25                                                 SYSM61
+0206 O                                   K6 'SYS625'                      SYSM61
+0207 O        D        26                                                 SYSM61
+0208 O                                   K6 'SYS626'                      SYSM61
+0209 O        D        27                                                 SYSM61
+0210 O                                   K6 'SYS627'                      SYSM61
+0211 O                         MESAGE    40                               SYSM61
+0212 O        D        28N54                                              SYSM61
+0213 O                                   K6 'SYS628'                      SYSM61
+0214 O                         MESAGE    40                               SYSM61
+0215 O        D        29                                                 SYSM61
+0216 O                                   K6 'SYS629'                      SYSM61
+0217 O        D        30                                                 SYSM61
+0218 O                                   K6 'SYS630'                      SYSM61
+0219 O                         MESAGE    40                               SYSM61
+0220 O        D        31                                                 SYSM61
+0221 O                                   K6 'SYS631'                      SYSM61
+0222 O        D        32                                                 SYSM61
+0223 O                                   K5 'STOP6'                       SYSM61
+0224 O        D        99                                                 SYSM61
+0225 O                                   K6 'SYSERR'                      SYSM61
+0226 O                         SC         2                               SYSM61
+0227 O                       77ECODE  B   3                               SYSM61
+0228 O                N40      COMAND    43                               SYSM61
+0229 O                 40                23 '  ...(no command was'        SYSM61
+0230 O                 40                35 ' keyed)...  '                SYSM61
+0231 O                 40                43 '        '                    SYSM61
+0232 O                       77          44 'I'                           SYSM61
+0233 O                         COM,SC    84                               SYSM61
+0234 O                 91      ERR,1    162                               SYSM61
+0235 O                 91      ERR,2    240                               SYSM61
+0236 O                 91      ERR,3    318                               SYSM61
+0237 O                 92      ERR,4    162                               SYSM61
+0238 O                 92      ERR,5    240                               SYSM61
+0239 O                 92      ERR,6    318                               SYSM61
+0240 O                 93      ERR,7    162                               SYSM61
+0241 O                 93      ERR,8    240                               SYSM61
+0242 O                 93      ERR,9    318                               SYSM61
+0243 O        E        54                                                 SYSM61
+0244 O                                   K6 'SHUTDN'                      SYSM61
+**
+
+
+
+                                        D J
+E                                       D U
+E                                       D P
+H P,SP0006                              P P
+L P,SP0006                              S P
+E                                       4,0
+D P                                     G COPIES,3,SP0014
+U                                       E
+D J                                     D U
+E                                       MSG ALL,SHUT DOWN AT 10:40
+D P                                     D U
+E                                       D W
+E
+**
+                   THE CORRECT ENTRY WILL BE MADE FOR YOU.
+
+                       Please press ENTER to continue.
+                  THIS WAS YOUR SECOND ERROR IN THIS MODULE,
+           TRY TO FOLLOW THE INSTRUCTIONS A LITTLE MORE CAREFULLY.
+                           Press ENTER to continue.
+BECAUSE OF THE NUMBER OF ERRORS YOU HAVE MADE, AFTER COMPLETING THIS EXERCISE,
+                           TRY THIS SECTION AGAIN.
+                           Press ENTER to continue.

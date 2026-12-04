@@ -1,0 +1,124 @@
+0001 H                                      1                             SCC010
+0002 FKEYBOARDIP         79            KEYBORD
+0003 FCRT     O          79            CRT
+0004 FREPORT  O         132     OF     PRINTER
+0005 E                    X       1   4 79
+0006 C   99                SETOF                     98     FIRST
+0007 C  N99                SETON                     9899   TIME
+0008 C           RETRY     TAG
+0009 C                     SET01                     KG
+0010 C           X,1       KEY01          NAME    8         FILE NAME
+0011 C   KG                GOTO ENDJOB                      E.O.J.
+0012 C           X,2       KEY01          LENGTH  40     01 RECORD LENGTH
+0013 C   01      X,4       SET                              CANNOT BE ZERO
+0014 C   01                GOTO RETRY
+0015 C           X,3       KEY01          NORECS  70     02 NUMBER OF RECS
+0016 C   02      X,4       SET                              CANNOT BE ZERO
+0017 C   02                GOTO RETRY
+0018 C*
+0019 C           LENGTH    MULT NORECS    NOCHAR 100        NUMBER OF CHAR
+0020 C*
+0021 C* DISKETTE 1 - FORMAT
+0022 C           NOCHAR    DIV  128       WORK    70
+0023 C                     MVR            REMAIN  70 12
+0024 C   12      WORK      ADD  1         WORK              ROUND UP
+0025 C           WORK      ADD  1         WORK
+0026 C                     Z-ADDWORK      SD1F1   70       SCTRS-DSK1-FMT1
+0027 C           SD1F1     DIV  1924      DD1F1   41H      DSKTS-DSK1-FMT1
+0028 C           SD1F1     ADD  TSD1F1    TSD1F1  70       TOTAL SECTORS
+0029 C*
+0030 C* DISKETTE 1 - FORMAT2
+0031 C           NOCHAR    DIV  512       WORK
+0032 C                     MVR            REMAIN     12
+0033 C   12      WORK      ADD  1         WORK              ROUND UP
+0034 C           WORK      ADD  1         WORK
+0035 C                     Z-ADDWORK      SD1F2   70       SCTRS-DSK1-FMT2
+0036 C           SD1F2     DIV  592       DD1F2   41H      DSKTS-DSK1-FMT2
+0037 C           SD1F2     ADD  TSD1F2    TSD1F2  70       TOTAL SECTORS
+0038 C*
+0039 C* DISKETTE 2D - FORMAT
+0040 C           NOCHAR    DIV  256       WORK
+0041 C                     MVR            REMAIN     12
+0042 C   12      WORK      ADD  1         WORK              ROUND UP
+0043 C           WORK      ADD  1         WORK
+0044 C                     Z-ADDWORK      SD2F1   70       SCTRS-DSK2-FMT1
+0045 C           SD2F1     DIV  3848      DD2F1   41H      DSKTS-DSK2-FMT1
+0046 C           SD2F1     ADD  TSD2F1    TSD2F1  70       TOTAL SECTORS
+0047 C*
+0048 C* DISKETTE 2D - FORMAT2
+0049 C           NOCHAR    DIV  1024      WORK
+0050 C                     MVR            REMAIN     12
+0051 C   12      WORK      ADD  1         WORK              ROUND UP
+0052 C           WORK      ADD  1         WORK
+0053 C                     Z-ADDWORK      SD2F2   70       SCTRS-DSK2-FMT2
+0054 C           SD2F2     DIV  1184      DD2F2   41H      DSKTS-DSK2-FMT2
+0055 C           SD2F2     ADD  TSD2F2    TSD2F2  70       TOTAL SECTORS
+0056 C*
+0057 C*
+0058 C           ENDJOB    TAG
+0059 C   KG                SETON                     LR
+0060 C   KG      TSD1F1    DIV  1924      TDD1F1  41H      TOTAL DISKETTES
+0061 C   KG      TSD1F2    DIV  592       TDD1F2  41H      TOTAL DISKETTES
+0062 C   KG      TSD2F1    DIV  3848      TDD2F1  41H      TOTAL DISKETTES
+0063 C   KG      TSD2F2    DIV  1184      TDD2F2  41H      TOTAL DISKETTES
+0064 OREPORT  D  103   98
+0065 O       OR        OFN98
+0066 O                                   86 'DISKETTE REQUIREMENTS'
+0067 O                         UDATE Y  108
+0068 O        D  2     98
+0069 O       OR        OFN98
+0070 O                                   82 'FOR DISK FILES'
+0071 O        D  1     98
+0072 O       OR        OFN98
+0073 O                                   53 'DISKETTE 1'
+0074 O                                  107 'DISKETTE 2D'
+0075 O        D  1     98
+0076 O       OR        OFN98
+0077 O                                   15 'FILE     RECORD'
+0078 O                                   25 'RECORDS'
+0079 O                                   47 '-------FORMAT-------'
+0080 O                                   69 '-------FORMAT2------'
+0081 O                                  100 '-------FORMAT-------'
+0082 O                                  122 '-------FORMAT2------'
+0083 O        D  2     98
+0084 O       OR        OFN98
+0085 O                                   23 'NAME     LENGTH    USED'
+0086 O                                   47 'SECTORS  DISKETTES'
+0087 O                                   69 'SECTORS  DISKETTES'
+0088 O                                  100 'SECTORS  DISKETTES'
+0089 O                                  122 'SECTORS  DISKETTES'
+0090 O        D  2     99NLR
+0091 O                         NAME       8
+0092 O                         LENGTHZ   15
+0093 O                         NORECSJ   26
+0094 O                         SD1F1 J   37
+0095 O                         DD1F1 J   48
+0096 O                         SD1F2 J   59
+0097 O                         DD1F2 J   70
+0098 O                         SD2F1 J   90
+0099 O                         DD2F1 J  101
+0100 O                         SD2F2 J  112
+0101 O                         DD2F2 J  123
+0102 O        T  2     LR
+0103 O                                    8 'TOTAL'
+0104 O                         TSD1F1J   37
+0105 O                         TDD1F1J   48
+0106 O                         TSD1F2J   59
+0107 O                         TDD1F2J   70
+0108 O                         TSD2F1J   90
+0109 O                         TDD2F1J  101
+0110 O                         TSD2F2J  112
+0111 O                         TDD2F2J  123
+0112 OCRT     D  201   99NLR
+0113 O                         NAME       8
+0114 O                         LENGTHZ   15
+0115 O                         NORECSJ   26
+0116 O        D  2     98
+0117 O                                   18 'Results are output'
+0118 O                                   30 'to printer.'
+0119 O        DR       LR
+**
+Enter File Name (Optional), or  CMD Key 7 to end Job.
+Enter Record Length.
+Enter Records Used.
+Cannot be ZERO. <Reenter>

@@ -1,0 +1,171 @@
+0001 H    B   1                             1                             MENU1
+0002 FMENULIBRIP     96  96            DISK
+0003 FKEYBORD ID     79  79            KEYBORD
+0004 FPRINT   O     132 132     OF     PRINTER
+0005 FPROCOUT O      10  10            DISK                           U2
+0006 E                    MSG     1  10 79
+0007 E                    AST        89  1
+0008 E                    MN          8  1
+0009 E                    SP          8  1
+0010 E                    DT         24 85
+0011 IMENULIBRAA  01
+0012 I                                        1  96 REC
+0013 I                                        1   8 MNAME
+0014 I                                        1   2 ZTEST
+0015 I                                        3   40NU
+0016 I                                        6  85 TEXT
+0017 I                                        6  13 CMD
+0018 I            DS
+0019 I                                        1  85 BUFF
+0020 I                                       40  47 BUFNAM
+0021 I           UDS
+0022 I                                      181 250 TITLE
+0023 C         33          GOTO MAIN
+0024 C                     SETON                     33
+0025 C                     SETON                     79
+0026 C                     MOVE '*'       AST
+0027 C        NU3MSG,2     SET
+0028 C        NU3MSG,3     SET
+0029 C        NU3MSG,4     KEY            TITLE  70
+0030 C         U3MSG,10    SET
+0031 C**************************
+0032 C           MAIN      TAG
+0033 C                     SETOF                     819841
+0034 C                     SETOF                     404243
+0035 C**************************
+0036 C           ZTEST     COMP '//'                     50
+0037 C         50          GOTO ENDDET
+0038 C           ZTEST     COMP '00'                     51
+0039 C     N51             EXSR ANALYZ
+0040 C      U1N51'POST'    DEBUGPRINT     MNAME
+0041 C     N51 52          EXSR SETUP
+0042 C     N51 53          EXSR SPILL
+0043 C      51 52          EXSR STORE
+0044 C      51 53          EXSR WRITE
+0045 C**************************
+0046 C           ENDDET    TAG
+0047 C         U1'ENDDET'  DEBUGPRINT     REC
+0048 C**************************
+0049 C           ANALYZ    BEGSR
+0050 C                     MOVEAMNAME     MN
+0051 C         U1          DEBUGPRINT     MN
+0052 C                     Z-ADD9         M       20
+0053 C           ANLP      TAG
+0054 C           M         SUB  1         M       20
+0055 C           M         SUB  1         N       20
+0056 C                     MOVE MN,M      TEST2   2
+0057 C                     MOVELMN,N      TEST2
+0058 C           TEST2     COMP '##'                     53
+0059 C           TEST2     COMP 'DT'                     52
+0060 C           N         COMP 1                    59
+0061 C         U1          DEBUGPRINT     TEST2
+0062 C   59N52N53          GOTO ANLP
+0063 C  N59N52N53          SETON                     53
+0064 C                     MOVEASP        MN,N
+0065 C                     MOVEAMN        MNAME
+0066 C                     ENDSR
+0067 C***********
+0068 C           WRITE     BEGSR
+0069 C         U1          DEBUGPRINT     TEXT
+0070 C                     SETON                     42
+0071 C                     EXCPT
+0072 C                     SETOF                     42
+0073 C                     ENDSR
+0074 C***********
+0075 C           STORE     BEGSR
+0076 C                     MOVE *BLANKS   BLNK    2
+0077 C                     MOVE *BLANKS   TX     31
+0078 C                     MOVE *BLANKS   DT1    36
+0079 C   64                GOTO STFR
+0080 C  N65      NU        COMP 1                        63
+0081 C* N65                Z-ADD1         PRVNU
+0082 C   63                SETON                     65
+0083 C  N63N65             SETON                     64
+0084 C   64                GOTO STFR
+0085 C     N63   PRVNU     COMP 12                       63
+0086 C      63             Z-ADD3         YY      20
+0087 C           ADPRV     TAG
+0088 C                     ADD  1         PRVNU   20
+0089 C           PRVNU     COMP NU                       67
+0090 C     N67             MOVE *BLANKS   HTXT   36
+0091 C     N63             ADD  1         YY
+0092 C           YY        COMP 24                   63  63
+0093 C           PRVNU     COMP 12                   66
+0094 C  N67N63N66          MOVELHTXT      DT,YY
+0095 C     N63             MOVE PRVNU     NS1     3
+0096 C     N63             MOVELNS1       NS      5
+0097 C     N63             MOVE '. '      NS
+0098 C     N63N66          MOVELNS        DT,YY
+0099 C   67N63N66          MOVE TEXT      DT,YY
+0100 C           PRVNU     COMP 10                     69
+0101 C   69                MOVELBLNK      DT,YY
+0102 C  N67N63 66          MOVELNS        HTXT
+0103 C  N67N63 66          MOVE HTXT      DT,YY
+0104 C     N63 66          MOVELTEXT      TX
+0105 C     N63 66          MOVE TX        DT1
+0106 C     N63 66          MOVELNS        DT1
+0107 C   67N63 66          MOVE DT1       DT,YY
+0108 C  N67                GOTO ADPRV
+0109 C                     GOTO STEND
+0110 C           STFR      TAG
+0111 C           NU        COMP 3                    63  63
+0112 C      63   NU        COMP 24                     6363
+0113 C      63             MOVE TEXT      DT,NU
+0114 C           STEND     ENDSR
+0115 C***********
+0116 C           SPILL     BEGSR
+0117 C                     SETON                     9840
+0118 C                     EXCPT
+0119 C                     SETOF                     9840
+0120 C                     Z-ADD0         XX      20
+0121 C           SPLOOP    TAG
+0122 C                     ADD  1         XX
+0123 C                     SETON                     41
+0124 C                     EXCPT
+0125 C                     SETOF                     41
+0126 C           XX        COMP 24                     63
+0127 C         63          GOTO SPLOOP
+0128 C                     SETON                     4043
+0129 C                     EXCPT
+0130 C                     SETOF                     4043
+0131 C                     ENDSR
+0132 C***********
+0133 C           SETUP     BEGSR
+0134 C                     MOVE *BLANK    DT
+0135 C                     MOVELMSG,6     DT,1
+0136 C                     MOVELMSG,7     DT,2
+0137 C                     MOVELMSG,8     DT,21
+0138 C                     MOVELMSG,9     DT,23
+0139 C                     MOVE DT,2      BUFF
+0140 C                     MOVE MNAME     BUFNAM
+0141 C                     MOVE BUFF      DT,2
+0142 C                     ENDSR
+0143 C***********
+0144 OPRINT   E  201   98
+0145 O                                   96 'Documentation'
+0146 O                         TITLE     81
+0147 OPRINT   E  3     98
+0148 O                         UDATE Y   81
+0149 O        E  1     40
+0150 O                         AST       99
+0151 OPRINT   E  1     41
+0152 O                                   11 '*'
+0153 O                         DT,XX     97
+0154 O                                   99 '*'
+0155 OPRINT   E  1     42
+0156 O                         NU    Z   12
+0157 O                         TEXT      93
+0158 OPRINT   E  1     43
+0159 OPROCOUT E        42 U2
+0160 O                         CMD       10
+**
+
+         1         2         3         4         5         6         7
+1234567890123456789012345678901234567890123456789012345678901234567890
+NAME OF COMPANY                 MENU TITLE       TO APPEAR ON LISTING?
+
+ COMMAND
+                                 MENU:
+ ENTER NUMBER, COMMAND, OR OCL.
+  _                                                           <- READY
+NOW LISTING MENU

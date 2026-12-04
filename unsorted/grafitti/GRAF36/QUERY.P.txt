@@ -1,0 +1,25 @@
+// MEMBER USER1-DEMOMSG
+// * 0500
+// * 0501
+// * 0502
+// * 0501
+// * 0500
+// * 0501
+// * 0504
+// * 0501
+// * 0505
+// * 0506
+// * 0507
+// * 0501
+// * 0509
+// * 0501
+// * 0500
+// * 0501
+// * 0000
+// * 0508
+// IF ?1R'0000'?/1 LIST CUSTMST,P?WS?,CUST,SORT
+// IF ?1?/2 LIST SHIPMSTR,P?WS?,SHIPMSTR,SORT
+// IF ?1?/3 LIST ITEMMST,P?WS?,ITEM,SORT
+// IFF ?1?/1 IFF ?1?/2 IFF ?1?/3 IFF ?1?/4 * 0510
+// IFF ?1?/1 IFF ?1?/2 IFF ?1?/3 IFF ?1?/4 RESET QUERY
+// IFF ?1?/4 REMOVE P?WS?,SUBR

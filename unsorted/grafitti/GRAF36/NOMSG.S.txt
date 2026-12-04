@@ -1,0 +1,39 @@
+0001 H                                                                    NOMSG             0001
+0002 F*                          *   *   ***   *****   ****   ***                           0002
+0003 F*                          *   *  *   *  * * *  *      *                              0003
+0004 F*                          **  *  *   *  * * *  *      *                              0004
+0005 F*                          * * *  *   *  * * *   ***   *  **                          0005
+0006 F*                          *  **  *   *  *   *      *  *   *                          0006
+0007 F*                          *   *  *   *  *   *      *  *   *                          0007
+0008 F*                          *   *   ***   *   *  ****    ***                           0008
+0009 F*                                                                                     0009
+0010 F*                                                                                     0010
+0011 F*  AUTHOR:  DIANN HANSON       DATE: 06/27/79      VERSION: 1.00                      0011
+0012 F*                                                                                     0012
+0013 F*  PROGRAM DESCRIPTION:  REMOVES JUNK RECORDS FROM MSG FILE                           0013
+0014 F*                                                                                     0014
+0015 F*  REVISION:                                                                          0018
+0016 F*  DATE     BY   VERS   CHANGES                                                       0019
+0017 F*                                                                                     0020
+0018 F*                                                                                     0036
+0019 F*                                                                                     0037
+0020 F*  MESSAGE MEMBERS USED:                                                              0038
+0021 F*                                                                                     0039
+0022 F*                                                                                     0040
+0023 F*                                                                                     0041
+0024 F*                                                                                     0049
+0025 F*  ********************** INDICATOR SUMMARY **********************                    0050
+0026 F* ID F  C  H  L    FUNCTION OF INDICATORS                                             0051
+0027 F* 01            MSG RECORD TYPE                                                       0052
+0028 F*      40         FIRST RECORD - MESSAGE MEMBER DEFINITION
+0029 F*       90      RECORDS OTHER THAN MSG# 0001 - 9999                                   0053
+0030 F/EJECT                                                                                0106
+0031 FMSG     IPE   800  80            DISK                                                 0107
+0032 FMSG1    O     800  80            DISK                                                 0108
+0033 IMSG     NS  01   1NC/   2NC/                                                          0109
+0034 I       OR   90   1 C/   2 C/
+0035 I                                        1  80 DATA                                    0111
+0036 C           COUNT     ADD  1         COUNT   40                                        0112
+0037 C           COUNT     COMP 2                        40                                 0113
+0038 OMSG1    D        01N90N40                                                             0114
+0039 O                         DATA      80                                                 0115

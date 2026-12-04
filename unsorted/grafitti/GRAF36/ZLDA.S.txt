@@ -1,0 +1,193 @@
+0001 H                                                                    ZLDA
+0002 FWRKSTN  CP  F     258            WORKSTN
+0003 F                                              KID    WSID
+0004 F                                              KSLN   VLINE
+0005 E                    LDA1       64  1
+0006 E                    LDA2       64  1
+0007 E                    LDA3       64  1
+0008 E                    LDA4       64  1
+0009 E                    ROW1       64  1
+0010 E                    ROW2       64  1
+0011 E                    TST        64  1
+0012 E                    TABBIT 16  16  2 0 TABVAL  1
+0013 IWRKSTN  NS  99
+0014 I                                        1  64 LDAC1
+0015 I                                       65 128 LDAC2
+0016 I                                      129 192 LDAC3
+0017 I                                      193 256 LDAC4
+0018 I/SPACE 3
+0019 I           UDS
+0020 I                                        1  64 LDA1
+0021 I                                       65 128 LDA2
+0022 I                                      129 192 LDA3
+0023 I                                      193 256 LDA4
+0024 C******************************************
+0025 C   U3                SETON                     40
+0026 C   U3                EXCPT
+0027 C   U3                SETOF                     40
+0028 C******************************************
+0029 C   98 U2             SETON                     LR
+0030 C   98 U2             MOVEALDAC1     LDA1
+0031 C   98 U2             MOVEALDAC2     LDA2
+0032 C   98 U2             MOVEALDAC3     LDA3
+0033 C   98 U2             MOVEALDAC4     LDA4
+0034 C   98 U2             GOTO END
+0035 C******************************************
+0036 C*   IF A LDA POSTION HAS A VALUE OF LESS
+0037 C*    THAN HEX '40' REPLACE IT WITH A BLANK
+0038 C******************************************
+0039 C   U3                MOVEALDA1      TST
+0040 C   U3                EXSR ZBIT
+0041 C**
+0042 C                     Z-ADD0         X
+0043 C           LOOP      TAG
+0044 C**
+0045 C           X         ADD  1         X       20
+0046 C           LDA1,X    COMP ' '                    20  *LOW
+0047 C   20                MOVE ' '       LDA1,X
+0048 C**
+0049 C           X         COMP 64                     30  *LOW
+0050 C   30                GOTO LOOP
+0051 C**
+0052 C   U3                Z-ADD4         VLINE
+0053 C   U3                SETON                     41
+0054 C   U3                EXCPT
+0055 C   U3                SETOF                     41
+0056 C*****
+0057 C   U3                MOVEALDA2      TST
+0058 C   U3                EXSR ZBIT
+0059 C**
+0060 C                     Z-ADD0         X
+0061 C           LOOP1     TAG
+0062 C**
+0063 C           X         ADD  1         X       20
+0064 C           LDA2,X    COMP ' '                    20  *LOW
+0065 C   20                MOVE ' '       LDA2,X
+0066 C**
+0067 C           X         COMP 64                     30  *LOW
+0068 C   30                GOTO LOOP1
+0069 C**
+0070 C   U3                Z-ADD9         VLINE
+0071 C   U3                SETON                     42
+0072 C   U3                EXCPT
+0073 C   U3                SETOF                     42
+0074 C*****
+0075 C   U3                MOVEALDA3      TST
+0076 C   U3                EXSR ZBIT
+0077 C**
+0078 C                     Z-ADD0         X
+0079 C           LOOP2     TAG
+0080 C**
+0081 C           X         ADD  1         X       20
+0082 C           LDA3,X    COMP ' '                    20  *LOW
+0083 C   20                MOVE ' '       LDA3,X
+0084 C**
+0085 C           X         COMP 64                     30  *LOW
+0086 C   30                GOTO LOOP2
+0087 C**
+0088 C   U3                Z-ADD14        VLINE
+0089 C   U3                SETON                     43
+0090 C   U3                EXCPT
+0091 C   U3                SETOF                     43
+0092 C*****
+0093 C   U3                MOVEALDA4      TST
+0094 C   U3                EXSR ZBIT
+0095 C**
+0096 C                     Z-ADD0         X
+0097 C           LOOP3     TAG
+0098 C**
+0099 C           X         ADD  1         X       20
+0100 C           LDA4,X    COMP ' '                    20  *LOW
+0101 C   20                MOVE ' '       LDA4,X
+0102 C**
+0103 C           X         COMP 64                     30  *LOW
+0104 C   30                GOTO LOOP3
+0105 C**
+0106 C   U3                Z-ADD19        VLINE
+0107 C   U3                SETON                     44
+0108 C   U3                EXCPT
+0109 C   U3                SETOF                     44
+0110 C*****
+0111 C  NU2                SETON                     LR
+0112 C   U2                SETON                     98
+0113 C********
+0114 C           END       TAG
+0115 C******************************************
+0116 C/SPACE 3
+0117 C******************************************
+0118 C**
+0119 C           ZBIT      BEGSR
+0120 C*****
+0121 C                     Z-ADD0         X
+0122 C           LOOP4     TAG
+0123 C**
+0124 C                     Z-ADD0         BIT
+0125 C           X         ADD  1         X
+0126 C**
+0127 C                     TESTB'0'       TST,X          20*EQ
+0128 C                     TESTB'1'       TST,X          21
+0129 C                     TESTB'2'       TST,X          22
+0130 C                     TESTB'3'       TST,X          23
+0131 C   20      BIT       ADD  8         BIT     20
+0132 C   21      BIT       ADD  4         BIT
+0133 C   22      BIT       ADD  2         BIT
+0134 C   23      BIT       ADD  1         BIT
+0135 C           BIT       LOKUPTABBIT    TABVAL         24*EQ
+0136 C   24                MOVE TABVAL    ROW1,X
+0137 C*****
+0138 C                     Z-ADD0         BIT
+0139 C                     TESTB'4'       TST,X          20*EQ
+0140 C                     TESTB'5'       TST,X          21
+0141 C                     TESTB'6'       TST,X          22
+0142 C                     TESTB'7'       TST,X          23
+0143 C   20      BIT       ADD  8         BIT     20
+0144 C   21      BIT       ADD  4         BIT
+0145 C   22      BIT       ADD  2         BIT
+0146 C   23      BIT       ADD  1         BIT
+0147 C           BIT       LOKUPTABBIT    TABVAL         24*EQ
+0148 C   24                MOVE TABVAL    ROW2,X
+0149 C*****
+0150 C           X         COMP 64                     30  *LOW
+0151 C   30                GOTO LOOP4
+0152 C*****
+0153 C                     ENDSR
+0154 C******************************************
+0155 OWRKSTN  T        LR U1
+0156 O                                   K8 'ZLDA01  '
+0157 O                         WSID       2
+0158 O                         LDA1      66
+0159 O                         LDA2     130
+0160 O                         LDA3     194
+0161 O                         LDA4     258
+0162 OWRKSTN  D        99NLR U2
+0163 O                                   K8 'ZLDA02  '
+0164 O                         WSID       2
+0165 O                         LDA1      66
+0166 O                         LDA2     130
+0167 O                         LDA3     194
+0168 O                         LDA4     258
+0169 OWRKSTN  E        40
+0170 O                                   K8 'ZLDA03  '
+0171 O                         WSID       2
+0172 O        E        41
+0173 O                                   K8 'ZLDA04  '
+0174 O                         LDA1      64
+0175 O                         ROW1     128
+0176 O                         ROW2     192
+0177 O        E        42
+0178 O                                   K8 'ZLDA04  '
+0179 O                         LDA2      64
+0180 O                         ROW1     128
+0181 O                         ROW2     192
+0182 O        E        43
+0183 O                                   K8 'ZLDA04  '
+0184 O                         LDA3      64
+0185 O                         ROW1     128
+0186 O                         ROW2     192
+0187 O        E        44
+0188 O                                   K8 'ZLDA04  '
+0189 O                         LDA4      64
+0190 O                         ROW1     128
+0191 O                         ROW2     192
+**
+00001102203304405506607708809910A11B12C13D14E15F

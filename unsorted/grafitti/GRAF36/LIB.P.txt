@@ -1,0 +1,18 @@
+// LIBRARY NAME-?1R?,SESSION-YES                 TT 070984
+// IFF ?2?/     MENU ?2?,?1?
+// RETURN
+*
+* 'LIB - SWITCH SESSION LIBRARIES'
+*
+*                  LIB LIBRNAME
+*                  LIB LIBRNAME,MENU
+*
+*
+*                                      TOM TERESI,CDP     612-473-4985
+*                                      PRESIDENT
+*                                      TOM TERESI, INC.
+*                                      17335 28TH AVE NO
+*                                      MINNEAPOLIS, MN  55447-1753
+*
+*                  THIS PROCEDURE IS DISTRIBUTED ON AN "AS IS" BASIS,
+*                  WITHOUT WARRANTY EITHER EXPRESS OR IMPLIED.

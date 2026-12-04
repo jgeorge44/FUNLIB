@@ -1,0 +1,28 @@
+* PROC - PM0202              SEU AND FORMAT COMBINATION
+*                            LAST CHANGE G DUNCAN 11/24/81
+*                                 CHANGE P WINTER  2/12/82
+*
+// IF JOBQ-YES     GOTO TAGC
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0202
+*
+//       IF   ?CD?/2007      CANCEL
+*
+// IFF ?CD?/2001   SEU ?1?,F,,,?5F'?SLIB?'?
+// IF ?4?/Y        JOBQ ,PM0202,?1?,?2?,?3?,,?5F'?SLIB?'?
+// IF ?4?/Y        CANCEL
+//             TAG TAGC
+// IF JOBQ-YES IF LOAD-'?1?,?5?'    INCLUDE   REMOVE ?1?,LOAD,?5?
+// ELSE IF LOAD-'?1?,?SLIB?'    INCLUDE   REMOVE ?1?,LOAD,?SLIB?
+//                 LOAD $SFGR
+//                 PRINTER NAME-$SYSLIST,
+// IF  ?2?/Y       PRIORITY-0,
+//                 DEFER-YES
+//                 RUN
+//                 LOADMBR NAME-?1?,REPLACE-YES
+//  IF JOBQ-YES    INOUT OUTLIB-?5?,INLIB-?5?,HALT-NO,
+//       ELSE      INOUT OUTLIB-?SLIB?,INLIB-?SLIB?,HALT-NO,
+// IF ?3?/N        PRINT-NO
+// ELSE IF ?3?/P   PRINT-PARTIAL
+//       ELSE      PRINT-YES
+//                 CREATE SOURCE-?1?,NUMBER-32
+//                 END

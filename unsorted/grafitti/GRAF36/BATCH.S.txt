@@ -1,0 +1,66 @@
+0001 H                                                                    BATCH
+0002 FRPGTRA  UP  F      35            DISK                               BATCH
+0003 FPRINTER O   F     132    2OF     PRINTER                            BATCH
+0004 IRPGTRA  NS  01  35NC*   1 CW                                        BATCH
+0005 I                                        1   2 WSID                  BATCH
+0006 I                                        3   5 OPID                  BATCH
+0007 I                                        6  15 REFER                 BATCH
+0008 I                                       16  210DATE                  BATCH
+0009 I                                       22  290ITNBR                 BATCH
+0010 I                                    P  30  320TRAMT                 BATCH
+0011 I                                       34  34 RCD                   BATCH
+0012 I        NS  02                                                      BATCH
+0013 IJOBDS      UDS                                                      BATCH
+0014 I                                        1   2 ENTER                 BATCH
+0015 C  N12                TIME           TIME    60       GET START TIME BATCH 112677
+0016 C                     SETOF                     11                   BATCH
+0017 C   02                GOTO END                                       BATCH
+0018 C           ENTER     COMP WSID                     11               BATCH
+0019 C   11      OPID      COMP OLD                  2121                 BATCH
+0020 C   11                MOVE OPID      OLD     3                       BATCH
+0021 C   12 11   TRAMT     ADD  TTLAMT    TTLAMT  60       SESSION TOTAL  BATCH 112677
+0022 C   12 11 21          EXCPT                           PRINT TOTAL    BATCH 112677
+0023 C                     SETON                     12    FRST TIME SW   BATCH 112677
+0024 C           END       TAG                                            BATCH
+0025 CLR                   EXCPT                           WRITE LAST TTL BATCH 112677
+0026 OPRINTER H  201   21 11                                              BATCH
+0027 O       OR        OFN21 11                                           BATCH
+0028 O                                   37 'DAILY INVENTORY '            BATCH 112677
+0029 O                                   56 'TRANSACTIONS REPORT'         BATCH
+0030 O                         UDATE Y    8                               BATCH
+0031 O                                    9 '-'                           BATCH
+0032 O                         TIME      17 '0 :  :  '                    BATCH
+0033 O                         PAGE  Z   76                               BATCH
+0034 O                                   72 'PAGE'                        BATCH
+0035 O        H  1     21 11                                              BATCH
+0036 O       OR        OFN21 11                                           BATCH
+0037 O                                    5 'WORK'                        BATCH
+0038 O                                   17 'OPERATOR'                    BATCH
+0039 O                                   29 'ITEM'                        BATCH
+0040 O                                   41 'REFERENCE'                   BATCH
+0041 O                                   55 'TRANSACTION'                 BATCH
+0042 O                                   62 'REC-1'                       BATCH
+0043 O                                   76 'TRANSACTION'                 BATCH
+0044 O        H  2     21 11                                              BATCH
+0045 O       OR        OFN21 11                                           BATCH
+0046 O                                    7 'STATION'                     BATCH
+0047 O                                   15 'IDENT'                       BATCH
+0048 O                                   30 'NUMBER'                      BATCH
+0049 O                                   39 'NUMBER'                      BATCH
+0050 O                                   52 'AMOUNT'                      BATCH
+0051 O                                   62 'ADJ-2'                       BATCH
+0052 O                                   72 'DATE'                        BATCH
+0053 O        D  1     11                                                 BATCH
+0054 O                 21      WSID       4                               BATCH
+0055 O                 21      OPID      14                               BATCH
+0056 O                         ITNBR K   30                               BATCH
+0057 O                         REFER     42                               BATCH
+0058 O                         TRAMT KB  54                               BATCH
+0059 O                         RCD       60                               BATCH
+0060 O                         DATE  Y   73                               BATCH
+0061 O        E 2      11 21                                              BATCH
+0062 O       OR        LR                                                 BATCH 112677
+0063 O                                   20 'SESSION TOTAL'               BATCH
+0064 O                         TTLAMTKB  54                               BATCH
+0065 ORPGTRA  D        11 01                                              BATCH
+0066 O                                   35 '*'                           BATCH

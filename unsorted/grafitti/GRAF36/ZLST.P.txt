@@ -1,0 +1,43 @@
+*  ZLST---FILE LIST UTILITY         JOHN BOURIS        5/26/81
+*
+*      1         2      3  4        5          6           7       8
+* ZLST FILELABL ,REORG ,1 ,INCLUDE ,GT/LT/NE/ ,STRING-POS ,STRING ,LIMIT
+*                       -  -------  LE/GE/EQ
+*                       2  OMIT           --
+*                       3
+*
+// IF    ?1?/      PROMPT MEMBER-PROMPT1,FORMAT-ZLST,PDATA-NO
+// IF ?CD?/2007              CANCEL
+*
+// SWITCH 00000000
+*         1XXXXXXX -- SELECT MODE PRESENT
+*         X1XXXXXX -- SELECT CONDITION PRESENT
+*         XX1XXXXX -- SEARCH POSITION PRESENT
+*         XXX1XXXX -- SEARCH STRING PRESENT
+*
+// IFF ?4?/ SWITCH 1XXXXXXX
+// IFF ?5?/ SWITCH X1XXXXXX
+// IFF ?6?/ SWITCH XX1XXXXX
+// IFF ?7?/ SWITCH XXX1XXXX
+*
+// LOAD #TXEX
+// FILE NAME-COPYIN,LABEL-?1R?,DISP-SHR
+// FILE NAME-COPYO,LABEL-ZLSTOUT,RECORDS-?8'?F'A,?1?'?'?,RETAIN-J
+// RUN
+// COPYFILE                  OUTPUT-CONS,
+// IF    ?2?/REORG           REORG-YES,
+// IFF   ?8?/                LIMCT-?8?,
+//                           LRECL-132
+// IFT SWITCH-1000XXXX EXTRACT ?4?
+// IFT SWITCH-X100XXXX EXTRACT ?4'INCLUDE'?,?5?
+// IFT SWITCH-XX10XXXX EXTRACT ?4'INCLUDE'?,?5'EQ'?,?6?
+// IFT SWITCH-XXX1XXXX EXTRACT ?4'INCLUDE'?,?5'EQ'?,?6'0'?,?7?
+// END
+*
+// LOCAL OFFSET-201,DATA-'        '
+// LOCAL OFFSET-201,DATA-'?1?'
+// LOCAL OFFSET-209,DATA-'?3'1'?'
+*
+// LOAD ZLST
+// FILE NAME-ZLSTOUT
+// RUN

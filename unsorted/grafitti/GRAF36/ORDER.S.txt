@@ -1,0 +1,1387 @@
+0001 H     020                                                            ORDER          000111
+00020F*                                                                                  000222
+0003 F********************************************************************               000333
+0004 F*                                                                  *               000444
+0005 F* IND. DEF.  MEANING                                               *               000555
+0006 F*                                                                  *               000666
+0007 F*  01   I    ORDER HEADER RECORD                                   *               000777
+0008 F*  02   I    ORDER SHIP-TO RECORD                                  *               000888
+0009 F*  03   I    ORDER SHIPPING INFORMATION RECORD                     *               000999
+0010 F*  04   I    ORDER INVOICE INFORMATION RECORD                      *               001000
+0011 F*  05   I    ORDER ITEM RECORD                                     *               001111
+0012 F*  06   I    MASTER FILE SHIPPING ADDRESS                          *               001222
+0013 F*  07   I    UNDEFINED RECORDS                                     *               001333
+0014 F*  08   I    CONTROL RECORD IN COMMON AREA OF ORDERS               *               001444
+0015 F*  09   I    MASTER FILE ITEM SUBSTITUTION                         *               001555
+0016 F*  10   I    MASTER FILE ITEM RECORD                               *               001666
+0017 F*  11                                                              *               001777
+0018 F*  12   I    CONTROL RECORD CXREF MASTER FILE (CUSTOMER REFERENCE) *               001888
+0019 F*  13   I    DATA RECORD CXREF (CUSTOMER REFERENCE)                *               001999
+0020 F*  14                                                              *               002000
+0021 F*  15   I    CXREF| CONTROL RECORD (GERMAN VERSION)                *               002111
+0022 F*  16   I    CXREF1 DATA RECORD (GERMAN VERSION)                   *               002222
+0023 F*  17                                                              *               002333
+0024 F*  18                                                              *               002444
+0025 F*  19                                                              *               002555
+0026 F*  20   I    CUSTOMER MASTER FILE RECORD                           *               002666
+0027 F*  21   C    WORKSTATION HAS PASSED FIRST CYCLE                    *               002777
+0028 F*  22   C    WORKSTATION IS IN REVIEW MODE                         *               002888
+0029 F*  23   C    WORKSTATION IS IN SUBSTITUTION MODE                   *               002999
+0030 F*  24   C    RESET THE ERROR MESSAGE                               *               003000
+0031 F*  25   C    HIGH LIMIT KNOWN ON PAGING                            *               003111
+0032 F*  26   C    INDICATOR FOR SHIP-TO EQUAL SOLD-TO ADDRESS           *               003222
+0033 F*  27                                                              *               003333
+0034 F*  28                                                              *               003444
+0035 F*  29                                                              *               003555
+0036 F*  30                                                              *               003666
+0037 F*  31   I    CUSTOMER NUMBER BLANK ON RECTYPE 93                   *               003777
+0038 F*  31   I    LINE NO. BLANK ON RECTYPE 94                          *               003888
+0039 F*  31   I    SHIP-TO NAME BLANK ON RECTYPE 95                      *               003999
+0040 F*  31   I    P.O. NUMBER BLANK ON RECTYPE 96                       *               004000
+0041 F*  31   I    ITEM NUMBER BLANK ON RECTYPE 97                       *               004111
+0042 F*  31   I    1. SHIPPING INF. FIELD BLANK ON RECTYPE 98            *               004222
+0043 F*  32   I    ZIP BLANK ON RECTYPE 93                               *               004333
+0044 F*  32   I    SHIP-TO I.D. BLANK ON RECTYPE 95                      *               004444
+0045 F*  32   I    P.O. DATE BLANK ON RECTYPE 96                         *               004555
+0046 F*  32   I    QUANTITY BLANK ON RECTYPE 97                          *               004666
+0047 F*  32   I    2. FIELD OF SHIPPING INF. BLANK ON RECTYPE 98         *               004777
+0048 F*  33   I    SPECIAL PRICE BLANK ON RECTYPE 97                     *               004888
+0049 F*  33   I    1. FIELD OF INVOICE INF. BLANK ON RECTYPE 98          *               004999
+0050 F*  33   I    NAME BLANK ON RECTYPE 93                              *               005000
+0051 F*  34   I    LINE BLANK ON RECTYPE 97                              *               005111
+0052 F*  34   I    2. FIELD OF INVOICE INF. BLANK ON RECTYPE 98          *               005222
+0053 F*  35   I    RECORD RELATION INDICATOR FOR ORDER FILE              *               005333
+0054 F*  36                                                              *               005444
+0055 F*  37                                                              *               005555
+0056 F*  38                                                              *               005666
+0057 F*  40                                                              *               005777
+0058 F*  41   C    WORK INDICATOR                                        *               005888
+0059 F*  42   C    WORK INDICATOR                                        *               005999
+0060 F*  43   C    WORK INDICATOR                                        *               006000
+0061 F*  44   C    WORK INDICATOR                                        *               006111
+0062 F*  45                                                              *               006222
+0063 F*  46                                                              *               006333
+0064 F*  47                                                              *               006444
+0065 F*  48                                                              *               006555
+0066 F*  49                                                              *               006666
+0067 F*  50                                                              *               006777
+0068 F*  51                                                              *               006888
+0069 F*  52                                                              *               006999
+0070 F*  53                                                              *               007000
+0071 F*  54                                                              *               007111
+0072 F*  55    C    MAKE SUBSTITUTION DATA NON-DISPLAY IN O/E040         *               007222
+0073 F*  56                                                              *               007333
+0074 F*  57                                                              *               007444
+0075 F*  58                                                              *               007555
+0076 F*  59   C    PUT OVERRIDE FORMAT O/E045                            *               007666
+0077 F*  60   C    CURSOR POSITIONING FOR ITEM NO. IN O/E040             *               007777
+0078 F*  60   C    CURSOR POSITIONING ALPHA SEARCH NOT FOUND ON CUSR01   *               007888
+0079 F*  60   C    CURSOR POSITIONING ON CUST.NO. IN O/E010              *               007999
+0080 F*  61   C    CURSOR POSITIONING ON LINE NUMBER IN O/E040           *               008000
+0081 F*  62   C    CURSOR POSITIONING ON QUANTITY FIELD IN O/E040        *               008111
+0082 F*  63   C    OUTPUT SUBSTITUTION MESSAGE INTO O/E040               *               008222
+0083 F*  64   C    OUTPUT SUBSTITUTION FIELDS INTO O/E040                *               008333
+0084 F*  65   C    MAKE SUBSTITUTION LINES NON-DISPLAY IN O/E040         *               008444
+0085 F*  66   C    OUTPUT QTYOH IN SUBSTITUTION LINE IN O/E040           *               008555
+0086 F*  67   C    UPDATE CONTROL RECORD COMMON AREA ORDERS              *               008666
+0087 F*  68   C    PUT OVERRIDE O/E030                                   *               008777
+0088 F*  69   C    OUTPUT SHIP TO ADDRESS RECORD TO COMMON AREA          *               008888
+0089 F*  70   C    OUTPUT ORDER HEADER RECORD TO COMMON AREA             *               008999
+0090 F*  71   C    OUTPUT FORMAT O/E045 FOR ALPHA SEARCH                 *               009000
+0091 F*  72   C    OUTPUT FORMAT CUSR01                                  *               009111
+0092 F*  73   C    PUT OVERRIDE FORMAT CUSR01                            *               009222
+0093 F*  74   C    OUTPUT BLANK RECORDS TO ORDER FILE                    *               009333
+0094 F*  75   C    OUTPUT SHIPPING INF. RECORD TO ORDER FILE             *               009444
+0095 F*  76   C    OUTPUT INVOICE INF. RECORD TO ORDER FILE              *               009555
+0096 F*  77   C    OUTPUT FORMAT O/E                                     *               009666
+0097 F*  78   C    UPDATE ITEM RECORD                                    *               009777
+0098 F*  79   C    UPDATE ORDER FILE ITEM RECORD                         *               009888
+0099 F*  80   C    OUTPUT I.D. SCREEN (FORMAT O/E000)                    *               009999
+0100 F*  81   C    OUTPUT FORMAT O/E010                                  *               010000
+0101 F*  82   C    OUTPUT FORMAT O/E020                                  *               010111
+0102 F*  83   C    PUT OVERRIDE FORMAT O/E020                            *               010222
+0103 F*  84   C    OUTPUT FORMAT O/E030 AND UPDATE SHIP-TO REC ORDER FILE*               010333
+0104 F*  85   C    OUTPUT FORMAT O/E040                                  *               010444
+0105 F*  86   C    PUT OVERRIDE FORMAT O/E040                            *               010555
+0106 F*  87   C    OUTPUT FORMAT O/E070                                  *               010666
+0107 F*  88   C    OUTPUT FORMAT O/E045 FOR ITEM LINES                   *               010777
+0108 F*  89   C    ERASE ALL UNPROTECTED AND REST KEYB. IN FORMAT O/E045 *               010888
+0109 F*  90   C    ENTER KEY HAS BEEN PRESSED                            *               010999
+0110 F*  91   C    MOVE 1000 INTO REL.REC.NO.FIELD FOR COMMON AREA ORD.F.*               011000
+0111 F*  92   I    TRANSACTION TYPE 2 FROM WORKSTATION (OP. I.D.)        *               011111
+0112 F*  93   I    TRANSACTION TYPE 3 FROM WORKSTATION (CUSNO OR MATCHC.)*               011222
+0113 F*  94   I    TRANSACTION TYPE 4 FROM WORKSTATION (LINE-NO. MATCHC.)*               011333
+0114 F*  95   I    TRANSACTION TYPE 5 FROM WORKSTATION (SHIP-TO ADDRESS) *               011444
+0115 F*  96   I    TRANSACTION TYPE 6 FROM WORKSTATION (ORD.HEAD.INF.)   *               011555
+0116 F*  97   I    TRANSACTION TYPE 7 FROM WORKSTATION (ITEM INFORM.)    *               011666
+0117 F*  98   I    TRANSACTION TYPE 8 FROM WORKSTATION (SHIP.AND INV.INF)*               011777
+0118 F*  99   C    PUT OVERRIDE ERROR MESSAGES TO THE WORKSTATION        *               011888
+0119 F*  KA   I                                                          *               011999
+0120 F*  KB   I    CLOSE ORDER AND TOTAL                                 *               012000
+0121 F*  KC   I                                                          *               012111
+0122 F*  KD   I                                                          *               012222
+0123 F*  KE   I                                                          *               012333
+0124 F*  KF   I                                                          *               012444
+0125 F*  KG   I    RETRY PRIOR ENTRY                                     *               012555
+0126 F*  KH   I    PAGE BACKWARDS IN ALPHA SEARCH AND REVIEW MODE        *               012666
+0127 F*  KI   I    PAGE FORWARDS IN ALPHA SEARCH AND REVIEW MODE         *               012777
+0128 F*  KJ   I    WIDEN SEARCH AT ALPHA SEARCH                          *               012888
+0129 F*  KK   I    CANCEL THE ORDER                                      *               012999
+0130 F*  KL   I    END THE WORKSTATION SESSION                           *               013000
+0131 F*  KM   I                                                          *               013111
+0132 F*  KN   I                                                          *               013222
+0133 F*  KP   I                                                          *               013333
+0134 F*  KQ   I                                                          *               013444
+0135 F*  KR   I                                                          *               013555
+0136 F*  KS   I                                                          *               013666
+0137 F*  KT   I                                                          *               013777
+0138 F*  KU   I                                                          *               013888
+0139 F*  KV   I                                                          *               013999
+0140 F*  KW   I                                                          *               014000
+0141 F*  KX   I                                                          *               014111
+0142 F*  KY   I                                                          *               014222
+0143 F*                                                                  *               014333
+0144 F********************************************************************               014444
+0145 F*                                                                                  014555
+0146 FCUSTMST IC  F     244R06AI     4 DISK                                              014666
+0147 FCXREF   IC  F      64R           DISK                                              014777
+0148 FORDERS  UC  F     154R           DISK                                              014888
+0149 FITEMMST UC  F     249R 8AI     4 DISK                                              014999
+0150 FITEMSUB IC  F      64R 8AI     1 DISK                                              015000
+0151 FSHIPMSTRIC  F     146R 8AI     3 DISK                                              015111
+0152 FWST     CP  F     256            WORKSTN                                           015222
+0153 F                                              KNUM        4                        015333
+0154 F                                              KSAVDS MTFDS                         015444
+0155 F                                              KIND       30                        015555
+0156 F                                              KSLN   VL#                           015666
+0157 F                                              KID    WSID                          015777
+0158 E                    SITM        4  8                                               015888
+0159 E                    SITQ        4  5 0                                             015999
+0160 E                    SUB         6  8 0                                             016000
+0161 E                    SRA        27  1                                               016111
+0162 E                    XRA        27  1                                               016222
+0163 E                    CNO         8  6 0                                             016344
+0164 ICUSTMST NS  20   1 CM   2 CA                                                       016455
+0165 I                                        3   3 ACREC                                016566
+0166 I                                       11  35 CUSNM                                016677
+0167 I                                       36  60 CUSA1                                016788
+0168 I                                       61  85 CUSA2                                016899
+0169 I                                       86 110 CUSA3                                016900
+0170 I                                      111 1150ZIP                                  017011
+0171 ICXREF   NS  13   1 CX   2 D2                                                       017122
+0172 I                                        3   40CUSZP                                017233
+0173 I                                        5  29 CNAM                                 017344
+0174 I                                        3  29 XRA                                  017455
+0175 I                                       30  350CNUM                                 017566
+0176 I        NS  12   1 CX   2 D1                                                       017677
+0177 I                                        3  29 HKEY                                 017788
+0178 I                                       30  330EOPD                                 017899
+0179 I                                       34  370EOAD                                 017900
+0180 I        NS  07                                                                     018011
+0181 IORDERS  ES  01   1 CB   2 CL                                                       018122
+0182 I                                        1   2 RCDCD     35                         018233
+0183 I                                        3   70OURSO     35                         018344
+0184 I                                        8  130CUSNR     35                         018455
+0185 I                                       14  23 CUSPO     35                         018566
+0186 I                                       24  290CUSPD     35                         018677
+0187 I                                       30  350DUDTE     35                         018788
+0188 I                                       42  430SLSNR     35                         018800
+0189 I                                       44  440PRTFL     35                         018911
+0190 I        ES  02   1 CB   2 CM                                                       019022
+0191 I                                        1   2 RCDCD     35                         019133
+0192 I                                        3   70OURSO     35                         019244
+0193 I                                        8  32 SHPNM     35                         019355
+0194 I                                       33  57 SHPA1     35                         019466
+0195 I                                       58  82 SHPA2     35                         019577
+0196 I                                       83 107 SHPA3     35                         019688
+0197 I                                      108 1120SHPZ      35                         019799
+0198 I                                      149 1540CUSNR                                019800
+0199 I        ES  03   1 CB   2 CN                                                       019911
+0200 I                                        1   2 RCDCD     35                         020022
+0201 I                                        3   70OURSO     35                         020133
+0202 I                                        8  37 SHIN1     35                         020244
+0203 I                                       38  67 SHIN2     35                         020355
+0204 I        ES  04   1 CB   2 CP                                                       020466
+0205 I                                        1   2 RCDCD     35                         020577
+0206 I                                        3   70OURSO     35                         020688
+0207 I                                        8  32 INVIN1    35                         020799
+0208 I                                       33  57 INVIN2    35                         020800
+0209 I        ES  05   1 CB   2 CQ                                                       020911
+0210 I                                        1   2 RCDCD     35                         021022
+0211 I                                        3   70OURSO     35                         021133
+0212 I                                        8  150ITNBR     35                         021244
+0213 I                                       16  220QTYOR     35                         021355
+0214 I                                       23  290QTYSH     35                         021466
+0215 I                                       30  382UNITP     35                         021577
+0216 I                                       39  472ITNSA     35                         021688
+0217 I                                       48  52 WHSLC     35                         021799
+0218 I                                       53  79 ITDSC     35                         02180
+0219 I        ES  08   1 CB   2 CR                                                       0219
+0220 I                                        3   60COMRLN    35                         0220
+0221 I                                        7  110ORNO      35                         0221
+0222 I        NS  07                                                                     022210
+0223 IITEMMST NS  10   1 CM   2 CB                                                       022321
+0224 I                                        3   3 ACREC                                022432
+0225 I                                        4   5 VNDNR                                022543
+0226 I                                       21  240RDATE                                022654
+0227 I                                    P  25  270ITCLC                                022765
+0228 I                                       32  58 ITDSC                                022876
+0229 I                                       64  67 UNMSR                                022987
+0230 I                                       69  73 WHSLC                                023098
+0231 I                                       74  74 ACTIV                                023109
+0232 I                                    P  77  802LSTPC                                023210
+0233 I                                    P 109 1110QTYOH                                023321
+0234 IITEMSUB NS  09                                                                     023432
+0235 I                                        9  56 SUB                                  023543
+0236 ISHIPMSTRNS  06   1 CA   2 C1                                                       023654
+0237 I                                        9  100SHPID                                023765
+0238 I                                       11  35 SHPNM                                023876
+0239 I                                       36  60 SHPA1                                023987
+0240 I                                       61  85 SHPA2                                024098
+0241 I                                       86 110 SHPA3                                024109
+0242 I                                      111 1150SHOZP                                024210
+0243 IWST     ES  92   1 C2                                                              024321
+0244 I                                        2   4 OPID                                 024432
+0245 I        ES  93   1 C3                                                              024543
+0246 I                                        2   70CUSNR           31                   024654
+0247 I                                        8  32 CUSNM           33                   024765
+0248 I                                       33  340SCZIP           32                   024876
+0249 I                                       33  34 AZIP                                 024987
+0250 I        ES  94   1 C4                                                              025098
+0251 I                                        2   20LINE            31                   025109
+0252 I        ES  95   1 C5                                                              025210
+0253 I                                        2   30SHPNR           32                   025321
+0254 I                                        4  28 SHPNM           31                   025432
+0255 I                                       29  53 SHPA1                                025543
+0256 I                                       54  78 SHPA2                                025654
+0257 I                                       79 103 SHPA3                                025765
+0258 I        ES  96   1 C6                                                              025876
+0259 I                                        2  11 CUSPO           31                   025987
+0260 I                                       12  170CUSPD           32                   026098
+0261 I                                       18  230DUDTE                                026109
+0262 I        ES  97   1 C7                                                              026210
+0263 I                                        2   90ITNBR           31                   026321
+0264 I                                       10  160QTYOR           32                   026432
+0265 I                                       17  222SPPRIC          33                   026543
+0266 I                                       23  240ORLINE          34                   026654
+0267 I        ES  98   1 C8                                                              026765
+0268 I                                        2  31 SHIN1           31                   026876
+0269 I                                       32  61 SHIN2           32                   026987
+0270 I                                       62  86 INVIN1          33                   027098
+0271 I                                       87 111 INVIN2          34                   027109
+0272 I        ES  07                                                                     027210
+0273 IMTFDS       DS                                                                     027321
+0274 I                                        2   60SAVORN                               027432
+0275 I                                        7  120SAVCUN                               027543
+0276 I                                       13  160XACITR                               027654
+0277 I                                       17  200XACHDR                               027765
+0278 I                                       25  260ORLSTC                               027876
+0279 I                                       27  280ORLENC                               027987
+0280 I                                       29  300ORLLST                               028098
+0281 I                                       31  320VL#REL                               028109
+0282 I                                       33  340VL#RSL                               028210
+0283 I                                       35  430QTYOTO                               028321
+0284 I                                       44  520QTYSTO                               028432
+0285 I                                       53  54 AZIP                                 028543
+0286 I                                       55  81 SRA                                  028654
+0287 I                                       82  820LNCNT                                028776
+0288 I                                       83  870SRPG                                 028887
+0289 I                                       88  920SRPGE                                028998
+0290 I                                       93  970SRLO                                 029009
+0291 I                                       98 1020SRHI                                 029110
+0292 I                                      103 1040SRLN                                 029221
+0293 I                                      105 1060SHPNR                                0293
+0294 I                                      107 131 SHPNM                                0294
+0295 I                                      132 156 CUSNM                                0295
+0296 I                                      157 204 CNO                                  0296
+0297 I                                      205 2120ITNSUB                               0297
+0298 C*                                                                                  029854
+0299 C********************************************************************               029965
+0300 C*       TRANSACTION BRANCH TABLE                                                   030076
+0301 C********************************************************************               030187
+0302 C*                                                                                  030298
+0303 C  N21                GOTO B1                                                       030309
+0304 C   92                GOTO B2                                                       030410
+0305 C   93                GOTO B3                                                       030521
+0306 C   94                GOTO B4                                                       030632
+0307 C   95                GOTO B5                                                       030743
+0308 C   96                GOTO B6                                                       030854
+0309 C   97                GOTO B7                                                       030965
+0310 C   98                GOTO B8                                                       031076
+0311 C                     GOTO B1                                                       031187
+0312 C*                                                                                  031298
+0313 C********************************************************************               031309
+0314 C*       PREPARE AND SEND INITIAL SCREEN                            *               031410
+0315 C********************************************************************               031521
+0316 C*                                                                                  031632
+0317 C           B1        TAG                                                           031743
+0318 C                     SETON                     2180                                031854
+0319 C                     EXSR PUT                                                      031965
+0320 C                     GOTO ENDXAC                                                   032076
+0321 C*                                                                                  032187
+0322 C********************************************************************               032298
+0323 C*       CHECK I.D. IF OK CONTINUE WITH SCREEN O/E010               *               032309
+0324 C*       OTHERWISE SEND O/E000 AND RELEASE WORKSTATION              *               032410
+0325 C********************************************************************               032521
+0326 C*                                                                                  032632
+0327 C           B2        TAG                                                           032743
+0328 C           OPID      COMP '   '                    41                              032854
+0329 C   41                GOTO B202                                                     032965
+0330 C                     EXSR INIT                                                     033076
+0331 C           XACHDR    ADD  1         WKF4N                                          033187
+0332 C                     SETON                     35                                  033298
+0333 C           WKF4N     CHAINORDERS                                                   033309
+0334 C                     SETOF                     35                                  033410
+0335 C   02                GOTO B21                                                      033521
+0336 C           B201      TAG                                                           033632
+0337 C                     SETON                     81                                  033743
+0338 C                     EXSR PUT                                                      033854
+0339 C                     GOTO ENDXAC                                                   033965
+0340 C           B202      TAG                                                           034076
+0341 C                     MOVE '0030'    MIC#    4                                      034187
+0342 C                     SETON                     8099                                034298
+0343 C                     EXSR PUT                                                      034309
+0344 C                     GOTO ENDXAC                                                   034421
+0345 C*                                                                                  034532
+0346 C********************************************************************               034643
+0347 C*       RESTART OR RECOVERY                                        *               034754
+0348 C********************************************************************               034865
+0349 C*                                                                                  034976
+0350 C           B21       TAG                                                           035087
+0351 C                     Z-ADDOURSO     SAVORN                                         035198
+0352 C                     Z-ADDCUSNR     SAVCUN                                         035209
+0353 C           XACITR    CHAINORDERS                                                   035310
+0354 C   05                GOTO B211                                                     035421
+0355 C                     SETON                     35                                  035532
+0356 C           XACHDR    CHAINORDERS                                                   035643
+0357 C  N01                GOTO B502                                                     035754
+0358 C                     SETOF                     35                                  035865
+0359 C           SAVCUN    CHAINCUSTMST              41                                  035976
+0360 C                     SETON                     8560                                036087
+0361 C                     EXSR PUT                                                      036198
+0362 C                     GOTO ENDXAC                                                   036209
+0363 C           B211      TAG                                                           036310
+0364 C                     SETON                     35                                  036421
+0365 C           B212      TAG                                                           036532
+0366 C           XACITR    CHAINORDERS                                                   036643
+0367 C   07                GOTO B213                                                     036754
+0368 C           XACITR    ADD  1         XACITR                                         036865
+0369 C           ORLLST    ADD  1         ORLLST                                         036976
+0370 C           ORLENC    ADD  1         ORLENC                                         037087
+0371 C           ORLENC    COMP #LNI                 41                                  037198
+0372 C   41                Z-ADD1         ORLENC                                         037209
+0373 C   41                Z-ADDORLLST    ORLSTC                                         037310
+0374 C           QTYOTO    ADD  QTYOR     QTYOTO                                         037421
+0375 C           QTYSTO    ADD  QTYSH     QTYSTO                                         037532
+0376 C                     GOTO B212                                                     037643
+0377 C           B213      TAG                                                           037754
+0378 C           SAVCUN    CHAINCUSTMST              41                                  037865
+0379 C           XACHDR    CHAINORDERS                                                   037976
+0380 C           XACHDR    ADD  1         WKF4N                                          038087
+0381 C           WKF4N     CHAINORDERS                                                   038198
+0382 C                     SETOF                     35                                  038209
+0383 C                     SETON                     856065                              038310
+0384 C                     EXSR PUT                                                      038421
+0385 C                     SETON                     90                                  038533
+0386 C                     GOTO B7507                                                    038644
+0387 C*                                                                                  038755
+0388 C********************************************************************               038866
+0389 C*       FIND CUSTOMER BY CUST.NO. OR ALPHA SEARCH                  *               038977
+0390 C*       AND DISPLAY IT ON SCREEN O/E020                            *               039088
+0391 C********************************************************************               039199
+0392 C*                                                                                  039200
+0393 C           B3        TAG                                                           039311
+0394 C                     EXSR CHCK                                                     039422
+0395 C   KL      WSID      REL  WST                                                      039533
+0396 C   KL                GOTO ENDXAC                                                   039644
+0397 C   90                GOTO B301                                                     039755
+0398 C                     MOVE '0010'    MIC#                                           039866
+0399 C                     SETON                     8199                                039977
+0400 C                     EXSR PUT                                                      040088
+0401 C                     GOTO ENDXAC                                                   040199
+0402 C           B301      TAG                                                           040200
+0403 C   31N32             GOTO B32                                                      040311
+0404 C  N31                GOTO B31                                                      040422
+0405 C                     MOVE '0090'    MIC#                                           040533
+0406 C                     SETON                     8199                                040644
+0407 C                     EXSR PUT                                                      040755
+0408 C                     GOTO ENDXAC                                                   040866
+0409 C           B31       TAG                                                           040977
+0410 C           CUSNR     CHAINCUSTMST              41                                  041088
+0411 C  N41                GOTO B311                                                     041199
+0412 C                     MOVE '0080'    MIC#                                           041200
+0413 C                     SETON                     8199                                041311
+0414 C                     EXSR PUT                                                      041422
+0415 C                     GOTO ENDXAC                                                   041533
+0416 C           B311      TAG                                                           041644
+0417 C   KG                GOTO B312                                                     041755
+0418 C           ORNO      ADD  1         ORNO    50                                     041866
+0419 C                     Z-ADDORNO      SAVORN                                         041977
+0420 C                     Z-ADDCUSNR     SAVCUN                                         042088
+0421 C                     EXSR INIT                                                     042199
+0422 C           B312      TAG                                                           042200
+0423 C   KG                SETOF                     26                                  0423
+0424 C                     SETON                     82                                  042411
+0425 C                     EXSR PUT                                                      042522
+0426 C                     GOTO ENDXAC                                                   042633
+0427 C*                                                                                  042744
+0428 C********************************************************************               042855
+0429 C*       BUILD SEARCH ARGUMENT FOR ALPHA SEARCH AND SET UP          *               042966
+0430 C*       HIGH AND LOW LIMITS FOR ACCESS TO CUST. REFERENCE FILE     *               043077
+0431 C********************************************************************               043188
+0432 C*                                                                                  043299
+0433 C           B32       TAG                                                           043300
+0434 C                     SETOF                     25                                  0434
+0435 C  N33                MOVE SCZIP     AZIP                                           043511
+0436 C                     MOVEAAZIP      SRA              BUILD SEARCH                  043622
+0437 C                     MOVEACUSNM     SRA,3            * ARGUMENT                    043733
+0438 C                     Z-ADD1         SRLO    50                                     0438
+0439 C                     Z-ADDEOPD      SRHI    50                                     0439
+0440 C                     Z-ADD27        X       20       INIT SRCH INDEX               044031
+0441 C           B323      TAG                                                           044144
+0442 C           SRA,X     COMP ' '                      41SEARCH FROM HI                044255
+0443 C   41      X         SUB  1         X                * TO LOW FOR                  044366
+0444 C   41                GOTO B323                       * BLANK,TO GET                044477
+0445 C                     Z-ADDX         SRLN    20       * LN OF SRCH AG               044588
+0446 C           B324      TAG                                                           044611
+0447 C           SRHI      SUB  SRLO      DIFF    50       BUILD KEY FOR                 044722
+0448 C           DIFF      DIV  2         DIFF           41* BINARY SEARCH               044833
+0449 C   41N43             Z-ADDEOPD      SRHI             SRCH OV-AREA                  0449
+0450 C   41                GOTO B326                       DSPLY CUSR01                  045044
+0451 C           SRLO      ADD  DIFF      #KEY    50                                     045155
+0452 C           #KEY      CHAINCXREF                                                    045266
+0453 C                     Z-ADD1         Y       20       INIT IND'S FOR                045377
+0454 C                     Z-ADDSRLN      X                * COMP ARG'S                  045488
+0455 C           B325      TAG                                                           045599
+0456 C           XRA,Y     COMP SRA,Y                4142  COMP WITH SRCH                045600
+0457 C   41                Z-ADD#KEY      SRHI             * ARG AND SET                 045711
+0458 C   42                Z-ADD#KEY      SRLO             * HI OR LOW LIM               045822
+0459 C   41                                                ON HIGH OR LOW                045933
+0460 COR 42                GOTO B324                       * READ NXT REC.               046044
+0461 C           X         SUB  1         X              41ON EQ CHGE                    046155
+0462 C           Y         ADD  1         Y                * IND'S AND                   046266
+0463 C  N41                GOTO B325                       * COMP NXT CHAR               046377
+0464 C                     SETON                     43    SRCH ARG. MATCH               0464
+0465 C                     Z-ADD#KEY      SRHI             ON MATCH SET HI               046588
+0466 C                     GOTO B324                       * LIM AND GO TO               046699
+0467 C*                                                    FIND LOW LIMIT                046700
+0468 C           B326      TAG                                                           046811
+0469 C                     Z-ADDSRHI      SRLO             SET HIGH TO LOW               046922
+0470 C                     SETOF                     43                                  0470
+0471 C           B327      TAG                                                           047133
+0472 C                     SETON                     72    DISPLAY CUSR01                047245
+0473 C                     Z-ADDSRLO      SRPG    50       SAVE LO LIM FOR               047357
+0474 C*                                                    PAGING                        047468
+0475 C                     Z-ADD0         LNCNT   10       RESET LN.CTR.                 047579
+0476 C                     GOTO B42                        DISPL. 1ST PAGE               047680
+0477 C*                                                                                  047791
+0478 C********************************************************************               047802
+0479 C*       PAGE FORW. OR BACKW. FOR SEARCHING CUSTOMER                *               047913
+0480 C********************************************************************               048024
+0481 C*                                                                                  048135
+0482 C           B4        TAG                                                           048246
+0483 C                     EXSR CHCK                       CHCK CK                       048357
+0484 C   KG                GOTO B201                       RETR PR ENTRY                 048468
+0485 C   KK                GOTO CANCEL                     CANCEL ORDER                  048579
+0486 C   KJ                GOTO B40                        WIDEN SRCH ARG.               048680
+0487 C   KI                GOTO B41                        PAGE BACKW.                   048791
+0488 C   KH                GOTO B42                        PAGE FORW.                    048802
+0489 C   90                GOTO B43                        LINE NO. ENTERD               048913
+0490 C                     MOVE '0010'    MIC#             DISPLAY ERROR                 049024
+0491 C                     SETON                     738999MSG INV CMD-KEY               049135
+0492 C                     EXSR PUT                        * ON CUSR01                   049246
+0493 C                     GOTO ENDXAC                     READ NXT SCREEN               049357
+0494 C*                                                                                  049468
+0495 C********************************************************************               049579
+0496 C*       CK 10 PROCESSING.  WIDEN SEARCH ARGUMENT                   *               049680
+0497 C********************************************************************               049791
+0498 C*                                                                                  049802
+0499 C           B40       TAG                                                           049913
+0500 C                     SETOF                     25                                  0500
+0501 C                     Z-ADDSRLN      X              41SET IND TO LNG                050124
+0502 C  N41                MOVE ' '       SRA,X            WIDEN SRCH ARG.               050235
+0503 C  N41      SRLN      SUB  1         SRLN           41* BY ONE.                     050346
+0504 C                     MOVEASRA,1     AZIP             REST.ZIP-CODE                 050457
+0505 C                     Z-ADD2         SRLO             SRCH FOR                      050568
+0506 C                     Z-ADDEOPD      SRHI             * NEW LIMITS                  050679
+0507 C  N41                Z-ADD1         SRLO                                           0507
+0508 C  N41                GOTO B324                                                     0508
+0509 C                     SETON                     25    HI AND LO KNOWN               050980
+0510 C                     GOTO B327                                                     051091
+0511 C*                                                                                  051191
+0512 C********************************************************************               051202
+0513 C*       PAGE BACKWARDS                                             *               051313
+0514 C********************************************************************               051424
+0515 C*                                                                                  051535
+0516 C           B41       TAG                                                           051646
+0517 C           SRPG      SUB  #LNC      DIFF             CHECK IF FIRST                051768
+0518 C           DIFF      COMP SRLO                   41  * PAGE DISPL'D                051879
+0519 C  N41                GOTO B411                       NO, GO AHEAD                  051980
+0520 C                     MOVE '0250'    MIC#             YES, DSPLY                    052091
+0521 C                     SETON                     738999* MSG FIRST                   052102
+0522 C                     EXSR PUT                        * PAGE                        052213
+0523 C                     GOTO ENDXAC                     READ NXT SCREEN               052324
+0524 C           B411      TAG                                                           052435
+0525 C                     Z-ADD0         CNO              ERASE CUSNO ARR               052557
+0526 C                     Z-ADD#LNC      X                SET TO HI VALUE               052646
+0527 C                     Z-ADDSRPG      #KEY             1ST LNE LST PGE               052757
+0528 C           SRPG      SUB  1         SRPGE   50       SAV LST LINE                  052868
+0529 C           B412      TAG                                                           052979
+0530 C           #KEY      SUB  1         #KEY                                           053080
+0531 C           #KEY      COMP EOPD                 42  41IF STRT OF OVFW               053191
+0532 C   41                Z-ADDSRHI      #KEY             * AREA REACHED                053202
+0533 C           #KEY      CHAINCXREF                      * READ REC'S                  053313
+0534 C  N42                GOTO B414                       * IN MAIN AREA                053424
+0535 C                     Z-ADD0         Y                RESET INDEX                   053535
+0536 C*                                                                                  053646
+0537 C*       SEARCH OVERFLOW AREA                                                       053757
+0538 C*                                                                                  053868
+0539 C           B413      TAG                                                           053979
+0540 C           Y         ADD  1         Y                                              054080
+0541 C           Y         COMP SRLN                 41    IF SRCH ARG EQ                054191
+0542 C   41                GOTO B414                       * GO AHEAD                    054202
+0543 C           XRA,Y     COMP SRA,Y                    41LOOP TILL CHR'S               054313
+0544 C   41                GOTO B413                       * EQUAL, THEN                 054424
+0545 C                     GOTO B412                       * READ NXT REC.               054535
+0546 C           B414      TAG                                                           054646
+0547 C                     Z-ADDCNUM      CNO,X            SAVE CUST.NO.                 054757
+0548 C           X         SUB  1         X              41IF ARR CONT A                 054868
+0549 C  N41                GOTO B412                       * CMPL PAGE, SV               054979
+0550 C                     Z-ADD#KEY      SRPG             * 1ST LNE REC.                055080
+0551 C                     Z-ADD#LNC      LNCNT            SET COUT TO 9                 055191
+0552 C                     GOTO B44                        * AND DSPLY PGE               055202
+0553 C*                                                                                  055313
+0554 C********************************************************************               055424
+0555 C*       PAGE FORWARD                                               *               055535
+0556 C********************************************************************               055646
+0557 C*                                                                                  055757
+0558 C           B42       TAG                                                           055868
+0559 C                     Z-ADD0         CNO              ERASE CUNO ARRA               055979
+0560 C           LNCNT     COMP #LNC                     41Q LST LINE                    056080
+0561 C   41      SRPGE     ADD  1         #KEY             YES, SEARCH NXT               056191
+0562 C  N41                Z-ADDSRPG      #KEY             NO,SEARCH SAME                056202
+0563 C                     Z-ADD1         X                                              056313
+0564 C                     Z-ADD#KEY      SRPG             SAVE 1ST LINE                 056424
+0565 C           B421      TAG                                                           056535
+0566 C           #KEY      CHAINCXREF                41                                  056646
+0567 C   41                                                                              0567
+0568 COR 07                GOTO B424                       LST REC READ                  056858
+0569 C   25      #KEY      COMP SRHI                   4141IF REC. IN LIM.               056969
+0570 C   25 41             GOTO B423                       * GO AHEAD                    057070
+0571 C                     Z-ADD0         Y                                              057291
+0572 C           B422      TAG                                                           057302
+0573 C           Y         ADD  1         Y                                              057413
+0574 C           Y         COMP SRLN                 41    IF IND GT ARG                 057524
+0575 C   41                GOTO B423                       * LNG ,GO AHEAD               057635
+0576 C           XRA,Y     COMP SRA,Y                    41IF CHR'S MATCH                057746
+0577 C   41                GOTO B422                       * LOOP FOR COMP               057857
+0578 C  N25                Z-ADDEOPD      #KEY             STRT ADD AREA        032477 FROM 571
+0579 C           #KEY      COMP EOPD                 41    IF MAIN AREA                  057968
+0580 C  N41                SETON                     25    * SET HIGH LIMI               058079
+0581 C           #KEY      ADD  1         #KEY                                           058180
+0582 C                     GOTO B421                       READ NXT REC.                 058291
+0583 C           B423      TAG                                                           058302
+0584 C                     Z-ADDCNUM      CNO,X            SAVE CUSNO.                   058413
+0585 C                     Z-ADD#KEY      SRPGE   50       * AND LST REC.                058524
+0586 C           X         ADD  1         X                                              058635
+0587 C           X         COMP #LNC                 41    IF ARRAY FULL,                058746
+0588 C   41                GOTO B424                       * DSPLY PAGE                  058857
+0589 C  N25                Z-ADD#KEY      SRHI             SET HIGH LIMIT                058968
+0590 C           #KEY      COMP EOPD                     41IF LST REC. SET               059079
+0591 C   41                SETON                     25    * IND FOR OV.AR               059180
+0592 C           #KEY      ADD  1         #KEY                                           059291
+0593 C                     GOTO B421                       READ NXT REC.                 059302
+0594 C           B424      TAG                                                           059413
+0595 C           LNCNT     COMP #LNC                     41                              0595
+0596 C           X         SUB  1         LNCNT          42SAVE LINE CTR.                059624
+0597 C   41 42             GOTO B41                                                      0597
+0598 C                     GOTO B44                        DSPLY PAGE                    059835
+0599 C*                                                                                  059946
+0600 C********************************************************************               060057
+0601 C*       LINE NUMBER ENTERED                                        *               060168
+0602 C********************************************************************               060279
+0603 C*                                                                                  060380
+0604 C           B43       TAG                                                           060491
+0605 C  N31      LINE      COMP LNCNT                41    Q VALID LINE NO.              060502
+0606 C  N41N31             GOTO B431                       * AHEAD                       060624
+0607 C                     MOVE '0140'    MIC#             IF NO, DSPLY                  060735
+0608 C                     SETON                     738999* ERROR MSG                   060846
+0609 C                     EXSR PUT                        * INV LINE NO.                060957
+0610 C                     GOTO ENDXAC                     READ NXT SCREEN               061068
+0611 C           B431      TAG                                                           061179
+0612 C                     Z-ADDLINE      X                SET INDEX AND                 061280
+0613 C                     Z-ADDCNO,X     CUSNR            * CUST NO.                    061391
+0614 C                     SETOF                     25    TURN OFF OV IND               061402
+0615 C                     GOTO B31                        DSPLY SCR OE030               061513
+0616 C*                                                                                  0616
+0617 C********************************************************************               061724
+0618 C*       READ CUSTOMER MASTER RECORDS AND DISPLAY PAGES             *               061835
+0619 C********************************************************************               061946
+0620 C*                                                                                  0620
+0621 C           B44       TAG                                                           062157
+0622 C           CNO,#LNC  COMP 0                        41                              06226
+0623 C   41                SETON                     72                                  06237
+0624 C                     Z-ADD0         X                                              062488
+0625 C                     Z-ADDVL#C      VL#              INIT VARI LINNO               062599
+0626 C           CNO,1     COMP 0                        41IF REC FOUND                  062600
+0627 C  N41                GOTO B441                       DISPLAYED                     062711
+0628 C                     SETOF                     72                                  06282
+0629 C                     MOVE '0210'    MIC#             IF NO REC MATCH               062932
+0630 C                     SETON                     8199  * DSPLY ERR MSG               063043
+0631 C                     EXSR PUT                        * NO REC FOUND                063154
+0632 C                     GOTO ENDXAC                     READ NXT SCREEN               063265
+0633 C           B441      TAG                                                           063376
+0634 C           X         ADD  1         X                                              063487
+0635 C           CNO,X     CHAINCUSTMST                    READ CUST.REC.                063598
+0636 C           VL#       ADD  2         VL#              INCR VAR LIN NO               063609
+0637 C           X         COMP LNCNT                    41Q IS IT LST LIN               063710
+0638 C   41                SETON                     89    YES, RESTORE KB               063821
+0639 C   24                SETON                     72    RESET ERR.MSG                 0639
+0640 C   24                SETOF                     24                                  0640
+0641 C                     SETON                     5971  DSPLY SCREEN                  064132
+0642 C                     EXSR PUT                        * O/E045                      064245
+0643 C  N41                GOTO B441                       LOOP TILL LAST                064356
+0644 C                     GOTO ENDXAC                                                   064467
+0645 C*                                                                                  064578
+0646 C********************************************************************               064689
+0647 C*       INPUT   = SHIP-TO ADDRESS OR I.D. OR BLANK                 *               064790
+0648 C*       OUTPUT  = O/E030                                           *               064801
+0649 C********************************************************************               064912
+0650 C*                                                                                  065023
+0651 C           B5        TAG                                                           065134
+0652 C                     EXSR CHCK                                                     065245
+0653 C   KK                GOTO CANCEL                                                   065356
+0654 C   KG                GOTO B201                                                     065467
+0655 C   90                GOTO B501                                                     065578
+0656 C                     MOVE '0010'    MIC#                                           065689
+0657 C                     SETON                     8399                                065790
+0658 C                     EXSR PUT                                                      065801
+0659 C                     GOTO ENDXAC                                                   065912
+0660 C           B501      TAG                                                           066023
+0661 C  N31                                                                              066134
+0662 CORN32                SETON                     26                                  0662
+06630C  N31                                                                              066345
+0664 COR 31 32             GOTO B502                                                     066456
+0665 C                     MOVE SHPNR     SHP#    80                                     066567
+0666 C                     MOVELCUSNR     SHP#                                           066678
+0667 C           SHP#      CHAINSHIPMSTR             41                                  066789
+0668 C  N41                GOTO B502                                                     066890
+0669 C                     MOVE '0110'    MIC#                                           066901
+0670 C                     SETOF                     26                                  0670
+0671 C                     SETON                     8399                                067112
+0672 C                     EXSR PUT                                                      067223
+0673 C                     GOTO ENDXAC                                                   067334
+0674 C           B502      TAG                                                           067445
+0675 C           SAVCUN    CHAINCUSTMST                                                  067556
+0676 C           XACHDR    ADD  1         WKF4N   40                                     067667
+0677 C           WKF4N     CHAINORDERS                                                   067778
+0678 C                     SETOF                     3235                                067889
+0679 C                     SETON                     84                                  067990
+0680 C                     EXSR PUT                                                      068001
+0681 C                     GOTO ENDXAC                                                   068112
+0682 C*                                                                                  068223
+0683 C********************************************************************               068334
+0684 C*       INPUT  = HEADER INFORMATION                                *               068445
+0685 C*       OUTPUT = O/E040                                            *               068556
+0686 C********************************************************************               068667
+0687 C*                                                                                  068778
+0688 C           B6        TAG                                                           068889
+0689 C                     EXSR CHCK                                                     068990
+0690 C   KK                GOTO CANCEL                                                   069001
+0691 C   KG                Z-ADDSAVCUN    CUSNR                                          069112
+0692 C   KG                GOTO B31                                                      069223
+0693 C   90                GOTO B601                                                     069334
+0694 C                     MOVE '0010'    MIC#                                           069445
+0695 C           B600      TAG                                                           069556
+0696 C                     SETON                     6899                                069667
+0697 C                     EXSR PUT                                                      069778
+0698 C                     GOTO ENDXAC                                                   069889
+0699 C           B601      TAG                                                           069990
+0700 C   31                SETOF                     32                                  070001
+0701 C   31                MOVE '0220'    MIC#                                           070112
+0702 C   32                MOVE '0130'    MIC#                                           070223
+0703 C   31                                                                              070334
+0704 COR 32                GOTO B600                                                     070445
+0705 C           DUDTE     COMP 0                        41NO DUE DATE ENT      033177
+0706 C   41                Z-ADDUDATE     DUDTE            DEFAULT TO TODAY     033177
+0707 C           XACHDR    CHAINORDERS                                                   070556
+0708 C                     SETON                     856065                              070667
+0709 C                     SETON                     70                                  07077
+0710 C                     EXSR PUT                                                      070888
+0711 C                     GOTO ENDXAC                                                   070999
+0712 C*                                                                                  071000
+0713 C********************************************************************               071111
+0714 C*       INPUT  = ITEM#, OR PAGING KEYS, OR LINE NUMBER             *               071222
+0715 C*       OUTPUT = ITEM LINES OR PAGES                               *               071333
+0716 C********************************************************************               071444
+0717 C*                                                                                  071555
+0718 C           B7        TAG                                                           071666
+0719 C                     EXSR CHCK                                                     071777
+0720 C   KK                GOTO CANCEL                                                   071888
+0721 C   23 24             SETON                     6063                                071999
+0722 C   24                SETON                     86                                  072000
+0723 C   24                EXSR PUT                                                      072111
+0724 C*  24                SETOF                     24    DELETED              040977   072222
+0725 C   KH                                                                              072333
+0726 COR KI                GOTO B75                                                      072444
+0727 C   KQ                GOTO B72                                                      072556
+0728 C   90                GOTO B704                                                     072661
+0729 C   KB                GOTO B701                                                     072772
+0730 C   KG                GOTO B70                                                      072883
+0731 C                     MOVE '0010'    MIC#                                           072994
+0732 C                     SETON                     60                                  073005
+0733 C                     GOTO B7021                                                    073116
+0734 C           B70       TAG                                                           073227
+0735 C   22                GOTO B75                                                      07333
+0736 C           ORLENC    COMP 0                        35                              073448
+0737 C   35                GOTO B502                                                     073559
+0738 C                     GOTO B702                                                     073660
+0739 C           B701      TAG                                                           073771
+0740 C   22                GOTO B702                                                     073882
+0741 C           ORLENC    COMP 0                        41                              073993
+0742 C   41                GOTO B702                                                     074004
+0743 C                     GOTO B703                                                     074115
+0744 C           B702      TAG                                                           074226
+0745 C                     MOVE '0020'    MIC#                                           074337
+0746 C                     SETON                     60                                  074448
+0747 C           B7021     TAG                             * OUTPUT                      074559
+0748 C                     SETOF                     24    * ERROR              040977
+0749 C                     SETON                     868999* MESSAGES                    074660
+0750 C   63N44             SETOF                     99    * FOR                         074771
+0751 C                     EXSR PUT                        * SCREEN                      074882
+0752 C                     GOTO ENDXAC                     * O/E040                      074993
+0753 C           B703      TAG                                                           075004
+0754 C                     SETON                     87                                  075115
+0755 C                     EXSR PUT                                                      075226
+0756 C                     GOTO ENDXAC                                                   075337
+0757 C*                                                                                  075448
+0758 C********************************************************************               075559
+0759 C*       ENTER MODE                                                 *               075660
+0760 C********************************************************************               075771
+0761 C*                                                                                  075882
+0762 C           B704      TAG                                                           075993
+0763 C  N23                GOTO B7041                                                    076004
+0764 C                     SETON                     89                                  0761
+0765 C                     SETON                     606586RESET SUBST                   076215
+0766 C                     EXSR PUT                        * LINES                       076326
+0767 C           B7041     TAG                                                           076438
+0768 C   31                MOVE '0050'    MIC#                                           076549
+0769 C   31                SETON                     60                                  076650
+0770 C   31                GOTO B7021                                                    076761
+0771 C  N34                GOTO B78                                                      076873
+0772 C   34 22             MOVE '0140'    MIC#                                           076984
+0773 C   34 22             SETON                     61                                  077095
+0774 C   34 22             GOTO B7021                                                    077106
+0775 C   32                MOVE '0040'    MIC#                                           077217
+0776 C   32                SETON                     62                                  077328
+0777 C   32                GOTO B7021                                                    077439
+0778 C           ITNBR     CHAINITEMMST              41                                  077540
+0779 C   41                MOVE '0050'    MIC#                                           077651
+0780 C   41                SETON                     60                                  077762
+0781 C   41                GOTO B7021                                                    077873
+0782 C   23      ITNBR     COMP ITNSUB                   41                              0779
+0783 C   23N41             SETOF                     23                                  0780
+0784 C           QTYOR     COMP QTYOH                41                                  078184
+0785 C   23      QTYOH     COMP 0                    23                                  0782
+0786 C   41 23             MOVE '*'       PTL     1                                      07839
+0787 C   41 23             Z-ADDQTYOH     QTYSH        4141                              07840
+0788 C   41                SETON                     626323                              078515
+0789 C   41                SETOF                     65    SET FOR DISPLAY      040977
+0790 C   41                Z-ADDITNBR     ITNSUB                                         0786
+0791 C   41                SETON                     668689                              078726
+0792 C   41                EXSR PUT                                                      0788
+0793 C   41                GOTO ENDXAC                                                   078937
+0794 C           B7042     TAG                                                           0790
+0795 C   23                SETON                     586586                              0791
+0796 C   23                EXSR PUT                                                      0792
+0797 C                     SETOF                     3523                                079348
+0798 C           XACITR    CHAINORDERS                                                   079459
+0799 C           QTYOTO    ADD  QTYOR     QTYOTO                                         079560
+0800 C           QTYSH     COMP 0                    41                         031977   0796
+0801 C   41      QTYSTO    ADD  QTYSH     QTYSTO                                         0797
+0802 C  N41      QTYSTO    ADD  QTYOR     QTYSTO                                         079871
+0803 C  N41      QTYOH     SUB  QTYOR     QTYOH                                          079982
+0804 C   41      QTYOH     SUB  QTYSH     QTYOH                                          0800
+0805 C                     SETON                     7879                                080193
+0806 C                     EXSR PUT                                                      080204
+0807 C           XACITR    ADD  1         XACITR                                         080315
+0808 C           ORLENC    ADD  1         ORLENC                                         080426
+0809 C           ORLLST    ADD  1         ORLLST                                         080537
+0810 C           ORLENC    COMP #LNI                 41                                  080648
+0811 C  N41                GOTO B705                                                     080759
+0812 C                     Z-ADD1         ORLENC                                         080860
+0813 C                     Z-ADDORLLST    ORLSTC                                         080971
+0814 C                     SETON                     77                                  081082
+0815 C           B705      TAG                                                           081193
+0816 C           ORLENC    MULT 2         VL#                                            081204
+0817 C           VL#       ADD  VL#I      VL#                                            081315
+0818 C                     Z-ADDORLLST    VL#CUR  20                                     08142
+0819 C                     SETON                     598889                              081536
+0820 C                     EXSR PUT                                                      081649
+0821 C                     GOTO ENDXAC                                                   081750
+0822 C*                                                                                  081861
+0823 C********************************************************************               081972
+0824 C*       DISPLAY SUBSTITUTION ITEMS ON CK16                         *               082083
+0825 C********************************************************************               082194
+0826 C*                                                                                  082205
+0827 C           B72       TAG                                                           082316
+0828 C                     SETON                     6063                                082427
+0829 C           ITNBR     CHAINITEMSUB              41                                  082538
+0830 C  N41                GOTO B721                                                     082649
+0831 C                     MOVE '0260'    MIC#                                           082750
+0832 C                     SETON                     44                                  0828
+0833 C                     GOTO B7021                                                    082961
+0834 C           B721      TAG                                                           083072
+0835 C                     Z-ADDITNBR     ITNSUB                                         0831
+0836 C                     Z-ADD0         X                RESET INDICES                 083283
+0837 C                     Z-ADD0         Y                                              083394
+0838 C           B722      TAG                                                           083405
+0839 C           X         ADD  1         X                INCR INDEX                    083516
+0840 C           SUB,X     CHAINITEMMST              41    READ ITEMMST                  083627
+0841 C   41                GOTO B723                       NO REC. FOUND                 083738
+0842 C           QTYOH     COMP QTYOR                41  41IF QTY NOT                    083849
+0843 C  N41                GOTO B723                       * AVAIL GO AHD.               083950
+0844 C           Y         ADD  1         Y                IND QTY OUTP.                 084061
+0845 C                     MOVE SUB,X     SITM,Y           ITEMNO. TO OUTP               084172
+0846 C                     Z-ADDQTYOH     SITQ,Y           QTYOH TO OUTPUT               084283
+0847 C           B723      TAG                                                           084394
+0848 C           X         COMP 6                        41ONE OF THE                    084405
+0849 C  N41      Y         COMP 4                        41* ARRAYS PROC.                084516
+0850 C  N41                GOTO B722                       IF NO, LOOP                   084627
+0851 C           SITM,1    COMP '        '               41                              084738
+0852 C   41                MOVE '0240'    MIC#                                           084849
+0853 C   41                SETON                     44                                  0849
+0854 C   41                GOTO B7021                                                    085050
+0855 C                     SETOF                     5565  * SET FOR DSPLY      040977
+0856 C                     SETON                     648689YES,DSPL SUB-                 085161
+0857 C                     EXSR PUT                        * STITUTE ITEMS               085272
+0858 C                     GOTO ENDXAC                     READ NXT SCREEN               085383
+0859 C*                                                                                  085494
+0860 C********************************************************************               085505
+0861 C*       REVIEW MODE                                                *               085616
+0862 C********************************************************************               085727
+0863 C*                                                                                  085838
+0864 C           B75       TAG                                                           085949
+0865 C   KG                GOTO B7507                                                    086050
+0866 C   KI                GOTO B7504                                                    086161
+0867 C*                                                                                  08627
+0868 C*       PAGE FORWARD                                                               08638
+0869 C*                                                                                  08649
+0870 C  N22                MOVE '0020'    MIC#                                           086502
+0871 C  N22                GOTO B7021                                                    086613
+0872 C           VL#REL    COMP ORLLST                   41                              08672
+0873 C   41                MOVE '0270'    MIC#                                           08683
+0874 C   41                GOTO B7021                                                    08694
+0875 C                     SETON                     22                                  087054
+0876 C           VL#RSL    ADD  #LNI      VL#RSL                                         087187
+0877 C           VL#REL    ADD  #LNI      VL#REL                                         087298
+0878 C           VL#REL    COMP ORLLST               41                                  087309
+0879 C   41                Z-ADDORLLST    VL#REL                                         087410
+0880 C   41                SETON                     77                                  087521
+0881 C                     GOTO B751                                                     087632
+0882 C*                                                                                  08774
+0883 C*       PAGE BACKWARD                                                              08785
+0884 C*                                                                                  08796
+0885 C           B7504     TAG                                                           088073
+0886 C           ORLSTC    COMP 1                        41                              088184
+0887 C   41                MOVE '0020'    MIC#                                           088295
+0888 C   41                GOTO B7021                                                    088307
+0889 C   22      VL#RSL    COMP 1                        41                              08841
+0890 C   22 41             MOVE '0250'    MIC#                                           08852
+0891 C   22 41             GOTO B7021                                                    08863
+0892 C   22      VL#RSL    SUB  #LNI      VL#RSL                                         088748
+0893 C  N22      ORLSTC    SUB  #LNI      VL#RSL                                         088859
+0894 C           VL#RSL    COMP 1                      41                                088960
+0895 C   41                Z-ADD1         VL#RSL                                         089071
+0896 C           VL#RSL    ADD  #LNI      VL#REL                                         089182
+0897 C           VL#REL    SUB  1         VL#REL                                         0892
+0898 C                     SETON                     22                                  089393
+0899 C                     GOTO B751                                                     089404
+0900 C           B7507     TAG                                                           089515
+0901 C                     SETOF                     22                                  089626
+0902 C                     Z-ADDORLSTC    VL#RSL                                         089737
+0903 C                     Z-ADDORLLST    VL#REL                                         089848
+0904 C           ORLENC    COMP #LNI                   77                                089959
+0905 C                     GOTO B751                                                     090060
+0906 C*                                                                                  090171
+0907 C********************************************************************               090282
+0908 C*       READ ORDER ITEM RECORDS AND DISPLAY                        *               090393
+0909 C********************************************************************               090404
+0910 C*                                                                                  090515
+0911 C           B751      TAG                                                           090626
+0912 C                     Z-ADDVL#I      VL#                                            090737
+0913 C                     Z-ADDVL#RSL    WKF2N   20                                     090848
+0914 C           VL#RSL    SUB  1         VL#CUR                                         09095
+0915 C           B7511     TAG                                                           091069
+0916 C           WKF2N     COMP VL#REL                   41                              091170
+0917 C   41                SETON                     89                                  091281
+0918 C           WKF2N     ADD  1         WKF2N                                          091392
+0919 C           VL#       ADD  2         VL#                                            091403
+0920 C           VL#CUR    ADD  1         VL#CUR                                         091514
+0921 C           XACHDR    ADD  WKF2N     WKF4N                                          091625
+0922 C                     SETON                     35                                  091736
+0923 C           WKF4N     CHAINORDERS                                                   091847
+0924 C                     SETOF                     3335                                091958
+0925 C                     Z-ADDUNITP     SPPRIC                                         09206
+0926 C           QTYOR     COMP 0                        32                              09217
+0927 C                     SETON                     5988                                092289
+0928 C                     EXSR PUT                                                      092392
+0929 C  N41                GOTO B7511                                                    092403
+0930 C                     GOTO ENDXAC                                                   092514
+0931 C*                                                                                  092625
+0932 C********************************************************************               092736
+0933 C*       CHANGE MODE                                                *               092847
+0934 C********************************************************************               092958
+0935 C*                                                                                  093069
+0936 C           B78       TAG                                                           093170
+0937 C   22                GOTO B781                                                     093281
+0938 C           ORLINE    COMP ORLSTC                 41                                093392
+0939 C  N41      ORLINE    COMP ORLLST               41                                  093403
+0940 C  N41                GOTO B783                                                     093514
+0941 C                     GOTO B782                                                     093625
+0942 C           B781      TAG                                                           093736
+0943 C           ORLINE    COMP VL#RSL                 41                                093847
+0944 C  N41      ORLINE    COMP VL#REL               41                                  093958
+0945 C  N41                GOTO B783                                                     094069
+0946 C           B782      TAG                                                           094170
+0947 C                     MOVE '0140'    MIC#                                           094281
+0948 C                     SETON                     61                                  094392
+0949 C                     GOTO B7021                                                    094403
+0950 C           B783      TAG                                                           094514
+0951 C                     Z-ADDITNBR     ITNNEW  80                                     094625
+0952 C                     Z-ADDQTYOR     WKF7N   70                                     094736
+0953 C           XACHDR    ADD  1         WKF4N                                          094848
+0954 C           WKF4N     ADD  ORLINE    WKF4N                                          094959
+0955 C                     SETON                     35                                  095060
+0956 C           WKF4N     CHAINORDERS                                                   095171
+0957 C                     SETOF                     35                                  095282
+0958 C           ITNNEW    CHAINITEMMST              41                                  095393
+0959 C  N41                GOTO B784                                                     095404
+0960 C                     MOVE '0050'    MIC#                                           095515
+0961 C                     SETON                     60                                  095626
+0962 C                     GOTO B7021                                                    095737
+0963 C           B784      TAG                                                           095848
+0964 C           ITNNEW    COMP ITNBR                    41                              095959
+0965 C   41                GOTO B787                       NOT NEW ITEM                  096060
+0966 C   32                MOVE '0040'    MIC#                                           096171
+0967 C   32                SETON                     62                                  096282
+0968 C   32                GOTO B7021                                                    096393
+0969 C           WKF7N     COMP QTYOH                41                                  096404
+0970 C  N41                GOTO B786                       QTYOR = QTYSH                 096515
+0971 C                     SETON                     236663                              096626
+0972 C                     SETON                     628689                              096737
+0973 C                     SETOF                     65    SHOW SUBST MSG       040977
+0974 C                     EXSR PUT                                                      096848
+0975 C                     GOTO ENDXAC                                                   096959
+0976 C           B786      TAG                                                           097060
+0977 C                     Z-ADDQTYSH     QTYSHO  70       *              111977
+0978 C                     Z-ADDQTYOR     QTYORO  70       * SAVE                        097171
+0979 C                     Z-ADDITNBR     ITNOLD  80       *                             097282
+0980 C                     Z-ADDITNNEW    ITNBR                                          097393
+0981 C           QTYOH     SUB  WKF7N     QTYOH                                          097404
+0982 C                     Z-ADDWKF7N     QTYOR                                          097515
+0983 C                     Z-ADD0         QTYSH            RESET          111977
+0984 C                     Z-ADDLSTPC     LSTPCN  62                                     097626
+0985 C                     MOVE ITDSC     ITDSCN 27                                      09773
+0986 C                     SETON                     7879                                097847
+0987 C                     EXSR PUT                                                      097958
+0988 C           ITNOLD    CHAINITEMMST                                                  098069
+0989 C           QTYOH     ADD  QTYORO    QTYOH                                          098170
+0990 C           QTYOTO    SUB  QTYORO    QTYOTO                          111977
+0991 C           QTYOTO    ADD  WKF7N     QTYOTO                          111977
+0992 C           QTYSHO    COMP 0                        41               111977
+0993 C  N41      QTYSTO    SUB  QTYSHO    QTYSTO                          111977
+0994 C   41      QTYSTO    SUB  QTYORO    QTYSTO                          111977
+0995 C           QTYSTO    ADD  WKF7N     QTYSTO                          111977
+0996 C                     SETON                     78                                  098281
+0997 C                     EXSR PUT                                                      098392
+0998 C                     Z-ADDLSTPCN    LSTPC                                          09840
+0999 C                     MOVE ITDSCN    ITDSC                                          09851
+1000 C                     GOTO B789                                                     098623
+1001 C           B787      TAG                                                           098734
+1002 C           QTYSH     COMP 0                        41 IS IT ZERO    111977
+1003 C  N41      QTYSH     SUB  WKF7N     QTYORO           NO USE FOR ADJ 111977
+1004 C   41      QTYOR     SUB  WKF7N     QTYORO           YES USE THIS   111977         098845
+1005 C           QTYOH     ADD  QTYORO    QTYORO       41                                098956
+1006 C  N41                GOTO B788                                                     099067
+1007 C                     SETON                     238689                              099178
+1008 C                     SETON                     626366                              099289
+1009 C                     SETOF                     65    * SHOW SUBST MSG     040977
+1010 C                     EXSR PUT                                                      099390
+1011 C                     GOTO ENDXAC                                                   099401
+1012 C           B788      TAG                                                           099512
+1013 C           QTYOTO    SUB  QTYOR     QTYOTO                          111977
+1014 C           QTYOTO    ADD  WKF7N     QTYOTO                          111977
+1015 C           QTYSH     COMP 0                        41               111977
+1016 C  N41      QTYSTO    SUB  QTYSH     QTYSTO                          111977
+1017 C   41      QTYSTO    SUB  QTYOR     QTYSTO                          111977
+1018 C           QTYSTO    ADD  WKF7N     QTYSTO                          111977
+1019 C                     Z-ADD0         QTYSH            RESET          111977
+1020 C                     Z-ADDQTYORO    QTYOH                                          099623
+1021 C                     Z-ADDWKF7N     QTYOR                                          099734
+1022 C                     Z-ADDUNITP     LSTPC                                          099845
+1023 C                     SETON                     7879                                099956
+1024 C                     EXSR PUT                                                      100067
+1025 C           B789      TAG                                                           100178
+1026 C   22      ORLINE    SUB  VL#RSL    VL#                                            100289
+1027 C  N22      ORLINE    SUB  ORLSTC    VL#                                            100390
+1028 C           VL#       MULT 2         VL#                                            100401
+1029 C           VL#       ADD  VL#I      VL#                                            100512
+1030 C           VL#       ADD  2         VL#                                            1006
+1031 C                     Z-ADDORLINE    VL#CUR                                         10072
+1032 C                     SETON                     598889                              100833
+1033 C                     EXSR PUT                                                      100946
+1034 C                     GOTO ENDXAC                                                   101057
+1035 C*                                                                                  101168
+1036 C********************************************************************               101279
+1037 C*       MOVE COMPLETED ORDER TO COMMON AREA                        *               101380
+1038 C********************************************************************               101491
+1039 C*                                                                                  101502
+1040 C           B8        TAG                                                           101613
+1041 C                     EXSR CHCK                                                     101724
+1042 C   KK                GOTO CANCEL                                                   101835
+1043 C   KG                GOTO B82                                                      101946
+1044 C   90                GOTO B81                                                      102057
+1045 C                     MOVE '0010'    MIC#                                           102168
+1046 C                     SETON                     8799                                102279
+1047 C                     EXSR PUT                                                      102380
+1048 C                     GOTO ENDXAC                                                   102491
+1049 C           B81       TAG                                                           102502
+1050 C   31 32             GOTO B811                                                     102613
+1051 C           XACITR    CHAINORDERS                                                   102724
+1052 C                     SETON                     75                                  102835
+1053 C                     EXSR PUT                                                      102946
+1054 C           XACITR    ADD  1         XACITR                                         103057
+1055 C           B811      TAG                                                           103168
+1056 C   33 34             GOTO B83                                                      103279
+1057 C           XACITR    CHAINORDERS                                                   103380
+1058 C                     SETON                     76                                  103491
+1059 C                     EXSR PUT                                                      103502
+1060 C                     GOTO B83                                                      103613
+1061 C           B82       TAG                                                           103724
+1062 C                     SETON                     65                                  1038
+1063 C                     SETON                     358560                              103935
+1064 C           XACHDR    CHAINORDERS                                                   104046
+1065 C           XACHDR    ADD  1         WKF4N                                          104157
+1066 C           WKF4N     CHAINORDERS                                                   104268
+1067 C                     EXSR PUT                                                      104379
+1068 C                     GOTO B7507                                                    104480
+1069 C           B83       TAG                                                           104591
+1070 C                     SETOF                     07                                  104602
+1071 C                     SETON                     81                                  104713
+1072 C                     EXSR PUT                                                      104824
+1073 C           B831      TAG                                                           104946
+1074 C                     SETON                     35                                  105057
+1075 C                     SETOF                     010203                              105168
+1076 C                     SETOF                     040507                     033177   105279
+1077 C           XACHDR    CHAINORDERS                                                   105380
+1078 C   07                GOTO B831E                                                    105491
+1079 C                     MOVE OURSO     SAVORN                                         105502
+1080 C                     SETON                     74                                  105613
+1081 C                     EXSR PUT                                                      105724
+1082 C   05      QTYOR     COMP 0                        41                     033177   1058
+1083 C   41 05             GOTO B8311                                           033177   1059
+1084 C           COMRLN    ADD  1         COMRLN                                         106035
+1085 C           COMRLN    CHAINORDERS                                                   106146
+1086 C                     SETOF                     07                                  106257
+1087 C   01                SETON                     70                                  106368
+1088 C   02                SETON                     69                                  106479
+1089 C   05                SETON                     79                                  106580
+1090 C   03                SETON                     75                                  106691
+1091 C   04                SETON                     76                                  106702
+1092 C                     EXSR PUT                                                      106813
+1093 C           B8311     TAG                                                           1069
+1094 C           XACHDR    ADD  1         XACHDR                                         107024
+1095 C                     GOTO B831                                                     107135
+1096 C           B831E     TAG                                                           107246
+1097 C                     SETOF                     35                                  107357
+1098 C           900       CHAINORDERS                                                   1074
+1099 C                     SETON                     67                                  1075
+1100 C                     EXSR PUT                                                      1076
+1101 C                     GOTO ENDXAC                                                   107768
+1102 C*                                                                                  107879
+1103 C********************************************************************               107980
+1104 C*       ORDER CANCEL ROUTINE                                       *               108091
+1105 C********************************************************************               108102
+1106 C*                                                                                  108213
+1107 C           CANCEL    TAG                                                           108324
+1108 C                     SETOF                     2223                                1084
+1109 C   92                                                                              108535
+1110 COR 93                GOTO CANEND                                                   108646
+1111 C                     SETON                     35                                  108757
+1112 C           CALOOP    TAG                                                           108868
+1113 C           XACITR    SUB  1         XACITR                                         108979
+1114 C           XACITR    CHAINORDERS                                                   109080
+1115 C                     SETON                     74                                  109191
+1116 C                     EXSR PUT                                                      109202
+1117 C  N05                GOTO CAN01                                                    109313
+1118 C           ITNBR     CHAINITEMMST                                                  109424
+1119 C           QTYOH     ADD  QTYSH     QTYOH                                          109535
+1120 C                     SETON                     78                                  109646
+1121 C                     EXSR PUT                                                      109757
+1122 C           CAN01     TAG                                                           109868
+1123 C           XACITR    COMP XACHDR                   41                              109979
+1124 C  N41                GOTO CALOOP                                                   110080
+1125 C           CANEND    TAG                                                           110191
+1126 C                     SETON                     81                                  110202
+1127 C                     EXSR PUT                                                      110313
+1128 C                     GOTO ENDXAC                                                   110424
+1129 C*                                                                                  110535
+1130 C********************************************************************               110646
+1131 C*       END OF TRANSACTION PROCESSING                              *               110757
+1132 C********************************************************************               110868
+1133 C*                                                                                  110979
+1134 C           ENDXAC    TAG                                                           111080
+1135 C                     SETOF                     010203                              111191
+1136 C                     SETOF                     040507                              111202
+1137 C*                                                                                  111313
+1138 C********************************************************************               111424
+1139 C*       INITIALIZATION OF CONTROL FIELDS                           *               111535
+1140 C*       AND FINDING THE WS DATA AREA ON DISK                       *               111646
+1141 C********************************************************************               111757
+1142 C*                                                                                  111868
+1143 CSR         INIT      BEGSR                                                         111979
+1144 CSR                   Z-ADD0         VL#     20                                     112080
+1145 CSR                   Z-ADD0         VL#RSL                                         112191
+1146 CSR                   Z-ADD0         VL#REL                                         112202
+1147 CSR                   Z-ADD1         ORLSTC                                         112313
+1148 CSR                   Z-ADD0         ORLENC                                         112424
+1149 CSR                   Z-ADD0         ORLLST                                         112535
+1150 CSR                   MOVE WSID      WKF2N                                          112647
+1151 CSR                   MOVEL'0'       WKF2N                                          112758
+1152 CSR         WKF2N     MULT 100       XACHDR                                         112869
+1153 CSR         XACHDR    SUB  99        XACHDR                                         112970
+1154 CSR         XACHDR    ADD  2         XACITR                                         113081
+1155 CSR                   Z-ADD0         QTYOTO                                         113192
+1156 CSR                   Z-ADD0         QTYSTO                                         113203
+1157 CSR                   SETOF                     26                                  1133
+1158 CSR         1         CHAINCXREF                                                    1134
+1159 CSR 91                GOTO INITE                      FIRST CYCLE                   1135
+1160 CSR                   SETON                     35                                  1136
+1161 CSR         900       CHAINORDERS                                    5/2/77 RSH
+1162 CSRN08                Z-ADD900       COMRLN                          5/2/77 RSH
+1163 CSR                   SETOF                     35                                  1139
+1164 CSR                   SETON                     91                                  1140
+1165 CSR                   Z-ADD8         #LNC    20                                     1141
+1166 CSR                   Z-ADD6         #LNI    20                                     1142
+1167 CSR                   Z-ADD3         VL#C    20                                     1143
+1168 CSR                   Z-ADD5         VL#I    20                                     1144
+1169 CSR 21                GOTO INITE                                                    114514
+1170 CSR                   SETOF                     KAKBKC                              114625
+1171 CSR                   SETOF                     KDKEKF                              114736
+1172 CSR                   SETOF                     KGKHKI                              114847
+1173 CSR                   SETOF                     KJKLKM                              114958
+1174 CSR                   SETOF                     KKKNKP                              115069
+1175 CSR                   SETOF                     KQKRKS                              115170
+1176 CSR                   SETOF                     KTKUKV                              115281
+1177 CSR                   SETOF                     KWKXKY                              115392
+1178 CSR                   MOVE ' '       WSID    2                                      115403
+1179 CSR         INITE     ENDSR                                                         115514
+1180 C*                                                                                  115625
+1181 C********************************************************************               115736
+1182 C*       COMMAND KEY CHECKING                                       *               115847
+1183 C********************************************************************               115958
+1184 C*                                                                                  116069
+1185 CSR         CHCK      BEGSR                                                         116170
+1186 CSR                   SETOF                     4190                                116281
+1187 CSR KA                                                                              116392
+1188 COR KB                                                                              116403
+1189 COR KG                                                                              116514
+1190 COR KH                                                                              116625
+1191 COR KI                                                                              116736
+1192 COR KK                                                                              116847
+1193 COR KL                SETON                     41                                  116958
+1194 CSR 41                GOTO CHCKE                                                    117069
+1195 CSR KC                                                                              117170
+1196 COR KD                                                                              117281
+1197 COR KE                                                                              117392
+1198 COR KF                                                                              117403
+1199 COR KJ                                                                              117514
+1200 COR KM                                                                              117625
+1201 COR KN                                                                              117736
+1202 COR KP                SETON                     41                                  117847
+1203 CSR 41                GOTO CHCKE                                                    117958
+1204 CSR KQ                                                                              118069
+1205 COR KR                                                                              118170
+1206 COR KS                                                                              118281
+1207 COR KT                                                                              118392
+1208 COR KU                                                                              118403
+1209 COR KV                                                                              118514
+1210 COR KW                                                                              118625
+1211 COR KX                SETON                     41                                  118736
+1212 CSR KY                SETON                     41                                  118847
+1213 CSRN41                SETON                     90                                  118958
+1214 CSR         CHCKE     ENDSR                                                         119069
+1215 C*                                                                                  119170
+1216 C********************************************************************               119281
+1217 C*       GENERAL PUT ROUTINE                                        *               119392
+1218 C********************************************************************               119403
+1219 C*                                                                                  119514
+1220 CSR         PUT       BEGSR                                                         119625
+1221 CSR                   Z-ADDVL#       F2      20                                     1197
+1222 C*R         VL#       SUB  1         VL#              DELETE FOR NEW BUILD 032877   1198
+1223 CSR                   EXCPT                                                         119936
+1224 CSR                   Z-ADDF2        VL#                                            1200
+1225 CSR 73 99                                                                           1201
+1226 COR 86 99             SETON                     24                                  120247
+1227 CSR 99                SETOF                     23                                  12035
+1228 CSR                   SETOF                     5944                                1204
+1229 CSR                   SETOF                     606162                              120569
+1230 CSR                   SETOF                     6364                       040977   120670
+1231 CSR                   SETOF                     666768                              120781
+1232 CSR                   SETOF                     697071                              120892
+1233 CSR                   SETOF                     7273                                120903
+1234 CSR                   SETOF                     777879                              121014
+1235 CSR                   SETOF                     747576                              121125
+1236 CSR                   SETOF                     808182                              121236
+1237 CSR                   SETOF                     838485                              121358
+1238 CSR                   SETOF                     868788                              121469
+1239 CSR                   SETOF                     8999                                121570
+1240 C*                    SETON                     245565* NON-DSPLY MSGS     040977
+1241 C                     SETON                       5565               5/2/77 RSH
+1242 CSR                   ENDSR                                                         121681
+1243 OWST     E        80N99                                                             121791
+1244 O       ORR       80 99                                                             12180
+1245 O                                   K6 'O/E000'                                     121912
+1246 O                         MIC#       4                                              122024
+1247 O        E        81                                                                122135
+1248 O                                   K6 'O/E010'                                     122246
+1249 O                         MIC#       4                                              122358
+1250 O        E        82                                                                122469
+1251 O                                   K6 'O/E020'                                     122570
+1252 O                         SAVORN     5                                              122682
+1253 O                         UDATE Y   13                                              122793
+1254 O                         SAVCUN    19                                              122804
+1255 O                         CUSNM     44                                              122915
+1256 O                         CUSA1     69                                              123026
+1257 O                         CUSA2     94                                              123137
+1258 O                         CUSA3    119                                              123248
+1259 O        E        84                                                                123359
+1260 O                                   K6 'O/E030'                                     123460
+1261 O                         SAVORN     5                                              123572
+1262 O                         UDATE Y   13                                              123683
+1263 O                         SAVCUN    19                                              123794
+1264 O                         CUSNM     44                                              123805
+1265 O                         SHPNR Z   46                                              123916
+1266 O                         SHPNM     71                                              124027
+1267 O                         CUSA1     96                                              124138
+1268 O                         SHPA1    121                                              124249
+1269 O                         CUSA2    146                                              124350
+1270 O                         SHPA2    171                                              124461
+1271 O                         CUSA3    196                                              124572
+1272 O                         SHPA3    221                                              124683
+1273 O                         MIC#     225                                              124794
+1274 O        E        85                                                                124805
+1275 O                                   K6 'O/E040'                                     124916
+1276 O                         SAVORN     5                                              125028
+1277 O                         UDATE Y   13                                              125139
+1278 O                         CUSNR     19                                              125240
+1279 O                         CUSNM     44                                              125351
+1280 O                         SHPNR Z   46                                              125462
+1281 O                         SHPNM     71                                              125573
+1282 O                         CUSPO     81                                              125684
+1283 O                         CUSPD Y   89                                              125795
+1284 O                         PAGE      99                                              125806
+1285 O                         DUDTE Y   97                                              125917
+1286 O        E        87                                                                126028
+1287 O                                   K6 'O/E070'                                     126139
+1288 O                         ORLLSTZ    3                                              126241
+1289 O                         QTYOTOZ   12                                              126352
+1290 O                         QTYSTOZ   21                                              126463
+1291 O                         MIC#      25                                              126574
+1292 O        E        77                                                                126685
+1293 O                                   K3 'O/E'                                        126796
+1294 O        E        88                                                                126808
+1295 O                                   K6 'O/E045'                                     126919
+1296 O                         VL#CUR     2                                              127021
+1297 O                         ITNBR     15                                              127132
+1298 O                         QTYOR Z   26                                              127243
+1299 O                         LSTPC 1   36                                              127354
+1300 O                N33      SPPRIC1   36                                              127465
+1301 O                         ITDSC     64                                              127576
+1302 O                         QTYSH ZB  75                                              127687
+1303 O                         PTL    B  78                                              127798
+1304 O                 32                26 '*******'                                    127800
+1305 O                 32                75 '*******'                                    127911
+1306 O        E        83                                                                128022
+1307 O                                   K6 'O/E020'                                     128133
+1308 O                         MIC#     123                                     031777   128245
+1309 O        E        86                                                                128356
+1310 O                                   K6 'O/E040'                                     128467
+1311 O                         MIC#     158                                     031777   128579
+1312 O                         SHPNM     71                                     031977
+1313 O                 66      QTYOH Z  102                                     031777   128680
+1314 O                 64      SITM   B 134                                     031777   128791
+1315 O                 64      SITQ   B 154 '     '                             031777   128802
+1316 O        E        72                                                                128913
+1317 O                                   K6 'CUSR01'                                     129024
+1318 O                         SRA       30                                              129136
+1319 O                                    5 ' / '                                        12924
+1320 O                         AZIP       2                                              129357
+1321 O        E        73                                                                129468
+1322 O                                   K6 'CUSR01'                                     129579
+1323 O                         MIC#      31                                     031777   129681
+1324 O        E        71                                                                129792
+1325 O                                   K6 'O/E045'                                     129803
+1326 O                         X     Z    2                                              129915
+1327 O                         CNO,X      9                                              130026
+1328 O                         CUSNM     36                                              130137
+1329 O                         CUSA1     63                                              130248
+1330 O                         CUSA3     90                                              130359
+1331 O        E        68                                                                130464
+1332 O                                   K6 'O/E030'                                     130575
+1333 O                         MIC#     225                                     031777   130687
+1334 OORDERS  E        70                                                                130790
+1335 O                                    2 'BL'                                         130802
+1336 O                         SAVORN     7                                              130913
+1337 O                         SAVCUN    13                                              131024
+1338 O                         CUSPO     23                                              131135
+1339 O                         CUSPD     29                                              131246
+1340 O                         DUDTE     35                                              131357
+1341 O                         UDATE     41                                              131468
+1342 O                         ORLLST    43                                              131579
+1343 O                 98      SLSNR     43                                              131680
+1344 O                         WSID      46                                              13179
+1345 O        E        84N35                                                             131801
+1346 O       OR        69                                                                131912
+1347 O                                    2 'BM'                                         132023
+1348 O                         SAVORN     7                                              132134
+1349 O                         SHPNM     32                                              132245
+1350 O                         SHPA1     57                                              132356
+1351 O                         SHPA2     82                                              132467
+1352 O                         SHPA3    107                                              132578
+1353 O                         SAVCUN   154                                              132689
+1354 O        E        79                                                                132790
+1355 O                                    2 'BQ'                                         132801
+1356 O                         SAVORN     7                                              132912
+1357 O                         ITNBR     15                                              133023
+1358 O                         QTYOR     22                                              133134
+1359 O                         QTYSH     29                                              133245
+1360 O                         LSTPC     38                                              133356
+1361 O                         ITNSA     47                                              133467
+1362 O                         WHSLC     52                                              133578
+1363 O                         ITDSC     79                                              13368
+1364 O                N33      SPPRIC    38                                              133799
+1365 O                 98      UNITP     38                                              133800
+1366 O        E        75                                                                133911
+1367 O                                    2 'BN'                                         134022
+1368 O                         SAVORN     7                                              134133
+1369 O                         SHIN1     37                                              134244
+1370 O                         SHIN2     67                                              134355
+1371 O        E        76                                                                134466
+1372 O                                    2 'BP'                                         134577
+1373 O                         SAVORN     7                                              134688
+1374 O                         INVIN1    32                                              134799
+1375 O                         INVIN2    57                                              134800
+1376 O        E        67                                                                1349
+1377 O                                    2 'BR'                                         1350
+1378 O                         COMRLN     6                                              1351
+1379 O                         ORNO      11                                              1352
+1380 O        E        74                                                                135333
+1381 O                                   24 '                        '                   135444
+1382 O                                   48 '                        '                   135555
+1383 O                                   72 '                        '                   135666
+1384 O                                   96 '                        '                   135777
+1385 O                                  120 '                        '                   135888
+1386 OITEMMST E        78                                                                135911
+1387 O                         QTYOH    111P                                             136022

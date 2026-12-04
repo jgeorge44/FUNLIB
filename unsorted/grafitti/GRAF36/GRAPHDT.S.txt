@@ -1,0 +1,8 @@
+GRAPHDT,1
+0005                    Display Graphic Data on screen
+0007                    1.  Create and display bar chart
+0008                    2.  Maintain bar chart disk file
+0009                    3.  Display bar charts from disk file
+0010                    4.  Display DAILY SALES bar chart
+0013                   23.  ALTERNATE MENU SELECTION
+0015                   24.  SIGN OFF **

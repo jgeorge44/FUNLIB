@@ -1,0 +1,1173 @@
+0001 H     024                      B              03                     INI010
+0002 F*
+0003 F*
+0004 F**************************************************************************
+0005 F*
+0006 F*
+0007 F*  TITLE   - STORES INVENTORY MASTER-FILE INQUIRY.
+0008 F*
+0009 F*  PROCEDURE   PSEARCH
+0010 F*
+0011 F*  PURPOSE - ALLOWS ONLINE INQUIRIES BY KOHLER MATERIAL NUMBER,
+0012 F*            BY ALPHA SEARCH KEY, BY ITEM CLASS, AND BY
+0013 F*            MANUFACTURER NUMBER.
+0014 F*
+0015 F*  AUTHOR  - DAVE ANNIS
+0016 F*
+0017 F*      DATE  10/02/80     PROJECT NUMBER  0509
+0018 F*
+0019 F*
+0020 F**************************************************************************
+0021 F*
+0022 F*
+0023 FSCREEN  CD  F     614            WORKSTN
+0024 F                                              KNUM       01
+0025 F                                              KID    TERMID
+0026 F                                              KFMTS  INI010FM
+0027 F*  WORKSTATION FILE.
+0028 FDMM0050 IC    145 145R13AI     4 DISK
+0029 F*  ITEM MASTER - DEFINED FOR RANDOM READS BY KEY
+0030 FLMM0050 ID    145 145L13AI     4 DISK
+0031 F*  ITEM MASTER - DEFINED FOR SEQUENTIAL READS BY LIMITS
+0032 FRMM0050 IC    145 145R           DISK
+0033 F*  ITEM MASTER - DEFINED FOR RANDOM READS BY RECORD NUMBER
+0034 FDMM0150 ID    141 141L14AI     4 DISK
+0035 F*  ITEM BALANCE FILE
+0036 FFS71    IC    191 191R10AI     4 DISK
+0037 F*  EXTRA DESCRIPTION FILE
+0038 FMANKEY  ID     32  32L22AI     1 DISK
+0039 F*  MANUFACTURER NUMBER CROSS-REFERENCE FILE - FV93
+0040 FDQM0050 ID     64  64L 7AI    58 DISK
+0041 F*  ALPHA KEY CROSS-REFERENCE FILE - FV94
+0042 E/EJECT
+0043 E                    ERR     1   5 64
+0044 E*  ERROR MESSAGES FOR SCREEN 1
+0045 E                    MES     1   2 22
+0046 E*  MESSAGES FOR SCREEN2
+0047 E                    LIS         8 74
+0048 E*  SCREEN ARRAY FOR SCREEN 2
+0049 E                    BAL         6 60
+0050 E*  SCREEN ARRAY FOR BALANCE RECORDS ON SCREEN 3.
+0051 E                    EI          9  1
+0052 E*  EDIT ARRAY - USED BY EDIT ROUTINE AS THE INPUT FIELD
+0053 E                    EO         11  1
+0054 E*  EDIT ARRAY - USED BY EDIT ROUTINE AS THE OUTPUT FIELD.
+0055 E                    MI         19  1
+0056 E*  ARRAY TO DEFINE THE MANUFACTURER NUMBER INPUT BY THE USER
+0057 E                    MK         19  1
+0058 E*  ARRAY TO DEFINE THE MANUFACTURER NUMBER IN FV93.
+0059 E                    ILK         8 10
+0060 E*  ARRAY OF INPUT KEYS FROM SCREEN 2.
+0061 E                    RRN        19  5 0
+0062 E*  ARRAY OF RELATIVE RECORD NUMBERS IN FV94.
+0063 E                    AI          5  1
+0064 E*  ARRAY TO DEFINE THE ALPHA KEY INPUT BY THE USER
+0065 E                    AK          5  1
+0066 E*  ARRAY TO DEFINE THE ALPHA KEY IN FV93.
+0067 I/EJECT
+0068 I*
+0069 I*
+0070 I********************************************************************
+0071 I*
+0072 I*  WORKSTATION INPUT RECORDS.
+0073 I*
+0074 I********************************************************************
+0075 I*
+0076 I* FORMAT- SCREEN1
+0077 I*
+0078 ISCREEN  NS  01   1 C1
+0079 I                                        1   1 SCID
+0080 I*  SCREEN ID - '1'
+0081 I                                        2  11 I1KM
+0082 I*  REQUESTED MATERIAL NUMBER
+0083 I                                       12  30 I1MAN
+0084 I*  REQUEST - MANUFACTURER NUMBER
+0085 I                                       31  35 I1ALF
+0086 I*  REQUEST - ALPHA KEY
+0087 I                                       36  37 I1CLS
+0088 I*  REQUEST - CLASS NUMBER
+0089 I*
+0090 I* FORMAT- SCREEN2
+0091 I*
+0092 I        NS  02   1 C2
+0093 I                                        1   1 SCID2
+0094 I*  SCREEN ID - '2'
+0095 I                                        2   20S2L
+0096 I*  REQUESTED LINE NUMBER
+0097 I                                        3  82 ILK
+0098 I*  MASTER KEYS FOR EACH LINE ON
+0099 I*  SCREEN 2.
+0100 I*
+0101 I* FORMAT- SCREEN3
+0102 I*
+0103 I        NS  03   1 C3
+0104 I                                        1   1 SCID3
+0105 I*  SCREEN ID - '3'
+0106 I                                        2  11 S3KM
+0107 I*  REQUEST FOR NEW MASTER DISPLAY.
+0108 I*
+0109 I        NS  09
+0110 I*
+0111 I*
+0112 I********************************************************************
+0113 I*
+0114 I*  DMAS II ITEM MASTER RECORD
+0115 I*
+0116 I*            THIS FILE IS DEFINED IN 3 DIFFERENT WAYS -
+0117 I*                 AS AN INDEXED FILE READ RANDOMLY
+0118 I*                 AS AN INDEXED FILE READ SEQUENTIALLY BY LIMITS
+0119 I*                 AS A DIRECT FILE READ RANDOMLY BY RECORD NUMBER
+0120 I*
+0121 I*
+0122 I********************************************************************
+0123 I*
+0124 I*
+0125 IDMM0050 AB  01   1 CM   2 CB
+0126 I*
+0127 I                                        1 145 D50REC
+0128 ILMM0050 NS  02   1 CM   2 CB
+0129 I                                        1 145 L50REC
+0130 IRMM0050 NS  03   1 CM   2 CB
+0131 I                                        1 145 R50REC
+0132 I*
+0133 I*
+0134 I********************************************************************
+0135 I*
+0136 I*  DMAS II ITEM BALANCE RECORDS - ONE PER WAREHOUSE.
+0137 I*
+0138 I********************************************************************
+0139 I*
+0140 I*
+0141 IDMM0150 AA  13   1 CM   2 CC
+0142 I*
+0143 I                                        1   2 RCDCD
+0144 I*  RECORD CODE 'MC'.
+0145 I                                        3   3 ACREX
+0146 I*  ACTIVE CODE  A-ACTIVE D-DELETED.
+0147 I                                        4  16 ITNBX
+0148 I*  MATERIAL NUMBER.
+0149 I                                       17  17 HOUSE
+0150 I*  WAREHOUSE CODE.
+0151 I                                        4  17 ITWHS
+0152 I*  14 CHARACTER MATERIAL NUMBER AND
+0153 I*  WAREHOUSE - THIS IS RECORD KEY.
+0154 I                                        4  13 ITNR10
+0155 I*  10 CHARACTER ITEM NUMBER.
+0156 I                                       20  240WHSLC
+0157 I*  WAREHOUSE LOCATION CODE.
+0158 I                                    P  32  363PHYPRC
+0159 I*  PRICE CALCULATED AT LAST PHYSICAL
+0160 I                                    P  37  413ACOST
+0161 I*  CURRENT CHARGE-OUT PRICE --
+0162 I*  LAST INVOICE PRICE.
+0163 I                                    P  42  440MINBL
+0164 I*  MINIMUM BALANCE.
+0165 I                                    P  45  470PHYQTY
+0166 I*  QUANTITY ON HAND AT LAST
+0167 I*  PHYSICAL.
+0168 I                                    P  48  510QTYOH
+0169 I*  CURRENT QUANTITY ON HAND.
+0170 I                                    P  49  510QTYOH5
+0171 I*  'QTYOH' 5 DIGITS.
+0172 I                                    P  52  550QTYOO
+0173 I*  CURRENT QUANTITY ON ORDER.
+0174 I                                    P  56  590QTYRS
+0175 I*  QUANTITY BACK-ORDERED TODAY.
+0176 I                                    P  60  630QTYOB
+0177 I*  TOTAL QUANTITY BACK-ORDERED.
+0178 I                                    P  64  670RECMO
+0179 I*  QUANTITY RECEIVED - MTD.
+0180 I                                    P  68  710ADJMO
+0181 I*  QUANTITY ADJUSTED - MTD.
+0182 I                                    P  72  750SAQMO
+0183 I*  QUANTITY ISSUED - MTD.
+0184 I                                    P  76  790SAQYR
+0185 I*  QUANTITY ISSUED - YTD.
+0186 I                                    P  80  830DRSYR
+0187 I*  QUANTITY SOLD LAST YEAR.
+0188 I                                    P  84  850YRSTK
+0189 I*  STOCK-OUTS THIS YEAR.
+0190 I                                    P  86  870ORDMO
+0191 I*  UNUSED FIELD.
+0192 I                                    P  88  900ORDYR
+0193 I*  NUMBER OF MONTHS ON SYSTEM -
+0194 I*  LAST YEAR.
+0195 I                                    P  91  952SALMO
+0196 I*  VALUE ISSUED - MTD.
+0197 I                                    P  96 1002SALYR
+0198 I*  VALUE ISSUED - YTD.
+0199 I                                    P 101 1052SACMO
+0200 I*  UNUSED FIELD.
+0201 I                                    P 106 1102SACYR
+0202 I*  VALUE ISSUED - LAST YEAR.
+0203 I                                      111 1120NOMOS
+0204 I*  NUMBER OF MONTHS ON SYSTEM - YTD.
+0205 I                                    P 113 1160TMEBL
+0206 I*  TOTAL OF MONTH ENDING BALANCES
+0207 I*  FOR THIS YEAR.
+0208 I                                    P 117 1200DOFLS
+0209 I*  DATE OF LAST ISSUE.
+0210 I                                    P 121 1240MDATE
+0211 I*  DATE OF LAST MAINTENANCE.
+0212 I                                      125 1290ALLBC
+0213 I*  NUMBER OF STOCK-OUTS LAST YEAR.
+0214 I                                      130 1310PHYYR
+0215 I*  YEAR OF LAST PHYSICAL.
+0216 I                                    P 132 1363EINVPR
+0217 I*  PRICE ON FIRST INVOICE OF THIS
+0218 I*  CALENDAR YEAR.
+0219 I                                    P 137 1380ACCNT
+0220 I*  INVENTORY ACCOUNT NUMBER.
+0221 I                                    P 139 1410WHMAXQ
+0222 I*  MAXIMUM BALANCE.
+0223 I*
+0224 I*
+0225 I********************************************************************
+0226 I*
+0227 I*  KOHLER EXTRA DESCRIPTION RECORD - MANUFACTURER INFORMATION
+0228 I*
+0229 I********************************************************************
+0230 I*
+0231 I*
+0232 IFS71    AA  09   1 CM   2 CN
+0233 I*
+0234 I                                        1   2 MNDCD
+0235 I                                        3   3 MNCODE
+0236 I                                        4  13 MNMATL
+0237 I                                       14  27 MN1
+0238 I                                       28  71 MN2
+0239 I                                       72 116 MN3
+0240 I                                      117 145 MN4
+0241 I                                      146 162 MNMFG
+0242 I                                      163 181 MNDRWG
+0243 I                                      182 191 MNITEM
+0244 I*
+0245 I*
+0246 I****************************************************************
+0247 I*
+0248 I*  MANUFACTURER NUMBER KEY FILE
+0249 I*
+0250 I****************************************************************
+0251 I*
+0252 I*
+0253 IMANKEY  NS  11
+0254 I*
+0255 I                                        1  19 KMAN
+0256 I*  MANUFACTURER NUMBER
+0257 I                                       20  22 KSEQ
+0258 I*  SEQUENCE NUMBER
+0259 I                                       23  32 KKMNO
+0260 I*  KOHLER MATERIAL NUMBER
+0261 I*
+0262 I*
+0263 I****************************************************************
+0264 I*
+0265 I*
+0266 I*
+0267 I****************************************************************
+0268 I*
+0269 I*
+0270 IDQM0050 NS  12
+0271 I*
+0272 I                                    P   1   30RN1
+0273 I                                    P   4   60RN2
+0274 I                                    P   7   90RN3
+0275 I                                    P  10  120RN4
+0276 I                                    P  13  150RN5
+0277 I                                    P  16  180RN6
+0278 I                                    P  19  210RN7
+0279 I                                    P  22  240RN8
+0280 I                                    P  25  270RN9
+0281 I                                    P  28  300RN10
+0282 I                                    P  31  330RN11
+0283 I                                    P  34  360RN12
+0284 I                                    P  37  390RN13
+0285 I                                    P  40  420RN14
+0286 I                                    P  43  450RN15
+0287 I                                    P  46  480RN16
+0288 I                                    P  49  510RN17
+0289 I                                    P  52  540RN18
+0290 I                                    P  55  570RN19
+0291 I*  ARRAY OF RECORD NUMBERS FOR
+0292 I*  THIS ALPHA KEY RECORD.
+0293 I                                       58  62 ALFKEY
+0294 I*  FIRST 4 CHARACTERS OF ALPHA KEY.
+0295 I*
+0296 I*
+0297 I****************************************************************
+0298 I*
+0299 I*    DATA STRUCTURES
+0300 I*
+0301 I****************************************************************
+0302 I*
+0303 I*
+0304 I            DS
+0305 I                                        1  60 BALLIN
+0306 I                                        1   1 BHSE
+0307 I                                        2   6 BLOC
+0308 I                                        7  17 BCOST
+0309 I                                       18  25 BOH
+0310 I                                       26  33 BOO
+0311 I                                       34  41 BOB
+0312 I                                       42  49 BMIN
+0313 I                                       50  57 BMAX
+0314 I                                       58  60 BACT
+0315 I            DS
+0316 I                                        1  74 LSTLIN
+0317 I                                        1  10 LSTKM
+0318 I                                       11  29 LSTMAN
+0319 I                                       30  74 LSTDSC
+0320 I            DS
+0321 I                                        1 145 D50REC
+0322 I                                        1 145 L50REC
+0323 I                                        1 145 R50REC
+0324 I                                        1   2 RCDCD
+0325 I                                        3   3 ACREC
+0326 I                                        4   5 GRP1
+0327 I*  FIRST 2 DIGITS OF MATERIAL NO.
+0328 I                                        4  16 ITNBR
+0329 I                                        4  13 ITM10
+0330 I                                       17  35 MFRNR
+0331 I                                       36  370ITCLC
+0332 I                                       38  380GROUP
+0333 I*                                      39  430WHSLC
+0334 I                                       44  49 VNDNR
+0335 I                                       50  54 ALPHI
+0336 I                                       55  85 ITDSC
+0337 I                                       87  88 UNMSR
+0338 I                                       89  91 ALTUM
+0339 I                                       92  920SURCD
+0340 I                                       93  970QMULT
+0341 I                                       98  980BCKCD
+0342 I                                      109 111 LSTUM
+0343 I                                      118 1180PTRCD
+0344 I                                      122 1221TAXC1
+0345 I                                      123 1231TAXC2
+0346 I                                      124 1241TAXC3
+0347 I                                      129 129 EDBB1
+0348 I                                      130 135 EXT
+0349 I                                      136 136 PLANR
+0350 I                                      137 137 SIMPL
+0351 I                                      138 138 AVAIL
+0352 I                                      139 140 BUYER
+0353 I                                      141 141 MORP
+0354 I                                      142 142 COMPS
+0355 I*
+0356 I            DS
+0357 I                                        1   50RN1
+0358 I                                        6  100RN2
+0359 I                                       11  150RN3
+0360 I                                       16  200RN4
+0361 I                                       21  250RN5
+0362 I                                       26  300RN6
+0363 I                                       31  350RN7
+0364 I                                       36  400RN8
+0365 I                                       41  450RN9
+0366 I                                       46  500RN10
+0367 I                                       51  550RN11
+0368 I                                       56  600RN12
+0369 I                                       61  650RN13
+0370 I                                       66  700RN14
+0371 I                                       71  750RN15
+0372 I                                       76  800RN16
+0373 I                                       81  850RN17
+0374 I                                       86  900RN18
+0375 I                                       91  950RN19
+0376 I                                        1  95 RRN
+0377 I*
+0378 I*
+0379 I            DS
+0380 I*
+0381 I                                        1   3 PZERO
+0382 I                                        1   1 BYTE1
+0383 I                                        2   2 BYTE2
+0384 I                                        3   3 BYTE3
+0385 C/EJECT
+0386 C                     BITOF'01234567'BYTE1
+0387 C                     BITOF'01234567'BYTE2
+0388 C                     BITOF'0123'    BYTE3
+0389 C                     BITON'4567'    BYTE3
+0390 C*                                                    1ST CYCLE PROCESSING-INITIALIZES
+0391 C*                                                    PZERO WITH PACKED DECIMAL ZERO.
+0392 C                     MOVE ',   .   'CMASK  11
+0393 C*                                                    EDIT MASK FOR OUTPUT OF COST FIELD.
+0394 C                     MOVE ',    '   AMASK  11
+0395 C*                                                    EDIT MASK FOR NUMERIC FIELDS.
+0396 C                     MOVE ' '       BLK01   1
+0397 C*                                                    BLANK WORK FIELD.
+0398 C                     READ SCREEN
+0399 C           S1A       TAG
+0400 C                     SETON                     21
+0401 C                     EXCPT
+0402 C                     SETOF                     21
+0403 C                     READ SCREEN
+0404 C   KG                SETON                     LR
+0405 C   KG                GOTO STOP
+0406 C                     SETOF                     47
+0407 C           I1KM      COMP ' '                      51
+0408 C   51                GOTO S1B
+0409 C                     MOVELI1KM      KEY50  13
+0410 C                     EXSR DISMAS
+0411 C*                                                    DISPLAY REQUESTED MASTER RECORDS.
+0412 C                     GOTO END
+0413 C           S1B       TAG
+0414 C           I1MAN     COMP ' '                      51
+0415 C   51                GOTO S1C
+0416 C                     EXSR GETMAN
+0417 C                     GOTO END
+0418 C           S1C       TAG
+0419 C           I1ALF     COMP ' '                      51
+0420 C   51                GOTO S1D
+0421 C                     EXSR GETALF
+0422 C                     GOTO END
+0423 C           S1D       TAG
+0424 C           I1CLS     COMP '00'                     47
+0425 C  N47      I1CLS     COMP '  '                     47
+0426 C   47                Z-ADD1         E       20
+0427 C   47                GOTO END
+0428 C                     EXSR GETCLS
+0429 C           END       TAG
+0430 C   47                EXSR ERROR
+0431 C*                                                    IF ERROR FOUND, PERFORM SUBROUTINE
+0432 C*                                                    TO GET ERROR MESSAGE.
+0433 C  NKG                GOTO S1A
+0434 C*                                                    IF CMD KEY 7 WAS NOT PRESSED, GO
+0435 C*                                                    BACK TO BEGINNING FOR SCREEN 1.
+0436 C           STOP      TAG
+0437 C                     SETON                     LR
+0438 C*                                                    END OF PROGRAM.
+0439 C/EJECT
+0440 C*
+0441 C*
+0442 C**************************************************************************
+0443 C*
+0444 C*
+0445 C* TITLE -  DISMAS
+0446 C*
+0447 C* PURPOSE- DISPLAYS MASTER FILE RECORDS FROM ALL FILES ON
+0448 C*          SCREEN 3. MUST PASS KM NUMBER IN 'KEY50'.
+0449 C*
+0450 C* INDICATORS USED/AFFECTED - 47  GENERAL ERROR INDICATOR.
+0451 C*                            51  GENERAL WORK INDICATOR.
+0452 C*                            42  END OF BALANCES FOR THIS KM NO.
+0453 C*
+0454 C*
+0455 C**************************************************************************
+0456 C*
+0457 C*
+0458 CSR         DISMAS    BEGSR
+0459 C*
+0460 C           NEWMAS    TAG
+0461 C*                                                    START OF DISPLAY OF MASTER RECORD.
+0462 C                     MOVELKEY50     KEY150 14
+0463 C                     MOVELKEY50     KEY71  10
+0464 C*                                                    KEY50 HOLDS THE KM NUMBER OF THE ITEM
+0465 C*                                                    THAT HAS BEEN REQUESTED.
+0466 C*                                                    IT MUST BE STORED IN FIELDS OF THE
+0467 C*                                                    CORRECT LENGTH FOR USE AS THE KEY FOR
+0468 C*                                                    THE BALANCE AND DESCRIPTION FILES.
+0469 C           KEY50     CHAINDMM0050              47
+0470 C*                                                    READ ITEM MASTER.
+0471 C  N47      ACREC     COMP 'D'                      47
+0472 C   47                Z-ADD2         E
+0473 C   47                GOTO ENDMAS
+0474 C*                                                    IF NO RECORD FOUND, STORE ERROR CODE
+0475 C*                                                    AND QUIT.
+0476 C           AVAIL     COMP 'Y'                  5151
+0477 C  N51      KEY71     CHAINFS71                 51
+0478 C  N51                GOTO DOBAL
+0479 C*                                                    IF ITEM HAS EXTRA DESCRIPTION,
+0480 C*                                                    GO GET IT. OTHERWISE, BLANK OUT THE
+0481 C*                                                    CRT FIELDS.
+0482 C                     MOVE *BLANK    MN1
+0483 C                     MOVE *BLANK    MN2
+0484 C                     MOVE *BLANK    MN3
+0485 C                     MOVE *BLANK    MN4
+0486 C                     MOVE *BLANK    MNMFG
+0487 C                     MOVE *BLANK    MNDRWG
+0488 C                     MOVE *BLANK    MNITEM
+0489 C           DOBAL     TAG
+0490 C           KEY150    SETLLDMM0150
+0491 C*                                                    POINT TO FIRST BALANCE RECORD.
+0492 C           NEXTBL    TAG
+0493 C*
+0494 C                     MOVE *BLANK    BAL
+0495 C*                                                    BLANK ARRAY OF BALANCE LINES.
+0496 C                     Z-ADD0         BL      10
+0497 C*                                                    SET ARRAY INDEX.
+0498 C           LUPDOB    TAG
+0499 C*                                                    START OF LOOP FOR BALANCE LINES.
+0500 C                     SETOF                     42
+0501 C                     READ DMM0150                  42
+0502 C  N42      KEY50     COMP ITNBX                4242
+0503 C*                                                    READ BALANCE RECORD. IF KEY IS NOT
+0504 C*                                                    THE REQUESTED ONE OR IF END-OF-FILE,
+0505 C*                                                    DONE WITH BALANCES.
+0506 C   42                GOTO GOTBAL
+0507 C*
+0508 C           ACREX     COMP 'D'                      51
+0509 C   51                GOTO LUPDOB
+0510 C*                                                    SKIP DELETED RECORDS.
+0511 C           BL        ADD  1         BL
+0512 C*                                                    INCREMENT POINTER.
+0513 C*
+0514 C*                                                    THE FOLLOWING CODE WILL TAKE FIELDS
+0515 C*                                                    FROM THE BALANCE RECORD, EDIT THEM
+0516 C*                                                    PROPERLY, AND STORE THEM IN THE
+0517 C*                                                    DATA STRUCTURE 'BALLIN', WHICH WILL
+0518 C*                                                    THEN BE MOVED TO THE ARRAY 'BAL' FOR
+0519 C*                                                    DISPLAY ON SCREEN 3.
+0520 C                     MOVE HOUSE     BHSE
+0521 C                     MOVE WHSLC     BLOC
+0522 C                     MOVE ACCNT     BACT
+0523 C*
+0524 C                     Z-ADDACOST     EDNUM   93
+0525 C                     SETON                     64
+0526 C                     EXSR EDIT
+0527 C                     SETOF                     64
+0528 C*                                                    'EDIT' IS SUBROUTINE TO INSERT
+0529 C*                                                    PUNCTUATION AND ZERO SUPRESS. IND-64
+0530 C*                                                    SIGNALS THE SUBROUTINE THAT THIS
+0531 C*                                                    NUMBER CONTAINS DECIMAL PLACES.
+0532 C                     MOVEAEO        BCOST
+0533 C*                                                    'EO' IS THE ARRAY THAT THE EDIT
+0534 C*                                                    SUBROUTINE LEAVES THE EDITED FIELD IN
+0535 C                     Z-ADDQTYOH     EDNUM
+0536 C                     EXSR EDIT
+0537 C                     MOVEAEO,4      BOH
+0538 C*                                                    ONLY THE LAST 8 POSITIONS OF THE
+0539 C*                                                    11 POSITION ARRAY ARE USED IN
+0540 C*                                                    EDITTING A SIX DIGIT NUMBER.
+0541 C                     Z-ADDQTYOO     EDNUM
+0542 C                     EXSR EDIT
+0543 C                     MOVEAEO,4      BOO
+0544 C                     Z-ADDQTYOB     EDNUM
+0545 C                     EXSR EDIT
+0546 C                     MOVEAEO,4      BOB
+0547 C                     Z-ADDMINBL     EDNUM
+0548 C                     EXSR EDIT
+0549 C                     MOVEAEO,4      BMIN
+0550 C                     Z-ADDWHMAXQ    EDNUM
+0551 C                     EXSR EDIT
+0552 C                     MOVEAEO,4      BMAX
+0553 C*
+0554 C                     MOVE BALLIN    BAL,BL
+0555 C*                                                    STORE BALANCE LINE.
+0556 C           BL        COMP 6                        51
+0557 C  N51                GOTO LUPDOB
+0558 C*                                                    IF SCREEN NOT FILLED, GET ANOTHER
+0559 C*                                                    BALANCE RECORD.
+0560 C           GOTBAL    TAG
+0561 C*                                                    HAVE ALL THE SCREEN LINES NEEDED.
+0562 C                     SETON                     23
+0563 C                     EXCPT
+0564 C                     SETOF                     23
+0565 C*                                                    DISPLAY SCREEN 3.
+0566 C                     READ SCREEN
+0567 C*
+0568 C                     MOVE S3KM      I1KM
+0569 C*                                                    SET UP SCREEN 1 KM NO. FIELD TO EQUAL
+0570 C*                                                    LAST ITEM VIEWED.
+0571 C   KG
+0572 COR KB
+0573 COR KA                GOTO ENDMAS
+0574 C*                                                    IF A COMMAND KEY WAS PRESSED, QUIT.
+0575 C           S3KM      COMP KEY71                5151
+0576 C   51                MOVELS3KM      KEY50
+0577 C   51                GOTO NEWMAS
+0578 C*                                                    IF KOHLER NUMBER WAS CHANGED BY THE
+0579 C*                                                    USER, GO DISPLAY THAT MASTER.
+0580 C   42                GOTO DOBAL
+0581 C*                                                    IF ENTER/REC ADV WAS PRESSED AND WE
+0582 C*                                                    HAD THE LAST BALANCE RECORD, START
+0583 C*                                                    REBUILDING THE SCREEN FROM THE START.
+0584 C                     GOTO NEXTBL
+0585 C*                                                    IF NOT AT THE END OF THE BALANCE
+0586 C*                                                    RECORDS, CONTINUE READING FROM WHERE
+0587 C*                                                    WE LEFT OFF.
+0588 C           ENDMAS    ENDSR
+0589 C/EJECT
+0590 C*
+0591 C*
+0592 C**************************************************************************
+0593 C*
+0594 C*
+0595 C* TITLE -  EDIT
+0596 C*
+0597 C* PURPOSE- ADDS PUNCTUATION AND ZERO SUPRESSES A 9 DIGIT NUMERIC
+0598 C*          FIELD. LEAVES RESULT IN ARRAY 'EO'.
+0599 C*
+0600 C* INDICATORS USED/AFFECTED - 61  GENERAL WORK INDICATOR
+0601 C*                            62  2ND GENERAL WORK INDICATOR.
+0602 C*                            64  SIGNAL FROM CALLING ROUTINE -
+0603 C*                                IF ON, FIELD HAS 3 DECIMAL POS.
+0604 C*
+0605 C**************************************************************************
+0606 C*
+0607 C*
+0608 CSR         EDIT      BEGSR
+0609 C*
+0610 C   64                GOTO SETECS
+0611 C                     MOVEAAMASK     EO
+0612 C           EDNUM     COMP 0                      61
+0613 C   61                MOVE '-'       EO,11
+0614 C*                                                    IF NUMBER IS NEGATIVE, PUT MINUS SIGN
+0615 C*                                                    IN LAST POSITION OF ARRAY.
+0616 C   61      EDNUM     MULT -1        EDNUM
+0617 C*                                                    REVERSE MINUS SIGN.
+0618 C                     Z-ADD10        R
+0619 C*                                                    SET POINTER FOR RECEIVING ARRAY TO
+0620 C*                                                    10TH POSITION.
+0621 C                     Z-ADD6         S
+0622 C*                                                    SET POINTER TO THE SENDING ARRAY AT
+0623 C*                                                    POSITION JUST LEFT OF DECIMAL POINT.
+0624 C                     MOVE EDNUM     EDNUMA  9
+0625 C*                                                    SET UP ALPHA FIELD FOR 'MOVEA'.
+0626 C                     MOVEAEDNUMA    EI
+0627 C*                                                    STORE NUMBER TO BE EDITTED IN ARRAY.
+0628 C                     GOTO LUPE1
+0629 C           SETECS    TAG
+0630 C*                                                    SET-UP FOR FIELD WITH 3 DECIMAL
+0631 C*                                                    POSITIONS AND NO SIGN.
+0632 C                     Z-ADD9         S       20
+0633 C*                                                    SET POINTER FOR SENDING ARRAY TO LAST
+0634 C*                                                    CHARACTER IN THE ARRAY.
+0635 C                     Z-ADD11        R       20
+0636 C*                                                    SET POINTER FOR RECEIVING ARRAY TO
+0637 C*                                                    THE END OF THE ARRAY.
+0638 C                     MOVE EDNUM     EDNUMA  9
+0639 C*                                                    SET UP ALPHA FIELD FOR 'MOVEA'.
+0640 C                     MOVEAEDNUMA    EI
+0641 C*                                                    STORE NUMBER TO BE EDITTED IN ARRAY.
+0642 C                     MOVEACMASK     EO
+0643 C*                                                    MOVE PUNCTUATION TO RECEVING ARRAY.
+0644 C           LUPE1     TAG
+0645 C                     SETOF                     62
+0646 C*                                                    INDICATOR NOT SET OFF BY CALCS.
+0647 C           EO,R      COMP ' '                      61
+0648 C   61                MOVE EI,S      EO,R
+0649 C*                                                    IF RECEIVING ARRAY CHARACTER IS
+0650 C*                                                    BLANK, IT IS REPLACED BY A CHARACTER
+0651 C*                                                    FROM THE SENDING ARRAY.
+0652 C   61      S         SUB  1         S              62
+0653 C*                                                    DECREMENT THE SENDING ARRAY POINTER
+0654 C*                                                    WHEN AN ELEMENT IS USED. ALSO, TEST
+0655 C*                                                    THE POINTER FOR ZERO.
+0656 C           R         SUB  1         R
+0657 C*                                                    MOVE RECEIVING POINTER BACK.
+0658 C  N62                GOTO LUPE1
+0659 C*                                                    LOOP UNTIL ALL SENDING ARRAY ELEMENTS
+0660 C*                                                    HAVE BEEN USED.
+0661 C   64                Z-ADD7         EZSUP   20
+0662 C*                                                    IF FIELD WITH DECIMAL PLACES, SET END
+0663 C*                                                    POINT FOR ZERO SUPPRESSION ONE SPACE
+0664 C*                                                    AHEAD OF DECIMAL POINT.
+0665 C  N64                Z-ADD10        EZSUP
+0666 C*                                                    IF NO DECIMAL PLACES,END ZERO
+0667 C*                                                    SUPRESSION WITH LAST DIGIT.
+0668 C                     Z-ADD1         R
+0669 C*                                                    SET POINTER TO FRONT OF RECEIVING
+0670 C*                                                    FIELD FOR START OF ZERO SUPPRESSION.
+0671 C           LUPE2     TAG
+0672 C*
+0673 C           EO,R      COMP '0'                  61
+0674 C   61                GOTO ENDED
+0675 C*                                                    STOP ZERO SUPPRESSION WHEN A
+0676 C*                                                    CHARACTER GREATER THAN ZERO IS FOUND.
+0677 C                     MOVE ' '       EO,R
+0678 C*                                                    BLANK OUT NON-SIGNIFICANT POSITION.
+0679 C           R         ADD  1         R
+0680 C*                                                    BUMP R.
+0681 C           R         COMP EZSUP                  61
+0682 C   61                GOTO LUPE2
+0683 C*                                                    REPEAT AS LONG AS WE HAVE NOT
+0684 C*                                                    REACHED THE END POINT.
+0685 C           ENDED     ENDSR
+0686 C/EJECT
+0687 C*
+0688 C*
+0689 C**************************************************************************
+0690 C*
+0691 C*
+0692 C* TITLE -  GETMAN
+0693 C*
+0694 C* PURPOSE- USES THE MANUFACTURER NUMBER REQUESTED BY THE USER TO
+0695 C*          LOCATE THE CORRESPONDING KM NUMBERS.
+0696 C*
+0697 C* INDICATORS USED/AFFECTED - 41  NO MATCH FOUND IN MFG KEY FILE.
+0698 C*                            51  GENERAL WORK INDICATOR.
+0699 C*                            47  GENERAL ERROR INDICATOR.
+0700 C*
+0701 C*
+0702 C**************************************************************************
+0703 C*
+0704 C*
+0705 CSR         GETMAN    BEGSR
+0706 C*
+0707 C                     MOVEAI1MAN     MI
+0708 C*                                                    STORE INPUT MFG. NUMBER.
+0709 C                     SETON                     41
+0710 C*                                                    INDICATOR THAT NO MATCHES HAVE BEEN
+0711 C*                                                    FOUND IN THE MFG. KEY FILE. IT IS SET
+0712 C*                                                    OFF WHEN A MATCH IS FOUND.
+0713 C                     Z-ADD19        MLEN    20
+0714 C*                                                    SET CHARACTER COUNTER TO FIELD SIZE.
+0715 C           LUPCT1    TAG
+0716 C*                                                    LOOP TO COUNT CHARACTERS ENTERED BY
+0717 C*                                                    THE USER.
+0718 C           MI,MLEN   COMP ' '                      51
+0719 C  N51                GOTO ENDCT1
+0720 C*                                                    FOUND A NON-BLANK CHARACTER ON THE
+0721 C*                                                    END OF THE INPUT FIELD.
+0722 C           MLEN      SUB  1         MLEN           51
+0723 C*                                                    DECREMENT LENGTH COUNTER AND CHECK
+0724 C*                                                    IT FOR ZERO.
+0725 C  N51                GOTO LUPCT1
+0726 C*                                                    IF NOT ZERO, KEEP LOOPING. THERE
+0727 C*                                                    WILL ALWAYS BE AT LEAST ONE CHARACTER
+0728 C*                                                    IN THIS FIELD.
+0729 C           ENDCT1    TAG
+0730 C                     MOVELI1MAN     KEY22  22
+0731 C*                                                    STORE INPUT FIELD IN AREA THAT IS THE
+0732 C*                                                    SAME SIZE AS THE KEY FOR THE MFG. KEY
+0733 C                     MOVE PZERO     KEY22
+0734 C*                                                    LAST 3 BYTES OF KEY IS A PACKED FIELD
+0735 C*                                                    SO THIS PART OF THE KEY FOR A 'SETLL'
+0736 C*                                                    OPERATION MUST BE PACKED ZERO.
+0737 C*                                                    FILE.
+0738 C           RSETMN    TAG
+0739 C*                                                    START LOOKING FOR MATCHES ON REQUEST.
+0740 C           KEY22     SETLLMANKEY
+0741 C*                                                    POINT TO FIRST EQUAL OR GREATER KEY.
+0742 C           PAGEMN    TAG
+0743 C*                                                    START FILLING SCREEN.
+0744 C                     Z-ADD1         LL      10
+0745 C*                                                    POINT AHEAD OF FIRST ARRAY ELEMENT.
+0746 C                     MOVE *BLANK    LIS
+0747 C*                                                    FILL ARRAY WITH BLANKS.
+0748 C           LUPMAN    TAG
+0749 C                     SETOF                     40
+0750 C                     READ MANKEY                   40
+0751 C*                                                    READ A RECORD.
+0752 C   40                GOTO ALLDON
+0753 C*                                                    IF END OF FILE, GO DISPLAY SCREEN.
+0754 C                     MOVEAKMAN      MK
+0755 C*                                                    STORE MFG NUMBER FROM KEY FILE.
+0756 C                     Z-ADD0         X       20
+0757 C*                                                    POINTER FOR COMPARING TWO ARRAYS.
+0758 C           LUPCMP    TAG
+0759 C*                                                    START LOOP FOR COMPARING ARRAYS.
+0760 C           X         ADD  1         X
+0761 C*                                                    BUMP POINTER.
+0762 C           MI,X      COMP MK,X                 4040
+0763 C   40                GOTO ALLDON
+0764 C*                                                    IF NOT EQUAL, END SEARCH.
+0765 C           X         COMP MLEN                   51
+0766 C   51                GOTO LUPCMP
+0767 C*                                                    IF ALL ENTERED CHARACTERS HAVE NOT
+0768 C*                                                    BEEN COMPARED, KEEP COMPARING. ELSE,
+0769 C*                                                    THIS IS A HIT.
+0770 C                     MOVELKKMNO     KEY50
+0771 C           KEY50     CHAINDMM0050
+0772 C*                                                    READ RECORD.
+0773 C           ACREC     COMP 'D'                      51
+0774 C   51                GOTO LUPMAN
+0775 C*                                                    SKIP DELETED RECORDS.
+0776 C                     MOVE *BLANK    LSTDSC
+0777 C*                                                    CLEAR OUTPUT LINE.
+0778 C                     SETOF                     41
+0779 C*                                                    TURN OFF NO-HIT INDICATOR.
+0780 C           AVAIL     COMP 'Y'                      51
+0781 C*                                                    IF EXTRA DESCRIPTION ON FILE, READ IT
+0782 C  N51                GOTO STORLS
+0783 C*                                                    IF NOT, FINISH STORING LIST ITEM.
+0784 C           KKMNO     CHAINFS71                 51
+0785 C   51                GOTO STORLS
+0786 C*                                                    IF NOT FOUND, IGNORE IT.
+0787 C                     MOVE MN1       LSTDSC
+0788 C*                                                    STORE RIGHT HALF OF FIRST DESCRIPTION
+0789 C*                                                    LINE.
+0790 C           STORLS    TAG
+0791 C                     MOVELITDSC     LSTDSC
+0792 C*                                                    STORE LEFT HALF OF FIRST
+0793 C*                                                    DESCRIPTION LINE.
+0794 C                     MOVE KKMNO     LSTKM
+0795 C                     MOVE KMAN      LSTMAN
+0796 C*                                                    STORE OTHER FIELDS FOR LIST SCREEN.
+0797 C                     MOVE LSTLIN    LIS,LL
+0798 C*                                                    STORE DATA STRUCTURE IN ARRAY.
+0799 C           LL        ADD  1         LL
+0800 C           LL        COMP 9                      51
+0801 C*                                                    INCREMENT POINTER AND TEST FOR
+0802 C*                                                    FILLED ARRAY.
+0803 C   51                GOTO LUPMAN
+0804 C*                                                    LOOP UNTIL SCREEN ARRAY FILLED.
+0805 C           ALLDON    TAG
+0806 C   41                SETON                     47
+0807 C   41                Z-ADD4         E
+0808 C   41                GOTO ENDMAN
+0809 C*                                                    IF NO MATCHES FOR THE ENTERED MFG.
+0810 C*                                                    NUMBER DISPLAY ERROR ON SCREEN 1.
+0811 C   40                MOVE MES,1     S2MESS 22
+0812 C  N40                MOVE *BLANK    S2MESS
+0813 C*                                                    IF END OF RECORDS FOUND, GIVE MESSAGE
+0814 C*                                                    TO USER. OTHERWISE, BLANK MESSAGE.
+0815 C           REDISP    TAG
+0816 C*                                                    START TO DISPLAY SCREEN.
+0817 C                     SETON                     22
+0818 C                     EXCPT
+0819 C                     SETOF                     22
+0820 C*
+0821 C                     READ SCREEN
+0822 C   KG
+0823 COR KB                GOTO ENDMAN
+0824 C*                                                    IF A COMMAND KEY WAS PRESSED, QUIT.
+0825 C           S2L       COMP 0                        51
+0826 C*                                                    CHECK FOR A LINE NUMBER ENTERED
+0827 C*                                                    BY THE USER.
+0828 C   51 40             GOTO RSETMN
+0829 C*                                                    IF NO LINE NUMBER ENTERED AND WE WERE
+0830 C*                                                    AT THE END OF THE MATCHING RECORDS,
+0831 C*                                                    GO START AT BEGINNING OF MATCHES.
+0832 C   51                GOTO PAGEMN
+0833 C*                                                    IF NO NUMBER ENTERED AND WE HAVE NOT
+0834 C*                                                    REACHED THE END OF THE MATCHING
+0835 C*                                                    RECORDS, GO FILL ANOTHER SCREEN.
+0836 C           S2L       COMP 9                        51
+0837 C  N51      ILK,S2L   COMP ' '                      51
+0838 C   51                MOVE MES,2     S2MESS
+0839 C   51                Z-ADD0         S2L
+0840 C   51                GOTO REDISP
+0841 C*                                                    IF INVALID LINE NUMBER ENTERED, ZERO
+0842 C*                                                    IT OUT, REDISPLAY SCREEN WITH ERROR.
+0843 C                     MOVELILK,S2L   KEY50
+0844 C*                                                    STORE ELEMENT FROM INPUT LINE KEY
+0845 C*                                                    ARRAY THAT MATCHES LINE NUMBER
+0846 C*                                                    THAT WAS ENTERED BY USER.
+0847 C                     EXSR DISMAS
+0848 C*                                                    PERFORM SUBROUTINE TO DISPLAY SCREEN
+0849 C*                                                    3 WITH MASTER FILE INFORMATION.
+0850 C   KA                GOTO REDISP
+0851 C*                                                    IF CMD 1 WAS PRESSED TO END MASTER
+0852 C*                                                    DISPLAY, GO REDISPLAY LIST SCREEN.
+0853 C*                                                    OTHERWISE, QUIT.
+0854 C           ENDMAN    ENDSR
+0855 C/EJECT
+0856 C*
+0857 C*
+0858 C**************************************************************************
+0859 C*
+0860 C*
+0861 C* TITLE -  GETCLS
+0862 C*
+0863 C* PURPOSE- READS DMM0050 BY LIMITS TO DISPLAY ALL ITEMS IN THE
+0864 C*          REQUESTED CLASS ON THE SELECTION LIST SCREEN.
+0865 C*
+0866 C* INDICATORS USED/AFFECTED - 40  END-OF-FILE ON READ.
+0867 C*                            41  NO RECORDS FOUND FOR CLASS.
+0868 C*                            47  GENERAL ERROR
+0869 C*                            22  DISPLAY SCREEN 2.
+0870 C*
+0871 C*
+0872 C**************************************************************************
+0873 C*
+0874 C*
+0875 CSR         GETCLS    BEGSR
+0876 C*
+0877 C                     SETON                     41
+0878 C*                                                    NO RECORDS FOUND - IS TURNED OFF WHEN
+0879 C*                                                    A RECORD IS FOUND.
+0880 C                     MOVELI1CLS     SET50  13
+0881 C*                                                    STORE REQUESTED CLASS IN FIELD THE
+0882 C*                                                    SAME SIZE AS THE RECORD KEY.
+0883 C           RSETCL    TAG
+0884 C*                                                    START READING FROM FRONT OF CLASS.
+0885 C           SET50     SETLLLMM0050
+0886 C*                                                    POINT TO FIRST RECORD.
+0887 C           PAGECL    TAG
+0888 C*                                                    START BUILDING SCREEN 2.
+0889 C                     Z-ADD1         LL
+0890 C                     MOVE *BLANK    LIS
+0891 C*                                                    SET ARRAY POINTER AND BLANK ARRAY.
+0892 C           LUPCLS    TAG
+0893 C                     SETOF                         40
+0894 C                     READ LMM0050                  40
+0895 C  N40      I1CLS     COMP GRP1                 4040
+0896 C   40                GOTO CLSDON
+0897 C*                                                    IF END-OF-FILE OR NO MORE OF THIS
+0898 C*                                                    CLASS, GO DISPLAY SCREEN 2.
+0899 C           ACREC     COMP 'D'                      51
+0900 C   51                GOTO LUPCLS
+0901 C*                                                    SKIP DELETED RECORDS.
+0902 C                     MOVE *BLANK    LSTDSC
+0903 C           AVAIL     COMP 'Y'                  5151
+0904 C  N51      ITM10     CHAINFS71                 51
+0905 C   51                GOTO NOFS71
+0906 C                     MOVE MN1       LSTDSC
+0907 C           NOFS71    TAG
+0908 C                     MOVELITDSC     LSTDSC
+0909 C                     MOVELITM10     LSTKM
+0910 C                     MOVELMFRNR     LSTMAN
+0911 C*                                                    SET UP LINE ITEMS FOR LIST ARRAY.
+0912 C                     MOVE LSTLIN    LIS,LL
+0913 C*                                                    STORE ITEM IN ARRAY.
+0914 C                     SETOF                     41
+0915 C*                                                    TURN OFF ITEM-NOT-FOUND INDICATOR.
+0916 C           LL        ADD  1         LL
+0917 C           LL        COMP 9                      51
+0918 C   51                GOTO LUPCLS
+0919 C*                                                    INCREMENT LINE POINTER AND LOOP UNTIL
+0920 C*                                                    POINTER IS NOT LESS THAN 9.
+0921 C           CLSDON    TAG
+0922 C   41                SETON                     47
+0923 C   41                Z-ADD5         E
+0924 C   41                GOTO ENDCLS
+0925 C*                                                    IF NO ITEMS FOUND, RETURN TO MAIN
+0926 C*                                                    PROGRAM TO DISPLAY ERROR ON SCREEN 1.
+0927 C   40                MOVE MES,1     S2MESS
+0928 C  N40                MOVE *BLANK    S2MESS
+0929 C*                                                    IF END OF CLASS, DISPLAY MESSAGE -
+0930 C*                                                    OTHERWISE, BLANK MESSAGE.
+0931 C           REDIS2    TAG
+0932 C                     SETON                     22
+0933 C                     EXCPT
+0934 C                     SETOF                     22
+0935 C*                                                    DISPLAY SCREEN 2.
+0936 C                     READ SCREEN
+0937 C*
+0938 C   KB
+0939 COR KG                GOTO ENDCLS
+0940 C*                                                    IF ANY COMMAND KEYS PRESSED, QUIT.
+0941 C           S2L       COMP 0                        51
+0942 C   51 40             GOTO RSETCL
+0943 C*                                                    IF NO LINE SELECTED AND AT END OF
+0944 C*                                                    CLASS, START AT FRONT OF CLASS.
+0945 C   51                GOTO PAGECL
+0946 C*                                                    IF NO LINE SELECTED, PAGE FORWARD.
+0947 C           S2L       COMP 9                        51
+0948 C  N51      ILK,S2L   COMP *BLANK                   51
+0949 C   51                MOVE MES,2     S2MESS
+0950 C   51                GOTO REDIS2
+0951 C*                                                    IF INVALID LINE ENTERED, REDISPLAY
+0952 C*                                                    SCREEN 2 WITH ERROR MESSAGE.
+0953 C                     MOVELILK,S2L   KEY50
+0954 C                     EXSR DISMAS
+0955 C*                                                    DISPLAY SELECTED MASTER.
+0956 C   KA                GOTO REDIS2
+0957 C*                                                    IF COMMAND KEY 1 WAS PRESSED,
+0958 C*                                                    RE-DISPLAY SELECTION LIST SCREEN.
+0959 C           ENDCLS    ENDSR
+0960 C/EJECT
+0961 C*
+0962 C*
+0963 C**************************************************************************
+0964 C*
+0965 C*
+0966 C* TITLE -  GETALF
+0967 C*
+0968 C* PURPOSE- DISPLAYS SELECTION LIST OF ITEMS WITH THE SAME ALPHA
+0969 C*          KEY. THEN DISPLAYS MASTER RECORDS FOR SELECTED LINE.
+0970 C*
+0971 C* INDICATORS USED/AFFECTED - 41  NO RECORDS FOUND FOR REQUEST.
+0972 C*                            40  END OF MATCHING RECORDS.
+0973 C*                            47  GENERAL ERROR INDICATOR.
+0974 C*
+0975 C*
+0976 C**************************************************************************
+0977 C*
+0978 C*
+0979 CSR         GETALF    BEGSR
+0980 C*
+0981 C                     SETON                     41
+0982 C*                                                    SET NO-RECORDS-FOUND INDICATOR.
+0983 C                     MOVE PZERO     KEYALF  7
+0984 C                     MOVELI1ALF     KEYALF
+0985 C*                                                    SET UP KEY FOR START OF SEARCH.
+0986 C                     MOVEAI1ALF     AI
+0987 C*                                                    STORE INPUT ALPHA KEY.
+0988 C                     Z-ADD5         ALEN    10
+0989 C           LUPCA1    TAG
+0990 C           AI,ALEN   COMP ' '                      51
+0991 C  N51                GOTO ENDCA1
+0992 C*                                                    FOUND END OF INPUT FIELD.
+0993 C           ALEN      SUB  1         ALEN           51
+0994 C*                                                    DECREMENT LENGTH COUNTER AND CHECK
+0995 C*                                                    IT FOR ZERO.
+0996 C  N51                GOTO LUPCA1
+0997 C*                                                    IF NOT ZERO, KEEP LOOPING. THERE
+0998 C*                                                    WILL ALWAYS BE AT LEAST ONE CHARACTER
+0999 C*                                                    IN THIS FIELD.
+1000 C           ENDCA1    TAG
+1001 C           RSETAL    TAG
+1002 C*                                                    START OF FILE SEARCH.
+1003 C           KEYALF    SETLLDQM0050
+1004 C*                                                    POINT TO START OF EQUAL RECORDS
+1005 C*                                                    IN KEY FILE.
+1006 C                     Z-ADD1         LL
+1007 C*                                                    SET POINTER FOR LIST ARRAY.
+1008 C                     MOVE *BLANK    LIS
+1009 C*                                                    BLANK OUT LIST ARRAY.
+1010 C           LUPAL1    TAG
+1011 C*                                                    START READING FROM KEY FILE.
+1012 C                     SETOF                     40
+1013 C                     READ DQM0050                  40
+1014 C   40                GOTO ALFDON
+1015 C*                                                    IF END OF FILE,DISPLAY SCREEN 2.
+1016 C                     Z-ADD0         X
+1017 C                     MOVEAALFKEY    AK
+1018 C*                                                    SET UP FOR VARIABLE COMPARE.
+1019 C           LUPCMA    TAG
+1020 C*                                                    LOOP TO COMPARE SEARCH KEY TO FILE.
+1021 C           X         ADD  1         X
+1022 C*                                                    BUMP POINTER.
+1023 C           AI,X      COMP AK,X                 4040
+1024 C   40                GOTO ALFDON
+1025 C*                                                    IF NOT EQUAL, END SEARCH.
+1026 C           X         COMP ALEN                   51
+1027 C   51                GOTO LUPCMA
+1028 C*                                                    IF ALL ENTERED CHARACTERS HAVE NOT
+1029 C*                                                    BEEN COMPARED, KEEP COMPARING. ELSE,
+1030 C*                                                    THIS IS A HIT.
+1031 C                     Z-ADD1         N       20
+1032 C*                                                    SET POINTER FOR RECORD NUMBER ARRAY
+1033 C*                                                    IN ALPHA KEY RECORDS.
+1034 C           LUPAL2    TAG
+1035 C*                                                    START TO READ MASTER RECORDS BY
+1036 C*                                                    USING RECORD NUMBERS FROM ARRAY.
+1037 C                     SETOF                     51
+1038 C           RRN,N     CHAINRMM0050              51
+1039 C  N51      ACREC     COMP 'D'                      51
+1040 C   51                GOTO NEXTRN
+1041 C*                                                    IF BAD READ OR DELETED RECORD, SKIP.
+1042 C                     MOVE *BLANK    LSTDSC
+1043 C           AVAIL     COMP 'Y'                  5151
+1044 C  N51      ITM10     CHAINFS71                 51
+1045 C   51                GOTO SKIP71
+1046 C                     MOVE MN1       LSTDSC
+1047 C           SKIP71    TAG
+1048 C                     MOVELITDSC     LSTDSC
+1049 C                     MOVELITM10     LSTKM
+1050 C                     MOVELMFRNR     LSTMAN
+1051 C*                                                    SET UP LINE ITEMS FOR LIST ARRAY.
+1052 C                     MOVE LSTLIN    LIS,LL
+1053 C*                                                    STORE ITEM IN ARRAY.
+1054 C                     SETOF                     41
+1055 C*                                                    TURN OFF ITEM-NOT-FOUND INDICATOR.
+1056 C           LL        ADD  1         LL
+1057 C           LL        COMP 9                        51
+1058 C   51                GOTO ALFDON
+1059 C*                                                    WHEN ARRAY FULL, DISPLAY IT.
+1060 C           NEXTRN    TAG
+1061 C*                                                    CHECK END-OF-LOOP CONDITIONS.
+1062 C           N         ADD  1         N
+1063 C           N         COMP 20                       51
+1064 C   51                GOTO LUPAL1
+1065 C*                                                    IF RECORD NUMBER ARRAY ALL USED, GO
+1066 C*                                                    READ A NEW KEY RECORD.
+1067 C           RRN,N     COMP 0                    51
+1068 C   51                GOTO LUPAL2
+1069 C*                                                    IF ARRAY ELEMENT NOT ZERO, LOOP BACK
+1070 C*                                                    AND USE IT FOR LIST SCREEN.
+1071 C                     GOTO LUPAL1
+1072 C*                                                    IF ARRAY ELEMENT IS ZERO, GET ANOTHER
+1073 C*                                                    ALPHA KEY RECORD.
+1074 C           ALFDON    TAG
+1075 C*                                                    GOT FULL SCREEN OR END OF KEYS.
+1076 C   41                SETON                     47
+1077 C   41                Z-ADD3         E
+1078 C   41                GOTO ENDALF
+1079 C*                                                    IF NO ITEMS FOUND, RETURN TO MAIN
+1080 C*                                                    PROGRAM TO DISPLAY ERROR ON SCREEN 1.
+1081 C   40                MOVE MES,1     S2MESS
+1082 C  N40                MOVE *BLANK    S2MESS
+1083 C*                                                    IF END OF CLASS, DISPLAY MESSAGE -
+1084 C*                                                    OTHERWISE, BLANK MESSAGE.
+1085 C           REDIS3    TAG
+1086 C                     SETON                     22
+1087 C                     EXCPT
+1088 C                     SETOF                     22
+1089 C*                                                    DISPLAY SCREEN 2.
+1090 C                     READ SCREEN
+1091 C*
+1092 C   KB
+1093 COR KG                GOTO ENDALF
+1094 C*                                                    IF ANY COMMAND KEYS PRESSED, QUIT.
+1095 C           S2L       COMP 0                        51
+1096 C   51 40             GOTO RSETAL
+1097 C*                                                    IF NO LINE SELECTED AND AT END OF
+1098 C*                                                    GROUP, START AT FRONT OF GROUP.
+1099 C   51                Z-ADD1         LL
+1100 C   51                MOVE *BLANK    LIS
+1101 C   51                GOTO NEXTRN
+1102 C*                                                    IF NO LINE SELECTED, PAGE FORWARD.
+1103 C           S2L       COMP 9                        51
+1104 C  N51      ILK,S2L   COMP *BLANK                   51
+1105 C   51                MOVE MES,2     S2MESS
+1106 C   51                GOTO REDIS3
+1107 C*                                                    IF INVALID LINE ENTERED, REDISPLAY
+1108 C*                                                    SCREEN 2 WITH ERROR MESSAGE.
+1109 C                     MOVELILK,S2L   KEY50
+1110 C                     EXSR DISMAS
+1111 C*                                                    DISPLAY SELECTED MASTER.
+1112 C   KA                GOTO REDIS3
+1113 C*                                                    IF COMMAND KEY 1 WAS PRESSED,
+1114 C*                                                    RE-DISPLAY SELECTION LIST SCREEN.
+1115 C           ENDALF    ENDSR
+1116 C/EJECT
+1117 C*
+1118 C*
+1119 C**************************************************************************
+1120 C*
+1121 C*
+1122 C* TITLE -  ERROR
+1123 C*
+1124 C* PURPOSE- RETRIEVES ERROR MESSAGES FOR DISPLAY ON CRT SCREEN.
+1125 C*          USES ARRAY NOW - IN FUTURE MAY USE FILE OR 'MIC'
+1126 C*
+1127 C* INDICATORS USED/AFFECTED -     NONE.
+1128 C*
+1129 C*
+1130 C**************************************************************************
+1131 C*
+1132 C*
+1133 CSR         ERROR     BEGSR
+1134 C*
+1135 C                     MOVE ERR,E     ERRMSG 64
+1136 C                     ENDSR
+1137 O/EJECT
+1138 OSCREEN  E        21
+1139 O                                   K8 'SCREEN1 '
+1140 O                         I1KM    0010
+1141 O                         I1MAN   0029
+1142 O                         I1ALF   0034
+1143 O                         I1CLS   0036
+1144 O                 47      ERRMSG   100
+1145 O        E        22
+1146 O                                   K8 'SCREEN2 '
+1147 O                         S2MESS  0022
+1148 O                         LIS      614
+1149 O        E        23
+1150 O                                   K8 'SCREEN3 '
+1151 O                         ITM10     10
+1152 O                         MFRNR     29
+1153 O                         UNMSR     31
+1154 O                         VNDNR     37
+1155 O                         SIMPL     38
+1156 O                         ITDSC     69
+1157 O                         MN1       83
+1158 O                         MN2      127
+1159 O                         MN3      172
+1160 O                         MN4      201
+1161 O                         MNMFG    218
+1162 O                         MNDRWG   237
+1163 O                         MNITEM   247
+1164 O                         BAL      607
+**
+0001 NO REQUEST WAS ENTERED.
+0002 ITEM MASTER NOT FOUND. ENTER ANOTHER REQUEST.
+0003 NO ALPHA SEARCH KEYS MATCH YOUR REQUEST.
+0004 NO MANUFACTURER NUMBERS MATCH YOUR REQUEST.
+0005 NO CLASSES MATCH YOUR REQUEST.
+**
+ ** SEARCH IS COMPLETE
+INVALID LINE NUMBER

@@ -1,0 +1,56 @@
+0001 JGOOF    ERROR           GOOF    03
+0002 SLAST      2005  Y Y                Y    Y
+0003 D            0106                Y     Y          P'PLEASE PRESS CK 7 AND X
+0004 DCONTINUE'
+0005 C                     PUTS FIRST
+0006 C                     PUTS SECOND
+0007 C                     PUTS THIRD
+0008 C                     PUTS FORTH
+0009 C                     PUTS FIFTH
+0010 C                     PUTS SIXTH
+0011 C                     PUTS SEVENTH
+0012 C                     PUTS EIGHTH
+0013 C                     PUTS NINETH
+0014 C                     PUTS TENTH
+0015 C                     PUTS ELEVENTH
+0016 C                     PUTS LAST
+0017 C   KG                SETON                     EW
+0018 SFIRST     0514  N Y
+0019 D            0106   N                             P'OH MY OH MY OH MY OH MX
+0020 DY OH MY OH MY OH MY OH MY OH MY OH MY OH MY OH MY'
+0021 SSECOND    0613  N Y
+0022 D            0116                                 P'OH MY OH MY OH MY OH MX
+0023 DY OH MY OH MY OH MY OH MY OH MY'
+0024 C*                    PUTS THIRD
+0025 STHIRD     0712  N Y
+0026 D            0126                                 P'OH MY OH MY OH MY OH MX
+0027 DY'
+0028 C*                    PUTS FORTH
+0029 SFORTH     0811  N Y
+0030 D            0136                                 P'OH MY OH MY'
+0031 C*                    PUTS FIFTH
+0032 SFIFTH     0910  N Y
+0033 D            0140                Y Y   Y          P'OH MY'
+0034 C*                    PUTS SIXTH
+0035 SSIXTH     1108  N Y
+0036 D            0126                Y Y              P'YOU HAVE CAUSED AN INPX
+0037 DUT ERROR'
+0038 C*                    PUTS SEVENTH
+0039 SSEVENTH   1306  N Y
+0040 D            0140                Y Y   Y          P'FIXIT'
+0041 C*                    PUTS EIGHTH
+0042 SEIGHTH    1405  N Y
+0043 D            0136                                 P'FIXIT FIXIT'
+0044 C*                    PUTS NINETH
+0045 SNINETH    1504  N Y
+0046 D            0126                                 P'FIXIT FIXIT FIXIT FIXIX
+0047 DT FIXIT'
+0048 C*                    PUTS TENTH
+0049 STENTH     1603  N Y
+0050 D            0116                                 P'FIXIT FIXIT FIXIT FIXIX
+0051 DT FIXIT FIXIT FIXIT FIXIT FIXIT'
+0052 C*                    PUTS ELEVENTH
+0053 SELEVENTH  1702  N Y
+0054 D            0106                                 P'FIXIT FIXIT FIXIT FIXIX
+0055 DT FIXIT FIXIT FIXIT FIXIT FIXIT FIXIT FIXIT FIXIT'
+0056 C*                    PUTS LAST

@@ -1,0 +1,18 @@
+//  IF ?1?/ RETURN
+*
+//  IF DATAF1-?WS?SEE    DELETE ?WS?SEE,F1
+*
+//  LOAD $UASF
+//  RUN
+//  SPOOL SPOOLID-SP?1?,NAME-?WS?SEE,
+//  IF ?2?/R       RELCANS-RELEASE,
+//  IF ?2?/C       RELCANS-CANCEL,
+//            RETAIN-J
+// END
+*
+// TAG LOOP
+//  LOAD $UASC
+//  FILE NAME-?WS?SEE,DISP-SHR
+//  RUN
+//  * 'Another look ?     (Y/N)'
+//  IF ?R?/Y       GOTO      LOOP

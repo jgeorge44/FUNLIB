@@ -1,0 +1,77 @@
+* PROC - PM0205              SEND LIBRARY MEMBERS TO OTHER S/34'S
+*                            LAST CHANGE G DUNCAN 11/24/81
+*                            LAST CHANGE P WINTER 02/23/82
+*                            LAST CHANGE G DUNCAN 02/02/83
+*                               INCLUDE DESTN LIBRARY NAME IN JCL
+*
+// IF DATAF1-?WS?JCL         DELETE ?WS?JCL,F1
+// IF DATAF1-?WS?PM05        DELETE ?WS?PM05,F1
+//                 LOCAL OFFSET-1,DATA-'?WS?'
+//                 LOCAL OFFSET-3,DATA-'                    '
+//                 LOCAL OFFSET-3,DATA-'?USER?'
+//                 LOCAL OFFSET-11,DATA-'0013'
+//                 LOCAL OFFSET-15,DATA-'S34A.?WS?'
+//                 LOCAL OFFSET-31,DATA-' '
+*
+//                 LOAD PM0538
+//                 FILE NAME-JCL,LABEL-?WS?JCL,RECORDS-200
+//                 RUN
+*
+//  IF  ?L'31,1'?/X     GOTO T999
+*
+// IFF DATAF1-?4F'?SLIB?'?   CANCEL
+*
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0205
+*
+// IF ?CD?/2007    GOTO T030
+*
+*
+//                 LOAD $MAINT
+//                 FILE NAME-?WS?PM05,BLOCKS-200
+//                 RUN
+//                 COPY FROM-?4?,TO-DISK,FILE-?WS?PM05,
+// IF ?3?/A        LIBRARY-ALL,
+// ELSE            LIBRARY-?3?,
+// IF ?2?/ALL      NAME-?1?.ALL                                                -
+// ELSE            NAME-?1?                                                    -
+//                 END
+*
+//                 TAG T010
+*
+*
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0205
+*
+// IF ?CD?/2007    GOTO T030
+// IF ?1?/         GOTO T020
+*
+//                 LOAD $MAINT
+//                 FILE NAME-?WS?PM05,EXTEND-100
+//                 RUN
+//        COPY FROM-?4?,TO-DISK,FILE-?WS?PM05,ADD-YES,
+// IF ?3?/A        LIBRARY-ALL,
+// ELSE            LIBRARY-?3?,
+// IF ?2?/ALL      NAME-?1?.ALL
+// ELSE            NAME-?1?
+//                 END
+*
+//                 GOTO T010
+*
+//                 TAG T020
+*
+// IF ACTIVE-MRJE PAUSE 'PLEASE WAIT A MINUTE WHILE MRJE BECOMES AVAILABLE'
+// IF ACTIVE-MRJE  GOTO T020
+//       INCLUDE   TOLIBR ?WS?JCL,F1,,REPLACE,S34LIB
+//       INCLUDE   DELETE ?WS?JCL,F1
+// * 'AUTO MRJE BEING INITIATED - NO INTERVENTION REQUIRED'
+*
+//                 REGION SIZE-28
+    MRJE DISPLAY-#MRXP,AUTO-Y
+*
+//                 TAG T030
+*
+//  IF   PROC-'JCLMRJE,S34LIB'         REMOVE JCLMRJE,PROC,S34LIB
+*
+//       TAG       T999
+*
+//  IF   DATAF1-?WS?JCL      DELETE    ?WS?JCL,F1
+//  IF DATAF1-?WS?PM05      DELETE ?WS?PM05,F1

@@ -1,0 +1,47 @@
+ OPTIONS NOXREF
+*    C*    SUBRFL - DETERMINE LENGTH OF ANY FIELD
+*    C*
+*    C                     EXIT SUBRFL
+*    C                     RLABL          FIELD 256        ANY TYPE FIELD (MAX L
+*    C                     RLABL          LENGTH  30       MUST BE A 3 BYTE FIEL
+*    C*
+SUBRFL   START 0                                      FIELD LENGTH CALCULATION
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE PARM @
+         L     RTN+3,XR1                              LOAD PARM @ IN XR1
+         MVC   ADDRESS+3(2),5(,XR1)
+*
+         MVC   FIELDL(1),0(,XR1)                      SET UP FIELD LENGTH
+         ALC   FIELDL(1),ONE
+         L     2(,XR1),XR1                            POINT AT RIGHT SIDE
+LOOP     EQU   *
+         CLI   0(,XR1),X'40'
+         JNE   DONE
+         A     NEGONE,XR1
+         SLC   FIELDL(1),ONE
+         BNZ   LOOP
+DONE     EQU   *
+         EXTRN @PGBO
+         LA    #,XR1
+         LA    FIELDL,XR2                             LOAD BINARY FIELD @
+         B     @PGBO
+         DC    AL2(#)                                 BINARY FIELD ADDRESS
+         DC    AL2(CONVERT)                           RESULT FIELD ADDRESS
+         DC    AL1(3)                                 RESULT LENGTH-1
+ADDRESS  MVC   #(3),CONVERT
+         ALC   RTN+3(2),SIX                           INCREMENT TO RETURN @
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+ONE      DC    IL1'1'
+SIX      DC    IL2'6'
+NEGONE   DC    XL2'FFFF'
+CONVERT  DC    CL4'0000'
+         DC    XL1'00'
+FIELDL   DC    XL1'00'
+         END

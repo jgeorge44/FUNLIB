@@ -1,0 +1,159 @@
+0001 H      64                              1                             MIFPLS
+0002 F**  WRITTEN 2/7/80 LISTING OF CROSS REFERENCES - D.K.               MIFPLS
+00030F**  LAST CHANGE  2/07/80                                            MIFPLS
+0004 F**  UPDATED 2/8/82 ENTERED PROG. ID IN HEADING - G.H.               MIFPLS
+00050F**                                                                  MIFPLS
+00060FXREF    IP    290  29 29AI     1 DISK                               MIFPLS
+00070FLIST    O     132 132     OF     PRINTER                        U8  MIFPLS
+00080FSPLISD  O      80   8            DISK                               MIFPLS
+0009 E                    S           9  9                                MIFPLS
+0010 E                    A2          9  1                                MIFPLS
+00110E                    A1          9  8                                MIFPLS
+00120E                    TABTYP  1   5  1 0 TABHED 52                    MIFPLS
+00130E                    CDP      2000  8                                MIFPLS
+00140E                    CAP      2000  8                                MIFPLS
+00150E                    SPLS     1000  8                                MIFPLS
+00160IXREF    NO  01                                                      MIFPLS
+00170I                                        1   10TYPE  L3              MIFPLS
+00180I                                        2  16 NAME1 L2              MIFPLS
+00190I                                       17  24 NAME2                 MIFPLS
+0020 I                                       25  25 RECBLK          99    MIFPLS
+0021 I                                    P  26  290SIZE                  MIFPLS
+0022 C  N22                TIME           TIME    60                      MIFPLS
+0023 C  N22                SETON                     22                   MIFPLS
+00240C                     SETOF                     11                   MIFPLS
+00250C      L3   TYPE      COMP 4                        13=PROG/PROC     MIFPLS
+00260C      L3   TYPE      COMP 3                        15=CALLED/CALLINGMIFPLS
+0027 C   L3      TYPE      COMP 2                        23=FILE/PROC     MIFPLS
+00280C      L3   TYPE      LOKUPTABTYP    TABHED         10               MIFPLS
+00290C      L2             Z-ADD0         I       20                      MIFPLS
+00300C                     ADD  1         I                               MIFPLS
+00310C                     MOVE NAME2     A1,I                            MIFPLS
+0032 C      23N99          MOVEARECBLK    A2,1                            MIFPLS
+0033 C      23N99          MOVEA'/'       A2,2                            MIFPLS
+0034 C   23N99             MOVE SIZE      SIZEA   7                       MIFPLS
+0035 C      23N99          MOVEASIZEA     A2,3                            MIFPLS
+0036 C      23N99          MOVEAA2        S,I                             MIFPLS
+00370C           I         COMP 9                        11               MIFPLS
+00380C         11          Z-ADD0         I                               MIFPLS
+00390C  N13N15             GOTO END                                       MIFPLS
+00400C   13                Z-ADD1         U       40                      MIFPLS
+00410C   13      NAME2     LOKUPCDP,U                    14               MIFPLS
+00420C   13 14             GOTO END                                       MIFPLS
+00430C   13                GOTO CAP                                       MIFPLS
+00440C   15                MOVELNAME1     HOLD    8                       MIFPLS
+0045 C   15      HOLD      COMP NAME2                    05               MIFPLS
+0046 C   15 05             GOTO END                                       MIFPLS
+0047 C                     Z-ADD1         V       40       V = # OF       MIFPLS
+0048 C           '        'LOKUPCDP,V                    14 CALLED PROCS  MIFPLS
+0049 C      14             MOVE HOLD      CDP,V                           MIFPLS
+0050 C           CAP       TAG                                            MIFPLS
+0051 C                     Z-ADD1         W       40       W = # OF       MIFPLS
+0052 C           '        'LOKUPCAP,W                    14 CALLING PROCS MIFPLS
+0053 C      14             MOVE NAME2     CAP,W                           MIFPLS
+00540C           END       TAG                                            MIFPLS
+0055 CLR                   MOVE '99999999'SPLS                            MIFPLS
+00560CLR                   Z-ADD0         X       40                      MIFPLS
+00570CLR                   Z-ADD0         Z       40                      MIFPLS
+00580CLR         NEXTX     TAG                             CHECK TO SEE   MIFPLS
+00590CLR                   ADD  1         X                 IF A "CALLING"MIFPLS
+0060 CLR         X         COMP W                    18                   MIFPLS
+0061 CLR 18                GOTO SORT                                      MIFPLS
+00620CLR         X         COMP V                    18     PROC IS "CALL-MIFPLS
+0063 CLR 18                SUB  1         X                               MIFPLS
+00640CLR 18                GOTO DUMP                        ED" BY ANOTHERMIFPLS
+00650CLR                   MOVE CAP,X     HOLD              "CALLING"     MIFPLS
+00660CLR                   Z-ADD0         Y       40        PROC.         MIFPLS
+00670CLR         NEXTY     TAG                                            MIFPLS
+00680CLR                   ADD  1         Y                HINT:  ONLY    MIFPLS
+00690CLR         Y         COMP V                    17     LOOK ON THE   MIFPLS
+00700CLR 17                GOTO SPLS                        "CALLED" ARRAYMIFPLS
+00710CLR         CDP,Y     COMP HOLD                     16 AS FAR AS     MIFPLS
+00720CLRN16                GOTO NEXTY                       THERE ARE     MIFPLS
+00730CLR 16                MOVE CAP,Y     HOLD              PROC NAMES IN MIFPLS
+00740CLR 16                Z-ADD0         Y                 THE ARRAY     MIFPLS
+00750CLR 16                GOTO NEXTY                                     MIFPLS
+00760CLR         SPLS      TAG                                            MIFPLS
+00770CLR                   Z-ADD1         U       40                      MIFPLS
+0078 CLR         HOLD      LOKUPSPLS,U                   21               MIFPLS
+00790CLRN21                ADD  1         Z                               MIFPLS
+0080 CLRN21                MOVE HOLD      SPLS,Z                          MIFPLS
+00810CLR                   GOTO NEXTX                                     MIFPLS
+00820CLR         DUMP      TAG                                            MIFPLS
+0083 CLR                   ADD  1         X                               MIFPLS
+0084 CLR         X         COMP W                    18                   MIFPLS
+0085 CLR 18                GOTO SORT                                      MIFPLS
+0086 CLR                   Z-ADD1         U                               MIFPLS
+0087 CLR         CAP,X     LOKUPSPLS,U                   18               MIFPLS
+0088 CLR 18                GOTO DUMP                                      MIFPLS
+0089 CLR                   ADD  1         Z                               MIFPLS
+0090 CLR                   MOVE CAP,X     SPLS,Z                          MIFPLS
+0091 CLR                   GOTO DUMP                                      MIFPLS
+0092 CLR         SORT      TAG                                            MIFPLS
+00930CLR                   SORTASPLS                                      MIFPLS
+00940CLR                   Z-ADDZ         NOREC   40                      MIFPLS
+00950CLR                   Z-ADD0         Z                               MIFPLS
+00960CLR         NEXTD     TAG                                            MIFPLS
+00970CLR                   ADD  1         Z                               MIFPLS
+00980CLR         Z         COMP NOREC                20                   MIFPLS
+00990CLRN20                EXCPT                                          MIFPLS
+01000CLRN20                GOTO NEXTD                                     MIFPLS
+01010OLIST    D  301   L3 U8                                              MIFPLS
+01020O       OR        OF U8                                              MIFPLS
+0103 O                                   10 'MIFPLS....'                  MIFPLS
+01040O                         TABHED    62                               MIFPLS
+01050O                         UDATE Y   80                               MIFPLS
+01060O                 L3      PAGE      90                               MIFPLS
+0107 O                         TIME     100 '  :  :  '                    MIFPLS
+01080O        D  1     11 U8                                              MIFPLS
+01090O                         NAME1  B  15                               MIFPLS
+01100O                         A1,1   B  29                               MIFPLS
+01110O                         A1,2   B  38                               MIFPLS
+01120O                         A1,3   B  47                               MIFPLS
+01130O                         A1,4   B  56                               MIFPLS
+01140O                         A1,5   B  65                               MIFPLS
+01150O                         A1,6   B  74                               MIFPLS
+01160O                         A1,7   B  83                               MIFPLS
+01170O                         A1,8   B  92                               MIFPLS
+01180O                         A1,9   B 101                               MIFPLS
+0119 O        D  1     11 U8 23                                           MIFPLS
+0120 O                         S,1    B  30                               MIFPLS
+0121 O                         S,2    B  39                               MIFPLS
+0122 O                         S,3    B  48                               MIFPLS
+0123 O                         S,4    B  57                               MIFPLS
+0124 O                         S,5    B  66                               MIFPLS
+0125 O                         S,6    B  75                               MIFPLS
+0126 O                         S,7    B  84                               MIFPLS
+0127 O                         S,8    B  93                               MIFPLS
+0128 O                         S,9    B 102                               MIFPLS
+01290O        T  1     L2N11 U8                                           MIFPLS
+01300O                         NAME1     15                               MIFPLS
+01310O                         A1,1   B  29                               MIFPLS
+01320O                         A1,2   B  38                               MIFPLS
+01330O                         A1,3   B  47                               MIFPLS
+01340O                         A1,4   B  56                               MIFPLS
+01350O                         A1,5   B  65                               MIFPLS
+01360O                         A1,6   B  74                               MIFPLS
+01370O                         A1,7   B  83                               MIFPLS
+01380O                         A1,8   B  92                               MIFPLS
+01390O                         A1,9   B 101                               MIFPLS
+0140 O        T  1     L2N23 U8                                           MIFPLS
+0141 O        T  2     L2N11 U8                                           MIFPLS
+0142 O       AND       23                                                 MIFPLS
+0143 O                         S,1    B  30                               MIFPLS
+0144 O                         S,2    B  39                               MIFPLS
+0145 O                         S,3    B  48                               MIFPLS
+0146 O                         S,4    B  57                               MIFPLS
+0147 O                         S,5    B  66                               MIFPLS
+0148 O                         S,6    B  75                               MIFPLS
+0149 O                         S,7    B  84                               MIFPLS
+0150 O                         S,8    B  93                               MIFPLS
+0151 O                         S,9    B 102                               MIFPLS
+01520OSPLISD  E       N20                                                 MIFPLS
+01530O                         SPLS,Z     8                               MIFPLS
+**
+1FILE NAME / PROGRAM CROSS REFERENCE
+2FILE NAME / PROCEDURE NAME CROSS REFERENCE
+4PROGRAM NAME / PROCEDURE NAME CROSS REFERENCE
+3CALLED PROCEDURE / CALLING PROCEDURE CROSS REFERENCE
+5PRINTER ID / PROCEDURE CROSS REFERENCE

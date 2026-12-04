@@ -1,0 +1,89 @@
+     SSYSCTL01  0124
+     DCODE1      102 2Y  Y                Y            C1
+     DFL0001  00480219Y               Y                CMAPICS SYSTEM CONTROL FX
+     DILE DISPLAY AND/OR UPDATE
+     DFL0002  00300523Y                                CENTER A SIX POSITION FIX
+     DLE NAME
+     DFL0003  00330723Y                                CEXAMPLE M.ITEMAS WOULDBX
+     DE 'ITEMAS'
+     DFL0004  00090923Y                                CFILE NAME
+     DFILE    00060936   YA    Y                Y
+     DFL0006  00202453Y               Y                CCMD KEY 7 TO END JOB
+     SSYSCTL02  0124
+     DCODE2      1 2 2Y  Y                Y            C2
+     DFL0001  00480215Y               Y                CMAPICS SYSTEM CONTROL FX
+     DILE DISPLAY AND/OR UPDATE
+     DFL0002  00200405Y                                CMASTER FILE NAME  M.
+     DFL0003  00060434Y  Y                      Y
+     DFL0004  00150450Y                                CF/S MULT FACTOR
+     DFL0005  00050472Y  YN   ZY                Y
+     DFL0006  00130505Y                                CFILE CAPICITY
+     DFL0007  00070534Y  YN   Z                 Y
+     DFL0008  00200550Y                                CREORG PROCEDURE NAME
+     DFL0009  00060572Y  Y                      Y
+     DFL0010  00150605Y                                CRECORDS IN FILE
+     DFL0011  00070634Y  YN   Z                 Y
+     DFL0012  00180650Y                                CMAINT DATA/ENTRY #
+     DFL0013  00030672Y  YN   Z                 Y
+     DFL0014  00190705Y                                CTAGGED FOR DELETION
+     DFL0015  00070734Y  YN   Z                 Y
+     DFL0016  00160750Y                                CSPINDLE LOCATION
+     DFL0017  00010772Y  YN   Z                 Y
+     DFL0018  00200805Y                                CCONTROL RECORD COUNT
+     DFL0019  00070834Y  YN   Z                 Y
+     DFL0020  00170850Y                                CREBUILD INDICATOR
+     DFL0021  00010872Y  YN   Z                 Y
+     DFL0022  00200905Y                                CMAXIMUM # OF RECORDS
+     DFL0023  00070934Y  YN   Z                 Y
+     DFL0024  00100950Y                                CISGSZ SIZE
+     DFL0025  00030972Y  YN   Z                 Y
+     DFL0026  00141005Y                                CREORG REQUIRED
+     DFL0027  00011034Y  YN   Z                 Y
+     DFL0028  00101050Y                                CDSGSZ SIZE
+     DFL0029  00031072Y  YN   Z                 Y
+     DFL0030  00211105Y                                CNUMBER OF WS SEGMENTS
+     DFL0031  00031134Y  YN   Z                 Y
+     DFL0032  00171150Y                                CREORG BY RESIZING
+     DFL0033  00011172Y  Y                      Y
+     DFL0034  00201205Y                                CRECORDS PER SEGMENTS
+     DFL0035  00051234Y  YN   Z                 Y
+     DFL0036  00151250Y                                CSEGMENTS IN USE
+     DFL0037  00031272Y  YN   Z                 Y
+     DFL0038  00231305Y                                CDISKETTE ENTRY SEGMENTS
+     DFL0039  00031334Y  YN   Z                 Y
+     DFL0040  00101350Y                                CACTIVE W/S
+     DFL0041  00021372Y  YN   Z                 Y
+     DFL0042  00261405Y                                CDISKETTE RECS PER SEGMEX
+     DNTS
+     DFL0043  00051434Y  YN   Z                 Y
+     DFL0044  00191450Y                                CPRIOR TO TAYLOR RUN
+     DFL0045  00071472Y  YN   Z                 Y
+     DFL0046  00131505Y                                CRECORD LENGTH
+     DFL0047  00031534Y  YN   Z                 Y
+     DFL0048  00181550Y                                CREFORMAT FILE FLAG
+     DFL0049  00011572Y  YN   Z                 Y
+     DFL0050  00101605Y                                CKEY LENGTH
+     DFL0051  00021634Y  YN   Z                 Y
+     DFL0052  00161650Y                                CACTIVE REC LIMIT
+     DFL0053  00071672Y  YN   Z                 Y
+     DFL0054  00211705Y                                CKEY STARTING POSITION
+     DFL0055  00031734Y  YN   Z                 Y
+     DFL0056  00161750Y                                CFILE STATUS BYTE
+     DFL0057  00011772Y  Y                      Y
+     DFL0058  00161805Y                                CDIRECT FILE CODE
+     DFL0059  00011834Y  Y                      Y
+     DFL0060  00181850Y                                CF/S REORG & STATUS
+     DFL0061  00021872Y  Y                      Y
+     DFL0062  00151905Y                                CBLOCKS REQUIRED
+     DFL0063  00051934Y  YN   Z                 Y
+     DFL0064  00171950Y                                CSEQ FOR EXECUTION
+     DFL0065  00011972Y  Y                      Y
+     DFL0066  00192005Y                                CF/S FILE DEPENDENCY
+     DFL0067  00062034Y  Y                      Y
+     DFL0068  00202050Y                                CLAST 4 F/S SEQ BYTES
+     DFL0069  00042072Y  Y                      Y
+     DFL0070  00112105Y                                CDESCRIPTION
+     DFL0071  00272134Y  Y                      Y
+     DFL0072  00162251Y               Y                CCMD KEY 1 UPDATE
+     DFL0073  00192351Y               Y                CCMD KEY 2 REDISPLAY
+     DFL0074  00202451Y               Y                CCMD KEY 7 END OF JOB

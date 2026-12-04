@@ -1,0 +1,9 @@
+*        UNIVERSAL CANCEL PROCEDURE
+*
+// * ' '
+//               * '**********   OPERATOR ABORTED JOB WITH OPTION -2-   **********'
+// * ' '
+// IF    ?1?/    * '             PROCEDURE CANCELED - ?L'151,8'?'
+// ELSE          * '             PROCEDURE CANCELED - ?1?'
+// PAUSE
+// CANCEL

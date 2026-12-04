@@ -1,0 +1,13 @@
+CUBEDT,1
+0004 +++++++++++++++++++++++++++++ C U B E - 3 4 +++++++++++++++++++++++++++++++
+0006                               - - - - - - -
+0007                               | B | Y | G |
+0008  A computer simulation of     | - | - | - |          AUTHOR OF PROGRAM :
+0009 the popular 'RUBIKS CUBE'     | W | R | R |          Bill McLean
+0010                               | - | - | - |          Swirl, inc.
+0011 Copyright - 1982              | Y | O | B |          Easley , S.C.
+0012                               - - - - - - -
+0014                      1.- Begin challenge.
+0015                      2.- Chicken out & return to main menu.
+0016                      3.- Chicken out & sign-off.
+0018 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

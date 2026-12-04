@@ -1,0 +1,20 @@
+0001 SMASTER00  0112 NN
+0002 SMASTER01  1312 YY
+0003 D           10180Y  Y          Y     Y             1
+0004 DXAB0       40402   Y     Y            Y
+0005 DFA0001  00490423Y                                CNumber of correct (ColoX
+0006 Dr & Position + Color only)
+0007 DMESAGE    260502Y
+0008 DCORECT    110602Y
+0009 DXAB1       40615Y                     58
+0010 D          300702Y               Y Y 01            A NEW SELECTION HAS BEEX
+0011 DN MADE.
+0012 D        00280734Y                   01           CSee if you can out guesX
+0013 Ds me.
+0014 D         1330802Y                                 Make your choice by keyX
+0015 Ding - B(Blue), R(Red), G(Green), Y(Yellow), W(White), or X(Black) in the X
+0016 Ddesired positions.  Then press ENTER.
+0017 D          201059Y                                 Press CK7 for EOJ
+0018 SMASTER02  V 10  N
+0019 DLST       320102Y
+0020 DSCORE      50150Y

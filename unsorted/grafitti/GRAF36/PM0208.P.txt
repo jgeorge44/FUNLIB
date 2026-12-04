@@ -1,0 +1,25 @@
+* PROC - PM0208              CONDENSED PROC LISTINGS
+*                            LAST CHANGE G DUNCAN 11/24/81
+*
+//  IF   DATAF1-?WS?PROCS    DELETE ?WS?PROCS,F1
+*
+*
+// IFF DATAF1-?3F'?SLIB?'?   CANCEL
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0208
+*
+//  IF   ?1?/      RETURN
+//       IF   ?CD?/2007      CANCEL
+*
+//                 LOAD $MAINT
+//                 FILE NAME-PROCS,LABEL-?WS?PROCS,BLOCKS-300,EXTEND-300
+//                 RUN
+//                 COPY FROM-?3?,TO-DISK,FILE-PROCS,RECL-120,LIBRARY-P,
+// IF ?2?/ALL      NAME-?1?.ALL
+// ELSE            NAME-?1?
+//                 END
+//                 LOCAL OFFSET-1,DATA-'        '
+//                 LOCAL OFFSET-1,DATA-'?3?'
+//                 LOAD PM1438
+//  IF   ?4?/Y     PRINTER  NAME-REPORT,PRIORITY-0
+//                 FILE NAME-PROCS,LABEL-?WS?PROCS,RETAIN-S
+//                 RUN

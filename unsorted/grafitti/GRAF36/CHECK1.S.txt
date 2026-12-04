@@ -1,0 +1,114 @@
+0001 H      16                                                            CHECK1
+0002 FKEYBOARDIP         79            KEYBORD                            CHECK1
+0003 FCRT     O          79            CRT                                CHECK1
+0004 E                    X       1   2 79               KEYBOARD PROMPTS CHECK1
+0005 E                    NM      5 100 13               WORDS FOR NUMBERSCHECK1
+0006 E                    WRD        79  1               THE WORDS        CHECK1
+0007 E                    SA         13  1               SUB-ARRAY        CHECK1
+0008 E                    SP61       79  1               SPACE            CHECK1
+0009 E                    SP13       13  1               SPACE            CHECK1
+0010 C                     SETON                     99                   CHECK1
+0011 C           X,1       SET01                     KG                   CHECK1
+0012 C           X,2       KEY01          NETPAY  72                      CHECK1
+0013 C   KG                SETON                     LR    END OF JOB     CHECK1
+0014 C      KG             GOTO END                                       CHECK1
+0015 C                     Z-ADDNETPAY    NETDOL  50     60               CHECK1
+0016 C           NETPAY    SUB  NETDOL    NET1    32       DOLLARS        CHECK1
+0017 C           NET1      MULT 100       NETCEN  20       CENTS          CHECK1
+0018 C                     EXSR PYWORD                                    CHECK1
+0019 C           END       TAG                                            CHECK1
+0020 CSR         PYWORD    BEGSR                                          CHECK1
+0021 CSR                   MOVEASP61      WRD                             CHECK1
+0022 CSR                   Z-ADD0         I       20                      CHECK1
+0023 CSR                   MOVE NETDOL    START   40                      CHECK1
+0024 CSR                   MOVELNETPAY    T       20                      CHECK1
+0025 CSR                   MOVE START     TN      20                      CHECK1
+0026 CSR                   MOVELSTART     TMP     20                      CHECK1
+0027 CSR                   MOVE TMP       H       10                      CHECK1
+0028 CSR         T         COMP 0                        70               CHECK1
+0029 CSR 70                GOTO HUND                                      CHECK1
+0030 CSR                   MOVEANM,T      SA                              CHECK1
+0031 CSR                   EXSR SUBARY                                    CHECK1
+0032 CSR         1         ADD  I         I                               CHECK1
+0033 CSR                   MOVEA' '       WRD,I                           CHECK1
+0034 CSR                   MOVEA'THOUSAND'SA                              CHECK1
+0035 CSR                   EXSR SUBARY                                    CHECK1
+0036 CSR         1         ADD  I         I                               CHECK1
+0037 CSR                   MOVEA' '       WRD,I                           CHECK1
+0038 CSR         HUND      TAG                                            CHECK1
+0039 CSR         H         COMP 0                        70               CHECK1
+0040 CSR 70                GOTO TENS                                      CHECK1
+0041 CSR                   MOVEANM,H      SA                              CHECK1
+0042 CSR                   EXSR SUBARY                                    CHECK1
+0043 CSR         1         ADD  I         I                               CHECK1
+0044 CSR                   MOVEA' '       WRD,I                           CHECK1
+0045 CSR                   MOVEA'HUNDRED' SA                              CHECK1
+0046 CSR                   EXSR SUBARY                                    CHECK1
+0047 CSR         1         ADD  I         I                               CHECK1
+0048 CSR                   MOVEA' '       WRD,I                           CHECK1
+0049 CSR         TENS      TAG                                            CHECK1
+0050 CSR         TN        COMP 0                        70               CHECK1
+0051 CSR 70                GOTO CENT                                      CHECK1
+0052 CSR                   MOVEANM,TN     SA                              CHECK1
+0053 CSR                   EXSR SUBARY                                    CHECK1
+0054 CSR         CENT      TAG                                            CHECK1
+0055 CSR         1         ADD  I         I                               CHECK1
+0056 CSR                   MOVEA' '       WRD,I                           CHECK1
+0057 CSR                   MOVEA'AND'     SA                              CHECK1
+0058 CSR 60                MOVEANM,100    SA                              CHECK1
+0059 CSR                   EXSR SUBARY                                    CHECK1
+0060 CSR         1         ADD  I         I                               CHECK1
+0061 CSR                   MOVEA' '       WRD,I                           CHECK1
+0062 CSR                   MOVE NETCEN    CNT     2                       CHECK1
+0063 CSR                   MOVEACNT       SA                              CHECK1
+0064 CSR                   EXSR SUBARY                                    CHECK1
+0065 CSR                   MOVEA'/100'    SA                              CHECK1
+0066 CSR                   EXSR SUBARY                                    CHECK1
+0067 CSR         1         ADD  I         I                               CHECK1
+0068 CSR                   MOVEA' '       WRD,I                           CHECK1
+0069 CSR                   MOVEA'DOLLARS' SA                              CHECK1
+0070 CSR                   EXSR SUBARY                                    CHECK1
+0071 CSR                   ENDSR                                          CHECK1
+0072 C* SUBROUTINE  TO  COMPRESS   WRD                                    CHECK1
+0073 CSR         SUBARY    BEGSR                                          CHECK1
+0074 CSR                   Z-ADD0         J       20                      CHECK1
+0075 CSR         N98       TAG                                            CHECK1
+0076 CSR         1         ADD  J         J                               CHECK1
+0077 CSR         J         COMP 13                   70                   CHECK1
+0078 CSR 70                GOTO ENSUB                                     CHECK1
+0079 CSR         SA,J      COMP ' '                      70               CHECK1
+0080 CSR 70                GOTO ENSUB                                     CHECK1
+0081 CSR         1         ADD  I         I                               CHECK1
+0082 CSR                   MOVEASA,J      WRD,I                           CHECK1
+0083 CSR                   GOTO N98                                       CHECK1
+0084 CSR         ENSUB     TAG                                            CHECK1
+0085 CSR                   MOVEASP13      SA                              CHECK1
+0086 CSR                   ENDSR                                          CHECK1
+0087 OCRT     D        99NLR                                              CHECK1
+0088 O                         NETPAYJ   20                               CHECK1
+0089 O        D        99NLR                                              CHECK1
+0090 O                         WRD       79                               CHECK1
+**
+ENTER THE AMOUNT
+OR COMMAND 7 TO END JOB
+**
+ONE          TWO          THREE        FOUR          FIVE
+SIX          SEVEN        EIGHT        NINE          TEN
+ELEVEN       TWELVE       THIRTEEN     FOURTEEN      FIFTEEN
+SIXTEEN      SEVENTEEN    EIGHTEEN     NINETEEN      TWENTY
+TWENTY-ONE   TWENTY-TWO   TWENTY-THREE TWENTY-FOUR   TWENTY-FIVE
+TWENTY-SIX   TWENTY-SEVEN TWENTY-EIGHT TWENTY-NINE   THIRTY
+THIRTY-ONE   THIRTY-TWO   THIRTY-THREE THIRTY-FOUR   THIRTY-FIVE
+THIRTY-SIX   THIRTY-SEVEN THIRTY-EIGHT THIRTY-NINE   FORTY
+FORTY-ONE    FORTY-TWO    FORTY-THREE  FORTY-FOUR    FORTY-FIVE
+FORTY-SIX    FORTY-SEVEN  FORTY-EIGHT  FORTY-NINE    FIFTY
+FIFTY-ONE    FIFTY-TWO    FIFTY-THREE  FIFTY-FOUR    FIFTY-FIVE
+FIFTY-SIX    FIFTY-SEVEN  FIFTY-EIGHT  FIFTY-NINE    SIXTY
+SIXTY-ONE    SIXTY-TWO    SIXTY-THREE  SIXTY-FOUR    SIXTY-FIVE
+SIXTY-SIX    SIXTY-SEVEN  SIXTY-EIGHT  SIXTY-NINE    SEVENTY
+SEVENTY-ONE  SEVENTY-TWO  SEVENTY-THREESEVENTY-FOUR  SEVENTY-FIVE
+SEVENTY-SIX  SEVENTY-SEVENSEVENTY-EIGHTSEVENTY-NINE  EIGHTY
+EIGHTY-ONE   EIGHT-TWO    EIGHTY-THREE EIGHTY-FOUR   EIGHTY-FIVE
+EIGHTY-SIX   EIGHTY-SEVEN EIGHTY-EIGHT EIGHTY-NINE   NINETY
+NINETY-ONE   NINETY-TWO   NINETY-THREE NINETY-FOUR   NINETY-FIVE
+NINETY-SIX   NINETY-SEVEN NINETY-EIGHT NINETY-NINE   *************

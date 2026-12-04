@@ -1,0 +1,323 @@
+         OPTIONS   LIST,XREF,OBJ                                          0001             0001
+         PRINT ON,NODATA,GEN                                              0002             0002
+*  THIS SUBROUTINE RECEIVES CERTAIN FILE DEPENDENT VALUES AND ACCESSES    0003             0003
+*   A GIVEN RECORD THROUGH ONE OF TWO GENERAL PURPOSE DTF'S.              0004             0004
+         SPACE 2                                                          0005             0005
+SUBRFD   START 0                                                          0006             0006
+         ST    PROC+3,ARR              SAVE PARAMETER ADDRESS             0007             0007
+         A     PASOVR,ARR              INCREMENT PAST RLABL FIELDS        0008             0008
+         ST    RET+3,ARR               SAVE REGISTER CONTENTS             0009             0009
+         ST    SAVE1+3,XR1                                                0010             0010
+         ST    SAVE2+3,XR2                                                0011             0011
+         SPACE 2                                                          0012             0012
+PROC     EQU   *                                                          0013             0013
+         LA    *-*,XR1                 LOAD ADDRESS OF FIELD1             0014             0014
+         ST    RETURN+3,XR1            NEED THIS ADDRESS AGAIN            0015             0015
+         L     2(,XR1),XR1                                                0016             0016
+         MVC   IXEND,0(,XR1)           SAVE KEY                           0017             0017
+         L     PROC+3,XR1                                                 0018             0018
+         L     5(,XR1),XR1                                                0019             0019
+         MVC   RRNEND(7),0(,XR1)       SAVE RRN                           0020             0020
+         L     PROC+3,XR1                                                 0021             0021
+         L     8(,XR1),XR1                                                0022             0022
+         MVC   SCR1,0(,XR1)            SAVE SCREEN/RECORD - FOUR SEGMENTS 0023             0023
+         L     PROC+3,XR1                                                 0024             0024
+         L     11(,XR1),XR1                                               0025             0025
+         MVC   SCR2,0(,XR1)                                               0026             0026
+         L     PROC+3,XR1                                                 0027             0027
+         L     14(,XR1),XR1                                               0028             0028
+         MVC   SCR3,0(,XR1)                                               0029             0029
+         L     PROC+3,XR1                                                 0030             0030
+         L     17(,XR1),XR1                                               0031             0031
+         MVC   SCR4,0(,XR1)                                               0032             0032
+         L     PROC+3,XR1                                                 0033             0033
+         L     20(,XR1),XR1                                               0034             0034
+         MVC   RDWT,0(,XR1)            SAVE READ/OR/WRITE INSTRUCTION     0035             0035
+         L     PROC+3,XR1                                                 0036             0036
+         L     23(,XR1),XR1                                               0037             0037
+         MVC   SMFIL,0(,XR1)           SAVE SAMEFILE DESIGNATION          0038             0038
+         L     PROC+3,XR1                                                 0039             0039
+         L     26(,XR1),XR1                                               0040             0040
+         MVC   CLOS,0(,XR1)            SAVE CLOSE INSTRUCTION             0041             0041
+         L     PROC+3,XR1                                                 0042             0042
+         L     29(,XR1),XR1                                               0043             0043
+         MVC   NOTFND,0(,XR1)          SAVE NOT FOUND INDICATOR           0044             0044
+         EJECT                                                            0045             0045
+WHICH1   CLC   IXEND,BLNK29            WHICH IS IT?                       0046             0046
+         BE    DIRECT                    INDEXED OR DIRECT                0047             0047
+         SPACE 2                                                          0048             0048
+INDEXD   CLC   SMFIL,NO                OPEN NECESSARY ?                   0049             0049
+         BE    IXRED1                                                     0050             0050
+         CLC   CLOS,YES                IS CLOSE NECESSARY ?               0051             0051
+         BE    IXCLOS                  CLOSE                              0052             0052
+         CLC   RDWT,W                                                     0053             0053
+         BE    IXWRT1                                                     0054             0054
+         B     IXRED2                                                     0055             0055
+OSW      DC    XL1'0'                                                     0056             0056
+         SPACE 2                                                          0057             0057
+IXRED1   CLI   OSW,X'FF'                                                  0058             0058
+         BE    IX1A                                                       0059             0059
+*  DUMMY OPEN TO GET RECL,KEYL,KDISP                                      0060             0061
+         SPACE                                                            0061             0062
+         $ALOC DTF-DUMDTF                                                 0062             0063
+         $OPEN DTF-DUMDTF                                                 0063             0064
+         SPACE                                                            0064             0065
+*  MOVE NEW VALUES INTO DISK DTF                                          0065             0066
+         MVC   IXDTF+$F1RCL(2),DUMDTF+$F1RCL  RECL                        0066             0067
+         MVC   IXDTF+$F1KL(2),DUMDTF+$F1KL  KEYL                          0067             0068
+         MVC   IXDTF+$F1KD(2),DUMDTF+$F1KD  KDISP                         0068             0069
+         MVC   IX2+$F1RCL(2),DUMDTF+$F1RCL  RECL                          0069             0070
+         MVC   IX2+$F1KL(2),DUMDTF+$F1KL  KEYL                            0070             0071
+         MVC   IX2+$F1KD(2),DUMDTF+$F1KD  KDISP                           0071             0072
+         MVC   RECL(2),IXDTF+$F1RCL                                       0072             0073
+         MVC   KEYL(2),IXDTF+$F1KL                                        0073             0074
+         MVC   KDISP(2),IXDTF+$F1KD                                       0074             0075
+         SPACE                                                            0075             0076
+         $CLOS DTF-DUMDTF                                                 0076             0077
+         MVI   OSW,X'FF'                                                  0077             0078
+         SPACE 2                                                          0078             0079
+         $ALOC DTF-IXDTF                                                  0079             0080
+         SPACE 2                                                          0080             0081
+IX1A     $OPEN DTF-IXDTF                                                  0081             0082
+         B     RETURN                                                     0082             0083
+         SPACE 2                                                          0083             0084
+IXRED2   $GETD DTF-IXDTF,NRF-INVKEY,ERROR-DKERR,IOERR-DKERR,OP-KEY        0084             0085
+         CLI   10(,2),X'44'                                               0085             0086
+         BE    INVKEY                                                     0086             0087
+*  MOVE OUT OF PHYSICAL BUFFER                                            0087             0088
+IXMOV    EQU   *                                                          0088             0089
+*S/34    L     $F1WKB(,XR2),XR2        SET UP POINTER TO RECORD           0089             0090
+         LA    IOAREA,XR2              SET UP POINTER TO RECORD           0090             0090
+         ST    XR2SAV,XR2                                                 0091             0091
+         MVC   SCR1(256),255(,XR2)     MOVE INTO SCREEN AREA              0092             0092
+         L     XR2SAV,XR2              SET UP POINTER TO RECORD           0093             0093
+         LA    128(,XR2),XR2                                              0094             0094
+         LA    128(,XR2),XR2                                              0095             0095
+         ST    XR2SAV,XR2                                                 0096             0096
+         MVC   SCR2(256),255(,XR2)                                        0097             0097
+         L     XR2SAV,XR2              SET UP POINTER TO RECORD           0098             0098
+         LA    128(,XR2),XR2                                              0099             0099
+         LA    128(,XR2),XR2                                              0100             0100
+         ST    XR2SAV,XR2                                                 0101             0101
+         MVC   SCR3(256),255(,XR2)                                        0102             0102
+         L     XR2SAV,XR2              SET UP POINTER TO RECORD           0103             0103
+         LA    128(,XR2),XR2                                              0104             0104
+         LA    128(,XR2),XR2                                              0105             0105
+         MVC   SCR4(256),255(,XR2)                                        0106             0106
+         SPACE 2                                                          0107             0107
+         B     RETURN                                                     0108             0108
+         EJECT                                                            0109             0109
+IXWRT1   EQU   *                                                          0110             0110
+*S/34    MVC   IXDTF+$F1WKB(2),RECADD                                     0111             0111
+         $PUTD DTF-IXDTF,OP-UPDATE,IOERR-IXWTERR,ERROR-IXWTERR            0112             0112
+         B     RETURN                                                     0113             0113
+         SPACE 2                                                          0114             0114
+IXCLOS   $CLOS DTF-IXDTF                                                  0115             0115
+         SPACE 2                                                          0116             0116
+         B     RETURN                                                     0117             0117
+         EJECT                                                            0118             0118
+DIRECT   CLC   SMFIL,NO                                                   0119             0119
+         BE    DIRED1                                                     0120             0120
+         CLC   CLOS,YES                                                   0121             0121
+         BE    DICLOS                                 FORE?               0122             0122
+         CLC   RDWT,W                                                     0123             0123
+         BE    DIWRT1                                                     0124             0124
+         B     DIRED2                                                     0125             0125
+         SPACE 2                                                          0126             0126
+DIRED1   CLI   OSW,X'FF'                                                  0127             0127
+         BE    DI1A                                                       0128             0128
+         SPACE                                                            0129             0129
+*  DUMMY OPEN TO GET RECL                                                 0130             0130
+         SPACE                                                            0131             0131
+         $ALOC DTF-DUMDTF                                                 0132             0132
+         $OPEN DTF-DUMDTF                                                 0133             0133
+         SPACE                                                            0134             0134
+*  MOVE NEW VALUES INTO DISK DTF                                          0135             0135
+         MVC   DIRDTF+$F1RCL(2),DUMDTF+$F1RCL  RECL                       0136             0136
+         MVC   RECL(2),DIRDTF+$F1RCL                                      0137             0137
+         SPACE                                                            0138             0138
+         $CLOS DTF-DUMDTF                                                 0139             0139
+         MVI   OSW,X'FF'                                                  0140             0140
+         SPACE 2                                                          0141             0141
+         $ALOC DTF-DIRDTF                                                 0142             0142
+         SPACE 2                                                          0143             0143
+DI1A     $OPEN DTF-DIRDTF                                                 0144             0144
+         B     RETURN                                                     0145             0145
+         SPACE 2                                                          0146             0146
+DIRED2   MVC   DIRDTF+$F1RRND(8),RRNEND   PLACE RRN IN DTF                0147             0146
+         $GETD DTF-DIRDTF,NRF-NRFERR,ERROR-DKERR,IOERR-DKERR,OP-RRN       0148             0147
+         CLI   10(,2),X'48'                                               0149             0148
+         BE    NRFERR                                                     0150             0149
+         CLI   10(,2),X'70'                                               0151             0150
+         BE    NRFERR                                                     0152             0151
+         SPACE 2                                                          0153             0152
+*  MOVE OUT OF PHYSICAL BUFFER                                            0154             0153
+DIMOV    EQU   *                                                          0155             0154
+*S/34    L     $F1WKB(,XR2),XR2        SET UP POINTER TO RECORD           0156             0090
+         LA    IOAREA,XR2              SET UP POINTER TO RECORD           0157             0090
+         ST    XR2SAV,XR2                                                 0158             0156
+         SPACE 2                                                          0159             0157
+         MVC   SCR1(256),255(,XR2)                                        0160             0158
+         L     XR2SAV,XR2              SET UP POINTER TO RECORD           0161             0159
+         LA    128(,XR2),XR2                                              0162             0160
+         LA    128(,XR2),XR2                                              0163             0161
+         ST    XR2SAV,XR2                                                 0164             0162
+         MVC   SCR2(256),255(,XR2)                                        0165             0163
+         L     XR2SAV,XR2              SET UP POINTER TO RECORD           0166             0164
+         LA    128(,XR2),XR2                                              0167             0165
+         LA    128(,XR2),XR2                                              0168             0166
+         ST    XR2SAV,XR2                                                 0169             0167
+         MVC   SCR3(256),255(,XR2)                                        0170             0168
+         L     XR2SAV,XR2              SET UP POINTER TO RECORD           0171             0169
+         LA    128(,XR2),XR2                                              0172             0170
+         LA    128(,XR2),XR2                                              0173             0171
+         MVC   SCR4(256),255(,XR2)                                        0174             0172
+         SPACE 2                                                          0175             0173
+         B     RETURN                                                     0176             0174
+         EJECT                                                            0177             0175
+DIWRT1   EQU   *                                                          0178             0176
+         SPACE 2                                                          0179             0177
+*S/34    MVC   DIRDTF+$F1WKB(2),RECADD RESTORE ADDRESS                    0180             0178
+         SPACE 2                                                          0181             0179
+         $PUTD DTF-DIRDTF,OP-UPDATE,IOERR-DIWTERR,ERROR-DIWTERR           0182             0180
+         B     RETURN                                                     0183             0181
+         SPACE 2                                                          0184             0182
+DICLOS   $CLOS DTF-DIRDTF                                                 0185             0183
+         SPACE 2                                                          0186             0184
+         B     RETURN                                                     0187             0185
+         EJECT                                                            0188             0186
+RETURN   EQU   *                                                          0189             0187
+         SPACE 2                                                          0190             0188
+         LA    *-*,XR1                                                    0191             0189
+         L     8(,XR1),XR1                                                0192             0190
+         MVC   0(256,XR1),SCR1                                            0193             0191
+         L     RETURN+3,XR1                                               0194             0192
+         L     11(,XR1),XR1                                               0195             0193
+         MVC   0(256,XR1),SCR2                                            0196             0194
+         L     RETURN+3,XR1                                               0197             0195
+         L     14(,XR1),XR1                                               0198             0196
+         MVC   0(256,XR1),SCR3                                            0199             0197
+         L     RETURN+3,XR1                                               0200             0198
+         L     17(,XR1),XR1                                               0201             0199
+         MVC   0(256,XR1),SCR4                                            0202             0200
+         L     RETURN+3,XR1                                               0203             0201
+         L     29(,XR1),XR1                                               0204             0202
+         MVC   0(1,XR1),NOTFND        RESTORE NOT FND  INDICATION         0205             0203
+         L     RETURN+3,XR1                                               0206             0204
+         L     32(,XR1),XR1                                               0207             0205
+         MVC   0(2,XR1),KDISP                                             0208             0206
+         L     RETURN+3,XR1                                               0209             0207
+         L     35(,XR1),XR1                                               0210             0208
+         MVC   0(2,XR1),KEYL                                              0211             0209
+         L     RETURN+3,XR1                                               0212             0210
+         L     38(,XR1),XR1                                               0213             0211
+         MVC   0(2,XR1),RECL                                              0214             0212
+         L     RETURN+3,XR1                                               0215             0213
+         L     41(,XR1),XR1                                               0216             0214
+         MVC   0(6,XR1),IXDTF+$DFAT4                                      0217             0215
+         L     RETURN+3,XR1                                               0218             0216
+         L     44(,XR1),XR1                                               0219             0217
+         MVC   0(6,XR1),DIRDTF+$DFAT4                                     0220             0218
+         L     RETURN+3,XR1                                               0221             0219
+         L     47(,XR1),XR1                                               0222             0220
+         MVC   0(6,XR1),DUMDTF+$DFAT4                                     0223             0221
+SAVE1    LA    *-*,XR1                                                    0224             0222
+SAVE2    LA    *-*,XR2                                                    0225             0223
+RET      B     *-*                                                        0226             0224
+         EJECT                                                            0227             0225
+*  DISK ERROR                                                             0228             0226
+DKERR    MVI   NOTFND,C'D'                                                0229             0227
+         B     RETURN                                                     0230             0228
+         SPACE 2                                                          0231             0229
+*  INVALID KEY ROUTINE                                                    0232             0230
+INVKEY   MVI   NOTFND,C'I'                                                0233             0231
+         $CLOS DTF-IXDTF                                                  0234             0232
+         SPACE 1                                                          0235             0233
+         MVC   IXDTF+121(122),IX2+121  RESET DTF                          0236             0234
+         SPACE 1                                                          0237             0235
+         $ALOC DTF-IXDTF                                                  0238             0236
+         B     RETURN                                                     0239             0237
+         SPACE 2                                                          0240             0238
+*  RECORD NOT FOUND ROUTINE                                               0241             0239
+NRFERR   MVI   NOTFND,C'N'                                                0242             0240
+         $CLOS DTF-DIRDTF                                                 0243             0241
+         SPACE 1                                                          0244             0242
+         $ALOC DTF-DIRDTF                                                 0245             0243
+         B     RETURN                                                     0246             0244
+         SPACE 2                                                          0247             0245
+*  WRITE ERROR ROUTINE                                                    0248             0246
+IXWTERR  MVI   NOTFND,C'W'                                                0249             0247
+         $CLOS DTF-IXDTF                                                  0250             0248
+         B     RETURN                                                     0251             0249
+         SPACE 2                                                          0252             0250
+*  WRITE ERROR ROUTINE      DIRECT FILE                                   0253             0251
+DIWTERR  MVI   NOTFND,C'W'                                                0254             0252
+         $CLOS DTF-DIRDTF                                                 0255             0253
+         B     RETURN                                                     0256             0254
+         EJECT                                                            0257             0255
+*  DISK DTF'S                                                             0258             0256
+         SPACE 2                                                          0259             0257
+IXDTF    $DTFD ACCESS-IRU,RECL-1024,NAME-XXXXXXXX,                     X  0260             0258
+               INREC-IOAREA,OUTREC-DSKREC,KEYL-15,KDISP-0,             X  0261             0259
+               KEY-0,RETURN-Y                                             0262             0260
+         SPACE 2                                                          0263             0290
+IXKEY    EQU   *                                                          0264             0291
+IXEND    DC    CL29'                             '                        0265             0292
+         EJECT                                                            0266             0261
+IX2      $DTFD ACCESS-IRU,RECL-1024,NAME-XXXXXXXX,                     X  0267             0262
+               INREC-IOAREA,OUTREC-DSKREC,KEYL-15,KDISP-0,             X  0268             0263
+               KEY-0,RETURN-Y                                             0269             0264
+         SPACE 2                                                          0270             0290
+         DC    CL29'                             '                        0271             0292
+         EJECT                                                            0272             0265
+DIRDTF   $DTFD ACCESS-DU,RECL-1024,NAME-XXXXXXXX,                      X  0273             0266
+               INREC-IOAREA,OUTREC-DSKREC,RETURN-Y                        0274             0267
+         EJECT                                                            0275             0268
+DUMDTF   $DTFD ACCESS-PSEUDO,NAME-YYYYYYYY                                0276             0269
+         EJECT                                                            0277             0270
+*  DTF OFFSETS                                                            0278             0271
+         SPACE 2                                                          0279             0272
+         $DTFO DISK-Y,FIELD-Y                                             0280             0273
+         EJECT                                                            0281             0274
+*  INPUT/OUTPUT AREAS                                                     0282             0275
+         SPACE 2                                                          0283             0276
+         ORG   *,128,0                                                    0284             0277
+         SPACE 2                                                          0285             0278
+IOAREA   EQU   *                                                          0286             0279
+         DS    7CL256                                                     0287             0280
+         SPACE 2                                                          0288             0281
+DSKREC   EQU   *                                                          0289             0282
+SCR1     DC    CL256' '                                                   0290             0283
+SCR2     DC    CL256' '                                                   0291             0284
+SCR3     DC    CL256' '                                                   0292             0285
+SCR4     DC    CL256' '                                                   0293             0286
+         SPACE 2                                                          0294             0287
+DECRRN   EQU   *                                                          0295             0288
+RRNEND   DC    DL10'0'                                                    0296             0289
+         SPACE 3                                                          0297             0293
+*  EQUATES - REGISTER LABELS                                              0298             0294
+         SPACE                                                            0299             0295
+XR1      EQU   1                                                          0300             0296
+XR2      EQU   2                                                          0301             0297
+ARR      EQU   8                                                          0302             0298
+         EJECT                                                            0303             0303
+*  CONSTANTS                                                              0304             0304
+BLNK29   DC    CL29' '                                                    0305             0305
+READ     DC    CL1'R'                                                     0306             0306
+W        DC    CL1'W'                                                     0307             0307
+D        DC    CL1'D'                                                     0308             0308
+I        DC    CL1'I'                                                     0309             0309
+YES      DC    CL1'Y'                                                     0310             0310
+NO       DC    CL1'N'                                                     0311             0311
+RECADD   DC    AL2(DSKREC)                                                0312             0312
+XR2SAV   DC    AL2(0)                                                     0313             0313
+PASOVR   DC    IL2'48'                                                    0314             0314
+RECL     DC    IL2'0'                                                     0315             0315
+KEYL     DC    IL2'0'                                                     0316             0316
+KDISP    DC    IL2'0'                                                     0317             0317
+RDWT     DC    CL1' '                                                     0318             0318
+SMFIL    DC    CL1' '                                                     0319             0319
+CLOS     DC    CL1' '                                                     0320             0320
+NOTFND   DC    CL1' '                                                     0321             0321
+TWO56    DC    IL2'256'                                                   0322             0322
+         END   , END OF SOURCE                                            0322             0322

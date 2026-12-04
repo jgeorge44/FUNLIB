@@ -1,0 +1,183 @@
+0101 H   P                                                                PLOT01
+0102 F* ESTIMATING PLOTTING CURVE                                         PLOT01
+0103 F*                                                                   PLOT01
+0104 FINPUT   IP  F      92    2       MFCU1                              PLOT01
+01042FTABLE   IT  F      30           EMFCU1
+0105 FOUTPUT  O   F     132    2OF     PRINTER                            PLOT01
+0201 E                    LET        27  1                                PLOT01
+0202 E    TABLE           TABPL   1 150  3   TABDES 24                    PLOT01
+0203 E                    DAT        24  7 0                              PLOT01
+0204 E                    INT       116  7 0                              PLOT01
+0205 E                    INP       116  2 0                              PLOT01
+0206 E                    PRT       116  1                                PLOT01
+0301 IINPUT   NS  01   1 C-                                               PLOT01
+0302 I                                        2  19 STDDAT                PLOT01
+     I                                       26  28 SYS   L2
+0303 I                                       42  430STDMTH                PLOT01
+0304 I                                       45  46 STDYR                 PLOT01
+0305 I        NS  02   1 C3                                               PLOT01
+0306 I                                        2   30MT                    PLOT01
+0307 I                                        6   7 YEAR                  PLOT01
+0308 I                                       11  170MTHSLS                PLOT01
+0309 I                                       20  22 PL    L1              PLOT01
+     I                                       26  28 SYS   L2
+0310 I        NS  03   1 C2
+0311 I                                        2  28 LET
+0312 I                                       29  56 HD
+     I                                       57  59 SYS   L2
+0401 C   L1                SETOF                     26                   PLOT01
+0402 C   01                GOTO END                                       PLOT01
+0403 C           YEAR      COMP STDYR                    11               PLOT01
+0404 C   11      MT        ADD  12        MT                              PLOT01
+0405 C                     Z-ADDMTHSLS    DAT,MT                          PLOT01
+0406 C           END       TAG                                            PLOT01
+0407 CL1                   Z-ADD1         N       30                      PLOT01
+0408 CL1         STDMTH    ADD  12        MX      30                      PLOT01
+0409 CL1         STEP2     TAG                                            PLOT01
+0410 CL1         N         SUB  1         R       30                      PLOT01
+0411 CL1         R         MULT 5         R                               PLOT01
+0412 CL1         R         ADD  1         M       30                      PLOT01
+0413 CL1         N         ADD  1         P       30                      PLOT01
+0414 CL1         DAT,P     SUB  DAT,N     FLDA    70                      PLOT01
+0415 CL1         FLDA      DIV  5         INCR    70                      PLOT01
+0416 CL1                   Z-ADDDAT,N     INT,M                           PLOT01
+0417 CL1                   Z-ADDDAT,N     START   70                      PLOT01
+0418 CL1         M         ADD  4         LAST    30                      PLOT01
+0419 CL1         STEP6     TAG                                            PLOT01
+0420 CL1         M         ADD  1         M                               PLOT01
+0501 CL1         M         COMP LAST                 12                   PLOT01
+0502 CL1 12                GOTO STEP8                                     PLOT01
+0503 CL1         START     ADD  INCR      START                           PLOT01
+0504 CL1                   Z-ADDSTART     INT,M                           PLOT01
+0505 CL1                   GOTO STEP6                                     PLOT01
+0506 CL1         STEP8     TAG                                            PLOT01
+0507 CL1         N         ADD  1         N                               PLOT01
+0508 CL1         N         COMP MX                   1314                 PLOT01
+0509 CL1 13                GOTO STEP8A                                    PLOT01
+0510 CL1 14                GOTO STEP2                                     PLOT01
+0511 CL1         MX        SUB  1         Q       30                      PLOT01
+0512 CL1         Q         MULT 5         Q                               PLOT01
+0513 CL1         Q         ADD  1         Q                               PLOT01
+0514 CL1                   Z-ADDDAT,MX    INT,Q                           PLOT01
+0515 CL1                   GOTO STEP8A                                    PLOT01
+0516 CL1         STEP8A    TAG                                            PLOT01
+0517 CL1                   Z-ADD2         N                               PLOT01
+0518 CL1                   Z-ADDDAT,1     LARGE   70                      PLOT01
+0519 CL1         STEP8B    TAG                                            PLOT01
+0520 CL1         DAT,N     COMP LARGE                15                   PLOT01
+0601 CL1 15                Z-ADDDAT,N     LARGE                           PLOT01
+0602 CL1         N         ADD  1         N                               PLOT01
+0603 CL1         N         COMP MX                   16                   PLOT01
+0604 CL1 16                GOTO STEP9                                     PLOT01
+0605 CL1                   GOTO STEP8B                                    PLOT01
+0606 CL1         STEP9     TAG                                            PLOT01
+0607 CL1         LARGE     COMP 0012000                32                 PLOT01
+06072CL1         LARGE     COMP 0001000                34
+06073CL1 32N34             Z-ADD12000     LARGE
+06074CL1 32 34             GOTO ENDX
+0609 CL1                   Z-ADD10        SCALE   70                      PLOT01
+0610 CL1         STEP9B    TAG                                            PLOT01
+0611 CL1         LARGE     DIV  SCALE     RESULT  70H                     PLOT01
+0612 CL1         RESULT    COMP 0000050                1717               PLOT01
+0613 CL1 17                GOTO STEP9D                                    PLOT01
+0614 CL1         SCALE     MULT 10        SCALE                           PLOT01
+0615 CL1                   GOTO STEP9B                                    PLOT01
+0616 CL1         STEP9D    TAG                                            PLOT01
+0617 CL1         RESULT    COMP 0000025                1818               PLOT01
+0618 CL1 18      SCALE     DIV  2         SCALE     H                     PLOT01
+0619 CL1 18                GOTO STEP9B                                    PLOT01
+0620 CL1         INT       DIV  SCALE     INP       H
+0701 CL1         SCALE     MULT 50        FLDB    80                      PLOT01
+0702 CL1         FLDB      DIV  1000      MAXABS  50H                     PLOT01
+0703 CL1         SCALE     MULT 2         FLDB                            PLOT01
+0704 CL1         FLDB      DIV  1000      DELTA   50H                     PLOT01
+0705 CL1                   Z-ADD1         EVNLIN  10                      PLOT01
+0706 CL1                   Z-ADD50        COUNT   20                      PLOT01
+0707 CL1                   Z-ADD1         DX      30                      PLOT01
+0708 CL1         STEPCT    TAG                                            PLOT01
+0709 CL1                   SETOF                     20                   PLOT01
+0710 CL1         COUNT     LOKUPINP,DX                   19               PLOT01
+0711 CL1 19      DX        COMP Q                    33                   PLOT01
+0712 CL1 19 33             GOTO SKIP                                      PLOT01
+0713 CL1 19                MOVE '*'       PRT,DX                          PLOT01
+0714 CL1 19      DX        ADD  1         DX                              PLOT01
+0715 CL1 19      DX        COMP Q                      2020               PLOT01
+0716 CL1 20                GOTO STEPCT                                    PLOT01
+0717 CL1         SKIP      TAG                                            PLOT01
+0718 CL1                   Z-ADD1         DX                              PLOT01
+0719 CL1         PL        LOKUPTABPL     TABDES         30               PLOT01
+0720 CL1         EVNLIN    COMP 1                        21               PLOT01
+0801 CL1N26                SETON                     2526                 PLOT01
+0802 CL1                   SETON                     29                   PLOT01
+0803 CL1         LX        COMP 27                       31               PLOT01
+0804 CL1 21N31   LX        ADD  1         LX      20                      PLOT01
+0805 CL1                   EXCPT                                          PLOT01
+0806 CL1                   SETOF                     212529               PLOT01
+0807 CL1         COUNT     SUB  1         COUNT                           PLOT01
+0808 CL1         COUNT     COMP 00                     22                 PLOT01
+0809 CL1 22                GOTO STEP18                                    PLOT01
+0810 CL1         EVNLIN    COMP 1                        23               PLOT01
+0811 CL1 23                Z-ADD0         EVNLIN                          PLOT01
+0812 CL1 23                GOTO STEPCT                                    PLOT01
+0813 CL1                   Z-ADD1         EVNLIN                          PLOT01
+0814 CL1         MAXABS    SUB  DELTA     MAXABS                          PLOT01
+0815 CL1                   GOTO STEPCT                                    PLOT01
+0816 CL1         STEP18    TAG                                            PLOT01
+0817 CL1                   SETOF                     31                   PLOT01
+0818 CL1 22                EXCPT                                          PLOT01
+0819 CL1         ENDX      TAG                                            PLOT01
+0820 CL1                   SETOF                     22                   PLOT01
+0821 CL1                   Z-ADD0         MAXABS                          PLOT01
+0822 CL1                   Z-ADD0         DELTA                           PLOT01
+0823 CL1                   Z-ADD0         COUNT                           PLOT01
+0824 CL1                   Z-ADD0         LX                              PLOT01
+0825 CL1                   Z-ADD0         DAT                             PLOT01
+0901 OOUTPUT  E  301   25                                                 PLOT01
+0903 O                         HD        73
+0904 O                         PL        78                               PLOT01
+0905 O                                   81 '.'                           PLOT01
+0906 O                    30   TABDES   107                               PLOT01
+0907 O                         STDDAT   128                               PLOT01
+0908 O        E  2     25                                                 PLOT01
+0909 O                                   34 '. . . . . . . P R E V I'     PLOT01
+0910 O                                   58 'O U S   Y E A R . . . .'     PLOT01
+0911 O                                   82 '. .         . . . . . .'     PLOT01
+0912 O                                  106 '. . C U R R E N T   Y E'     PLOT01
+0913 O                                  124 'A R . . . . . . .'           PLOT01
+0914 O        E  1     25                                                 PLOT01
+0915 O                                   31 'J    F    M    A    M'       PLOT01
+0916 O                                   56 'J    J    A    S    O'       PLOT01
+0917 O                                   81 'N    D    J    F    M'       PLOT01
+0918 O                                  106 'A    M    J    J    A'       PLOT01
+0919 O                                  126 'S    O    N    D'            PLOT01
+1001 O        E  1     25                                                 PLOT01
+1002 O                                   33 '------------------------'    PLOT01
+1003 O                                   57 '------------------------'    PLOT01
+1004 O                                   81 '------------------------'    PLOT01
+1005 O                                  105 '------------------------'    PLOT01
+1006 O                                  127 '----------------------'      PLOT01
+1007 O        E  1     29                                                 PLOT01
+1008 O                 21      MAXABS3    8                               PLOT01
+1009 O                 21      MAXABS3  132                               PLOT01
+1010 O                 21N31   LET,LX     1                               PLOT01
+1011 O                                   10 '-'                           PLOT01
+1012 O                                  127 '-'                           PLOT01
+1013 O                         PRT    B 126                               PLOT01
+1014 O        E  1     22                                                 PLOT01
+1015 O                                   33 '------------------------'    PLOT01
+1016 O                                   57 '------------------------'    PLOT01
+1017 O                                   81 '------------------------'    PLOT01
+1018 O                                  105 '------------------------'    PLOT01
+1019 O                                  127 '----------------------'      PLOT01
+1020 O        E  2     22                                                 PLOT01
+1101 O                                   31 'J    F    M    A    M'       PLOT01
+1102 O                                   56 'J    J    A    S    O'       PLOT01
+1103 O                                   81 'N    D    J    F    M'       PLOT01
+1104 O                                  106 'A    M    J    J    A'       PLOT01
+1105 O                                  126 'S    O    N    D'            PLOT01
+1106 O        E        22                                                 PLOT01
+1107 O                                   34 '. . . . . . . P R E V I'     PLOT01
+1108 O                                   58 'O U S   Y E A R . . . .'     PLOT01
+1109 O                                   82 '. . .       . . . . . .'     PLOT01
+1110 O                                  106 '. . C U R R E N T   Y E'     PLOT01
+1111 O                                  124 'A R . . . . . . .'           PLOT01

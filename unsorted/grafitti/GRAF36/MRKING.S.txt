@@ -1,0 +1,311 @@
+00005
+00006
+00007
+00008
+00010;                                                         BBBBBBBBBBBBBXX
+00020;                                                             XXXXXXX X
+00030                                                              IIIIIII I
+00040;                                                      BBBBBBBBBBBBBBBBBBBBBBB
+00050;                                                       XXXXXXXXXXXXXXXXXXXXX
+00060                                                        IIIIIIIIIIIIIIIIIIIII
+00070;                                                   BBBBBBBBBBBBBBBBBBBBBBBBBBBBX
+00080;                                                    XXXXXXXXXXXXXXXXXXXXXXXXXXX
+00090                                                     IIIIIIIIIIIIIIIIIIIIIIIIIII
+00100;                                              BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+00110;                                               XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00120                                                IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+00130;                                            XBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+00140;                                             XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00150                                              IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+00160;                                           BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+00170;                                           XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00180                                            IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+00190;                                         BBBBBBBBXXXXXXXXXXXXXXXXXXXXXBBXXXXX   BBBBBBBB
+00200;                                         XXXXXXXX ....................XX.....   XXXXXXXX
+00210                                          IIIIIIII                     II        IIIIIIII
+00220;                                        BBBBBBBXXXX.........XXXXXXXXXXXXXXX        BBBBBB
+00230;                                        XXXXXXX....         ...............        XXXXXX
+00240                                         IIIIIII                                    IIIIII
+00250;                                       BBBBBBXXX...............XXXXXXXXXXXXX         BBBBB
+00260;                                       XXXXXX...               ............          XXXXX
+00270                                        IIIIII                                        IIIII
+00280;                                    BBBBBBXX.............      ...XXXXXXXXXXXX          BBBB
+00290;                                     XXXXX .                      ...........            XXX
+00300                                      IIIII                                               III
+00310;                                   BBBBBBX..................     ......XXXXXXXX.         BBBX
+00320;                                    XXXXX                              ........           XX
+00330                                     IIIII                                                 II
+00340;                                   BBBBBX..................................XXXXXXX        BBB
+00350;                                   XXXXX                                   ......          XX
+00360                                    IIIII                                                   II
+00370;                                  BBBBB........................................XXXXX        BBB
+00380;                                  XXXXX                                        ....         XXX
+00390                                   IIIII                                                     III
+00400;                                 BBBBBX.........................................XXXXX        BBX
+00410;                                 XXXXX.                                         ....         XX
+00420                                  IIIII                                                       II
+00430;                                 BBBBB...........................................XXXX        BBBA
+00440;                                 XXX                                             ....         XX
+00450                                  IIIII                                                        II
+00460;                                BBBBBX.............................................XXXX        BB
+00470;                                XXXXX.                                             ....        XX
+00480                                 IIIII                                                          II
+00490;                                BBBBX..............................................XXXXX       BBB
+00500;                                XXXX                                               ....        XXX
+00510                                 IIII                                                           III
+00520;                                BBBBX.........   ..................................XXXXXX      BBB
+00530;                                XXXX.                                              .....       XXX
+00540                                 IIII                                                           III
+00550;                               BBBBBX.........   .......XXX.......................XXXXXXX      BBBA
+00560;                               XXXXX.                   ...                       .......       XX
+00570                                IIIII                                                            II
+00580;                               BBBBBX.........   .......XXXXXX...................XXXXXXXX      ABBX
+00590;                               XXXXX.                   ......                   .......        XX
+00600                                IIIII                                                            II
+00610;                               BBBBBX..........   .....XXXXXXXXXX................XXXXXXX       .BBX
+00620;                               XXXXX.                  ..........                .......        XX
+00630                                IIIII                                                            II
+00640;                               BBBBBBXX......    BBBBBBB. XXXXXX...................XXXXXX     ..BBA
+00650;                               XXXXXX..          XXXXXXX    ....                   .....        XX
+00660                                IIIIII            IIIIIII                                        II
+00670;                               BBBBBBXXX.... BB XBBBBBBBBBB  X   ................XXBBBXXX     ..BB
+00680;                               XXXXXX ..     XX  XXXXXXXXX                       ..XXX..        XX
+00690                                IIIIII        II  IIIIIIIII                         III          II
+00700;                               BBBBBBBXX...BBBBXBBBBBBBBBBBBBB     ...       XXBBBBBBBBBX     ..BB
+00710;                               XXXXXXX..   .XXX.XXXXXXXXXXXXX                 .XXXXXXXXX.       XX
+00720                                IIIIIII      III IIIIIIIIIIIII                  IIIIIIIII        II
+00730;                               BBBBBBBXX.XBBBBXX.XXXXXBBBBBBBBBXX ..XXX..XBBBBBBBBBBBBBBBB    .BBB
+00740;                               XXXXXXX.. .XXXX . .....XXXXXXXXX .   ...  .XXXXXXXXXXXXXXXX     XXX
+00750                                IIIIIII    IIII        IIIIIIIII           IIIIIIIIIIIIIIII     III
+00760;                               XBBBBBXXX.XBBBBX. XXXXXXXBBBBBBBXX...XX...BBBBBBBBX .XXXBBBB  ..BBBA
+00770;                                XXXXX .. .XXXX.   ......XXXXXXX..   ..   XXXXXXXX   ...XXXX    XXX
+00780                                 IIIII     IIII          IIIIIII          IIIIIIII      IIII    III
+00790;                                BBBBBXX..XBBBXXBBBBBBBBBXBBBBBXX....X...XXBBBBB BBXXXXXXBBBB...BBA
+00800;                                XXXXX .  .XXX.. XXXXXXXX.XXXXX..    .   ..XXXXX    .....XXXX   XX
+00810                                 IIIII     III   IIIIIIII IIIII            IIIII         IIII   II
+00820;                                XBBBBXX.XBBBBBBBBBBBBX   BBBBBX.       XXBBBBBBBBBX BBBBBBBBB..BB
+00830;                                 XXXX.. .XXXXXXXXXXXX    XXXXX         ..XXXXXXXXX  XXXXXXXXX  XX
+00840                                  IIII    IIIIIIIIIIII    IIIII           IIIIIIIII  IIIIIIIII  II
+00850;                              XXXBBBBXX.XBBBBBBBBBBBB    BBBX..       ..BBBBBBBBBBX  BBBBBBBB..BB
+00860;                               ..XXXX.. .XXXXXXXXXXXX     XX.           XXXXXXXXXX    XXXXXXX  XX
+00870                                  IIII    IIIIIIIIIIII     II            IIIIIIIIII    IIIIIII  II
+00880;                             .XBXXBBBXX.XBBB BBX XBBBBBBBBBBX.        ..BBBBXBBBB     BBBBBBB..BXXX
+00890;                              .X..XXX.. .XXX XX  .XXXXXXXXXX.           XXXX .XXX      XXXXXX  X...
+00900                                I  III    III II   IIIIIIIIII            IIII  III      IIIIII  I
+00910;                            XBBBXBBBBXX... XXXX.XBBBBBBBBBX.       .. ...BB...BXBBBBBBBBB BBB...BBBA
+00920;                             XXX.XXXX..    .... .XXXXXXXXX.              XX   X XXXXXXXXX XXX   XXX
+00930                              III IIII            IIIIIIIII               II   I IIIIIIIII III   III
+00940;                            XBBBXBBBBXX...........XBBBBX...     ...............BBBBBBBBBBA   ..BBBB
+00950;                            .XXX.XXXX..           .XXXX.                       XXXXXXXXXX      XXXX
+00960                              III IIII              IIII                        IIIIIIIIII      IIII
+00970;                            BBBXBBBBXXX...... ............    ...................XBBBBBBB     .BBBB
+00980;                            XXX.XXXX...                                          .XXXXXXX      XXXX
+00990                             III IIII                                              IIIIIII      IIII
+01000;                           XBBBBBBXBBXX.....               ....BB .....XBXX  ..........XXXXX   BBXX.
+01010;                           .XXXXXX.XX..                        XX      .X..            ....    XX..
+01020                             IIIIII II                          II       I                      II
+01030;                           XBXBBBBXBBXX.....              ....BBB  ....XBBXX  ..........XXXXX BBBXX.
+01040;                           .X XXXX.XX..                       XXX      .XX.             ....  XXX..
+01050                             I IIII II                         III       II                    III
+01060;                          XXBXBBBBBBBBXX.....            ....XBBX  ....XBBXX  ..........XXXXBBBBXXX.
+01070;                          ..X.XXXXXXXX..                     .XX       .XX..            ....XXXX ..
+01080                             I IIIIIIII                        II        II                  IIII
+01090;                           XXB...XBBXBBXXX.....        ...XXXXX XXX....XXX XX   .........XXBBBBBXBB
+01100;                           ..X   .XX.XX...                ..... ...    ... ..            ..XXXXX.XX
+01110                              I    II II                                                    IIIII II
+01120;                            XXX...BBXBBBXXXX....      ...XXXXBBXXXXX..XXXX. X    ........XXBBBBBBBB
+01130;                            ...   XX.XXX....             . ..XX.....  ....  .            ..XXXXXXXX
+01140                                   II III                     II                            IIIIIIII
+01150;                             XXX..BBXXBBBBXXXX...    ...XBXXBBBBBXXXXXXBBBBXBX   ........XXBBBBBBBB
+01160;                             ...  XX. XXXX....          .X .XXXXX......XXXX.X            ..XXXXXXXX
+01170                                   II  IIII               I  IIIII      IIII I              IIIIIIII
+01180;                                BBBBXXXXBBBXXXX.......XBBBBBBB...XXBBXXBBBBB.     ......XBX.XBBBBB
+01190;                                XXXX....XXX....       .XXXXXXX   ..XX ..XXXX            .X  .XXXXX
+01200                                 IIII    III            IIIIIII     II   IIII             I   IIIII
+01210;                                  BBXXXXXBBBXXXX.....XBBX  ...BBBA.XX..BX.X..     ....XXBB..XBBBB
+01220;                                  XX.....XXX....     .XX      ..X  ..  .  .           ..XX  .XXXX
+01230                                   II     III          II        I                       II   IIII
+01240;                                  BBBXXXXXBBBXXX....XBBX ....BBBBBBABBBBBX.....    ..XXBBB.XXBBB
+01250;                                  XXX......XX...    .XX      .XXXXX XXXXX            ..XXX ..XXX
+01260                                   III      II        II       IIIII IIIII              III   III
+01270;                                  BBBXXXXXX.XXXXX....  .BBBBBBXBBBBBBBBXBBBBX..... XXBBBX.XXXBBX
+01280;                                  XXX......  ....       ..XXXX .XXXXXXX.XXXX.      ..XXX. ...XX
+01290                                   III                     IIII  IIIIIII IIII         III     II
+01300;                                  BBBBXXXXX..XXXX.....BBBBBXX.....XBXXXXXBBBBBX...XXBBX..XXXBBBA
+01310;                                  XXXX.....  ....      XXXX .     .X .... XXXX.   ..XX   ...XXX
+01320                                   IIII                 IIII        I      IIII      II      III
+01330;                                 BBBBBXXXXXX..XX.....BBBBXBBBBBBBBA.XXXBA XXXXXXX.......XXXXBBBA
+01340;                                  XXXX......  ..     XXXX XXXXXXXX  ...X        .       ....XXX
+01350                                   IIII               IIII IIIIIIII     I                    III
+01360;                                  BBXBBXXXXXX.......BBBBBBBBXX..BBBBBBBBBBBBB BBBB....XXXXXBBBB
+01370;                                  XX.XX......       XXXXXXXX    XXXXXXXXXXXXX XXXX    .....XXXX
+01380                                   II II             IIIIIIII    IIIIIIIIIIIII IIII         IIII
+01390;                                  BBXBBBXXXXX......BBBB..XXX.    ..BBX......BBBBBB...XXXXXXBBBB
+01400;                                  XX.XXX.....      XXXX  ...       .X       XXXXXX   ......XXXX
+01410                                   II III           IIII             I       IIIIII         IIII
+01420;                                  BBBXBBXXXXXX....BBBB...BXXX.    ..X........XXBBBXXXXXXXXBBBB
+01430;                                   XX.XX .....    .XXX   X...       .        ..XXX........XXXX
+01440                                    II II           III   I                     III        IIII
+01450;                                  XXBBBBBBXXXXXX..XBBBX...BBBBXX..XXXXX..XXXBB..XXXXXXXBBBBBBX
+01460;                                    XXXXXX......   XXX.   XXXX..  .....  ...XX  .......XXXXXX
+01470                                     IIIIII         III    IIII              II         IIIIII
+01480;                                  XX BBBBBBBXXXXX..BBXX...BBBBBBBBBBBBBBXXBBBX..XXXXXBBBBBBBBX
+01490;                                     XXXXXXX.....  XX..   XXXXXXXXXXXXXX..XXX   .....XXXXXXXX
+01500                                      IIIIIII       II     IIIIIIIIIIIIII  III        IIIIIIII
+01510;                                  XX   BBBBBBXXXXXX.XXXX....BBBBBBBBBBBBBBBBB..XXBBXBBBBBBBBX
+01520;                                        XXXXX...... ....    XXXXXXXXXXXXXXXXX  ..XX.XXXXXXXX
+01530                                         IIIII               IIIIIIIIIIIIIIIII    II IIIIIIII
+01540;                                 BXX     BBBBBBBXXXXXXXXXXXX ............BBXXXXXBBBBBBBBBBBX
+01550;                                         XXXXXXX...........              XX ....XXXXXXXXXXX
+01560                                          IIIIIII                         II     IIIIIIIIIII
+01570;                                 BBX      BBBBBBBBXXXXBXXX   .............AXXXXBBBBBBBBBBBX
+01580;                                 XX       XXXXXXXX....X...                 ....XXXXXXXXXXX
+01590                                  II       IIIIIIII    I                        IIIIIIIIIII
+01600;                                BBBBBBB     BBBBBBBBBBXBBXXXXX.XXXXXXXXXXXXXBBBBBBBBBBBBB
+01610;                                XXXXXXX     XXXXXXXXXX.XX..... .............XXXXXXXXXXXXX
+01620                                 IIIIIII     IIIIIIIIII II                   IIIIIIIIIIIII
+01630;                               BBBBBBBBBB    BBBBBBBBBBBBBBXXXXXBBBBBBBBBXXBBBBBBBBBBBBB
+01640;                                XXXXXXXXX    XXXXXXXXXXXXXX.....XXXXXXXXX .XXXXXXXXXXXXX
+01650                                 IIIIIIIII    IIIIIIIIIIIIII     IIIIIIIII  IIIIIIIIIIIII
+01660;                               BBBBBBBBBBB     BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBX
+01670;                               XXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+01680                                IIIIIIIIIII     IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+01690;                             BBBBBBBBBBBBBBB     BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBXX
+01700;                              XXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..
+01710                               IIIIIIIIIIIIII     IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+01720;                           BBBBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBBBBBBBBBXXXBX X
+01730;                            XXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXX...X
+01740                             IIIIIIIIIIIIIIIIIII       IIIIIIIIIIIIIIIIIIIIIIIIII   I
+01750;                          BBBBBBBBBBBBBBBBBBBBBBB        BBBBBBBBBBBBBBBBBBBBBBXXBBX XX
+01760;                           XXXXXXXXXXXXXXXXXXXXX             XXXXXXXXXXXXXXXXXX .XX
+01770                            IIIIIIIIIIIIIIIIIIIII             IIIIIIIIIIIIIIIIII  II
+01780;                        BBBBBBBBBBBBBBBBBBBBBBBBBB            BXXBBBBBBBBBBBBBBBBBX  XX
+01790;                         XXXXXXXXXXXXXXXXXXXXXXXXX            X  XXXXXXXXXXXXXXXXXX
+01800                          IIIIIIIIIIIIIIIIIIIIIIIII            I  IIIIIIIIIIIIIIIII
+01810;                    BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB              XBBBBBBBBBBBB     X.
+01820;                    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX               XXXXXXXXXXXX
+01830                     IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII               IIIIIIIIIIII
+01840;                    BBBBBBBXXXBBBBBBBBBBBBBBBBBBBBBBBBX               BBBBBBBBA     XX.
+01850;                    XXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXX                XXXXXXXX       .
+01860                     IIIIIII   IIIIIIIIIIIIIIIIIIIIIIII                IIIIIIII
+01870;                    BBBXXXXXXXXXBBBBBBBBBBBBBBBBBBBBBBBB                 BBBBBBB    XX.
+01880;                    XXX ....... XXXXXXXXXXXXXXXXXXXXXXXX                  XXXXXX     .
+01890                     III         IIIIIIIIIIIIIIIIIIIIIIII                  IIIIII
+01900;                    XXXXXXXXXXXXXBBBBBBBBBBBBBBBBBBBBBBBBX               BBBBBBBB   XX
+01910;                     ............XXXXXXXXXXXXXXXXXXXXXXXX                XXXXXXXX   ..
+01920                                  IIIIIIIIIIIIIIIIIIIIIIII                IIIIIIII
+01930;                    XXXXXXXXXXXXXXXXBBBBBBBBBBBBBBBBBBBBBBBBX           BBBBBBBBBB  .X
+01940;                    ................XXXXXXXXXXXXXXXXXXXXXXXX            XXXXXXXXXX   .
+01950                                     IIIIIIIIIIIIIIIIIIIIIIII            IIIIIIIIII
+01960;                    XXXXXXXXXX       BBBBBBBBBBBBBBBBBBBBBBBBB          BBBBBBBBBBX XX
+01970;                    ..........       XXXXXXXXXXXXXXXXXXXXXXXXX          XXXXXXXXXX  ..
+01980                                      IIIIIIIIIIIIIIIIIIIIIIIII          IIIIIIIIII
+01990;                    XXXXX               BBBBBBBBBBBBBBBBBBBBBBBBB       BBBBBBBBBBB XX.
+02000;                    .....               XXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXX ..
+02010                                         IIIIIIIIIIIIIIIIIIIIIIIII       IIIIIIIIIII
+02020;                    XX.                   BBBBBBBBBBBBBBBBBBBBBBBB      BBBBBBBBBBB XXXX
+02030;                    ..                    XXXXXXXXXXXXXXXXXXXXXXXX      XXXXXXXXXXX ....
+02040                                           IIIIIIIIIIIIIIIIIIIIIIII      IIIIIIIIIII
+02050;                    X                      BBBBBBBBBBBBBBBBBBBBBBBBX    BBBBBBBBBBX  XXXXX.
+02060;                    .                      XXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXX   .....
+02070                                            IIIIIIIIIIIIIIIIIIIIIIII     IIIIIIIIII
+02080;                    BBBBBBB                   BBBBBBBBBBBBBBBBBBBBBBBB  XXXXXXBBBBBBBBBXXXXXXXX
+02090;                                              XXXXXXXXXXXXXXXXXXXXXXXX  ......XXXXXXXXX.......
+02100                                               IIIIIIIIIIIIIIIIIIIIIIII        IIIIIIIII
+02110;                    BBBBBBB                    BBBBBBBBBBBBBBBBBBBBBBBB XXXXX.BBBBBBBBBBBXXXXXXXX
+02120;                                               XXXXXXXXXXXXXXXXXXXXXXXX ..... .XXXXXXXXXX........
+02130                                                IIIIIIIIIIIIIIIIIIIIIIIII       IIIIIIIIII
+02140;                    BBBBBBB                     BBBBBBBBBBBBBBBBBBBBBBBBXXX....BBBBBBBBBBBXXXXXXXXXX
+02150;                                                XXXXXXXXXXXXXXXXXXXXXXXX...    XXXXXXXXXXX.........
+02160                                                 IIIIIIIIIIIIIIIIIIIIIIII       IIIIIIIIIII
+02170;                    BBBBBBB                        BBBBBBBBBBBBBBBBBBBBBBBX....BBBBBBBBBBBBBXXXXXXXX
+02180;                                                   XXXXXXXXXXXXXXXXXXXXXXX.    .XXXXXXXXXXXX........
+02190                                                    IIIIIIIIIIIIIIIIIIIIIII      IIIIIIIIIIII
+02200;                    BBBBBBB                          BBBBBBBBBBBBBBBBBBBBBBB...BBBBBBBBBBBBBXXXXXXXX
+02210;                                                     XXXXXXXXXXXXXXXXXXXXXXX   .XXXXXXXXXXXX........
+02220                                                      IIIIIIIIIIIIIIIIIIIIIII    IIIIIIIIIIII
+02230;                    BBBBBBB                           ABBBBBBBBBBBBBBBBBBBBBB...BBBBBBBBBBBBBXXXXXXX
+02240;                                                       XXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXX.......
+02250                                                        IIIIIIIIIIIIIIIIIIIIII   IIIIIIIIIIIII
+02260;                    BBBBBBB                               BBBBBBBBBBBBBBBBBBBBBX.BBBBBBBBBBBBBBXXXXX
+02270;                                                           XXXXXXXXXXXXXXXXXXXX. XXXXXXXXXXXXXX.....
+02280                                                            IIIIIIIIIIIIIIIIIIII  IIIIIIIIIIIIII
+02290;                    BBBBBBB                                  XBBBBBBBBBBBBBBBBBXXBBBBBBBBBBBBBBBXXXX
+02300;                                                              XXXXXXXXXXXXXXXXX ..XXXXXXXXXXXXXX....
+02310                                                               IIIIIIIIIIIIIIIII   IIIIIIIIIIIIII
+02320;                                                                 AAAAAAAXXXXXXXXXXBBBBBBBBBBBBBBBXXX
+02330;                                                                          ........XXXXXXXXXXXXXXX...
+02340                                                                                   IIIIIIIIIIIIIII
+02350;                    BBBB    BBBB   BBBBBBBB   BBBB    BBBB BBBBBBBBBB      XXXXXXXXBBBBBBBBBBBBBBBBX
+02360;                                                                           .........XXXXXXXXXXXXXXX.
+02370                                                                                     IIIIIIIIIIIIIII
+02380;                    BBBB    BBBB BBBBBBBBBBBB BBBB    BBBB BBBBBBBBBB          .XX..BBBBBBBBBBBBBBBB
+02390;                                                                                ..  XXXXXXXXXXXXXXXX
+02400                                                                                     IIIIIIIIIIIIIIII
+02410;                    BBBB    BBBB BBBB    BBBB BBBB    BBBB BBBB                      BBBBBBBBBBBBBBB
+02420;                                                                                     XXXXXXXXXXXXXXX
+02430                                                                                      IIIIIIIIIIIIIII
+02440;                    BBBBBBBBBBBB BBBBBBBBBBBB BBBB    BBBB BBBBBBBBBB                 BBBBBBBBBBBBBB
+02450;                                                                                      XXXXXXXXXXXXXX
+02460                                                                                       IIIIIIIIIIIIII
+02470;                    BBBBBBBBBBBB BBBBBBBBBBBB BBBB    BBBB BBBBBBBBBB                  BBBBBBBBBBBBB
+02480;                                                                                       XXXXXXXXXXXXX
+02490                                                                                        IIIIIIIIIIIII
+02500;                    BBBB    BBBB BBBB    BBBB  BBB    BBB  BBBB                        BBBBBBBBBBBBB
+02510;                                                                                       XXXXXXXXXXXXX
+02520                                                                                        IIIIIIIIIIIII
+02530;                    BBBB    BBBB BBBB    BBBB   BBBBBBBB   BBBBBBBBBB                   BBBBBBBBBBBB
+02540;                                                                                        XXXXXXXXXXXX
+02550                                                                                         IIIIIIIIIIII
+02560;                    BBBB    BBBB BBBB    BBBB    BBBBBB    BBBBBBBBBB                    BBBBBBBBBBB
+02570;                                                                                         XXXXXXXXXXX
+02580                                                                                          IIIIIIIIIII
+02590;                                                                                          BBBBBBBBBB
+02600;                                                                                          XXXXXXXXXX
+02610                                                                                           IIIIIIIIII
+02620;                      BBBBBBBB                                                             BBBBBBBBB
+02630;                                                                                           XXXXXXXXX
+02640                                                                                            IIIIIIIII
+02650;                    BBBBBBBBBBBB                                                            BBBBBBBB
+02660;                                                                                            XXXXXXXX
+02670                                                                                             IIIIIIII
+02680;                    BBBB    BBBB                                                             BBBBBBB
+02690;                                                                                             XXXXXXX
+02700                                                                                              IIIIIII
+02710;                    BBBBBBBBBBBB                                                              BBBBBB
+02720;                                                                                              XXXXXX
+02730                                                                                               IIIIII
+02740;                    BBBBBBBBBBBB                                                               BBBBB
+02750;                                                                                               XXXXX
+02760                                                                                                IIIII
+02770;                    BBBB    BBBB                                                                BBBB
+02780;                                                                                                XXXX
+02790                                                                                                 IIII
+02800;                    BBBB    BBBB                                                                 BBB
+02810;                                                                                                 XXX
+02820                                                                                                  III
+02830;                    BBBB    BBBB                                                                  BB
+02840;                                                                                                  XX
+02850                                                                                                   II
+02860;                                                                                                   B
+02870;                                                                                                   X
+02880                                                                                                    I
+02890                     BBBBBBBBBB   BBBBBBBBBB   BBBBBBBBB   BBBBBBBB    BBBBBB  BBBBBB               B
+02900                     BBBBBBBBBBBB BBBBBBBBBBBB BBBBBBBBB BBBBBBBBBBBB BBBBBBBBBBBBBBBB
+02910                     BBBB    BBBB BBBB    BBBB BBBB      BBBB    BBBB BBBB  BBBB  BBBB
+02920                     BBBB    BBBB BBBBBBBBBBBB BBBBBBBBB BBBBBBBBBBBB BBBB  BBBB  BBBB
+02930                     BBBB    BBBB BBBBBBBBBB   BBBBBBBBB BBBBBBBBBBBB BBBB  BBBB  BBBB
+02940                     BBBB    BBBB BBBB    BBBB BBBB      BBBB    BBBB BBBB  BBBB  BBBB
+02950                     BBBBBBBBBBBB BBBB    BBBB BBBBBBBBB BBBB    BBBB BBBB  BBBB  BBBB
+02960                     BBBBBBBBBB   BBBB    BBBB BBBBBBBBB BBBB    BBBB BBBB  BBBB  BBBB
+02970
+02980
+02990
+03000
+03010
+03020
+03030                     PORTRAIT (MARTIN LUTHER KING, JR.)
+03040
+03050
+03060
+03070

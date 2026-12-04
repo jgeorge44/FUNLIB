@@ -1,0 +1,68 @@
+0001 H                                                                    SCM007
+0002 FSCM005  IP         50            DISK
+0003 FREPORT  O         132     OF     PRINTER
+0004 ISCM005  NS  01
+0005 I                                        1   20KEY
+0006 I                                        3  110CA
+0007 I                                       12  200CL              10
+0008 I                                       21  290TA              11
+0009 I                                       30  380TL
+0010 I                                       39  470NI
+0011 C           TA        SUB  TL        SE      90     12
+0012 C           CA        SUB  CL        WC      90     13
+0013 C           TL        SUB  CL        LD      90
+0014 C   10                Z-ADD0         CR
+0015 C  N10      CA        DIV  CL        CR      84H
+0016 C           CR        MULT 1         PCR     62
+0017 C   11                Z-ADD0         DR
+0018 C  N11      TL        DIV  TA        DR      84H
+0019 C           DR        MULT 100       PDR     62
+0020 C   11                Z-ADD0         ER
+0021 C  N11      SE        DIV  TA        ER      84H
+0022 C           ER        MULT 100       PER     62
+0023 C   12                Z-ADD0         CDE
+0024 C  N12      CL        DIV  SE        CDE     84H
+0025 C           CDE       MULT 100       PCDE    62
+0026 C   12                Z-ADD0         DE
+0027 C  N12      TL        DIV  SE        DE      84H
+0028 C           DE        MULT 100       PDE     62
+0029 C   13                Z-ADD0         LTDWC
+0030 C  N13      LD        DIV  WC        LTDWC   84H
+0031 C           LTDWC     MULT 100       PLTDWC  62
+0032 C   12                Z-ADD0         ROI
+0033 C  N12      NI        DIV  SE        ROI     84H
+0034 C           ROI       MULT 100       PROI    62
+0035 OREPORT  H  201   1P
+0036 O       OR        OF
+0037 O                                   66 'FINANCIAL ANALYSIS'
+0038 O                         UDATE Y   76
+0039 O        H  1     1P
+0040 O       OR        OF
+0041 O                                   39 'CURRENT        DEBT'
+0042 O                                   60 'EQUITY   CUR DEBT'
+0043 O                                   88 'DEBT TO   LONG TERM DEBT'
+0044 O                                   99 'RETURN ON'
+0045 O        H  1     1P
+0046 O       OR        OF
+0047 O                                   39 'RATIO       RATIO'
+0048 O                                   60 'RATIO  TO EQUITY'
+0049 O                                   88 'EQUITY   TO WORKING CAP'
+0050 O                                   99 'INVESTMENT'
+0051 O        H  2     1P
+0052 O       OR        OF
+0053 O                                   25 'TIMES'
+0054 O                                   37 '%'
+0055 O                                   47 '%'
+0056 O                                   56 '%'
+0057 O                                   68 '%'
+0058 O                                   82 '%'
+0059 O                                   95 '%'
+0060 O        D  2     01
+0061 O                         KEY        2
+0062 O                         PCR   J   28
+0063 O                         PDR   J   40
+0064 O                         PER   J   50
+0065 O                         PCDE  J   61
+0066 O                         PDE   J   72
+0067 O                         PLTDWCJ   86
+0068 O                         PROI  J   97

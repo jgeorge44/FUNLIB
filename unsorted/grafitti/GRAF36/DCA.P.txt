@@ -1,0 +1,103 @@
+*******************************************************************************
+****  DATA CONVERSION AID                                                  ****
+*******************************************************************************
+*
+*
+// MEMBER USER1-DCA#MSG
+// LOCAL OFFSET-1,DATA-'                                                      '
+*******************************************************************************
+****  CONTROL INFORMATION PROCESSING                                       ****
+*******************************************************************************
+// TAG CONTROL
+// PROMPT MEMBER-DCA#FMT,FORMAT-#CONTROL
+// IF ?CD?/2024 CANCEL
+// IFF ?1?/ENTRY IFF ?1?/DISK                              GOTO CONTROL
+*
+// IF ?1?/DISK     IF DATAF1-?2? IFF ?3?/YES               GOTO LOCAL
+// IF ?1?/DISK     INCLUDE DCA#CNMT ?2?,?3?
+// IF ?1?/ENTRY    INCLUDE DCA#CNMT DCA#CN?WS?,?3?
+*
+*
+*******************************************************************************
+****  SAVE INPUT INFORMATION IN LOCAL DATA AREA                            ****
+*******************************************************************************
+// TAG LOCAL
+// LOCAL OFFSET-01,DATA-'?1?'                    INPUT OPTION
+// LOCAL OFFSET-06,DATA-'?2?'                    NAME
+// LOCAL OFFSET-14,DATA-'?4?'                    DELETE DISK FILE AT EOJ
+// LOCAL OFFSET-17,DATA-'?5?'                    PRINT AN EDIT LIST
+*
+*
+*******************************************************************************
+****  INPUT INFORMATION PROCESSING                                         ****
+*******************************************************************************
+// TAG   INPUT
+// ?1F''?    ?2F''?   ?3F''?   ?4F''?   ?5F''?  TAG NULL1
+// PROMPT MEMBER-DCA#FMT,FORMAT-#INPUT
+// IFF ?1?/LIBR IFF ?1?/DISK IFF ?1?/DSKT                  GOTO INPUT
+// IF  ?1?/LIBR IFF ?3?/S    IFF ?3?/P                     GOTO INPUT
+// IF  ?1?/LIBR IF  ?3?/S    IFF SOURCE-'?4?,?2?'          PAUSE '?M'0050,1,55'?'
+// IF  ?1?/LIBR IF  ?3?/S    IFF SOURCE-'?4?,?2?'          GOTO  INPUT
+// IF  ?1?/LIBR IF  ?3?/P    IFF   PROC-'?4?,?2?'          PAUSE '?M'0050,1,55'?'
+// IF  ?1?/LIBR IF  ?3?/P    IFF   PROC-'?4?,?2?'          GOTO  INPUT
+*
+// IF DATAF1-DCA#IN?WS?      * ' DELETING PREVIOUS INPUT WORK FILE'
+// IF DATAF1-DCA#IN?WS?      DELETE DCA#IN?WS?,F1
+// IF ?1?/LIBR     LOAD $MAINT
+// IF ?1?/LIBR     FILE NAME-DCA#IN?WS?,RECORDS-?M'0030,1,6'?
+// IF ?1?/LIBR     RUN
+// IF ?1?/LIBR     COPY FROM-?2?,TO-DISK,FILE-DCA#IN?WS?,RECL-96,NAME-?4?,
+// IF ?1?/LIBR     LIBRARY-?3?,BASIC-YES
+// IF ?1?/LIBR     END
+// IF ?1?/DSKT     TRANSFER ?2?,I1,,,,,RECORDS,?M'0030,1,6'?
+*
+*
+*******************************************************************************
+****  EXECUTE CONVERSION PROGRAM                                           ****
+*******************************************************************************
+// IF DATAF1-DCA#O?WS?       * ' DELETING PREVIOUS OUTPUT WORK FILE'
+// IF DATAF1-DCA#O?WS?       DELETE DCA#O?WS?,F1
+// LOAD DCA
+// IF ?L'17,3'?/YES          SWITCH 1XXXXXXX               PRINT EDIT LIST
+// ELSE                      SWITCH 0XXXXXXX               NOPRINT
+// FILE NAME-DCA#CNRL,
+// IF ?L'1,5'?/ENTRY         LABEL-DCA#CN?WS?,RETAIN-S
+// IF ?L'1,5'?/DISK          LABEL-?L'6,8'?,
+// IF ?L'1,5'?/DISK IF ?L'14,3'?/YES                       RETAIN-S
+// IF ?L'1,5'?/DISK IFF ?L'14,3'?/YES                      RETAIN-T
+// FILE NAME-DCA#INPT,
+// IF ?1?/LIBR               LABEL-DCA#IN?WS?,
+// ELSE                      LABEL-?2?,
+// IF ?1?/DISK               RETAIN-T
+// ELSE                      RETAIN-S
+// FILE NAME-DCA#OUT,LABEL-DCA#O?WS?,RECORDS-?M'0030,1,6'?
+// PRINTER NAME-DCA#VER,DEFER-NO
+// RUN
+*
+*
+*******************************************************************************
+****  OUTPUT INFORMATION PROCESSING                                        ****
+*******************************************************************************
+// TAG OUTPUT
+// LOCAL OFFSET-20,DATA-'?1?'
+// ?1F''?   ?2F''?   ?3F''?            TAG NULL2
+// PROMPT MEMBER-DCA#FMT,FORMAT-#OUTPUT
+// IF ?1?/ABORT                        * 'ABORT: DELETING OUTPUT FILE JUST CREATED'
+// IF ?1?/ABORT                        DELETE DCA#O?WS?,F1
+// IF ?1?/ABORT                        RETURN
+*
+// IFF ?1?/LIBR IFF ?1?/DISK IFF ?1?/DSKT                  GOTO OUTPUT
+*
+// IF ?1?/LIBR     IF ?3?/YES          TOLIBR DCA#O?WS?,F1,,REPLACE,?2?
+// IF ?1?/LIBR     IFF ?3?/YES         TOLIBR DCA#O?WS?,F1,,,?2?
+// IF ?1?/LIBR                         * ' DELETING OUTPUT WORK FILE'
+// IF ?1?/LIBR                         DELETE DCA#O?WS?,F1
+// IF ?1?/DISK     IF ?3?/YES          IF DATAF1-?2?       * 0060
+// IF ?1?/DISK     IF ?3?/YES          IF DATAF1-?2?       DELETE ?2?,F1
+// IF ?1?/DISK                                             RENAME DCA#O?WS?,?2?
+// IF ?1?/DSKT     INIT ?M'0040,1,6'?
+// IF ?1?/DSKT     IF ?3?/YES          IF DATAI1-?2?       * 0060
+// IF ?1?/DSKT     IF ?3?/YES          IF DATAI1-?2?       DELETE ?2?,I1
+// IF ?1?/DSKT     TRANSFER DCA#O?WS?,F1,,?M'0040,1,6'?,999,?2?
+// IF ?1?/DSKT     * ' DELETING OUTPUT WORK FILE'
+// IF ?1?/DSKT     DELETE DCA#O?WS?,F1

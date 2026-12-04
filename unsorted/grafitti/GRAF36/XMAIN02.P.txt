@@ -1,0 +1,48 @@
+*  LOAD DIVISION # INTO LOCAL DATA AREA
+*  THIS CODE IS USED THRU OUT THE ROUTE SETTLEMENT
+*  PROCEDURES TO LABEL DISK FILES
+// MEMBER USER1-ZMSG
+*
+// TAG    START
+*
+// SWITCH 00000000
+// IF    ?1?/X               GOTO DEFAULT
+// IF    ?2?/                * 'ENTER YOUR DIVISION #'
+// LOCAL OFFSET-198,DATA-'?2R'9999'?'
+// LOCAL OFFSET-195,DATA-'~RS'
+// LOCAL OFFSET-200,DATA-'`'
+// IF    ?3?/            * 'ENTER FIRST THREE DIGITS OF DIVISION NAME'
+// LOCAL OFFSET-001,DATA-'?3R'9999'?'
+// IF   ?2?/@@    IF  ?3?/ELM          GOTO END
+// IF   ?2?/01    IF  ?3?/CHI          GOTO END
+// IF   ?2?/02    IF  ?3?/DES          GOTO END
+// IF   ?2?/03    IF  ?3?/KAN          GOTO END
+// IF   ?2?/04    IF  ?3?/LOU          GOTO END
+// IF   ?2?/05    IF  ?3?/MUN          GOTO END
+// IF   ?2?/06    IF  ?3?/PEO          GOTO END
+// IF   ?2?/07    IF  ?3?/EVA          GOTO END
+// IF   ?2?/10    IF  ?3?/DAN          GOTO END
+// IF   ?2?/12    IF  ?3?/HOP          GOTO END
+// IF   ?2?/13    IF  ?3?/CIN          GOTO END
+// IF   ?2?/14    IF  ?3?/GEN          GOTO END
+// IF   ?2?/16    IF  ?3?/KOL          GOTO END
+// IF   ?2?/17    IF  ?3?/BEL          GOTO END
+// IF   ?2?/18    IF  ?3?/KEN          GOTO END
+// IF   ?2?/19    IF  ?3?/COR          GOTO END
+// IF   ?2?/##    IF  ?3?/$%¬          GOTO END
+// * 'INVALID   DIVISION # / DIVISION CODE COMBINATION'
+// * ' '
+// * ' '
+// SWITCH 10000000
+// PAUSE
+// IF SWITCH1-1    IF  ?2F''?/&&       FORCE 2R TO BLANK
+// IF SWITCH1-1    IF  ?3F''?/&&&      FORCE 3R TO BLANK
+// IF SWITCH1-1                        GOTO START
+*
+***************    D E F A U L T    V A L U E S  ****************
+*
+// TAG   DEFAULT
+// LOCAL OFFSET-198,DATA-'10' <--------CHANGE 10 TO YOUR DIVISION #
+// LOCAL OFFSET-195,DATA-'~RS'
+// LOCAL OFFSET-200,DATA-'`'
+// TAG END

@@ -1,0 +1,104 @@
+0001 H                                                                    AR04
+0002 F* LIST CASH RECEIPTS USING SORTED CASHDTL FILE
+0003 FCASHDTL IP  F 256  32    2       DISK
+0004 FCUSTMST IC  F 244 244R 6AI     4 DISK
+0005 FPRINT   O   F 132 132     OF     PRINTER
+0006 ICASHDTL NS  14   1 CC   2 CR
+0007 I                                        3   80CUSNR L2
+0008 I                                        9  140INVNR
+0009 I                                    P  15  180PMTDT
+0010 I                                    P  19  232AMTRC
+0011 I                                    P  24  272CDSAM
+0012 I                                    P  28  310CHKNO L1
+0013 I        NS  15
+0014 ICUSTMST NS  20   1 CM   2 CA
+0015 I                                       11  35 CUSNM
+0016 I                                    P 139 1422PRBAL
+0017 I                                    P 143 1462CHGDT
+0018 I                                    P 147 1502CRDTD
+     ISAVE       UDS
+     I                                        5   6 WSID
+0019 C         11          SETOF                     10
+0020 C        N11          SETON                     10
+0021 C         10          SETON                     11
+0022 C         10          TIME           TIME    60
+0023 C        N14          GOTO END
+0024 C         L2CUSNR     CHAINCUSTMST              50
+0025 C         50          GOTO END
+0026 C           INVNR     COMP 999999                   30
+0027 C         30UNAPLY    ADD  AMTRC     UNAPLY  92
+0028 C           LRCD      ADD  CDSAM     LRCD    92
+0029 C           L1AMT     ADD  AMTRC     L1AMT   92
+0030 C           L2AMT     ADD  AMTRC     L2AMT   92
+0031 C        N30LRAMT     ADD  AMTRC     LRAMT  102
+0032 C           END       TAG
+0033 CL2         PRBAL     ADD  CHGDT     TOT     92
+0034 CL2         TOT       SUB  CRDTD     TOT
+0035 OPRINT   H  104   10NOF
+0036 O       OR        OF
+0037 O*
+0038 O                                   43 'C A S H  R E C '
+0039 O                                   63 'E I P T S  A U D I T'
+0040 O                                   72 'L I S T'
+0041 O                                   14 'DATE-'
+0042 O                         UDATE Y   22
+0043 O                                   84 'TIME-'
+0044 O                         TIME      92 ' 0.  .  '
+0045 O        H  2     10NOF
+0046 O       OR        OF
+0047 O                                   20 'WORK STATION ID-'
+0048 O                         WSID      22
+0049 O                         PAGE  Z   86
+0050 O                                   84 'PAGE-'
+0051 O        D  1     10NOF
+0052 O       OR        OF
+0053 O*
+0054 O                                   12 'CUSTOMER'
+0055 O                                   27 'CUSTOMER'
+0056 O                                   48 'INVOICE'
+0057 O                                   58 'DISCOUNT'
+0058 O                                   70 'RECEIPT'
+0059 O                                   82 'CHECK'
+0060 O                                   91 'CHECK'
+0061 O        D  2     10NOF
+0062 O       OR        OF
+0063 O*
+0064 O                                   11 'NUMBER'
+0065 O                                   25 'NAME'
+0066 O                                   47 'NUMBER'
+0067 O                                   57 'AMOUNT'
+0068 O                                   69 'AMOUNT'
+0069 O                                   83 'NUMBER'
+0070 O                                   90 'DATE'
+0071 O        D  1     14N50
+0072 O                       L2CUSNR Z   11
+0073 O                       L2CUSNM     40
+0074 O                         INVNR Z   47
+0075 O                 L1      PMTDT     93 ' 0 /  /  '
+0076 O                         AMTRC J   75 '$'
+0077 O                         CDSAM J   59
+0078 O                 L1      CHKNO Z   83
+0079 O        T  3     L1
+0080 O                                   53 'CHECK'
+0081 O                                   59 'TOTAL'
+0082 O*                        CHKNO Z   53
+0083 O                         L1AMT JB  75 '$'
+0084 O*       T  1     L2
+0085 O*                                  53 'CUSTOMER'
+0086 O*                                  59 'TOTAL'
+0087 O*                        CUSNR Z   53
+0088 O*                        L2AMT JB  75 '$'
+0089 O*
+0090 O*       T 13     L2
+0091 O*                                  59 'NEW BALANCE'
+0092 O*                        TOT   JB  75
+0093 O        T 21     LR
+0094 O                                   59 'TOTAL APPLIED BY INVOICE'
+0095 O*
+0096 O                         LRAMT J   75 '$'
+0097 O        T  1     LR
+0098 O                                   59 'TOTAL APPLIED ON ACCOUNT'
+0099 O                         UNAPLYJ   75 '$'
+0100 O        T  1  01 LR
+0101 O                                   55 'TOTAL CASH DISCOUNTS'
+0102 O                         LRCD  J   75 '$'

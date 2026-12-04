@@ -1,0 +1,7 @@
+0001 FFLDDICT IC        128R 6AI     1 DISK
+0002 IFLDDICT NS  93
+0003 I                                        1   6 FLDNAM
+0004 I                                        7  36 FLDDS1
+0005 I                                       37  66 FLDDS2
+0006 I                                       67  96 FLDDS3
+0007 I                                       97 126 FLDDS4

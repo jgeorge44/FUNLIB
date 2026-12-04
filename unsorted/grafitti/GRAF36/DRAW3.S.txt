@@ -1,0 +1,90 @@
+0001 H      14                              1                             DRAW3
+0002 F* EXCHANGE CHARACTERS IN A PICTURE FILE
+0003 FWORKSTA CP         44            WORKSTN
+0004 F                                              KNUM        1
+0005 FWHICH   ID        128            DISK
+0006 FWORK    UC        128R           DISK
+0007 FOUTPUT  O         132           LPRINTER
+0008 E                    CHAR      121  1
+0009 E                    DATA      121  1
+0010 E                    NEW        40  1
+0011 LOUTPUT   66FL 66OL
+0012 IWHICH   NS  01
+0013 I                                        8 128 CHAR
+0014 IWORK    NS  04
+0015 I                                        8 128 DATA
+0016 IWORKSTA NS  02   1 C1
+0017 I                                        2   2 YORN
+0018 I                                        3   3 CHANGE
+0019 I                                        4  43 NEW
+0020 I                                       44  44 RESET
+0021 I        NS  03
+0022 C   03                EXSR RFILE
+0023 C   02      YORN      COMP 'N'                  111110
+0024 C   10      RESET     COMP 'R'                      34
+0025 C   10                EXSR CNVRT
+0026 C   11                EXSR PRINT
+0027 CSR         RFILE     BEGSR
+0028 CSR         LOOP1     TAG
+0029 CSR                   READ WHICH                    31
+0030 CSR 31                GOTO END
+0031 CSR         N         ADD  1         N       30
+0032 CSR         N         CHAINWORK                 30
+0033 CSR                   SETON                     20
+0034 CSR                   EXCPT
+0035 CSR                   SETOF                     20
+0036 CSR                   GOTO LOOP1
+0037 CSR         END       ENDSR
+0038 CSR         CNVRT     BEGSR
+0039 CSR                   EXSR SETUP
+0040 CSR                   Z-ADD1         I       30
+0041 CSR         LOOP2     TAG
+0042 CSR                   Z-ADD1         J       30
+0043 CSR                   Z-ADD1         K       20
+0044 CSR         I         CHAINWORK                 30
+0045 CSR                   MOVEADATA      CHAR
+0046 CSR         LOOP3     TAG
+0047 CSR         CHAR,J    COMP CHANGE               323231
+0048 CSR 32 34             Z-ADD1         K
+0049 CSR 31                MOVE NEW,K     CHAR,J
+0050 CSR 31      K         ADD  1         K
+0051 CSR         K         COMP S                    32
+0052 CSR 32                Z-ADD1         K
+0053 CSR         J         ADD  1         J
+0054 CSR         J         COMP 121                    3232
+0055 CSR 32                GOTO LOOP3
+0056 CSR         I         ADD  1         I
+0057 CSR         I         COMP N                      3232
+0058 CSR                   SETON                     20
+0059 CSR                   EXCPT
+0060 CSR                   SETOF                     20
+0061 CSR 32                GOTO LOOP2
+0062 CSR                   ENDSR
+0063 CSR         SETUP     BEGSR
+0064 CSR                   Z-ADD41        S       20
+0065 CSR         LOOP4     TAG
+0066 CSR         S         COMP 1                        32
+0067 CSR 32                GOTO PASS
+0068 CSR         S         SUB  1         S
+0069 CSR         NEW,S     COMP ' '                      32
+0070 CSR 32                GOTO LOOP4
+0071 CSR         PASS      ENDSR
+0072 CSR         PRINT     BEGSR
+0073 CSR                   Z-ADD1         I
+0074 CSR         LOOP5     TAG
+0075 CSR         I         CHAINWORK                 30
+0076 CSR                   MOVEADATA      CHAR
+0077 CSR                   SETON                     21
+0078 CSR                   EXCPT
+0079 CSR                   SETOF                     21
+0080 CSR         I         ADD  1         I
+0081 CSR         I         COMP N                      3232
+0082 CSR 32                GOTO LOOP5
+0083 CSR                   ENDSR
+0084 OWORK    E        20
+0085 O                         CHAR     128
+0086 OOUTPUT  E        21
+0087 O                         CHAR     130
+0088 OWORKSTA D        03
+0089 O       OR        10
+0090 O                                   K6 'SCRN01'

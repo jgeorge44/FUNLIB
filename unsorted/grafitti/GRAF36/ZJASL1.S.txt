@@ -1,0 +1,173 @@
+0001 H                              B       1                             ZJASL1
+0002 F*                       *****      *    *     ****  *        *
+0003 F*                           *      *   * *   *      *       **
+0004 F*                          *       *  *   *  *      *        *
+0005 F*                         *        *  *****   ***   *        *
+0006 F*                        *     *   *  *   *      *  *        *
+0007 F*                       *       * *   *   *      *  *        *
+0008 F*                       *****    *    *   *  ****   *****  *****
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 04/13/81     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - PRINT JOB ACCOUNTING - SUMMARY BY PROCEDURE
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FZJASSORTIP   2700  54    2       DISK
+0029 FPRINTER O         132    2OF     PRINTER
+0030 IZJASSORTNS  01
+0031 I                                        1   8 JOBNAM          11
+0032 I                                        9  16 PROCNML2
+0033 I                                       17  24 USERID
+0034 I                                       25  26 WSID  L1
+0035 I                                       27  320RUNDAT
+0036 I                                       33  380TIMSTR
+0037 I                                       39  440TIMEND
+0038 I                                       45  500ELAPSE
+0039 I                                       51  54 TASK
+0040 I            DS
+0041 I                                        1   60HHMMSS
+0042 I                                        1   20HH
+0043 I                                        3   40MM
+0044 I                                        5   60SS
+0045 I            DS
+0046 I                                        1  120TIMDAT
+0047 I                                        1   60SYSTIM
+0048 I                                        7  120SYSDAT
+0049 C                     SETOF                     98
+0050 C  N99                TIME           TIMDAT
+0051 C  N99                SETON                     9998
+0052 C********************************************************************
+0053 C   11                MOVELWSID      JOBNAM           JOBNAM BLANK--USE
+0054 C   11                MOVE TIMSTR    JOBNAM            WSID & START TIME
+0055 C*
+0056 C                     Z-ADDELAPSE    HHMMSS
+0057 C                     EXSR FRHMS
+0058 C                     Z-ADDSSSSSS    RUNTIM  60
+0059 C*
+0060 C           L1CNT     ADD  1         L1CNT   50
+0061 C           L2CNT     ADD  1         L2CNT   50
+0062 C*
+0063 C           L1TOT     ADD  RUNTIM    L1TOT   60
+0064 C           L2TOT     ADD  RUNTIM    L2TOT   60
+0065 C*
+0066 C   L1                Z-ADDELAPSE    L1MAX   60
+0067 C   L1                MOVE JOBNAM    L1MXJB  8
+0068 C   L1                MOVE TASK      L1MXTK  4
+0069 C   L1                Z-ADDELAPSE    L1MIN   60
+0070 C   L1                MOVE JOBNAM    L1MNJB  8
+0071 C   L1                MOVE TASK      L1MNTK  4
+0072 C  NL1      ELAPSE    COMP L1MAX                10
+0073 C  NL1 10             Z-ADDELAPSE    L1MAX
+0074 C  NL1 10             MOVE JOBNAM    L1MXJB
+0075 C  NL1 10             MOVE TASK      L1MXTK
+0076 C  NL1      ELAPSE    COMP L1MIN                  10
+0077 C  NL1 10             Z-ADDELAPSE    L1MIN
+0078 C  NL1 10             MOVE JOBNAM    L1MNJB
+0079 C  NL1 10             MOVE TASK      L1MNTK
+0080 C*
+0081 C   L2                Z-ADDELAPSE    L2MAX   60
+0082 C   L2                MOVE JOBNAM    L2MXJB  8
+0083 C   L2                MOVE TASK      L2MXTK  4
+0084 C   L2                Z-ADDELAPSE    L2MIN   60
+0085 C   L2                MOVE JOBNAM    L2MNJB  8
+0086 C   L2                MOVE TASK      L2MNTK  4
+0087 C  NL2      ELAPSE    COMP L2MAX                10
+0088 C  NL2 10             Z-ADDELAPSE    L2MAX
+0089 C  NL2 10             MOVE JOBNAM    L2MXJB
+0090 C  NL2 10             MOVE TASK      L2MXTK
+0091 C  NL2      ELAPSE    COMP L2MIN                  10
+0092 C  NL2 10             Z-ADDELAPSE    L2MIN
+0093 C  NL2 10             MOVE JOBNAM    L2MNJB
+0094 C  NL2 10             MOVE TASK      L2MNTK
+0095 C********************************************************************
+0096 CL1         L1TOT     DIV  L1CNT     L1AVG   60H
+0097 C*
+0098 CL1                   Z-ADDL1TOT     SSSSSS
+0099 CL1                   EXSR TOHMS
+0100 CL1                   Z-ADDHHMMSS    L1THMS  60
+0101 CL1                   Z-ADDL1AVG     SSSSSS
+0102 CL1                   EXSR TOHMS
+0103 CL1                   Z-ADDHHMMSS    L1AHMS  60
+0104 C*
+0105 CL1                   Z-ADD0         L1TOT
+0106 C********************************************************************
+0107 CL2         L2TOT     DIV  L2CNT     L2AVG   60H
+0108 C*
+0109 CL2                   Z-ADDL2TOT     SSSSSS
+0110 CL2                   EXSR TOHMS
+0111 CL2                   Z-ADDHHMMSS    L2THMS  60
+0112 CL2                   Z-ADDL2AVG     SSSSSS
+0113 CL2                   EXSR TOHMS
+0114 CL2                   Z-ADDHHMMSS    L2AHMS  60
+0115 C*
+0116 CL2                   Z-ADD0         L2TOT
+0117 C********************************************************************
+0118 C           FRHMS     BEGSR
+0119 C           HH        MULT 3600      HHSEC   60
+0120 C           MM        MULT 60        MMSEC   60
+0121 C           HHSEC     ADD  MMSEC     SSSSSS  60
+0122 C           SSSSSS    ADD  SS        SSSSSS
+0123 C                     ENDSR
+0124 C********************************************************************
+0125 C           TOHMS     BEGSR
+0126 C           SSSSSS    DIV  60        TEMP    50
+0127 C                     MVR            SS
+0128 C           TEMP      DIV  60        HH
+0129 C                     MVR            MM
+0130 C                     ENDSR
+0131 OPRINTER H  204   98
+0132 O       OR        OF
+0133 O                                   14 'JOB ACCOUNTING'
+0134 O                                   37 'PROCEDURE SUMMARY'
+0135 O                         SYSDATY   55
+0136 O                         SYSTIM    65 '0 .  .  '
+0137 O                                   87 'PAGE'
+0138 O                         PAGE      92
+0139 O        H  1     98
+0140 O       OR        OF
+0141 O                                   20 'PROCEDURE  WS  TIMES'
+0142 O                                   40 'TOTAL   AVERAGE'
+0143 O                                   66 '--------MINIMUM---------'
+0144 O                                   92 '--------MAXIMUM---------'
+0145 O        H  2     98
+0146 O       OR        OF
+0147 O                                   20 'NAME  ID    RUN'
+0148 O                                   40 'RUN TIME  RUN TIME'
+0149 O                                   66 'RUN TIME  JOB NAME  TYPE'
+0150 O                                   92 'RUN TIME  JOB NAME  TYPE'
+0151 O        T  1     L1
+0152 O                         PROCNM     8
+0153 O                         WSID      13
+0154 O                         L1CNT ZB  20
+0155 O                         L1THMS    30 '  . 0.  '
+0156 O                         L1AHMS    40 '  . 0.  '
+0157 O                         L1MIN     50 '  . 0.  '
+0158 O                         L1MNJB    60
+0159 O                         L1MNTK    66
+0160 O                         L1MAX     76 '  . 0.  '
+0161 O                         L1MXJB    86
+0162 O                         L1MXTK    92
+0163 O        T  2     L2
+0164 O                                   13 'TOTAL'
+0165 O                         L2CNT ZB  20
+0166 O                         L2THMS    30 '  . 0.  '
+0167 O                         L2AHMS    40 '  . 0.  '
+0168 O                         L2MIN     50 '  . 0.  '
+0169 O                         L2MNJB    60
+0170 O                         L2MNTK    66
+0171 O                         L2MAX     76 '  . 0.  '
+0172 O                         L2MXJB    86
+0173 O                         L2MXTK    92

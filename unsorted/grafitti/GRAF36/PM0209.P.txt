@@ -1,0 +1,31 @@
+* PROC - PM0209              PRINT DIRECTORY
+*
+*   LAST CHANGE  G DUNCAN  JULY 19 82 .... ADD PRINT HOLD OPTION
+*
+// IFF DATAF1-?2F'?SLIB?'?   CANCEL
+//  IF  ?3F'N'?/   GOTO TAG01
+*
+// TAG TAG01
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0209
+//       SYSLIST   PRINTER
+*
+//       IF   ?CD?/2007      SYSLIST PRINTER
+//       IF   ?CD?/2007      CANCEL
+//       IF   ?1?/           SYSLIST  PRINTER
+//       IF   ?1?/           CANCEL
+*
+//  IF ?4?/Y   SYSLIST CRT
+*
+//                 LOAD $MAINT
+//  IF ?3?/Y IFF ?4?/Y      PRINTER NAME-$SYSLIST,PRIORITY-0
+//                 RUN
+//                 COPY TO-PRINT,NAME-DIR,
+// IF ?1?/ALL      LIBRARY-ALL,
+// IF ?1?/LOAD     LIBRARY-O,
+// IF ?1?/PROC     LIBRARY-P,
+// IF ?1?/SUBR     LIBRARY-R,
+// IF ?1?/SOURCE   LIBRARY-S,
+// IF ?1?/SYSTEM   LIBRARY-SYSTEM,
+//                 FROM-?2?
+//                 END
+// GOTO TAG01

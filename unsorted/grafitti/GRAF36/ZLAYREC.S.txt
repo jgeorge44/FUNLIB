@@ -1,0 +1,5 @@
+0001 FRECDICT IC         64R11AI     1 DISK
+0002 IRECDICT NS  92
+0003 I                                        1   8 FILNAM
+0004 I                                        9  11 RCDCD
+0005 I                                       12  46 RECDES

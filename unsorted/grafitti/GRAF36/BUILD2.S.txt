@@ -1,0 +1,59 @@
+0001 H     014                                     02                     BUILD2
+0002 FWORK    CP  F     256            WORKSTN                            BUILD2
+0003 FDATA    O     512 512 11AI   311 DISK                      U        BUILD2
+0004 E                    AMT        12  5 0                              BUILD2
+0005 E                    PCT        12  2 2                              BUILD2
+0006 IWORK    NS  01   1 C1                                               BUILD2
+0007 I                                     00010001 CODE                  BUILD2
+0008 I                                     00020012 RECKEY                BUILD2
+0009 I                                     00130017 AMT,1                 BUILD2
+0010 I                                     00180022 AMT,2                 BUILD2
+0011 I                                     00230027 AMT,3                 BUILD2
+0012 I                                     00280032 AMT,4                 BUILD2
+0013 I                                     00330037 AMT,5                 BUILD2
+0014 I                                     00380042 AMT,6                 BUILD2
+0015 I                                     00430047 AMT,7                 BUILD2
+0016 I                                     00480052 AMT,8                 BUILD2
+0017 I                                     00530057 AMT,9                 BUILD2
+0018 I                                     00580062 AMT,10                BUILD2
+0019 I                                     00630067 AMT,11                BUILD2
+0020 I                                     00680072 AMT,12                BUILD2
+0021 I                                       73  770FROM                  BUILD2
+0022 I                                       78  820TO                    BUILD2
+0023 I        NS  02   1 C2                                               BUILD2
+0024 I                                     00010001 CODE                  BUILD2
+0025 I                                     00020041 TITLE                 BUILD2
+0026 I                                     00420112 LINE23                BUILD2
+0027 I                                     01130181 LINE24                BUILD2
+0028 I        NS  03                                                      BUILD2
+0029 C   KG                SETON                         LR               BUILD2
+0030 C   KG                GOTO END
+0031 C                     MOVELTITLE     H       1
+0032 C           H         COMP 'H'                      05
+0033 C   02                EXCPT                                          BUILD2
+0034 C   02                XFOOTAMT       AMTOT   70                      BUILD2
+0035 C   02      AMT       DIV  AMTOT     PCT       H                     BUILD2
+0036 C   02      PCT       MULT 100       AMT                             BUILD2
+0037 C   02                SETON                     04                   BUILD2
+0038 C   02                EXCPT                                          BUILD2
+0039 C   02                SETOF                       04                 BUILD2
+0040 C           END       TAG
+0041 OWORK    D        03NLR                                              BUILD2
+0042 O       OR        02NLR                                              BUILD2
+0043 O                                   K8 'S1      '                    BUILD2
+0044 O        D        01NLR                                              BUILD2
+0045 O                                   K8 'S2      '                    BUILD2
+0046 ODATA    E        02                                                 BUILD2
+0047 O                         TITLE     40                               BUILD2
+0048 O                         AMT      100                               BUILD2
+0049 O                         FROM     165                               BUILD2
+0050 O                         TO       170                               BUILD2
+0051 O                         LINE23   241                               BUILD2
+0052 O                         LINE24   310                               BUILD2
+0053 O                         RECKEY   321                               BUILD2
+0054 O                       04          40 '%'                           BUILD2
+0055 O                       04         165 '00000'                       BUILD2
+0056 O                       04         170 '00020'                       BUILD2
+0057 O                       04         321 '%'                           BUILD2
+0058 O                       04         322 '%'                           BUILD2
+0059 O                       05         322 'H'

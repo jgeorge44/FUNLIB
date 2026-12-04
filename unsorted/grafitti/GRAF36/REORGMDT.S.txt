@@ -1,0 +1,8 @@
+REORGMDT,1
+0006               D I S K   F I L E   R E O R G A N I Z A T I O N
+0009                          1 Enter/Update preferred file locations
+0010                          2 List preferred file locations
+0011                          3 Execute reorganization
+0013                         23. ALTERNATIVE MENU SELECTION
+0014                         24. SIGN OFF **
+0017                  NOTE: REQUIRES A BASIC COMPILER ON THE SYSTEM

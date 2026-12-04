@@ -1,0 +1,8 @@
+0001 H     024                              1      05                     FOREPG
+0002 FWRKSTN  CP  F    1024            WORKSTN
+0003 F                                              KNUM        7
+0004 F                                              KID    WSID
+0005 IWRKSTN  NS  01
+0006 C                     SETON                     LR
+0007 OWRKSTN  DR       01
+0008 O                                   K8 'FOREPGF3'

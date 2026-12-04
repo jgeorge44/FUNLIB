@@ -1,0 +1,115 @@
+00010
+00020
+00030
+00040                                                                                       ---77
+00050                                                                                 ----MMM7777
+00060                                                                            77777MMMM77  777M
+00070                                  /7777                            77777---- 777MMMMMMM7777777
+00080                                 /7777777777777777777777----777777 MMM7MMMMMMM7MMMM77MMM 77777
+00090                                 /77777777777777777 MMMMM777777MMM 7777777 MMMMM 7777 MMM 77777
+00100                                 /77777777777777777 MMMMM777777MMM 7777777 MMMMM 7777 MMM 77777
+00110                                  OO 7777777777777MMMMM 77777777MMM77777MMMMMM 7777777MMMM 77777
+00120                                 OO          7777MMMMMMMM 7777777MMM777MMMM 7MMM77777777 MMM7 MMM
+00130                                OO              ---777MMM 7777777MMMMMM77777MMM77777777 M MMMMMM7
+00140                               OO                    77MMM7777MMMMMM777777777MMM777777 MMMMMM 777
+00150                               OO                      ---77MMMM7MMM777777777OOO7777 MMMMMMMM 7777
+00160                               OO                           --777 MM OOO          7MMM7777MMM 7777
+00170                                OO                             77 O                O77777777MMM7777
+00180                                 OO            OOO                             YY    77777777 MMMMMM
+00190                                  OOOOOOOOOOOOOOOO                           YYY    777777777 MMMMM7
+00200                                    OOOOOOOOO   OO                        YYYYY     77777 MMMMMMM777
+00210                                                OO                    Y  YYY        77 MMMMM 7MMM7777
+00220                                                OO                      Y          OMMMM 77777MMMMMMMM
+00230                                                OO                        Y       OMM7777777777MMM7777
+00240                                                OO                   O           O7777777777777MMMMMMM/
+00250                                                OO                    O        O777777777777777MMMMMMMM
+00260                                                OO                      O O O 77777777777777MMMMMMM7777
+00270                                         .CCCCCCCOO                             7777777777MMMMM7MM77777
+00280                                         .CCCCCCCCQQ                              777777MMMMM777MMM7777
+00290                                                      ,,                              7MMM777777MMM7777
+00300                                                        ,,                           OO 777777777--777
+00310                                                          ,,                       OO      7777
+00320                                                           ,,,                   OO
+00330                       DRUNK EVERY NITE, SICK EVERY MORNING  OO           OOO  OO
+00340                                                             OO        OOOO  OOO
+00350                                                            OO       OO         II
+00360                       WOULDN'T CHANGE IT                  OO      OO             I
+00370                                                          OO      OO               I
+00380                                                         OO      OO                I
+00390                       FOR THE FLIPPIN WORLD            OOOO   OOO                 I
+00400                                                       I    OOOO                   I
+00410                                                      I       II     I         I   I
+00420                                                     I/      II      I         I   I
+00430                                                     I/      I       I         I   I
+00440                                                    I /     I       I         I   I
+00450                                                   I//     II       I         I   I
+00460                                                   I       II      I         I    I
+00470                                                  I/       II      I         I    I
+00480                                                  I/      II      I I I     I     I
+00490                                                  I/      I        O    I I I    I
+00500                                                 I/      II        O      O      I
+00510                                                 I       I       O        O      I
+00520                                                 IIIIIIIII        O        O     IIIIIII
+00530                                                I                 O      O             I
+00540                                                I                O       O             I
+00550                                                I                O      O            I
+00560                                                I               O      O            XXX
+00570                                              II                O      O         XXXXXXX
+00580                                            I                  O       O      XXXXXXXXXXX
+00590                                            I                  O      O XXXXXXXXXXXXXXXXXX
+00600                                            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00610                                            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00620                                            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00630                                            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00640                                            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00650                                             XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00660                                             XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00670                                              XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00680                                                XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00690                                                  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00700                                                    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00710                                                       XXXXXXXXXXXXXXXXXXXXXXXXXXX
+00720                                                        XXXXXXXXXXXXXXXXXXXXXXXX
+00730                                                       XXXXXXXXX      XXXXXXXXX                   SSSSS
+00740                                                      XXXXXXXXXX      XXXXXXXXX                  S    S
+00750                                                     XXXXXXXXXX       XXXXXXXXX                  S    S
+00760                                                     XXXXXXXXX        XXXXXXXXX                 S     S
+00770                                                    XXXXXXXXX         XXXXXXXXX                 S     S
+00780                                                    XXXXXXXXX         XXXXXXXXX                 *     S
+00790                                                   XXXXXXXXXX         XXXXXXXXX              SS       S
+00800                                                   XXXXXXXXXX         XXXXXXXXXXXXXXXXXXXXXSS         S
+00810                                                   XXXXXXXXXX         XXXXXXXXXXXXXXXXXXXXXS         S
+00820                                                  XXXXXXXXXX          XXXXXXXXXXXXXXXXXXXXXS         S
+00830                                                  XXXXXXXXXX          XXXXXXXXXXXXXXXXXXXXXS         S
+00840                                                  XXXXXXXXXX          XXXXXXXXXXXXXXXXXXXXXSSS       S
+00850                                                  XXXXXXXXXX          XXXXXXXXXXXXXXXXXXXXX   S      S
+00860                                                  XXXXXXXXXX                                  S      S
+00870                                                  XXXXXXXXXX                                 S       S
+00880                                                  XXXXXXXXXX                                 S      S
+00890                                                  XXXXXXXXXX                                 S      S
+00900                                                  XXXXXXXXXX                                S       S
+00910                                  SS              XXXXXXXXXX                                S       S
+00920                                 SS   SS          XXXXXXXXXX                                S      S
+00930                                S        SS       XXXXXXXXXX                               S       S
+00940                                S           S     XXXXXXXXXX                               S----- S
+00950                                S          /  S    XXXXXXXXXX                             S       S
+00960                                 S        /   / S  XXXXXXXXXX                             S----  S
+00970                                  S      /   /   S  XXXXXXXXX                             S      S
+00980                                   S        /   SS  XXXXXXXXX                             S      S
+00990                                     S             SXXXXXXXXX                             S     S
+01000                                      S              SXXXXXXX                             S    S
+01010                                        S              S SXXX                             S    S
+01020                                         S                 SS                             SSSSSS
+01030                                           SS                   SS
+01040                                              SS                   SS
+01050                                                 SS                   SS
+01060                                                    SS                   SS
+01070                                                       SSS                 SS
+01080                                                         SSSSS              S
+01090                                                             SSSSSS        S
+01100                                                                   SSSSSSSS
+01110
+01120
+01130
+01140
+01150

@@ -1,0 +1,60 @@
+ OPTIONS NOXREF
+*    C*    SUBRSK - SKIPS TO A GIVEN PRINT LINE ON A PRINTER FILE.
+*    C*             THIS ROUTINE IS USEFUL FOR PROGRAMS WITH VARIABLE LINE SPACING.
+*    C                     EXIT SUBRSK
+*    C                     RLABL          FILENM  8        NAME OF PRINTER FILE
+*    C                     RLABL          OFLINE  30       OVERFLOW LINE ON FILE
+*    C                     RLABL          SKLINE  30       LINE NUMBER TO SKIP TO
+*    C*
+SUBRSK   START 0              PREPARES PRINTER FILE FOR A 'SKIP TO LINE NUMBER'
+         J     NONAME
+         DC    CL32'SUBRSK: SYSTEM 34 VERSION 8/6/85'
+NONAME   ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE RETURN @
+         L     $IOCB(,XR1),XR2                        POINT TO IOCB
+         L     $DTF(,XR2),XR2                         POINT TO FIRST DTF
+         L     RTN+3,XR1                              POINT TO PARAMETERS
+         L     5(,XR1),XR1                            POINT TO @ SKIP TO VALUE
+         MVC   LINECT(3),0(,XR1)
+         L     RTN+3,XR1                              POINT TO PARAMETERS
+         L     2(,XR1),XR1                            POINT TO FILE NAME
+DTFTEST  EQU   *
+         CLC   $NAME(8,XR2),0(,XR1)                   COMPARE FILE NAME TO REQUEST
+         JE    FOUND
+NEXTDTF  CLI   $CHAIN-1(,XR2),X'FF'
+         JE    RETURN
+NOCHECK  L     $CHAIN(,XR2),XR2
+         B     DTFTEST
+FOUND    CLI   $DEVICE(,XR2),X'E0'                    IS THIS A PRINTER ?
+         JNE   RETURN
+         MVI   $SKIPBF(,XR2),X'00'                    ZERO SKIP TO VALUE
+AGAIN    SZ    LINECT(3),ONE(1)
+         JL    PRINT
+         ALC   $SKIPBF(1,XR2),HEX01
+         B     AGAIN
+PRINT    $PUTP PRINT-NO
+RETURN   ALC   RTN+3(2),SIX                           INCREMENT ADDRESS RECALL REGISTER
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+SIX      DC    XL2'0006'
+ONE      DC    XL1'F1'
+HEX01    DC    XL1'01'
+LINECT   DC    CL3'000'
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+$DEVICE  EQU   0
+*NAME    EQU   X'19'      S/34                        RIGHTMOST BYTE OF FILE NAME
+$NAME    EQU   X'1C'      S/36
+$IOCB    EQU   X'99'                                  INPUT OUTPUT CONTROL BLOCK
+$DTF     EQU   X'05'                                  DTF DISPLACEMENT IN IOCB
+*CHAIN   EQU   X'07'      S/34                        DTF FORWARD CHAIN ADDRESS
+$CHAIN   EQU   X'09'      S/36
+*SKIPBF  EQU   X'1A'      S/34                        DISPLACEMENT OF SKIP  BEFORE
+$SKIPBF  EQU   X'1D'      S/36
+*PRLINE  EQU   X'24'      S/34                        DISPLACEMENT OF CURRENT LINE #
+$PRLINE  EQU   X'27'      S/36
+         END

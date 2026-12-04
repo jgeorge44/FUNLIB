@@ -1,0 +1,21 @@
+* THIS SUBROUTINE "EDITS" AN INPUT FIELD SIMILAR TO RPG EDIT-CODE "3" (BLANK ALL
+*   CHARACTERS TO THE LEFT OF THE FIRST SIGNIFICANT DIGIT -- 1-9, LEAVING THE LAST
+*   CHARACTER UNCHANGED).
+*
+* PARM1 = FIELD TO BE EDITTED
+SUBRE3   START
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD1(3,1),2(,2)
+         MVI   @FLD1-3(,1),0
+         LA    3(,2),2
+         ST    @RTN(,1),2
+         SLC   @FLD1(2,1),@FLD1-2(,1)
+         SLI   @FLD1-2(,1),X'01'
+         MVC   $001+3(3),@FLD1(,1)
+$001     ITC   0(1),@40(,1)
+         L     @RTN(,1),X'10'
+@RTN     EQU   X'FF'
+@FLD1    EQU   X'FD'
+@40      EQU   X'90'
+         END

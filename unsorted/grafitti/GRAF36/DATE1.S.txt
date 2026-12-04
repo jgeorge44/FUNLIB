@@ -1,0 +1,95 @@
+0001 H      16                                                            DATE1
+0002 F**TIME SPAN BETWEEN TWO DATES IN 20TH CENTURY ***                   DATE1
+0003 FKEYBOARDIP         50            KEYBORD                            DATE1
+0004 FCRT     O          50            CRT                                DATE1
+0005 E                    CAL     1  12  3 0                              DATE1
+0006 E                    MSG     1   7 50                                DATE1
+0007 IDATE        DS                                                      DATE1
+0008 I                                        1   60DSTR                  DATE1
+0009 I                                        1   20MM                    DATE1
+0010 I                                        3   40DD                    DATE1
+0011 I                                        5   60YY                    DATE1
+0012 C           START     TAG                                            DATE1
+0013 C           MSG,1     SET01                     KG                   DATE1
+0014 C           MSG,2     KEY01          DATE1   60                      DATE1
+0015 C   KG                GOTO END                                       DATE1
+0016 C                     MOVE DATE1     DSTR                            DATE1
+0017 C                     EXSR VALID                                     DATE1
+0018 C   31                GOTO START                                     DATE1
+0019 C                     EXSR NUMBER                                    DATE1
+0020 C                     MOVE NBR       NBR1    50                      DATE1
+0021 C                     SET01                     KG                   DATE1
+0022 C           MSG,3     KEY01          DATE2   60                      DATE1
+0023 C   KG                GOTO END                                       DATE1
+0024 C                     MOVE DATE2     DSTR                            DATE1
+0025 C                     EXSR VALID                                     DATE1
+0026 C   31                GOTO START                                     DATE1
+0027 C                     EXSR NUMBER                                    DATE1
+0028 C                     MOVE NBR       NBR2    50                      DATE1
+0029 C           NBR1      SUB  NBR2      DAYS    50                      DATE1
+0030 C                     SETON                     43                   DATE1
+0031 C                     EXCPT                                          DATE1
+0032 C                     SETOF                     43                   DATE1
+0033 C                     GOTO START                                     DATE1
+0034 C           END       TAG                                            DATE1
+0035 C                     SETON                     LR                   DATE1
+0036 C*  VALIDATE DATE ENTERED                                            DATE1
+0037 CSR         VALID     BEGSR                                          DATE1
+0038 CSR                   SETOF                     31                   DATE1
+0039 CSR         MM        COMP 00                       31               DATE1
+0040 CSR 31                GOTO ENDX                                      DATE1
+0041 CSR         MM        COMP 12                   31                   DATE1
+0042 CSR 31                GOTO ENDX                                      DATE1
+0043 CSR         DD        COMP 00                       31               DATE1
+0044 CSR 31                GOTO ENDX                                      DATE1
+0045 CSR         DD        COMP 31                   31                   DATE1
+0046 CSR         ENDX      TAG                                            DATE1
+0047 CSR                   EXCPT                                          DATE1
+0048 CSR                   ENDSR                                          DATE1
+0049 C** CALC NUMBER OF DAY AFTER 12/31/1899                              DATE1
+0050 CSR         NUMBER    BEGSR                                          DATE1
+0051 CSR                   SETOF                     4142                 DATE1
+0052 CSR         YY        MULT 365       NBR     50                      DATE1
+0053 CSR         YY        DIV  4         ANS     20     40               DATE1
+0054 CSRN40                MVR            REM     50     41               DATE1
+0055 CSR         NBR       ADD  ANS       NBR                             DATE1
+0056 CSR 41      MM        COMP 01                       42               DATE1
+0057 CSR 41N42   MM        COMP 02                       42               DATE1
+0058 CSR 41 42   NBR       SUB  1         NBR                             DATE1
+0059 CSR         NBR       ADD  CAL,MM    NBR                             DATE1
+0060 CSR         NBR       ADD  DD        NBR                             DATE1
+0061 CSR                   ENDSR                                          DATE1
+0062 OCRT     E  1     43                                                 DATE1
+0063 O                         MSG,4     55                               DATE1
+0064 OCRT     E  2     43                                                 DATE1
+0065 O                         DATE1 Y   14                               DATE1
+0066 O                         DATE2 Y   24                               DATE1
+0067 O                                   28 'IS'                          DATE1
+0068 O                         DAYS  1   35                               DATE1
+0069 OCRT     E  2     43                                                 DATE1
+0070 O                         MSG,5     55                               DATE1
+0071 OCRT     E  2     43                                                 DATE1
+0072 O                         MSG,6     55                               DATE1
+0073 OCRT     E  2     31                                                 DATE1
+0074 O                         MSG,7     55                               DATE1
+**   OCAL
+000
+031
+059
+090
+120
+151
+181
+212
+243
+273
+304
+334
+**    MSG
+TO GET DAYS BETWEEN TWO DATES IN 20TH CENTURY
+ENTER FIRST DATE MMDDYY
+ENTER SECOND DATE MMDDYY
+NUMBER OF DAYS BETWEEN DATES
+YOU MAY ENTER ANOTHER SET OF DATES
+CR - COMAND 7 TO END JOB
+INVALID DATE WAS ENTERED -- TRY AGAIN.

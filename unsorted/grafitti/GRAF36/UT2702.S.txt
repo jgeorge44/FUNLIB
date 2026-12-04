@@ -1,0 +1,286 @@
+0001 H/TITLE ** BUTLER MFG CO -- PGM UT2702 .. PROC LOG CHANGE   **
+0002 H      22                              1                             UT2702
+0003 F*------------------------------------------------------------------*
+0004 F*                                                                  *
+0005 F*  PROGRAM UT2702   PROCEDURE HISTORY LOG CHANGE                   *
+0006 F*                                                                  *
+0007 F*  GERRY DUNCAN     MARCH 82                                       *
+0008 F*                                                                  *
+0009 F*  THIS PROGRAM WILL CHANGE THE PROCEDURE DIRECTORY ATTRIBUTE      *
+0010 F*    WHICH CAUSES THE SSP TO LOG THE PROCEDURE STATEMENTS TO       *
+0011 F*    THE SYSTEM HISTORY FILE.   U1 ON CAUSES THE PROCEDURES TO     *
+0012 F*    NOT LOG.....U2 CAUSES THE PROCEDURES TO LOG.   SEE INPUT      *
+0013 F*    DESCRIPTION FOR UT270201 WHICH DESCRIBES THE LAYOUT OF THE    *
+0014 F*    LIBRARY DIRECTORY.                                            *
+0015 F*------------------------------------------------------------------*
+0016 F*
+0017 FUT270201IP   4000   8    2       DISK
+0018 F*
+0019 FUT270202O    4000   8    2       DISK
+0020 F*
+0021 FUT2702PRO     132 132    2OF     PRINTER
+0022 E                    $DAY   12  12  3 0             DAY-OF-WEEK RTN
+0023 E                    TAB$CD  7   7  1 0ATAB$DY  3   DAY-OF-WEEK RTN
+0024 E                    $DWI        4  1 0             DAY-OF-WEEK IND
+0025 E*
+0026 E/EJECT
+0027 IUT270201XX  01
+0028 I                                        1   8 MREC
+0029 I                                    B   1   20M#SEC
+0030 I*
+0031 I*-------------------------------------------------------------------
+0032 I*
+0033 I*  THIS PROGRAM EXPECTS THE INPUT FILE WILL HAVE BEEN CREATED WITH
+0034 I*    $MAINT AND THE EIGHT BYTE RECORDS ARE LIBRARY MEMBERS IN THE
+0035 I*    SECTOR MODE FORMAT.
+0036 I*
+0037 I*  WHEN LIBRARY MEMBERS ARE EXTRACTED AND PLACED IN A FILE ON DISK,
+0038 I*    THE SSP ADDS FIVE RECORDS IN FRONT OF EACH MEMBER WHICH CONTAINS
+0039 I*    THE DIRECTORY INFORMATION.  FOR EACH LIBRARY MEMBER THE DIRECTORY
+0040 I*    INFORMATION CAN BE FOUND AS FOLLOWS:
+0041 I*
+0042 I*  RECORD 1  POSITION  1    MEMBER TYPE (P,S,R,O)
+0043 I*            POSITION  2-8  POSITIONS 1-7 OF MEMBER NAME
+0044 I*
+0045 I*  RECORD 2  POSITION  1    POSITION 8 OF MEMBER NAME
+0046 I*
+0047 I*  RECORD 3  POSITION  1-2  NUMBER OF LIBRARY SECTORS FOR THIS MEMBER
+0048 I*                                SINCE THE FILE IS RECORD LENGTH 8,
+0049 I*                                THIS BINARY NUMBER MUST BE
+0050 I*                                MULTIPLIED BY 32 (NUMBER OF 8 BYTE
+0051 I*                                RECORDS IN A 256 BYTE SECTOR) AND
+0052 I*                                5 (FOR NUMBER OF DIRECTORY RECORDS)
+0053 I*                                TO DETERMINE THE TOTAL NUMBER OF
+0054 I*                                8 BYTE RECORDS FOR A GIVEN MEMBER
+0055 I*                                IN THE SECTOR MODE FILE.  FOR EXAMPLE
+0056 I*                                A LIBRARY MEMBER WHICH IS STORED IN
+0057 I*                                A SINGLE LIBRARY SECTOR, WOULD REQUIRE
+0058 I*                                37 RECORDS IN THE SECTOR MODE FILE
+0059 I*                                (1 X 32) + 5
+0060 I*
+0061 I*  RECORD 4  POSITION  4    ATTRIBUTE BYTE 1
+0062 I*                      5    ATTRIBUTE BYTE 2
+0063 I*                      6    ATTRIBUTE BYTE 3
+0064 I*                      7    ATTRIBUTE BYTE 7
+0065 I*
+0066 I*  THE PROCEDURE LOG ATTRIBUTE IS CONTAINED IN BIT 1 (BIT 2 IF YOU'RE
+0067 I*    COUNTING STARTING AT ONE) OF ATTRIBUTE BYTE 1.  SEE SSP MANUAL
+0068 I*    PAGE 4-98 THRU 4-100 FOR A DISCUSSION OF ATTRIBUTE BYTES.
+0069 I*
+0070 I*
+0071 I            DS
+0072 I                                        1   8 MREC
+0073 I                                        1   1 MTYPE
+0074 I                                        2   8 NAME1
+0075 I                                        1   1 NAME2
+0076 I                                        4   4 ATT1
+0077 I           UDS
+0078 I                                      121 128 SLIB
+0079 I                                      129 136 USER
+0080 I                                      137 138 WKSTN
+0081 I                                      141 1480RIF
+0082 I/EJECT
+0083 C*
+0084 C   10                GOTO SKP01
+0085 C*
+0086 C*  F I R S T    C Y C L E    R O U T I N E
+0087 C*
+0088 C*  GET TIME OF DAY AND CONVERT TO AM/PM FORMAT
+0089 C*
+0090 C*  CALCULATE DAY OF WEEK FOR AUDIT REPORT
+0091 C*
+0092 C*  SETON OVERFLOW TO CAUSE FIRST PAGE HEADINGS
+0093 C*
+0094 C                     SETON                     10OF
+0095 C                     TIME           TOD     60
+0096 C                     MOVELTOD       HHMM    40
+0097 C                     MOVE HHMM      HHMM4   40
+0098 C                     MOVELHHMM      N2      20
+0099 C           N2        COMP 12                   818280
+0100 C   80                MOVE 'PM'      AMPM    2
+0101 C   81                MOVE 'PM'      AMPM
+0102 C   81      HHMM      SUB  1200      HHMM
+0103 C   82                MOVE 'AM'      AMPM
+0104 C           N2        COMP 0                        80
+0105 C   80      HHMM      ADD  1200      HHMM
+0106 C                     Z-ADD*ZEROS    $DWI
+0107 C                     Z-ADDUDATE     $DATE   60
+0108 C*
+0109 C*  SAVE STATUS OF INDICATORS SO THEY CAN BE RESET AT END OF ROUTINE
+0110 C*
+0111 C   40                Z-ADD1         $DWI,1
+0112 C   50                Z-ADD1         $DWI,2
+0113 C   60                Z-ADD1         $DWI,3
+0114 C   70                Z-ADD1         $DWI,4
+0115 C                     SETOF                     405060
+0116 C                     SETOF                     70
+0117 C                     MOVEL$DATE     $MM     20
+0118 C                     MOVE $DATE     $W4     40
+0119 C                     MOVEL$W4       $DD     20
+0120 C                     MOVE $W4       $YY     20
+0121 C           $YY       DIV  4         $DAYS1  20
+0122 C                     MVR            $LEAPY  50
+0123 C           $LEAPY    COMP 0                        40
+0124 C      40   $MM       COMP 3                      50
+0125 C   50 40   $DAYS1    SUB  1         $DAYS1
+0126 C           $YY       MULT 365       $DAYS2  50
+0127 C           $DAYS2    ADD  $DAYS1    $DAYS2
+0128 C           $MM       COMP 0                    407070
+0129 C   40      $MM       COMP 12                   70
+0130 C  N70      $DD       ADD  $DAY,$MM  $DAYS3  30
+0131 C  N70      $DAYS2    ADD  $DAYS3    $DAYS2
+0132 C  N70      $DAYS2    DIV  7         $DAYS4  50
+0133 C  N70      $DAYS4    MULT 7         $DAYS5  50
+0134 C  N70      $DAYS2    SUB  $DAYS5    $CD     10
+0135 C  N70      $CD       LOKUPTAB$CD    TAB$DY         60
+0136 C  N70N60             SETON                     70
+0137 C  N70      $CD       ADD  1         $DAYN   10
+0138 C  N70                MOVE TAB$DY    $DAYA   3
+0139 C      70             MOVE '$$$'     $DAYA
+0140 C*
+0141 C* RESTORE INDICATORS TO ORIGINAL SETTING
+0142 C*
+0143 C           $DWI,1    COMP 1                        40
+0144 C           $DWI,2    COMP 1                        50
+0145 C           $DWI,3    COMP 1                        60
+0146 C           $DWI,4    COMP 1                        70
+0147 C/EJECT
+0148 C           SKP01     TAG
+0149 C*
+0150 C*  M A I N L I N E
+0151 C*
+0152 C*  INCREMENT RECORD COUNT THIS MEMBER AND
+0153 C*     RECORDS READ COUNT
+0154 C*
+0155 C                     ADD  1         MCT     80       RECS THIS MEM
+0156 C                     ADD  1         RRN     80       RECS READ
+0157 C*
+0158 C*  SEE IF THIS IS THE HEADER RECORD FOR THIS MEMBER
+0159 C*
+0160 C           MCT       COMP 1                        80
+0161 C   80                SETOF                     828384
+0162 C   80                SETOF                     85
+0163 C   80                SETOF                     99     KILL ERROR IND
+0164 C   80      MTYPE     COMP 'P'                  818182 PROCEDURE
+0165 C   80 81   MTYPE     COMP 'S'                  818183 SOURCE MEMBER
+0166 C   80 81   MTYPE     COMP 'O'                  818184 OBJECT MEMBER
+0167 C   80 81   MTYPE     COMP 'R'                  818185 SUBR
+0168 C   80 82             ADD  1         NPCHG   50        INCR PROC CT
+0169 C*
+0170 C*  80 81 INVALID DIRECTORY....IGNORE
+0171 C*
+0172 C   80 81             SETON                     2099
+0173 C   80 81             EXCPT
+0174 C   80 81             SETOF                     20    INV HEADER
+0175 C   80 81             GOTO END
+0176 C*
+0177 C   80                Z-ADDRRN       SREC    80       START REC
+0178 C   80                MOVE *BLANKS   WTYPO   6
+0179 C   80 82             MOVE 'PROC  '  WTYPO
+0180 C   80 83             MOVE 'SOURCE'  WTYPO
+0181 C   80 84             MOVE 'LOAD  '  WTYPO
+0182 C   80 85             MOVE 'SUBR  '  WTYPO
+0183 C   80                MOVE MTYPE     WTYPE   1
+0184 C   80                MOVE *BLANKS   WNAME   8
+0185 C   80                MOVELNAME1     WNAME
+0186 C   80                Z-ADD*ZEROS    NR      80       RESET REC CT
+0187 C*
+0188 C*  SAVE LAST CHAR OF MEMBER NAME FOR AUDIT
+0189 C*
+0190 C           MCT       COMP 2                        80
+0191 C   80                MOVE NAME2     WNAME
+0192 C*
+0193 C*  MODIFY THE LOG BIT PER USERS REQUEST
+0194 C*
+0195 C           MCT       COMP 3                        80
+0196 C   80 82 U1          BITON'1'       ATT1             NOLOG
+0197 C   80 82 U2          BITOF'1'       ATT1             LOG
+0198 C*
+0199 C*  DETERMINE NUMBER OF SECOTR MODE RECORDS
+0200 C*    SO WE'LL KNOW WHEN TO LOOK FOR NEXT
+0201 C*    DIRECTORY START FOR NEXT MEMBER
+0202 C*
+0203 C           MCT       COMP 4                        80
+0204 C   80      M#SEC     MULT 32        NR
+0205 C   80                ADD  5         NR
+0206 C   80      SREC      ADD  NR        EREC    80
+0207 C   80                SUB  1         EREC
+0208 C   80                SETON                     21
+0209 C   80                EXCPT                           PRINT AUDIT
+0210 C   80                SETOF                     21
+0211 C*
+0212 C* RESET MEMBER CT IF THIS RECORD IS LAST
+0213 C*    ONE FOR THIS MEMBER
+0214 C*
+0215 C           NR        COMP MCT                      80
+0216 C   80                Z-ADD*ZEROS    MCT
+0217 C*                                                    ***************
+0218 C           END       TAG                             E N D
+0219 C*                                                    ***************
+0220 OUT270202D        01N99
+0221 O                         MREC       8
+0222 O*
+0223 O*
+0224 OUT2702PRD   0106 OF
+0225 O                                    6 'UT2702'
+0226 O                    U1              9 'U1'
+0227 O                    U2              9 'U2'
+0228 O                                  130 'V03'
+0229 O*
+0230 O        D        OF
+0231 O                                   51 'B U T L E R'
+0232 O                                   77 'M A N U F A C T U R I N'
+0233 O                                   95 'G   C O M P A N Y'
+0234 O*
+0235 O        D        OF
+0236 O                         $DAYA      4
+0237 O                         UDATE Y   13
+0238 O                         HHMM      20 ' 0.  '
+0239 O                         AMPM      23
+0240 O                                   71 'MODIFY PROCEDURE  LOG'
+0241 O                                   81 'ATTRIBUTE'
+0242 O                         PAGE     130
+0243 O                                  127 'PG.'
+0244 O*
+0245 O*
+0246 O        D  3     OF
+0247 O                         USER       9
+0248 O                         WKSTN     12
+0249 O                                   71 'RECEIVING LIBRARY IS'
+0250 O                         SLIB      80
+0251 O*
+0252 O        D 13     OF
+0253 O                                   48 'MEMBER NAME'
+0254 O                                   63 'MEMBER TYPE'
+0255 O                                   76 'START REC'
+0256 O                                   86 'END REC'
+0257 O                                   94 'COUNT'
+0258 O                                  110 'CHANGED TO'
+0259 O*
+0260 O        EF22     20
+0261 O                                   30 'INVALID MEMBER TYPE'
+0262 O                         RRN        8
+0263 O                         MREC      50
+0264 O*
+0265 O        EF       21
+0266 O                         WNAME     47
+0267 O                         WTYPO     61
+0268 O                         NR    Z   94
+0269 O                         SREC  Z   74
+0270 O                         EREC  Z   85
+0271 O                    U1            108 'NOLOG'
+0272 O                    U2            106 'LOG'
+0273 O*
+0274 O        T 22     LR
+0275 O                         RIF   Z   40
+0276 O                                   58 'RECORDS READ IN'
+0277 O        T  2     LR
+0278 O                         RRN   Z   40
+0279 O                                   59 'RECORDS SELECTED'
+0280 O        T  2     LR
+0281 O                         NPCHG Z   40
+0282 O                                   62 'PROCEDURES CHANGED'
+**  -------------------------------------------   $DAY  DAY-OF-WEEK ROUTINE
+000031059090120151181212243273304334
+**  ----------------------------------- TAB$CD / TAB$DY  DAY OF WEEK TABLES
+0SUN1MON2TUE3WED4THU5FRI6SAT

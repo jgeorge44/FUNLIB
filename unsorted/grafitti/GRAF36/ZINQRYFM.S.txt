@@ -1,0 +1,59 @@
+0001 SAVA301    01      20 Y  N N N                            YA
+00020DDATE       4 1 2Y                                 DATE
+00030DUDATE      8 1 7Y
+00040DWKSID      2 178Y
+00050DRCDID      1 380Y  YA         Y     Y             1
+00060DHD1     0015 135Y                                 'O C L'  QUERY
+00070DHD2       20 332Y               Y                 ENTER SEARCH REQUEST
+00080DCOLHD   0033 526Y                                 AND/OR    FIELD        X
+00090D    VALUE
+00100DFLD1       6 635Y  Y     21 Y         21  Y
+00110DOPR1       2 645Y  Y          Y     Y             XX
+00120DVLU1       8 650Y  Y     23 Y         23  Y
+00130DAO1        30728Y  Y     24 Y         24  Y
+00140DFLD2       60735Y  Y     25 Y         25  Y
+00150DOPR2       20745Y  Y          Y     Y             XX
+00160DVLU2       80750Y  Y     27 Y         27  Y
+00170DAO2        30828Y  Y     28 Y         28  Y
+00180DFLD3       60835Y  Y     29 Y         29  Y
+00190DOPR3       20845Y  Y          Y     Y             XX
+00200DVLU3       80850Y  Y     31 Y         31  Y
+0021 D          601015Y                                CFIELD NAMES: FLLBL = FIX
+0022 DLE LABEL(INDEX)    FILNM = FILE NAME
+0023 D          601115Y                                C             PROGNM= PRX
+0024 DOG NAME            PROCNM= PROC NAME
+0025 D          601215Y                                C             STMNT = OCX
+0026 DL STATEMENT
+00270D        00151435Y                                CACTUATOR CODES
+00280D        00521614Y                                CC CANCEL               X
+00290D       F FORWARD
+00300D        00521714Y                                CB BACKWARD             X
+00310D       N NEXT 100
+00320D        00541814Y                                CD DISPLAY              X
+00330D       P/S SEU PROCEDURE-SOURCE
+00340DCK07      202461Y                                 CK24  END OF JOB
+00350DERR1      40191132              32
+00360DERR2      40201133              33
+00370DERR3      40211134              34
+00380DERR4      40221135              35
+00390DERR5      40231136              36
+00400DSPROC      8 167Y
+00410DSCRID      1 176Y                                 1
+0042 SAVA303     1         YY     Y                            Y
+0043 DHD1        4 1 2Y                                 DATE
+0044 DUDATE      8 1 7Y
+0045 DHD2       14 134Y                                 'O C L' QUERY
+0046 DSPROC      8 167Y
+0047 DSCRID      1 176Y                                 3
+0048 DWKSID      2 179Y
+0049 DARGMT     78 2 2Y
+0050 SAVA304    V  1NNN
+0051 DLINE      79 1 2Y
+0052 SAVA305    0100NYY    YY N N N                            Y
+0053 DRCDID      124 9Y  YA         Y     Y             5
+0054 DACTCD      124 2Y  YA    Y      Y
+0055 DNUMBR      324 4Y  YN   Z       Y
+0056 DMSG       402411Y               Y
+0057 DCK24      202461Y                                 CK24  END OF JOB
+0058 SAVA307     100NNN     N N N
+0059 DDUMP     256 8 1Y

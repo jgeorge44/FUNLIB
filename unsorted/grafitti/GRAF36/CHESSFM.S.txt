@@ -1,0 +1,312 @@
+00010SCHESS2               YY     01                           AG
+00020DFL0001  00310121Y               Y       Y        CS Y S T E M / 3 4     CX
+00030D H E S S
+00040DFL0002  00070332Y                                CCOLUMNS
+00050DFL0003  00290421Y                                C1   2   3   4   5   6  X
+00060D 7   8
+00070DFL0004  00050468Y                       Y        CTally
+00080DFL0005  00330519Y                                C_______________________X
+00090D__________
+00100DFROM    00022247   YN    Y    02Y   02Y   Y
+00110DTOO     00022255   YN         02Y   02Y   Y
+00120DFL0006  00040615Y                                C1  |
+00130D** CHESS BOARD ***********
+00140DELEM0   00030610Y  Y          Y     Y
+00150DFL0007  00030620Y  Y     02       11  Y
+00160DFL0008  00030624Y  Y              12
+00170DFL0009  00030628Y  Y              13  Y
+00180DFL0010  00030632Y  Y              14
+00190DFL0011  00030636Y  Y              15  Y
+00200DFL0012  00030640Y  Y              16
+00210DFL0013  00030644Y  Y              17  Y
+00220DFL0014  00030648Y  Y              18
+00230DFL0015  00030652Y                                C| 1
+00240DFL0016  00090666Y                                CSYSTEM/34
+00250DFL0017  00040715Y                                C2  |
+00260DFL0018  00030720Y  Y              21
+00270DFL0019  00030724Y  Y              22  Y
+00280DFL0020  00030728Y  Y              23
+00290DFL0021  00030732Y  Y              24  Y
+00300DFL0022  00030736Y  Y              25
+00310DFL0023  00030740Y  Y              26  Y
+00320DFL0024  00030744Y  Y              27
+00330DFL0025  00030748Y  Y              28  Y
+00340DFL0026  00030752Y                                C| 2
+00350DFL0028  00040815Y                                C3  |
+00360DFL0029  00030820Y  Y              31  Y
+00370DFL0030  00030824Y  Y              32
+00380DFL0031  00030828Y  Y              33  Y
+00390DFL0032  00030832Y  Y              34
+00400DFL0033  00030836Y  Y              35  Y
+00410DFL0034  00030840Y  Y              36
+00420DFL0035  00030844Y  Y              37  Y
+00430DFL0036  00030848Y  Y              38
+00440DFL0037  00030852Y                                C| 3
+00450DFL0039  00040915Y                                C4  |
+00460DFL0040  00030920Y  Y              41
+00470DFL0041  00030924Y  Y              42  Y
+00480DFL0042  00030928Y  Y              43
+00490DFL0043  00030932Y  Y              44  Y
+00500DFL0044  00030936Y  Y              45
+00510DFL0045  00030940Y  Y              46  Y
+00520DFL0046  00030944Y  Y              47
+00530DFL0047  00030948Y  Y              48  Y
+00540DFL0048  00030952Y                                C| 4
+00550DFL0050  00111008Y                                CROWS   5  |
+00560DFL0051  00031020Y  Y              51  Y
+00570DFL0052  00031024Y  Y              52
+00580DFL0053  00031028Y  Y              53  Y
+00590DFL0054  00031032Y  Y              54
+00600DFL0055  00031036Y  Y              55  Y
+00610DFL0056  00031040Y  Y              56
+00620DFL0057  00031044Y  Y              57  Y
+00630DFL0058  00031048Y  Y              58
+00640DFL0059  00091052Y                                C| 5  ROWS
+00650DFL0060  00041115Y                                C6  |
+00660DFL0061  00031120Y  Y              61
+00670DFL0062  00031124Y  Y              62  Y
+00680DFL0063  00031128Y  Y              63
+00690DFL0064  00031132Y  Y              64  Y
+00700DFL0065  00031136Y  Y              65
+00710DFL0066  00031140Y  Y              66  Y
+00720DFL0067  00031144Y  Y              67
+00730DFL0068  00031148Y  Y              68  Y
+00740DFL0069  00031152Y                                C| 6
+00750DFL0071  00041215Y                                C7  |
+00760DFL0072  00031220Y  Y              71  Y
+00770DFL0073  00031224Y  Y              72
+00780DFL0074  00031228Y  Y              73  Y
+00790DFL0075  00031232Y  Y              74
+00800DFL0076  00031236Y  Y              75  Y
+00810DFL0077  00031240Y  Y              76
+00820DFL0078  00031244Y  Y              77  Y
+00830DFL0079  00031248Y  Y              78
+00840DFL0080  00031252Y                                C| 7
+00850DFL0082  00041315Y                                C8  |
+00860DFL0083  00031320Y  Y              81
+00870DFL0084  00031324Y  Y              82  Y
+00880DFL0085  00031328Y  Y              83
+00890DFL0086  00031332Y  Y              84  Y
+00900DFL0087  00031336Y  Y              85
+00910DFL0088  00031340Y  Y              86  Y
+00920DFL0089  00031344Y  Y              87
+00930DFL0090  00031348Y  Y              88  Y
+00940DFL0091  00031352Y                                C| 8
+00950DFL0093  00331419Y                                C-----------------------X
+00960D----------
+00970DFL0095  00291521Y                                C1   2   3   4   5   6  X
+00980D 7   8
+00990D*** PIECES TAKEN *****
+01000DELEM00  00020760Y                   Y
+01010DFL0027  00100766Y                     Y
+01020DFL0038  00100866Y                     Y
+01030DFL0049  00100966Y                     Y
+01040DFL0081  00101266Y                     Y
+01050DFL0092  00101366Y                     Y
+01060DFL0094  00101466Y                     Y
+01070DFL0070  00071166Y
+01080DFL0096  00071631Y                                CCOLUMNS
+01090DMESSGE  00301915Y               0101
+01100DCHECKM  00201947Y               Y Y
+01110DFL0099  00312215Y                   02           CEnter YOUR MOVE (ROWCOLX
+01120D) FROM->                            02
+01130DFL0101  00042250Y                   02           CTO->
+01140DINVALD  00162259Y               Y Y
+01150DFL0104  00432415Y                                Cpress ENTER to MOVE or X
+01160DCMD KEY 7 to RESIGN.
+01170SCHESS3    1905    Y NNY
+01180DFL0001  00460117Y               Y                CWHICH PIECE DO YOU WISHX
+01190D TO TRADE FOR THE PAWN?
+01200DFL0002  00430317Y                                CENTER 5-Queen,4-Rook,3-X
+01210DBishop,2-Knight---->
+01220DANS     00010361   Y     Y      Y     Y
+01230DERROR4  00160530Y               Y Y
+01240SCHESS4    1905      NNY
+01250DFL0001  00290117Y               Y
+01260DFL0002  00390317Y               Y                CDO YOU WISH TO PLAY AGAX
+01270DIN(Y-yes/N-no)->
+01280DANS     00010357   YA    Y      Y     Y
+01290SCHESS1
+01300DFL0001  00290224Y               Y       Y        C S Y S T E M /34   C H X
+01310DE S S
+01320DFL0002  00560413Y                                C     You may play a gamX
+01330De of CHESS against the IBM
+01340DFL0003  00560513Y                                C SYSTEM/34. Each side mX
+01350Doves in turn until you resign
+01360DFL0004  00560613Y                                C or a checkmate occurs.X
+01370D
+01380DFL0005  00560713Y                                C     You may resign anyX
+01390D time it is your move by pressing
+01400DFL0006  00560813Y                                C command key seven. My X
+01410Dlongest move takes approximately
+01420DFL0007  00560913Y                                C one minute.           X
+01430D
+01440DFL0008  00561013Y                                C     The pieces with anX
+01450D asterick next to them are
+01460DFL0009  00561113Y                                C the S/34'S pieces, YouX
+01470Dr pieces will be represented
+01480DFL0010  00561213Y                                C by a single letter. ThX
+01490De last piece moved will be
+01500DFL0011  00561313Y                                C shown blinking on the X
+01510Dboard.
+01520DFL0012  00261525Y                       Y        CThe pieces are as folloX
+01530Dws:
+01540DFL0013  00341621Y                                C P-PAWN     N-KNIGHT   X
+01550D  B-BISHOP
+01560DFL0014  00341721Y                                C R-ROOK     Q-QUEEN    X
+01570D  K-KING
+01580DFL0015  00401913Y               Y                C 1 - PLEASE ENTER YOUR X
+01590DNAME------------>
+01600DNAME    00071954Y  YA    Y            Y
+01610DFL0017  00432113Y               Y                C 2 - DO YOU WANT WHITE X
+01620DPIECES(Y-yes/N-no)->
+01630DSIDE    00012157Y  YAY                Y
+01640DFL0019  00372318Y                                CENTER to CONTINUE or CMX
+01650DD KEY 7 to END
+01660DFA0001  00262424Y                                CCMD KEY 1 to SET UP BOAX
+01670DRD.
+01680SCHESS5            04 YY     01                           AGL
+01690DFL0001  00310121Y               Y       Y        CS Y S T E M / 3 4     CX
+01700D H E S S
+01710DFL0002  00070332Y                                CCOLUMNS
+01720DFL0003  00290421Y                                C1   2   3   4   5   6  X
+01730D 7   8
+01740DFL0004  00050468Y                       Y        CTally
+01750DFL0005  00330519Y                                C_______________________X
+01760D__________
+01770DFROM    00022247   YN    Y    02Y   02Y   Y
+01780DTOO     00022255   YN         02Y   02Y   Y
+01790DFL0006  00040615Y                                C1  |
+01800D** CHESS BOARD ***********
+01810DELEM0   00030610Y
+01820DFL0007  00030620Y                 11  Y
+01830DFL0008  00030624Y                 12
+01840DFL0009  00030628Y                 13  Y
+01850DFL0010  00030632Y                 14
+01860DFL0011  00030636Y                 15  Y
+01870DFL0012  00030640Y                 16
+01880DFL0013  00030644Y                 17  Y
+01890DFL0014  00030648Y                 18
+01900DFL0015  00030652Y                                C| 1
+01910DFL0016  00090666Y                                CSYSTEM/34
+01920DFL0017  00040715Y                                C2  |
+01930DFL0018  00030720Y                 21
+01940DFL0019  00030724Y                 22  Y
+01950DFL0020  00030728Y                 23
+01960DFL0021  00030732Y                 24  Y
+01970DFL0022  00030736Y                 25
+01980DFL0023  00030740Y                 26  Y
+01990DFL0024  00030744Y                 27
+02000DFL0025  00030748Y                 28  Y
+02010DFL0026  00030752Y                                C| 2
+02020DFL0028  00040815Y                                C3  |
+02030DFL0029  00030820Y                 31  Y
+02040DFL0030  00030824Y                 32
+02050DFL0031  00030828Y                 33  Y
+02060DFL0032  00030832Y                 34
+02070DFL0033  00030836Y                 35  Y
+02080DFL0034  00030840Y                 36
+02090DFL0035  00030844Y                 37  Y
+02100DFL0036  00030848Y                 38
+02110DFL0037  00030852Y                                C| 3
+02120DFL0039  00040915Y                                C4  |
+02130DFL0040  00030920Y                 41
+02140DFL0041  00030924Y                 42  Y
+02150DFL0042  00030928Y                 43
+02160DFL0043  00030932Y                 44  Y
+02170DFL0044  00030936Y                 45
+02180DFL0045  00030940Y                 46  Y
+02190DFL0046  00030944Y                 47
+02200DFL0047  00030948Y                 48  Y
+02210DFL0048  00030952Y                                C| 4
+02220DFL0050  00111008Y                                CROWS   5  |
+02230DFL0051  00031020Y                 51  Y
+02240DFL0052  00031024Y                 52
+02250DFL0053  00031028Y                 53  Y
+02260DFL0054  00031032Y                 54
+02270DFL0055  00031036Y                 55  Y
+02280DFL0056  00031040Y                 56
+02290DFL0057  00031044Y                 57  Y
+02300DFL0058  00031048Y                 58
+02310DFL0059  00091052Y                                C| 5  ROWS
+02320DFL0060  00041115Y                                C6  |
+02330DFL0061  00031120Y                 61
+02340DFL0062  00031124Y                 62  Y
+02350DFL0063  00031128Y                 63
+02360DFL0064  00031132Y                 64  Y
+02370DFL0065  00031136Y                 65
+02380DFL0066  00031140Y                 66  Y
+02390DFL0067  00031144Y                 67
+02400DFL0068  00031148Y                 68  Y
+02410DFL0069  00031152Y                                C| 6
+02420DFL0071  00041215Y                                C7  |
+02430DFL0072  00031220Y                 71  Y
+02440DFL0073  00031224Y                 72
+02450DFL0074  00031228Y                 73  Y
+02460DFL0075  00031232Y                 74
+02470DFL0076  00031236Y                 75  Y
+02480DFL0077  00031240Y                 76
+02490DFL0078  00031244Y                 77  Y
+02500DFL0079  00031248Y                 78
+02510DFL0080  00031252Y                                C| 7
+02520DFL0082  00041315Y                                C8  |
+02530DFL0083  00031320Y                 81
+02540DFL0084  00031324Y                 82  Y
+02550DFL0085  00031328Y                 83
+02560DFL0086  00031332Y                 84  Y
+02570DFL0087  00031336Y                 85
+02580DFL0088  00031340Y                 86  Y
+02590DFL0089  00031344Y                 87
+02600DFL0090  00031348Y                 88  Y
+02610DFL0091  00031352Y                                C| 8
+02620DFL0093  00331419Y                                C-----------------------X
+02630D----------
+02640DFL0095  00291521Y                                C1   2   3   4   5   6  X
+02650D 7   8
+02660D*** PIECES TAKEN *****
+02670DELEM00  00020760Y                   Y
+02680DFL0027  00100766Y                     Y
+02690DFL0038  00100866Y                     Y
+02700DFL0049  00100966Y                     Y
+02710DFL0081  00101266Y                     Y
+02720DFL0092  00101366Y                     Y
+02730DFL0094  00101466Y                     Y
+02740DFL0070  00071166Y
+02750DFL0096  00071632Y                                CCOLUMNS
+02760DMESSGE  00301915Y               0101
+02770DCHECKM  00201947Y               Y Y
+02780DFL0099  00312215Y                   02           CEnter YOUR MOVE (ROWCOLX
+02790D) FROM->                            02
+02800DFL0101  00042250Y                   02           CTO->
+02810DINVALD  00162259Y               Y Y
+02820DFL0104  00702405Y                                Cpress ENTER to MOVE, CKX
+02830D7 to RESIGN or CK12 to call a time out
+02840SCHESS6
+02850DFL0001  00290224Y               Y       Y        C S Y S T E M /34   C H X
+02860DE S S
+02870DFA0014  00140430Y               Y       Y        C INSTRUCTIONS
+02880DFA0002  00480620Y                                C Enter your move in forX
+02890Dm of ROW(two digits) then
+02900DFA0003  01350714Y                                CCOLUMN(two digits), firX
+02910Dst enter the location of your                            man in the FROM X
+02920Dlocation then enter the location of the
+02930DFA0004  00540914Y                                Csquare that you are movX
+02940Ding him to in the TOO location.
+02950DFA0005  00481021Y                                CTo CASTLE enter the FROX
+02960DM and TOO location of the
+02970DFA0006  00431114Y                                Cking, the rook will autX
+02980Domatically be moved.
+02990DFA0007  00501221Y                                CNo illegal moves are alX
+03000Dlowed and the S/34 will not
+03010DFA0008  00411313Y                                Cmake any, any illegal mX
+03020Dove will be noted.
+03030DFA0009  00251623Y               Y                C   SKILL LEVEL DESIRED X
+03040D
+03050DFA0010  00271821Y                                C1 - Beginner  10-25 secX
+03060Donds
+03070DFA0011  00271921Y                                C2 - Advanced  15-80 secX
+03080Donds
+03090DFA0012  00212126Y               Y                CENTER SKILL LEVEL--->
+03100DSKILL   00012149   YN    Y            Y
+03110DFL0019  00372318Y                                CENTER to CONTINUE or CMX
+03120DD KEY 7 to END

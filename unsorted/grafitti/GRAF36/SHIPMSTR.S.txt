@@ -1,0 +1,9 @@
+0003 FSHIPMSTRUC  F     146R08AI     3 DISK
+0015 ISHIPMSTRNS  15   1 CA   2 C1
+0016 I                                        3   80CUSNO
+0017 I                                        9  100SHIPID
+0018 I                                       11  35 SHPNM
+0019 I                                       36  60 SHPA1
+0020 I                                       61  85 SHPA2
+0021 I                                       86 110 SHPA3
+0022 I                                      111 1150SHPZP

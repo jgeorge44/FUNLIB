@@ -1,0 +1,441 @@
+     H     024                                                            FDISP2           00001
+     F*                                                                   FDISP2           00009
+     F*                                                                   FDISP2           00010
+     F*  01  SCREEN #1 INPUT                                              FDISP2           00011
+     F*  02  SCREEN #2 INPUT                                              FDISP2           00012
+     F*  03  CATCH-ALL SCREEN INPUT                                       FDISP2           00013
+     F*  20  EXCPT TO WORKSTN                                             FDISP2           00014
+     F*  40  EXCPT TO FDISP1                                              FDISP2           00015
+     F*  57  PROCESS SCREEN #1 FOR NEW KEY                                FDISP2           00016
+     F*  58  RECORD LENGTH LESS THAN MAX OF 1024                          FDISP2           00017
+     F*  59  USING INDEXED ACCESS METHOD                                  FDISP2           00018
+     F*  60  USING DIRECT ACCESS METHOD                                   FDISP2           00019
+     F*  61  NON-DISPLAY CONTROL                                          FDISP2           00020
+     F*  62  MUST UPDATE VIA HEX LINES                                    FDISP2           00021
+     F*  63  CK1 OR CK2 REQUESTED                                         FDISP2           00022
+     F*  64  ATTEMPTED TO READ PREVIOUS/NEXT ON INDEXED FILE - NOT ALLOWEDFDISP2           00023
+     F*  65  SUBROUTINE UNABLE TO PERFORM REQUESTED OPERATION             FDISP2           00024
+     F*  66  SCAN REQUESTED                                               FDISP2           00025
+     F*  67  USED IN ZERO SUPPRESSION ROUTINE                             FDISP2           00026
+     F*  68  HIT *ENTER* KEY                                              FDISP2           00027
+     F*  69  PREVIOUS RECORD REQUESTED WHILE SITTING AT FIRST IN FILE     FDISP2           00028
+     F*  70  FOUND CHARACTER IN LOKUP OPERATION                           FDISP2           00029
+     F*  71  LOOP COUNTER                                                 FDISP2           00030
+     F*  72  CHARACTER LESS THAN HEX 40 FOUND IN RECORD - CANT SEND       FDISP2           00031
+     F*  73  COMMAND KEY NOT ALLOWED AT THIS TIME                         FDISP2           00032
+     F*  74  BLANK KEY ENTERED                                            FDISP2           00033
+     F*  75  RRN TOO HIGH - DISALLOW LOOKING AT NEXT                      FDISP2           00034
+     F*  95  WRITE ERROR                                                  FDISP2           00035
+     F*  96  INVALID RRN                                                  FDISP2           00036
+     F*  97  INVALID KEY                                                  FDISP2           00037
+     F*  98  WORKSTN READ UNSATISFACTORY                                  FDISP2           00038
+     F*  99  DISK ERROR                                                   FDISP2           00039
+     F*  U1  JOB END - PASS TO PROCEDURE                                  FDISP2           00040
+     F*  KA  READ NEXT RECORD FROM DIRECT FILE                            FDISP2           00041
+     F*  KB  READ PREVIOUS RECORD FROM DIRECT FILE                        FDISP2           00042
+     F*  KC  SCAN RIGHT                                                   FDISP2           00043
+     F*  KD  SCAN LEFT                                                    FDISP2           00044
+     F*  KE  UPDATE FROM CHARACTER REPRESENTATION                         FDISP2           00045
+     F*  KF  UPDATE FROM HEX REPRESENTATION                               FDISP2           00046
+     F*  KG  REQUEST A DIFFERENT KEY IN INDEXED FILE                      FDISP2           00047
+     F*  KH  REQUEST A DIFFERENT FILE                                     FDISP2           00048
+     F*  KI  END JOB                                                      FDISP2           00049
+     F*                                                                   FDISP2           00050
+     F*                                                                   FDISP2           00051
+     FFDISP2  IP  F  32  32            DISK                               FDISP2           00052
+     FFDISP1  UC  F  32  32R           DISK                               FDISP2           00053
+     FWORKSTN CD  F     512            WORKSTN                            FDISP2           00054
+     F*RINT   O   F 132 132            DISK                               FDISP2           00055
+     E                    MSG     1   6 20                                FDISP2           00056
+     E                    TABC   16 256  1   TABR    2                    FDISP2           00057
+     E                    TABD   16 256  2   TABS    1                    FDISP2           00058
+     E                    AA       1024  1                                FDISP2           00059
+     E                    BB       1024  1                                FDISP2           00060
+     E                    CC       1024  1                                FDISP2           00061
+     E                    BLNK     1024  1                                FDISP2           00062
+     IFDISP2  NS                                                          FDISP2           00063
+     IFDISP1  NS                                                          FDISP2           00064
+     I                                    B   1   20DKD                   FDISP2           00065
+     I                                    B   3   40DKL                   FDISP2           00066
+     I                                    B   5   60RECL                  FDISP2           00067
+     IWORKSTN NS  02   1 C2                                               FDISP2           00068
+     I                                        2  81 LINE1                 FDISP2           00069
+     I                                       82 241 LINE2                 FDISP2           00070
+     I                                      242 2450F                     FDISP2           00071
+     I        NS  01   1 C1                                               FDISP2           00072
+     I                                       10  38 KEY                   FDISP2           00073
+     I        NS  03                                                      FDISP2           00074
+     I           UDS                                                      FDISP2           00075
+     I                                        1   8 FNAME                 FDISP2           00076
+     I                                        9  37 KEY                   FDISP2           00077
+     I                                       38  440RRNDEC                FDISP2           00078
+     I            DS                                                      FDISP2           00079
+     I                                        1  29 BLN029                FDISP2           00080
+     I                                        1 256 BLN256                FDISP2           00081
+     I            DS                                                      FDISP2           00082
+     I                                        1 160 LINE2                 FDISP2           00083
+     I                                        1  80 LINE2A                FDISP2           00084
+     I                                       81 160 LINE2B                FDISP2           00085
+     C                     SETON                     LR                   FDISP2           00086
+     CLR                   SETOF                     L1L2L3               FDISP2           00087
+     CLR                   SETOF                     L4L5L6               FDISP2           00088
+     CLR                   SETOF                     L7L8L9               FDISP2           00089
+     CLR         KEY       COMP BLN029               595960IDX OR DIR?    FDISP2           00090
+     CLR                   READ WORKSTN                  98PRIME WORKSTN  FDISP2           00091
+     CLR                   EXSR OPEN                       NOT SAME FILE  FDISP2           00092
+     C******************************************                          FDISP2           00093
+     CLR         AGAIN     TAG                                            FDISP2           00094
+     CLR                   SETOF                     KG                   FDISP2           00095
+     CLR                   MOVE BLN029    MSGA   20                       FDISP2           00096
+     CLR         X         SUB  X         X                               FDISP2           00097
+     CLR                   MOVE 'R'       RDWT    1        READ OPERATION FDISP2           00098
+     CLR                   EXSR PASS                                      FDISP2           00099
+     C*R         'AGAIN'   DEBUGPRINT     SCR1                            FDISP2           00100
+     CLR                   MOVEASCR1      AA,1             PUT RECORD IN  FDISP2           00101
+     CLR                   MOVEASCR2      AA,257             ARRAY.       FDISP2           00102
+     CLR                   MOVEASCR3      AA,513                          FDISP2           00103
+     CLR                   MOVEASCR4      AA,769                          FDISP2           00104
+     CLR                   SETON                     61                   FDISP2           00105
+     CLR                   SETOF                     6258                 FDISP2           00106
+     CLR         LOAD      TAG                                            FDISP2           00107
+     CLR         1         ADD  X         X       40                      FDISP2           00108
+     CLR 65                SETON                     58                   FDISP2           00109
+     CLR 65                GOTO SKIP                                      FDISP2           00110
+     C******************************************                          FDISP2           00111
+     CLR         AA,X      LOKUPTABC      TABR           70               FDISP2           00112
+     CLR 70                MOVELTABR      BB,X                            FDISP2           00113
+     CLR 70                MOVE TABR      CC,X                            FDISP2           00114
+     CLR 70      AA,X      COMP ' '                    72                 FDISP2           00115
+     CLR 70 72             MOVE ' '       AA,X             INVALID CHAR.  FDISP2           00116
+     CLR 70 72             SETOF                     61    NON-DISP OFF   FDISP2           00117
+     CLR 70 72             SETON                     62    MUST USE HEX.  FDISP2           00118
+     CLR         X         COMP RECL                   71                 FDISP2           00119
+     CLR 71                GOTO LOAD                                      FDISP2           00120
+     CLR         1         ADD  X         X                               FDISP2           00121
+     CLR         X         COMP 1025                   58                 FDISP2           00122
+     C******************************************                          FDISP2           00123
+     CLR         SKIP      TAG                                            FDISP2           00124
+     CLR 58                MOVEABLNK      AA,X             PUT BLANKS IN  FDISP2           00125
+     CLR 58                MOVEABLNK      BB,X               ARRAY BEYOND FDISP2           00126
+     CLR 58                MOVEABLNK      CC,X               END OF RECORDFDISP2           00127
+     CLR                   MOVEAAA        LINE1            MOVE TO SCREEN FDISP2           00128
+     CLR                   MOVEABB        LINE2A                          FDISP2           00129
+     CLR                   MOVEACC        LINE2B                          FDISP2           00130
+     CLR                   SETOF                     5870                 FDISP2           00131
+     CLR                   Z-ADD1         F                F IS START POS FDISP2           00132
+     C******************************************                          FDISP2           00133
+     CLR 59                MOVE 'KEY -'   TYPE    5                       FDISP2           00134
+     CLR 60                MOVE 'RRN -'   TYPE                            FDISP2           00135
+     CLR         DKD       SUB  DKL       WORK4   40                      FDISP2           00136
+     CLR         WORK4     ADD  2         WORK4                           FDISP2           00137
+     CLR 59                Z-ADDWORK4     KEYP    40                      FDISP2           00138
+     CLR 59                Z-ADDDKL       KEYL    20                      FDISP2           00139
+     CLR 59                MOVE KEY       KEYRRN 29                       FDISP2           00140
+     C******************************************                          FDISP2           00141
+     CLR 60                MOVE RRNDEC    RRN     7                       FDISP2           00142
+     CLR 60      RRNDEC    COMP 10                     67  ZERO SUPPRESS  FDISP2           00143
+     CLR 60 67             MOVEL'      '  RRN                ROUTINE.     FDISP2           00144
+     CLR 60 67             GOTO MOVRRN                                    FDISP2           00145
+     CLR 60      RRNDEC    COMP 100                    67                 FDISP2           00146
+     CLR 60 67             MOVEL'     '   RRN                             FDISP2           00147
+     CLR 60 67             GOTO MOVRRN                                    FDISP2           00148
+     CLR 60      RRNDEC    COMP 1000                   67                 FDISP2           00149
+     CLR 60 67             MOVEL'    '    RRN                             FDISP2           00150
+     CLR 60 67             GOTO MOVRRN                                    FDISP2           00151
+     CLR 60      RRNDEC    COMP 10000                  67                 FDISP2           00152
+     CLR 60 67             MOVEL'   '     RRN                             FDISP2           00153
+     CLR 60 67             GOTO MOVRRN                                    FDISP2           00154
+     CLR 60      RRNDEC    COMP 100000                 67                 FDISP2           00155
+     CLR 60 67             MOVEL'  '      RRN                             FDISP2           00156
+     CLR 60 67             GOTO MOVRRN                                    FDISP2           00157
+     CLR 60      RRNDEC    COMP 1000000                67                 FDISP2           00158
+     CLR 60 67             MOVEL' '       RRN                             FDISP2           00159
+     CLR         MOVRRN    TAG                                            FDISP2           00160
+     CLR 60                MOVELRRN       KEYRRN                          FDISP2           00161
+     C******************************************                          FDISP2           00162
+     CLR         PUT       TAG                                            FDISP2           00163
+     CLR                   SETOF                     KAKBKC               FDISP2           00164
+     CLR                   SETOF                     KDKEKF               FDISP2           00165
+     CLR                   SETOF                     KGKHKI               FDISP2           00166
+     CLR                   SETON                     20                   FDISP2           00167
+     CLR                   EXCPT                                          FDISP2           00168
+     CLR                   SETOF                     6973                 FDISP2           00169
+     CLR                   SETOF                     20  68               FDISP2           00170
+     CLR                   SETOF                     636466               FDISP2           00171
+     C*R         'PUTOUT'  DEBUGPRINT     MSGA                            FDISP2           00172
+     CLR                   SETOF                     010203               FDISP2           00173
+     CLR                   READ WORKSTN                  98               FDISP2           00174
+     C*R         'PUTRED'  DEBUGPRINT     LINE1                           FDISP2           00175
+     CLR 98                EXSR CLOSE                                     FDISP2           00176
+     CLR 95                                                               FDISP2           00177
+     COR 98                GOTO END                                       FDISP2           00178
+     CLRNKANKBNKC                                          ENTER KEY NOT  FDISP2           00179
+     CANNKDNKENKF                                            ALLOWED      FDISP2           00180
+     CANNKGNKHNKI          SETON                     68                   FDISP2           00181
+     CLR 68                MOVELMSG,6     MSGA                            FDISP2           00182
+     CLR 68                EXSR RESTOR                                    FDISP2           00183
+     CLR 68                GOTO PUT                                       FDISP2           00184
+     C******************************************                          FDISP2           00185
+     CLR KIN65             EXSR CLOSE                                     FDISP2           00186
+     CLR KI                SETON                     U1                   FDISP2           00187
+     CLR KI                GOTO END                                       FDISP2           00188
+     C******************************************                          FDISP2           00189
+     CLR 75 KA             SETON                     73                   FDISP2           00190
+     CLR 75 KB             SETON                     73                   FDISP2           00191
+     CLR 65 60 KC                                          SPECIFIC       FDISP2           00192
+     COR 65 60 KD                                            COMMAND KEY  FDISP2           00193
+     COR 65 60 KE                                            NOT ALLOWED  FDISP2           00194
+     COR 65 60 KF                                                         FDISP2           00195
+     COR 65 60 KG          SETON                     73                   FDISP2           00196
+     CLR 65 59 KA                                                         FDISP2           00197
+     COR 65 59 KB                                                         FDISP2           00198
+     COR 65 59 KC                                                         FDISP2           00199
+     COR 65 59 KD                                                         FDISP2           00200
+     COR 65 59 KE                                                         FDISP2           00201
+     COR 65 59 KF          SETON                     73                   FDISP2           00202
+     CLR 73                MOVELMSG,5     MSGA                            FDISP2           00203
+     CLR 73                EXSR RESTOR                                    FDISP2           00204
+     CLR 73                GOTO PUT                                       FDISP2           00205
+     C******************************************                          FDISP2           00206
+     CLR KA 60                                                            FDISP2           00207
+     COR KB 60             SETON                     63                   FDISP2           00208
+     CLR KA 60   RRNDEC    ADD  1         RRNDEC           ADJUST RRN     FDISP2           00209
+     CLR KB 60   RRNDEC    SUB  1         RRNDEC         69               FDISP2           00210
+     CLR 69      RRNDEC    ADD  1         RRNDEC                          FDISP2           00211
+     CLR 69                MOVELMSG,5     MSGA                            FDISP2           00212
+     CLR 69                GOTO PUT                                       FDISP2           00213
+     CLR 63                MOVEABLNK      SCR1                            FDISP2           00214
+     CLR 63                MOVEABLNK      SCR2                            FDISP2           00215
+     CLR 63                MOVEABLNK      SCR3                            FDISP2           00216
+     CLR 63                MOVEABLNK      SCR4                            FDISP2           00217
+     CLR 63 65             EXSR OPEN                                      FDISP2           00218
+     CLR 63                GOTO AGAIN                                     FDISP2           00219
+     C******************************************                          FDISP2           00220
+     CLR KAN60                                                            FDISP2           00221
+     COR KBN60             SETON                     64    READ PREV/NEXT FDISP2           00222
+     CLR 64                MOVE MSG,5     MSGA               NOT ALLOWED  FDISP2           00223
+     CLR 64                GOTO PUT                          ON IDX FILE  FDISP2           00224
+     C******************************************                          FDISP2           00225
+     CLR KC                                                               FDISP2           00226
+     COR KD                SETON                     66                   FDISP2           00227
+     CLR                   MOVE F         FSAV    40                      FDISP2           00228
+     CLR KC      F         ADD  80        F                SCAN LEFT OR   FDISP2           00229
+     CLR KD      F         SUB  80        F                  RIGHT        FDISP2           00230
+     CLR 66      F         COMP 1                    66  66               FDISP2           00231
+     CLR 66      F         COMP RECL                   6666WITHIN RANGE   FDISP2           00232
+     CLR KCN66                                                            FDISP2           00233
+     COR KDN66             SETON                     64                   FDISP2           00234
+     CLR 64                MOVE FSAV      F                RESTORE F      FDISP2           00235
+     CLR 64                MOVELMSG,5     MSGA                            FDISP2           00236
+     CLR 64                GOTO PUT                                       FDISP2           00237
+     CLR 66                MOVEAAA,F      LINE1                           FDISP2           00238
+     CLR 66                MOVEABB,F      LINE2A                          FDISP2           00239
+     CLR 66                MOVEACC,F      LINE2B                          FDISP2           00240
+     CLR 66                MOVE BLN029    MSGA                            FDISP2           00241
+     CLR 66                GOTO PUT                                       FDISP2           00242
+     C******************************************                          FDISP2           00243
+     CLR KH                SETOF                     75                   FDISP2           00244
+     CLR KH                EXSR CLOSE                                     FDISP2           00245
+     CLR KH                GOTO END                        DIFFRNT FILE   FDISP2           00246
+     C******************************************                          FDISP2           00247
+     CLR                   SETOF                     57                   FDISP2           00248
+     C*R KG      'KG1'     DEBUGPRINT                                     FDISP2           00249
+     CLR KG 60             MOVELMSG,5     MSGA             DIFF KEY NOT   FDISP2           00250
+     CLR KG 60             EXSR RESTOR                       ALLOWED      FDISP2           00251
+     CLR KG 60             GOTO PUT                                       FDISP2           00252
+     CLR KG                EXCPT                           GET NEXT KEY   FDISP2           00253
+     CLR KG                SETON                     57      REQUEST      FDISP2           00254
+     CLR 57                SETOF                     010203               FDISP2           00255
+     CLR 57                READ WORKSTN                  98               FDISP2           00256
+     C*R 57      'KG2'     DEBUGPRINT     KEY                             FDISP2           00257
+     CLR 57 98             GOTO END                        READ ERROR     FDISP2           00258
+     CLR 57 KI             SETON                     U1                   FDISP2           00259
+     CLR 57 KI             SETOF                     KG                   FDISP2           00260
+     CLR 57 KI             EXSR CLOSE                      END JOB        FDISP2           00261
+     CLR 57 KI             GOTO END                                       FDISP2           00262
+     CLR 57      KEY       COMP BLN029                   74               FDISP2           00263
+     CLR 57 74             EXSR CLOSE                                     FDISP2           00264
+     CLR 57 74             GOTO END                        BLANK KEY      FDISP2           00265
+     CLR 57 65             EXSR OPEN                                      FDISP2           00266
+     CLR 57                MOVEABLNK      SCR1                            FDISP2           00267
+     CLR 57                GOTO AGAIN                                     FDISP2           00268
+     C******************************************                          FDISP2           00269
+     CLR 62 KE             MOVELMSG,5     MSGA             CHAR UPDATE    FDISP2           00270
+     CLR 62 KE             EXSR RESTOR                       NOT ALLOWED  FDISP2           00271
+     CLR 62 KE             GOTO PUT                                       FDISP2           00272
+     CLRN62 KE             MOVEALINE1     AA,F                            FDISP2           00273
+     CLR 62                                                               FDISP2           00274
+     COR KF                EXSR REVRSE                     PUT BACK TOGTHRFDISP2           00275
+     CLR                   MOVEAAA        SCR1                            FDISP2           00276
+     CLR                   MOVEAAA,257    SCR2                            FDISP2           00277
+     CLR                   MOVEAAA,513    SCR3                            FDISP2           00278
+     CLR                   MOVEAAA,769    SCR4                            FDISP2           00279
+     CLR                   MOVE 'W'       RDWT                            FDISP2           00280
+     CLR                   EXSR PASS                                      FDISP2           00281
+     CLR 95                MOVELMSG,4     MSGA                            FDISP2           00282
+     CLR 95                GOTO PUT                                       FDISP2           00283
+     CLR                   GOTO AGAIN                                     FDISP2           00284
+     CLR         END       TAG                                            FDISP2           00285
+     C******************************************                          FDISP2           00286
+     C*  PASS TO ASSEMBLER SUBROUTINE.                                    FDISP2           00287
+     C******************************************                          FDISP2           00288
+     CSR         PASS      BEGSR                                          FDISP2           00289
+     CSR                   SETOF                     65                   FDISP2           00290
+     CSR                   MOVE ' '       NOTFND  1                       FDISP2           00291
+     C*R         'PASS1'   DEBUGPRINT     KEY                             FDISP2           00292
+     CSR                   EXIT SUBRFD                                    FDISP2           00293
+     CSR                   RLABL          KEY                             FDISP2           00294
+     CSR                   RLABL          RRNDEC                          FDISP2           00295
+     CSR                   RLABL          SCR1  256        MAX 1024 BYTE  FDISP2           00296
+     CSR                   RLABL          SCR2  256          RECORD       FDISP2           00297
+     CSR                   RLABL          SCR3  256                       FDISP2           00298
+     CSR                   RLABL          SCR4  256                       FDISP2           00299
+     CSR                   RLABL          RDWT                            FDISP2           00300
+     CSR                   RLABL          SMFIL                           FDISP2           00301
+     CSR                   RLABL          CLOS                            FDISP2           00302
+     CSR                   RLABL          NOTFND                          FDISP2           00303
+     CSR                   RLABL          KD      2                       FDISP2           00304
+     CSR                   RLABL          KL      2                       FDISP2           00305
+     CSR                   RLABL          RL      2                       FDISP2           00306
+     CSR                   RLABL          IXINFO  6                       FDISP2           00307
+     CSR                   RLABL          DIINFO  6                       FDISP2           00308
+     CSR                   RLABL          DMINFO  6                       FDISP2           00309
+     CSR         NOTFND    COMP 'I'                      97               FDISP2           00310
+     CSR 59N97   SCR1      COMP BLN256                   97               FDISP2           00311
+     CSR         NOTFND    COMP 'D'                      99               FDISP2           00312
+     CSR         NOTFND    COMP 'W'                      95               FDISP2           00313
+     CSR         NOTFND    COMP 'N'                      96               FDISP2           00314
+     CSR 97                                                               FDISP2           00315
+     COR 99                                                               FDISP2           00316
+     COR 95                                                               FDISP2           00317
+     COR 96                SETON                     65                   FDISP2           00318
+     CSR 97                MOVELMSG,2     MSGA                            FDISP2           00319
+     CSR 99                MOVELMSG,3     MSGA                            FDISP2           00320
+     CSR 96                MOVELMSG,1     MSGA                            FDISP2           00321
+     CSR 95                MOVELMSG,4     MSGA                            FDISP2           00322
+     CSR 60 65 96          SETON                     75                   FDISP2           00323
+     C*R         'PASS2'   DEBUGPRINT     NOTFND                          FDISP2           00324
+     C*R         'IXINFO'  DEBUGPRINT     IXINFO                          FDISP2           00325
+     CSR                   ENDSR                                          FDISP2           00326
+     C******************************************                          FDISP2           00327
+     C*  RESTORE SCREEN                                                   FDISP2           00328
+     C******************************************                          FDISP2           00329
+     CSR         RESTOR    BEGSR                                          FDISP2           00330
+     CSR                   MOVEAAA,F      LINE1                           FDISP2           00331
+     CSR                   MOVEABB,F      LINE2A                          FDISP2           00332
+     CSR                   MOVEACC,F      LINE2B                          FDISP2           00333
+     CSR                   ENDSR                                          FDISP2           00334
+     C******************************************                          FDISP2           00335
+     C*  CONVERT BINARY TO DECIMAL                                        FDISP2           00336
+     C******************************************                          FDISP2           00337
+     CSR         BINDEC    BEGSR                           OUTPUT CHARDATAFDISP2           00338
+     CSR         1         CHAINFDISP1                       INPUT BINARY FDISP2           00339
+     CSR                   SETON                     40      COMPILER GENSFDISP2           00340
+     CSR                   EXCPT                             CONVERT CODE FDISP2           00341
+     CSR                   SETOF                     40                   FDISP2           00342
+     CSR         1         CHAINFDISP1                                    FDISP2           00343
+     CSR                   ENDSR                                          FDISP2           00344
+     C******************************************                          FDISP2           00345
+     C*  CONVERT HEX BACK TO CHARACTER                                    FDISP2           00346
+     C******************************************                          FDISP2           00347
+     CSR         REVRSE    BEGSR                                          FDISP2           00348
+     CSR                   MOVEALINE2A    BB,F                            FDISP2           00349
+     CSR                   MOVEALINE2B    CC,F                            FDISP2           00350
+     CSR         X         SUB  X         X                               FDISP2           00351
+     CSR                   Z-ADD1         F                               FDISP2            0352
+     CSR         REV1      TAG                                            FDISP2           00353
+     CSR         1         ADD  X         X                               FDISP2           00354
+     CSR                   MOVELBB,F      ARG     2                       FDISP2           00355
+     CSR                   MOVE CC,F      ARG                             FDISP2           00356
+     CSR         ARG       LOKUPTABD      TABS           70               FDISP2           00357
+     CSR 70                MOVE TABS      AA,F                            FDISP2           00358
+     CSR         1         ADD  F         F                               FDISP2           00359
+     CSR         X         COMP RECL                   71                 FDISP2           00360
+     CSR 71      F         COMP 1025                   71                 FDISP2           00361
+     CSR 71                GOTO REV1                                      FDISP2           00362
+     CSR                   SETOF                     7071                 FDISP2           00363
+     CSR                   ENDSR                                          FDISP2           00364
+     C******************************************                          FDISP2           00365
+     C*  OPEN FILE                                                        FDISP2           00366
+     C******************************************                          FDISP2           00367
+     CSR         OPEN      BEGSR                                          FDISP2           00368
+     C*R         'OPEN1'   DEBUGPRINT                                     FDISP2           00369
+     CSR                   MOVE 'N'       SMFIL   1                       FDISP2           00370
+     CSR                   EXSR PASS                                      FDISP2           00371
+     CSR                   EXSR BINDEC                                    FDISP2           00372
+     CSR                   SETOF                     6597                 FDISP2           00373
+     CSR                   MOVE 'Y'       SMFIL                           FDISP2           00374
+     C*R         'OPEN2'   DEBUGPRINT                                     FDISP2           00375
+     CSR                   ENDSR                                          FDISP2           00376
+     C******************************************                          FDISP2           00377
+     C*  CLOSE FILE                                                       FDISP2           00378
+     C******************************************                          FDISP2           00379
+     CSR         CLOSE     BEGSR                                          FDISP2           00380
+     CSR                   MOVE 'Y'       CLOS    1                       FDISP2           00381
+     CSR                   EXSR PASS                                      FDISP2           00382
+     CSR                   ENDSR                                          FDISP2           00383
+     OFDISP1  E        40                                                 FDISP2           00384
+     O                         KD         2                               FDISP2           00385
+     O                         KL         4                               FDISP2           00386
+     O                         RL         6                               FDISP2           00387
+     OWORKSTN E        20                                                 FDISP2           00388
+     O                                   K4 'SCR2'                        FDISP2           00389
+     O                         LINE1     80                               FDISP2           00390
+     O                         LINE2    240                               FDISP2           00391
+     O                         F     Z  244                               FDISP2           00392
+     O                         FNAME    252                               FDISP2           00393
+     O                         RECL  Z  256                               FDISP2           00394
+     O                         TYPE     261                               FDISP2           00395
+     O                         KEYRRN   290                               FDISP2           00396
+     O                         KEYL  Z  292                               FDISP2           00397
+     O                         KEYP  Z  296                               FDISP2           00398
+     O                         MSGA     316                               FDISP2           00399
+     O        E        KG                                                 FDISP2           00400
+     O                                   K4 'SCR1'                        FDISP2           00401
+     O                         FNAME      8                               FDISP2           00402
+     O                         KEY       37                               FDISP2           00403
+     O                                   44 '       '                     FDISP2           00404
+     O        TR       LR                                                 FDISP2           00405
+**                                                                        FDISP2           00406
+RRN INVALID                                                               FDISP2           00407
+KEY NOT FOUND                                                             FDISP2           00408
+DISK ERROR                                                                FDISP2           00409
+WRITE ERROR                                                               FDISP2           00410
+INVALID REQUEST                                                           FDISP2           00411
+NEED COMMAND KEY                                                          FDISP2           00412
+**                                                                        FDISP2           00413
+ 400F01F12F23F34F45F56F67F78F89F9AC1EC5IC9OD6UE4                          FDISP2           00414
+BC2CC3DC4FC6GC7HC8JD1KD2LD3MD4ND5PD7RD9SE2TE3VE5                          FDISP2           00415
+WE6XE7YE8ZE9QD8*5C$5B&50-60/61,6B.4B)5D(4D'7D=7E                          FDISP2           00416
+¢4A<4C+4E|4F!5A;5E¬5F¦6A%6C_6D>6E?6F:7A#7B@7C"7F                          FDISP2           00417
+a81b82c83d84e85f86g87h88i89j91k92l93m94n95o96p97                          FDISP2           00418
+q98r99~A1sA2tA3uA4vA5wA6xA7yA8zA9{C0}D0\E0 0001                          FDISP2           00419
+020304	05060708090A0B0C0D0E0F1011                          FDISP2           00420
+12131415161718191A1B1C1D1E1F2021                          FDISP2           00421
+222324
+25262728292A2B2C2D2E2F3031                          FDISP2           00422
+32333435363738393A3B3C3D3E3F 41â42                          FDISP2           00423
+ä43à44á45ã46å47ç48ñ49é51ê52ë53è54í55î56ï57ì58ß59                          FDISP2           00424
+Â62Ä63À64Á65Ã66Å67Ç68Ñ69ø70É71Ê72Ë73È74Í75Î76Ï77                          FDISP2           00425
+Ì78`79Ø80«8A»8Bð8Cý8Dþ8E±8F°90ª9Aº9Bæ9C¸9DÆ9E¤9F                          FDISP2           00426
+µA0¡AA¿ABÐACÝADÞAE®AF­CAôCBöCCòCDóCEõCF¹DAûDBüDC                          FDISP2           00427
+^B0£B1¥B2·B3©B4§B5¶B6¼B7½B8¾B9[BA]BB¯BC¨BD´BE×BF                          FDISP2           00428
+ùDDúDEÿDF÷E1²EAÔEBÖECÒEDÕEF³FAÛFBÜFCÙFDÚFEFFÓEE                          FDISP2           00429
+**                                                                        FDISP2           00430
+00 0102030405	060708090A0B0C0D0E0F                         FFDISP2P         000431
+101112131415161718191A1B1C1D1E1F                         FFDISP2P         000432
+202122232425
+262728292A2B2C2D2E2F                         FFDISP2P         000433
+303132333435363738393A3B3C3D3E3F                         FFDISP2P         000434
+40 41 42â43ä44à45á46ã47å48ç49ñ4A¢4B.4C<4D(4E+4F|                         FFDISP2P         000435
+50&51é52ê53ë54è55í56î57ï58ì59ß5A!5B$5C*5D)5E;5F¬                         FFDISP2P         000436
+60-61/62Â63Ä64À65Á66Ã67Å68Ç69Ñ6A¦6B,6C%6D_6E>6F?                         FFDISP2P         000437
+70ø71É72Ê73Ë74È75Í76Î77Ï78Ì79`7A:7B#7C@7D'7E=7F"                         FFDISP2P         000438
+80Ø81a82b83c84d85e86f87g88h89i8A«8B»8Cð8Dý8Eþ8F±                         FFDISP2P         000439
+90°91j92k93l94m95n96o97p98q99r9Aª9Bº9Cæ9D¸9EÆ9F¤                         FFDISP2P         000440
+A0µA1~A2sA3tA4uA5vA6wA7xA8yA9zAA¡AB¿ACÐADÝAEÞAF®                         FFDISP2P         000441
+B0^B1£B2¥B3·B4©B5§B6¶B7¼B8½B9¾BA[BB]BC¯BD¨BE´BF×                         FFDISP2P         000442
+C0{C1AC2BC3CC4DC5EC6FC7GC8HC9ICA­CBôCCöCDòCEóCFõ                         FFDISP2P         000443
+D0}D1JD2KD3LD4MD5ND6OD7PD8QD9RDA¹DBûDCüDDùDEúDFÿ                         FFDISP2P         000444
+E0\E1÷E2SE3TE4UE5VE6WE7XE8YE9ZEA²EBÔECÖEDÒEEÓEFÕ                         FFDISP2P         000445
+F00F11F22F33F44F55F66F77F88F99FA³FBÛFCÜFDÙFEÚFF                         FFDISP2P         000446

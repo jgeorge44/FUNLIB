@@ -1,0 +1,61 @@
+0001 H     008                              1                             ITEMSA
+0002 FITEMSA  IPE F 249 249    2       DISK                               ITEMSA
+0003 FPRT     O   F 132 132    2OF     PRINTER                            ITEMSA
+0004 IITEMSA  NS  20                                                      ITEMSA
+0005 I                                        4  110ITNBR                 ITEMSA
+0006 I                                       32  58 ITDSC                 ITEMSA
+0007 I                                    P 156 1590SAQYR                 ITEMSA
+0008 I                                    P 173 1762SALYR                 ITEMSA
+0009 I                                    P 181 1842SACYR                 ITEMSA
+0010 I                                    P 189 1922UPRYD                 ITEMSA
+0011 I                                    P 193 1940UPPYR                 ITEMSA
+0012EC                     EXSR A$$SUM                                    ITEMSA
+0013 C   99                SETOF                     98
+0014 C  N99                TIME           TIME    60
+0015 C  N99                SETON                     9899
+0016ECSR         A$$SUM    BEGSR                                          ITEMSA
+0017ECSR         SALYRR    ADD  SALYR     SALYRR 102                      ITEMSA
+0018ECSR         SACYRR    ADD  SACYR     SACYRR 102                      ITEMSA
+0019ECSR         UPRYDR    ADD  UPRYD     UPRYDR 102                      ITEMSA
+0020ECSR                   ENDSR                                          ITEMSA
+0021EOPRT     H  206   98                                                 ITEMSA
+0022EO       OR        OF                                                 ITEMSA
+0023EO                                   44 'Y E A R - T O - D A T E '    ITEMSA
+0024EO                                   68 ' S A L E S  A N A L Y S '    ITEMSA
+0025EO                                   85 'I S  B Y  I T E M'           ITEMSA
+0026EO                         UDATE Y    8                               ITEMSA
+0027 O                                    9 '-'
+0028 O                         TIME      17 '0 .  .  '
+0029EO                         PAGE  Z  107                               ITEMSA
+0030EO                                  103 'PAGE '                       ITEMSA
+0031EOPRT     H  1     98                                                 ITEMSA
+0032EO       OR        OF                                                 ITEMSA
+0033EO                                    7 'ITEM'                        ITEMSA
+0034EO                                   17 'ITEM'                        ITEMSA
+0035EO                                   49 'QTY-SOLD'                    ITEMSA
+0036EO                                   65 '$-SOLD'                      ITEMSA
+0037EO                                   81 '$-COST'                      ITEMSA
+0038EO                                   97 'PROFIT'                      ITEMSA
+0039EO                                  105 'PROFIT'                      ITEMSA
+0040EOPRT     H  2     98                                                 ITEMSA
+0041EO       OR        OF                                                 ITEMSA
+0042EO                                    8 'NUMBER'                      ITEMSA
+0043EO                                   21 'DESCRIPTION'                 ITEMSA
+0044EO                                   47 'Y-T-D'                       ITEMSA
+0045EO                                   64 'Y-T-D'                       ITEMSA
+0046EO                                   80 'Y-T-D'                       ITEMSA
+0047EO                                   96 'Y-T-D'                       ITEMSA
+0048EO                                  106 'PERCENT'                     ITEMSA
+0049EOPRT     D  1     20                                                 ITEMSA
+0050EO                         ITNBR Z    8                               ITEMSA
+0051EO                         ITDSC     37                               ITEMSA
+0052EO                         SAQYR J   49                               ITEMSA
+0053EO                         SALYR JB  66                               ITEMSA
+0054EO                         SACYR JB  82                               ITEMSA
+0055EO                         UPRYD JB  98                               ITEMSA
+0056EO                         UPPYR K  104                               ITEMSA
+0057EOPRT     T 12     LR                                                 ITEMSA
+0058EO                         SALYRRJB  66                               ITEMSA
+0059EO                         SACYRRJB  82                               ITEMSA
+0060EO                         UPRYDRJB  98                               ITEMSA
+0061EO                                  107 '*'                           ITEMSA

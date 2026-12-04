@@ -1,0 +1,250 @@
+0001 H      14                                     04                     CUSADD
+0002 FCUSTMST IC  F     244R 6AI     4 DISK                      A        CUSADD
+0003 FSHIPMSTRIC  F     146R 8AI     3 DISK                      A        CUSADD
+0004 FCXREF   UC  F      64R           DISK                               CUSADD
+0005 FCXREF1  UC  F      64R           DISK                               CUSADD
+0006 FTERM    CD  F     127            WORKSTN                            CUSADD
+0007 F                                              KNUM        4         CUSADD
+0008 F                                              KIND       60         CUSADD
+0009 F                                              KSAVDS SAVE           CUSADD
+0010 F                                              KID    WSID           CUSADD
+0011 ICUSTMST NS  01   1 CM   2 CA                                        CUSADD
+0012 I                                        1   2 CODE                  CUSADD
+0013 ISHIPMSTRNS  02   1 CA   2 C1                                        CUSADD
+0014 I                                        1   2 CODE                  CUSADD
+0015 ICXREF   NS  03   1 CX   2 C1                                        CUSADD
+0016 I                                        3  29 HIZPNM                CUSADD
+0017 I                                       34  370EOAD1                 CUSADD
+0018 I        NS  13
+0019 ICXREF1  NS  04   1 CX   2 C1                                        CUSADD
+0020 I                                        3  27 HINAME                CUSADD
+0021 I                                       32  350EOAD2                 CUSADD
+0022 I        NS  14
+0023 ITERM    NS  05   1 C1                                               CUSADD
+0024 I                                        1   1 CD
+0025 I                                        2   70CUSNO           42    CUSADD
+0026 I                                        8  32 NAME            43    CUSADD
+0027 I                                       33  57 CADD1                 CUSADD
+0028 I                                       58  82 CADD2                 CUSADD
+0029 I                                       83 107 CADD3                 CUSADD
+0030 I                                      108 1120ZIP                   CUSADD
+0031 I                                      113 1150SLSNR                 CUSADD
+0032 I                                      116 116 TX1                   CUSADD
+0033 I                                      117 117 TX2                   CUSADD
+0034 I                                      118 118 TX3                   CUSADD
+0035 I                                      119 1212TP1                   CUSADD
+0036 I                                      122 1242TP2                   CUSADD
+0037 I                                      125 1272TP3                   CUSADD
+0038 I        NS  06   1 C2                                               CUSADD
+0039 I                                        1   1 CD
+0040 I                                        2   70CUSNO           42    CUSADD
+0041 I                                        8   90CID             43    CUSADD
+0042 I                                       10  34 SNAM            44    CUSADD
+0043 I                                       35  59 SAD1                  CUSADD
+0044 I                                       60  84 SAD2                  CUSADD
+0045 I                                       85 109 SAD3                  CUSADD
+0046 I                                      110 1140SZIP                  CUSADD
+0047 I        NS  08   1 C3
+0048 I                                        1   1 CD
+0049 I                                        2   70CUSNO
+0050 I                                        8  32 NAME
+0051 I        NS  09   1 C4
+0052 I                                        1   1 CD
+0053 I                                        2   70CUSNO
+0054 I                                        8   90CID
+0055 I                                       10  34 SNAM
+0056 I        NS  07   1 C
+0057 ISAVE        DS
+0058 I                                        1   30Z3                    CUSADD
+0059 I                                        4   80Z5                    CUSADD
+0060 I                                        9  140Z6                    CUSADD
+0061 I                                       15  210Z7                    CUSADD
+0062 I                                       22  300Z9                    CUSADD
+0063 I                                       31  450Z15                   CUSADD
+0064 I                                       46  470ZIP2                  CUSADD
+0065 I                                       48  74 ZN                    CUSADD
+0066 I                                       75  820CKEY                  CUSADD
+0067 C   99                GOTO CAD                                       CUSADD
+0068 C                     Z-ADD0         Z3      30                      CUSADD
+0069 C                     Z-ADD0         Z5      50                      CUSADD
+0070 C                     Z-ADD0         Z6      60                      CUSADD
+0071 C                     Z-ADD0         Z7      70                      CUSADD
+0072 C                     Z-ADD0         Z9      90                      CUSADD
+0073 C                     Z-ADD0         Z15    150                      CUSADD
+0074 C                     SETON                     99                   CUSADD
+0075 C*                                                                   CUSADD
+0076 C           READ      TAG                                            CUSADD
+0077 C                     SETOF                     050607
+0078 C                     SETOF                     080942
+0079 C                     SETOF                     4344
+0080 C                     READ TERM                     10               CUSADD
+00814C   10                SETON                     LR                   CUSADD
+00826C   LR                GOTO END                                       CUSADD
+0083 C   KB      WSID      REL  TERM                                      CUSADD
+0084 C   KB                GOTO READ                                      CUSADD
+0085 C   05                GOTO CAD                                       CUSADD
+0086 C   06                GOTO SAD                                       CUSADD
+0087 C   08                GOTO CAD
+0088 C   09                GOTO SAD
+0089 C*                                                                   CUSADD
+0090 C* THIS ROUTINE PUTS CUSTOMER INFORMATION REQUEST FOR ADDING RECORDS CUSADD
+0091 C*                                                                   CUSADD
+0092 C           CAD       TAG                                            CUSADD
+0093 C   KC                GOTO SAD1                                      CUSADD
+0094 C   KA                GOTO ADDC                                      CUSADD
+0095 C           CAD1      TAG
+0096 C                     SETON                     31    PUT OUT        CUSADD
+0097 C                     EXCPT                            CUSTOMER ADD  CUSADD
+0098 C                     SETOF                     31      DISPLAY      CUSADD
+0099 C                     GOTO READ                                      CUSADD
+0100 C                     SETOF                     KBKC
+0101 C*                                                                   CUSADD
+0102 C* THIS ROUTINE WILL ADD RECORDS TO CUSTMST, CXREF AND CXREF1 IF AN  CUSADD
+0103 C*  UNUSED CUSTOMER NO. WAS KEYED.                                   CUSADD
+0104 C*                                                                   CUSADD
+0105 C           ADDC      TAG                                            CUSADD
+0106 C   42
+0107 COR 43                GOTO CERR
+0108 C           CUSNO     CHAINCUSTMST              11                   CUSADD
+0109 C   11                GOTO ADDIT                                     CUSADD
+0110 C           CERR      TAG
+0111 C                     SETON                     32    PUT OUT ERROR--CUSADD
+0112 C                     EXCPT                            CUST NO.      CUSADD
+0113 C                     SETOF                     32     EXISTS ALREADYCUSADD
+0114 C                     GOTO READ                                      CUSADD
+0115 C           ADDIT     TAG                                            CUSADD
+0116 C                     SETON                     33    ADD TO CUSTMST CUSADD
+0117 C                     EXCPT                            FILE          CUSADD
+0118 C                     SETOF                     33                   CUSADD
+0119 C           1         CHAINCXREF                                     CUSADD
+0120 C                     MOVELZIP       ZIP2    20                      CUSADD
+0121 C                     MOVE NAME      ZN     27                       CUSADD
+0122 C                     MOVELZIP2      ZN                              CUSADD
+0123 C           ZN        COMP HIZPNM               40                   CUSADD
+0124 C   40                MOVE ZN        HIZPNM                          CUSADD
+0125 C           EOAD1     ADD  1         EOAD1                           CUSADD
+0126 C                     SETON                     34    UPDATE CXREF   CUSADD
+0127 C                     EXCPT                            CONTROL RECORDCUSADD
+0128 C                     SETOF                     34                   CUSADD
+0129 C           EOAD1     CHAINCXREF                                     CUSADD
+0130 C                     SETON                     35    ADD RECORD TO  CUSADD
+0131 C                     EXCPT                            CXREF FILE    CUSADD
+0132 C                     SETOF                     35                   CUSADD
+0133 C           1         CHAINCXREF1                                    CUSADD
+0134 C           NAME      COMP HINAME               40                   CUSADD
+0135 C   40                MOVE NAME      HINAME                          CUSADD
+0136 C           EOAD2     ADD  1         EOAD2                           CUSADD
+0137 C                     SETON                     36    UPDATE CXREF1  CUSADD
+0138 C                     EXCPT                            CONTROL RECORDCUSADD
+0139 C                     SETOF                     36                   CUSADD
+0140 C           EOAD2     CHAINCXREF1                                    CUSADD
+0141 C                     SETON                     37    ADD RECORD TO  CUSADD
+0142 C                     EXCPT                            CXREF1 FILE   CUSADD
+0143 C                     SETOF                     37KA                 CUSADD
+0144 C                     GOTO CAD1                                      CUSADD
+0145 C*                                                                   CUSADD
+0146 C* THIS ROUTINE PUTS SHIP-TO INFORMATION REQUEST FOR ADDING SHIP-TO  CUSADD
+0147 C*    ADDRESS RECORDS                                                CUSADD
+0148 C*                                                                   CUSADD
+0149 C           SAD       TAG                                            CUSADD
+0150 C   KC                GOTO CAD1                                      CUSADD
+0151 C   KA                GOTO ADDS                                      CUSADD
+0152 C           SAD1      TAG
+0153 C                     SETON                     38    PUT OUT INITIALCUSADD
+0154 C                     EXCPT                            SHIP-TO INFO  CUSADD
+0155 C                     SETOF                     38     REQUEST       CUSADD
+0156 C                     GOTO READ                                      CUSADD
+0157 C*                                                                   CUSADD
+0158 C* THIS ROUTINE WILL ADD A RECORD TO SHIPMSTR IF AN UNUSED           CUSADD
+0159 C*  SHIP-TO/ID WAS KEYED.                                            CUSADD
+0160 C*                                                                   CUSADD
+0161 C           ADDS      TAG                                            CUSADD
+0162 C   42
+0163 COR 43
+0164 COR 44                GOTO SERR
+0165 C           CUSNO     CHAINCUSTMST              12    TEST C # VALID       040977
+0166 C   12                GOTO SERR                       NO C # FOR SHP-TO    040977
+0167 C                     MOVELCUSNO     CKEY    80                      CUSADD
+0168 C                     MOVE CID       CKEY                            CUSADD
+0169 C           CKEY      CHAINSHIPMSTR             12                   CUSADD
+0170 C   12                GOTO ADDSH                                     CUSADD
+0171 C           SERR      TAG
+0172 C                     SETON                     39    PUT OUT ERROR--CUSADD
+0173 C                     EXCPT                            SHIP-TO/ID    CUSADD
+0174 C                     SETOF                     39     EXISTS ALREADYCUSADD
+0175 C                     GOTO READ                                      CUSADD
+0176 C           ADDSH     TAG                                            CUSADD
+0177 C                     SETON                     41    ADD TO         CUSADD
+0178 C                     EXCPT                            SHIPMSTR FILE CUSADD
+0179 C                     SETOF                     41KA                 CUSADD
+0180 C                     GOTO SAD1                                      CUSADD
+0181 C           END       TAG                                            CUSADD
+0182 OCUSTMST EADD     33                                                 CUSADD
+0183 O                                    3 'MAA'                         CUSADD
+0184 O                         CUSNO      9                               CUSADD
+0185 O                         NAME      35                               CUSADD
+0186 O                         CADD1     60                               CUSADD
+0187 O                         CADD2     85                               CUSADD
+0188 O                         CADD3    110                               CUSADD
+0189 O                         ZIP      115                               CUSADD
+0190 O                         TX1      117                               CUSADD
+0191 O                         TX2      118                               CUSADD
+0192 O                         TX3      119                               CUSADD
+0193 O                         TP1      121P                              CUSADD
+0194 O                         TP2      123P                              CUSADD
+0195 O                         TP3      125P                              CUSADD
+0196 O                         Z6       132                               CUSADD
+0197 O                         Z6       138                               CUSADD
+0198 O                         Z7       142P                              CUSADD
+0199 O                         Z7       146P                              CUSADD
+0200 O                         Z7       150P                              CUSADD
+0201 O                         Z15      158P                              CUSADD
+0202 O                         Z7       162P                              CUSADD
+0203 O                         Z7       166P                              CUSADD
+0204 O                         Z7       170P                              CUSADD
+0205 O                         Z7       174P                              CUSADD
+0206 O                         Z7       178P                              CUSADD
+0207 O                         SLSNR    180P                              CUSADD
+0208 O                         Z7       184P                              CUSADD
+0209 O                         Z3       186P                              CUSADD
+0210 O                         Z9       191P                              CUSADD
+0211 O                         Z5       194P                              CUSADD
+0212 O                         Z6       200                               CUSADD
+0213 O                         Z7       204P                              CUSADD
+0214 O                         Z9       209P                              CUSADD
+0215 OCXREF   E        34                                                 CUSADD
+0216 O                         HIZPNM    29                               CUSADD
+0217 O                         EOAD1     37                               CUSADD
+0218 OCXREF   E        35                                                 CUSADD
+0219 O                         ZN        29                               CUSADD
+0220 O                         CUSNO     35                               CUSADD
+0221 O                                    2 'X2'                          CUSADD
+0222 OCXREF1  E        36                                                 CUSADD
+0223 O                         HINAME    27                               CUSADD
+0224 O                         EOAD2     35                               CUSADD
+0225 OCXREF1  E        37                                                 CUSADD
+0226 O                         NAME      27                               CUSADD
+0227 O                         CUSNO     33                               CUSADD
+0228 O                                    2 'X2'                          CUSADD
+0229 OSHIPMSTREADD     41                                                 CUSADD
+0230 O                                    2 'A1'                          CUSADD
+0231 O                         CUSNO      8                               CUSADD
+0232 O                         CID       10                               CUSADD
+0233 O                         SNAM      35                               CUSADD
+0234 O                         SAD1      60                               CUSADD
+0235 O                         SAD2      85                               CUSADD
+0236 O                         SAD3     110                               CUSADD
+0237 O                         SZIP     115                               CUSADD
+0238 OTERM    E        31                                                 CUSADD
+0239 O                                   K3 'CA1'                         CUSADD
+0240 OTERM    E        32                                                 CUSADD
+0241 O                                   K3 'CA2'                         CUSADD
+0242 O                         CUSNO      6
+0243 O                         NAME      31
+0244 OTERM    E        38                                                 CUSADD
+0245 O                                   K3 'CA3'                         CUSADD
+0246 OTERM    E        39                                                 CUSADD
+0247 O                                   K3 'CA4'                         CUSADD
+0248 O                         CUSNO      6
+0249 O                         CID        8
+0250 O                         SNAM      33

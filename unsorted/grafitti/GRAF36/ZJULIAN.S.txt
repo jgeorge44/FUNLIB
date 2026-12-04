@@ -1,0 +1,124 @@
+0001 F*               DATE CONVERSION SUBROUTINES
+0002 F*
+0003 F*
+0004 F*               COPYRIGHT 1979  JOHN BOURIS
+0005 F*
+0006 F*
+0007 F*
+0008 E**************************************************************************
+0009 E*                                                                        *
+0010 E*            THE TABLES 'TABMO' & 'TABDA' ARE USED BY BOTH JULIAN        *
+0011 E*            ROUTINES 'TOJUL' & FRJUL'.                                  *
+0012 E*            'TABMO' CONTAINS MONTH NUMBERS IN REVERSE ORDER             *
+0013 E*            FROM 12 TO 1.                                               *
+0014 E*            'TABDA' IS RELATED TO 'TABMO' AND CONTAINS THE NUMBER OF    *
+0015 E*            DAYS IN THE YEAR THRU THE END OF THE PREVIOUS MONTH.        *
+0016 E*                                                                        *
+0017 E*   WHEN USING EITHER 'TOJUL' OR 'FRJUL' REMEMBER TO INCLUDE BOTH        *
+0018 E*   THE EXTENSION SPEC BELOW AND THE TABLE ITSELF FOUND AT THE           *
+0019 E*   END OF THIS MEMBER                                                   *
+0020 E*                                                                        *
+0021 E**************************************************************************
+0022 E*
+0023 E*
+0024 E                    TABMO  12  12  2 0DTABDA   3 0DDAYS THRU LAST MO
+0025 E*
+0026 E*
+0027 C**************************************************************************
+0028 C*                                                                        *
+0029 C*                                                                        *
+0030 C*       'TOJUL'     CONVERT DATE TO JULIAN                               *
+0031 C*                                                                        *
+0032 C*            CONVERTS FROM MONTH, DAY & YEAR ANYWHERE IN THIS            *
+0033 C*            CENTURY INTO A FIVE DIGIT NUMBER WHICH IS ACTUALLY          *
+0034 C*            THE NUMBER OF DAYS FROM THE BEGINNING OF THE CENTURY.       *
+0035 C*                                                                        *
+0036 C*                                                                        *
+0037 C*                      FLDNAM    LNG   DEC      DESCRIPTION              *
+0038 C*    INPUT-                                                              *
+0039 C*                      MONTH      2     0       MONTH INPUT              *
+0040 C*                      DAY        2     0       DAY INPUT                *
+0041 C*                      YEAR       2     0       YEAR INPUT               *
+0042 C*    OUTPUT-                                                             *
+0043 C*                      JULIAN     5     0       DAY OF CENTURY OUTPUT    *
+0044 C*    WORK AREAS-                                                         *
+0045 C*                      NUMBER     7     2       NUMBER OF DAYS WITH      *
+0046 C*                                               FRACTION THRU BEG OF YR  *
+0047 C*                      LEAPYR     2     0       FRACTIONAL PORTION OF    *
+0048 C*                                               'NUMBER'-ZERO VALUE      *
+0049 C*                                               INDICATES LEAP YEAR      *
+0050 C*    INDICATORS USED-                                                    *
+0051 C*                                                                        *
+0052 C*            10        WORK INDICATOR                                    *
+0053 C*            25        'YEAR' IS A LEAP YEAR                             *
+0054 C*            H1        'MONTH' VALUE IS LESS THAN 1 OR GREATER THAN 12   *
+0055 C*                                                                        *
+0056 C*  NOTE-   THIS ROUTINE USES 'TABMO' & 'TABDA' DEFINED                   *
+0057 C*          ELSEWHERE IN THIS MEMBER                                      *
+0058 C*                                                                        *
+0059 C**************************************************************************
+0060 CSR         TOJUL     BEGSR
+0061 CSR         YEAR      MULT 365.25    NUMBER  72
+0062 CSR                   MOVELNUMBER    JULIAN  50
+0063 CSR                   MOVE NUMBER    LEAPYR  20       DECIMAL PORTION
+0064 CSR         LEAPYR    COMP 0                        25
+0065 CSR 25      MONTH     COMP 3                      10
+0066 CSR 25 10   JULIAN    SUB  1         JULIAN
+0067 CSR         MONTH     LOKUPTABMO     TABDA          10
+0068 CSRN10                SETON                     H1    MONTH RANGE ERROR
+0069 CSR 10      JULIAN    ADD  TABDA     JULIAN
+0070 CSR 10      JULIAN    ADD  DAY       JULIAN           DAY OF CENTURY
+0071 CSR                   ENDSR
+0072 C**************************************************************************
+0073 C*                                                                        *
+0074 C*                                                                        *
+0075 C*       'FRJUL'     CONVERT JULIAN TO DATE                               *
+0076 C*                                                                        *
+0077 C*            CONVERTS FROM FIVE DIGIT JULIAN DAY OF CENTURY AS           *
+0078 C*            GENERATED BY 'TOJUL' INTO SEPARATE MONTH, DAY & YEAR.       *
+0079 C*                                                                        *
+0080 C*                                                                        *
+0081 C*                      FLDNAM    LNG   DEC      DESCRIPTION              *
+0082 C*    INPUT-                                                              *
+0083 C*                      JULIAN     5     0       DAY OF CENTURY INPUT     *
+0084 C*    OUTPUT-                                                             *
+0085 C*                      MONTH      2     0       MONTH OUTPUT             *
+0086 C*                      DAY        2     0       DAY OUTPUT               *
+0087 C*                      YEAR       2     0       YEAR OUTPUT              *
+0088 C*    WORK AREAS-                                                         *
+0089 C*                      NUMBER     7     2       NUMBER OF DAYS WITH      *
+0090 C*                                               FRACTION THRU BEG OF YR  *
+0091 C*                      BEGYR      5     0       INTEGER PORTION OF       *
+0092 C*                                               'NUMBER' ABOVE           *
+0093 C*                      LEAPYR     2     0       FRACTIONAL PORTION OF    *
+0094 C*                                               'NUMBER'-ZERO VALUE      *
+0095 C*                                               INDICATES LEAP YEAR      *
+0096 C*    INDICATORS USED-                                                    *
+0097 C*                                                                        *
+0098 C*            10        WORK INDICATOR                                    *
+0099 C*            25        'YEAR' IS A LEAP YEAR                             *
+0100 C*            59        DATE IS FEBRUARY 29TH OF A LEAP YEAR              *
+0101 C*            H2        PROGRAM ERROR---JULIAN INPUT WAS NEGATIVE         *
+0102 C*                                                                        *
+0103 C*  NOTE-   THIS ROUTINE USES 'TABMO' & 'TABDA' DEFINED                   *
+0104 C*          ELSEWHERE IN THIS MEMBER                                      *
+0105 C*                                                                        *
+0106 C**************************************************************************
+0107 CSR         FRJUL     BEGSR
+0108 CSR         JULIAN    DIV  365.25    YEAR    20       TRUNCATED
+0109 CSR         YEAR      MULT 365.25    NUMBER  72
+0110 CSR                   MOVELNUMBER    BEGYR   50
+0111 CSR                   MOVE NUMBER    LEAPYR           DECIMAL PORTION
+0112 CSR         LEAPYR    COMP 0                        25
+0113 CSR         JULIAN    SUB  BEGYR     DAYS    30       DAY OF YEAR
+0114 CSR 25      DAYS      COMP 59                     1059
+0115 CSR 25 10   DAYS      ADD  1         DAYS
+0116 CSR         DAYS      LOKUPTABDA     TABMO        10  FIND 1ST LOWER
+0117 CSRN10                SETON                     H2    CANT HAPPEN
+0118 CSR                   MOVE TABMO     MONTH   20
+0119 CSR         DAYS      SUB  TABDA     DAY     20
+0120 CSR 25 59   DAY       ADD  1         DAY              FEB 29TH
+0121 CSR                   ENDSR
+0122 C**************************************************************************
+**
+123341130410273092430821207181061510512004090030590203101000

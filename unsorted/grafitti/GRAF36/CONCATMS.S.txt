@@ -1,0 +1,4 @@
+CONCATMS,1
+0002  Enter the name of the JCL file or library member.
+0003  Enter the file label of the data file.
+0004  Do you wish to delete the existing output file?  (Y/ )

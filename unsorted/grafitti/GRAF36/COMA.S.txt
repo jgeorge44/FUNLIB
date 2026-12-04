@@ -1,0 +1,41 @@
+0001 H                                                                    COMA
+0002 FCRT     IP  F  79  79            KEYBORD
+0003 E                    MSG     1   9 79
+0004 C           MSG,1     SET
+0005 C           MSG,2     SET
+0006 C           MSG,3     SET
+0007 C           MSG,4     SET
+0008 C                     EXSR TIMER
+0009 C           MSG,6     SET
+0010 C                     EXSR TIMER
+0011 C           TAGA      TAG
+0012 C           1         ADD  Q         Q       30
+0013 C           Q         COMP 12                       69
+0014 C   69                GOTO END
+0015 C           MSG,5     SET
+0016 C                     EXSR TIMER
+0017 C                     GOTO TAGA
+0018 C           'DUMMY'   KEY            INPUT   1
+0019 C           END       TAG
+0020 C           MSG,7     SET
+0021 C           MSG,8     SET
+0022 C           MSG,9     SET
+0023 C           'DUMMY'   KEY            TEST    1
+0024 C                     SETON                     LR
+0025 C           TIMER     BEGSR
+0026 C                     Z-ADD1         X       60
+0027 C           TAGB      TAG
+0028 C           X         ADD  1         X
+0029 C           X         COMP 20000                    69
+0030 C  N69                GOTO TAGB
+0031 C                     ENDSR
+**
+A TOTAL SYSTEM ERROR HAS BEEN DETECTED ---- FIXED DISK MUST BE INITALIZED.
+  ALL JOBS THAT ARE BEING PROCESSED WILL BE TERMINATED AND COMUNICATIONS WILL
+  BE BROUGHT DOWN......SYSTEM ERAP IS RUNNING.
+
+ DELETE PROCEDURE EXECUTING
+ALL FILES ARE BEING DELETED..
+YOU HAVE JUST BEEN THE VICTIM OF A PRACTICAL JOKE.
+NICE GOING AIR-HEAD-----THE PILE THAT YOU LEFT ON FLOOR WILL HAVE
+TO BE CLEANED UP BEFORE YOU GO HOME... ALSO DE-ODORIZE THE COMPUTER ROOM.

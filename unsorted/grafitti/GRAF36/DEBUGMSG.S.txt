@@ -1,0 +1,9 @@
+DEBUGMSG,1
+0002  Enter name of RPGII program.
+0003  Enter library name...
+0004  Do you wish to compile the "DEBUGGED" program?  (Y/ )
+0005  Is the program RPGII or AUTO?  (R/A)
+0006  Enter MRTMAX or press ENTER...
+0007  Is the program to be compiled as a NEP?  (YES/ )
+0008  Do you wish to update the source?  (Y/ )
+0009  Do you wish to compile the "DE-DEBUGGED" program?  (Y/ )

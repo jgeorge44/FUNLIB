@@ -1,0 +1,13 @@
+* THIS SUBROUTINE WILL SDUMP THE RESERVE AREA OF THE RPG PROG
+*
+*
+SUBRSD   START 0
+         ST    @RTN(,1),8              *STORE RETURN
+LOOP     ST    IOCB(,1),2              *SAVE IOCB
+         $SNAP REGION-N,LOW-0,HIGH-X'0100',PLIST-INLINE,ID-<<<1
+         L     @RTN(,1),X'10'
+@RTN     EQU   X'FF'
+IOCB     EQU   X'FD'
+XR2S     EQU   X'FB'
+@IOCB    EQU   X'99'
+         END

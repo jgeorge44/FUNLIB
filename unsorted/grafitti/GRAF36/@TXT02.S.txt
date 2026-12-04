@@ -1,0 +1,34 @@
+01430SINST      0124Y Y     Y
+01440DCODE    00020202Y  Y          Y     Y            C03
+01450DFL0002  00040205Y               Y                CIIDS
+01460DFL0003  00040211Y               Y                CPAGE
+01470DFL0004  00030216Y  Y            Y
+01480DFL0005  00300228Y               Y
+01490DFL0006  00050267Y               Y                CDATE:
+01500DFL0007  00080273Y
+01510DFL0008  00020313Y               Y                COF
+01520DFL0009  00030316Y               Y
+01530DFL0010  00300328Y  Y     Y      Y         Y
+01540DFL0011  00050367Y               Y                CTIME:
+01550DFL0012  00080373Y
+01560DFL0013  00700506Y  Y            Y         Y
+01570DFL0014  00700606Y  Y            Y         Y
+01580DFL0015  00700706Y  Y            Y         Y
+01590DFL0016  00700806Y  Y            Y         Y
+01600DFL0017  00700906Y  Y            Y         Y
+01610DFL0018  00701006Y  Y            Y         Y
+01620DFL0019  00701106Y  Y            Y         Y
+01630DFL0020  00701206Y  Y            Y         Y
+01640DFL0021  00701306Y  Y            Y         Y
+01650DFL0022  00701406Y  Y            Y         Y
+01660DFL0023  00701506Y  Y            Y         Y
+01670DFL0024  00701606Y  Y            Y         Y
+01680DFL0025  00701706Y  Y            Y         Y
+01690DFL0026  00701806Y  Y            Y         Y
+01700DFL0027  00701906Y  Y            Y         Y
+01710DFL0028  00702006Y  Y            Y         Y
+01720DFL0029  00702106Y  Y            Y         Y
+01730DFL0030  00702206Y  Y            Y         Y
+01740DFL0031  00702306Y  Y         Y  Y         Y
+01750DFL0032  00642403Y                                CCMD 1 = SELECT PAGE, CMX
+01760DD 2 = RETURN TO FUNCTION, CMD 7 = END JOB

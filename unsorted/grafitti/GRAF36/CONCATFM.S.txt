@@ -1,0 +1,116 @@
+     SCONCAT@1  0124 N            Y
+     D          31 124Y               Y       Y        CFILE CONCATENATION ANALX
+     DYSIS MAP
+     D          15 232Y                                CInsertion level
+     D        002003 5Y                                CFile label sequence:
+     D          7305 5Y                                C|...1...|...2...|...3..X
+     D.|...4...|...5...|...6...|...7...|...8...|...9...|
+     SCONCAT@2  V 00
+     DLINE      79 1 2Y
+     SCONCAT@3  24 1    Y
+     D          39 120Y                 Y              CJOB HAS ENDED - PRESS EX
+     DNTER TO CONTINUE
+     SCONCAT@4  0124        Y
+     DFL0001  00260126Y               Y       Y        CFILE CONCATENATION UTILX
+     DITY
+     DFL0002  00590312Y                                CThis program will concaX
+     Dtenate up to nine files, each having
+     DFL0003  00650407Y                                Ca record length of 80 bX
+     Dytes.  Upon encountering a record with the
+     DFL0004  00660507Y                                Ccharacter sequence of "X
+     D>> " in the first three positions, the next
+     DFL0005  00610607Y                                Cfile will be inserted aX
+     Dnd the control record will be removed.
+     DFL0006  00640811Y                                CMultiple insertion contX
+     Drol records may be used in the same file.
+     DFL0007  00651011Y                                CIf more control recordsX
+     D are defined than the number of files, the
+     DFL0008  00681107Y                                Cunused control records X
+     Dare removed and the program continues reading
+     DFA0001  00191207Y                                Cfrom the same file.
+     DFL0010  00631411Y                                CIf there are more filesX
+     D than the number of control records, the
+     DFA0003  00651507Y                                Cun-inserted files are aX
+     Dppended to the output file in the order of
+     DFA0004  00331607Y                                Cdefinition on the paramX
+     Deter list.
+     DFL0013  00621811Y                                CIf the first file definX
+     Ded on the parameter list does not exist
+     DFL0014  00651907Y                                Cas a data file, the curX
+     Drent library will be searched for a source
+     DFL0015  00682007Y                                Cmember of the same nameX
+     D.  If the library search fails, the procedure
+     DFL0016  00672107Y                                Cwill cancel.  Else, theX
+     D source member will be copied in record mode
+     DFL0017  00192207Y                                Cto an 80 byte file.
+     DFL0018  00332423Y                                C  PRESS ENTER TO CONTINX
+     DUE
+     DFA0005  00012462   Y
+     SCONCAT@5  0124        Y
+     DFL0001  00260126Y               Y       Y        CFILE CONCATENATION UTILX
+     DITY
+     DFL0002  00590313Y                                CIf any other data file X
+     Dcannot be found, it will be bypassed
+     DFL0003  00510408Y                                Cand the procedure will X
+     Dcontinue with the next file.
+     DFL0004  00480608Y                                CEXAMPLE:  Concatenate tX
+     Dwo files - FILEA & FILEB.
+     DFL0005  00260718Y                                CEnter:  CONCAT FILEA,FIX
+     DLEB
+     DFL0006  00390918Y                                CData records - FILEA:  X
+     DFILE A  RECORD 1
+     DFL0007  00161041Y                                CFILE A  RECORD 2
+     DFL0008  00021141Y                                C>>
+     DFL0009  00161241Y                                CFILE A  RECORD 3
+     DFL0010  00241433Y                                CFILEB:  FILE B  RECORD X
+     D1
+     DFL0011  00161541Y                                CFILE B  RECORD 2
+     DFL0012  00391718Y                                COutput file - CONCAT:  X
+     DFILE A  RECORD 1
+     DFL0013  00161841Y                                CFILE A  RECORD 2
+     DFL0014  00161941Y                                CFILE B  RECORD 1
+     DFL0015  00162041Y                                CFILE B  RECORD 2
+     DFL0016  00162141Y                                CFILE A  RECORD 3
+     DFA0001  00232425Y                                CPRESS ENTER TO CONTINUE
+     DFA0002  00012454   Y
+     SCONCAT@6  0124
+     DFA0001  00260128Y               Y       Y        CFILE CONCATENATION UTILX
+     DITY
+     DFL0001  00490316Y                                CThis procedure will conX
+     Dcatenate up to nine files.
+     DFL0002  00550607Y                                CEnter file label or memX
+     Dber name for first file. . . . .
+     DFL0003  00080663   Y     Y      Y
+     DFL0004  00550807Y                                CEnter file label:  secoX
+     Dnd file. . . . . . . . . . . . .
+     DFL0005  00080863   Y            Y
+     DFL0006  00361026Y                                Cthird file . . . . . . X
+     D. . . . . . .
+     DFL0007  00081063   Y            Y
+     DFL0008  00031072Y                                C(O)
+     DFL0009  00361226Y                                Cfourth file. . . . . . X
+     D. . . . . . .
+     DFL0010  00081263   Y            Y
+     DFL0011  00031272Y                                C(O)
+     DFL0012  00361426Y                                Cfifth file . . . . . . X
+     D. . . . . . .
+     DFL0013  00081463   Y            Y
+     DFL0014  00031472Y                                C(O)
+     DFL0015  00361626Y                                Csixth file . . . . . . X
+     D. . . . . . .
+     DFL0016  00081663   Y            Y
+     DFL0017  00031672Y                                C(O)
+     DFL0018  00361826Y                                Cseventh file . . . . . X
+     D. . . . . . .
+     DFL0019  00081863   Y            Y
+     DFL0020  00031872Y                                C(O)
+     DFL0021  00362026Y                                Ceighth file. . . . . . X
+     D. . . . . . .
+     DFL0022  00082063   Y            Y
+     DFL0023  00032072Y                                C(O)
+     DFL0024  00362226Y                                Cninth file . . . . . . X
+     D. . . . . . .
+     DFL0025  00082263   Y            Y
+     DFL0026  00032272Y                                C(O)
+     DFL0027  00432416Y                                CUSE COMMAND KEY ONE TO X
+     DDISPLAY INSTRUCTIONS

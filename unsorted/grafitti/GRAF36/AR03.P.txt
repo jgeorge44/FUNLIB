@@ -1,0 +1,3 @@
+// LOAD AR03
+// FILE NAME-CASHDTL
+// RUN

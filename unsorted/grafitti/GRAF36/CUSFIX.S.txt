@@ -1,0 +1,93 @@
+0001 H                                      1                             CUSFIX
+0002 F*  PATCH CUSTOMER A/R & SALES INFORMATION
+0003 FCUSTMST IPEAF 244 244  6AI     4 DISK
+0004 FRECDTL  ISEAF 256  64 14AI     1 DISK
+0005 FPRT     O   F 132 132    2OF     PRINTER
+0006 FCUST    UC  F 244 244R 6AI     4 DISK
+0007 E                    AR1         5  7 2
+0008 E                    AR2         3  7 2
+0009 E                    PA          5  7 2
+0010 E                    MOS     5   5  2 0
+0011 ICUSTMST NS  01
+0012 I                                        4   90CUSNR L1M1
+0013 I                                       11  35 CUSNM
+0014 IRECDTL  NS  02
+0015 I                                        3   80CUSNR L1M1
+0016 I                                        9  140INVNR
+0017 I                                       15  15 TRTYP
+0018 I                                    P  16  190TRNDT
+0019 I                                    P  20  242INVAM
+0020 ICUST    NS  03
+0021 I                                        4   90CUS
+0022 C   99                SETOF                     98
+0023 C  N99                TIME           TIME    60
+0024 C  N99                SETON                     9899
+0025 C   01
+0026 COR 02NMR             GOTO END
+0027 C                     MOVELTRNDT     TRNDT3  30       GET HIGH ORDER#
+0028 C                     MOVE TRNDT3    MO      20       * FIND
+0029 C                     MOVE 1         I       10       * MONTH
+0030 C           MO        LOKUPMOS,I                    90*
+0031 C   90      AR1,I     ADD  INVAM     AR1,I            AGE A/R
+0032 C   90                Z-ADDINVAM     PA,I             POSITION FOR PRINT
+0033 C           I         COMP 5                    9090  YTD INFO
+0034 C   90      YTDSL     ADD  INVAM     YTDSL   92
+0035 C   90      YTDORD    ADD  1         YTDORD  50
+0036 C           I         COMP 1                        90THIS MONTH
+0037 C   90      MOSL      ADD  INVAM     MOSL    72
+0038 C   90      MOORD     ADD  1         MOORD   30
+0039 C           END       TAG
+0040 CL1         CUSNR     CHAINCUST                 41
+0041 CL1                   XFOOTAR1       AMDUE  152
+0042 CL1         YTDSL     MULT .82       YTDCS   92H      * CALCULATE
+0043 CL1         MOSL      MULT .82       MOCS    72H      * COST AMOUNTS
+0044 CL1         AMDUE     SUB  MOSL      AR2,1            GET PREV BAL
+0045 OPRT     H  202   98
+0046 O       OR        OF
+0047 O                                   77 'CUSTOMER MASTER UPDATE'
+0048 O                                  125 'PAGE'
+0049 O                         PAGE  Z  130
+0050 O                                   10 'DATE'
+0051 O                         UDATE Y   20
+0052 O                                   30 'TIME'
+0053 O                         TIME      40 '0 .  .  '
+0054 O        H  2     98
+0055 O       OR        OF
+0056 O                                    9 'CUST. NO.'
+0057 O                                   24 'NAME'
+0058 O                                   45 'INV DATE'
+0059 O                                   56 'INV NO.'
+0060 O                                  111 'AGING PERIODS'
+0061 O        D  1     02 MR
+0062 O       OR 10     01
+0063 O                       L1CUSNR Z    8
+0064 O                       L1CUSNM     35
+0065 O                       02INVNR Z   45
+0066 O                       02TRTYP     47
+0067 O                       02TRNDT Y   56
+0068 O                       02PA     B 132 '    0.  '
+0069 O        T  1     L1
+0070 O                         AMDUE J   75
+0071 O                         AR2,1 J   60
+0072 O                         AR1      132 '    0.  '
+0073 O                         MOORD 3    3
+0074 O                         MOSL  3   11
+0075 O                         MOCS  3   20
+0076 O                         YTDORD3   25
+0077 O                         YTDSL 3   35
+0078 O                         YTDCS 3   45
+0079 OCUST    T        L1
+0080 O                         UDATE    132
+0081 O                         UDATE    138
+0082 O                         AR2    B 150P
+0083 O                         AMDUE  B 158P
+0084 O                         AR1    B 178P
+0085 O                         MOSL   B 184P
+0086 O                         MOORD  B 186P
+0087 O                         YTDSL  B 191P
+0088 O                         TRNDT  B 200
+0089 O                         YTDORD B 194P
+0090 O                         MOCS   B 204P
+0091 O                         YTDCS  B 209P
+**  TABLE OF MONTHS
+0403020112

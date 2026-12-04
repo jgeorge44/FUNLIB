@@ -1,0 +1,18 @@
+// IF PROC-'AVAPIN,#LIBRARY'  REMOVE AVAPIN,ALL,PROC,#LIBRARY
+// IF PROC-'AVAPRT,#LIBRARY'  REMOVE AVAPRT,PROC,#LIBRARY
+// IF DATAF1-V.INDZ1          DELETE V.INDZ1,F1
+// IF DATAF1-V.OCL            DELETE V.OCL,F1
+// IF SWITCH1-1 IF ?11'1'?/1  SWITCH 0XXXXXXX
+********************
+// IF DATAF1-V.?L'241,6'?     DELETE V.?L'241,6'?,F1
+********************
+//                            LOAD ZINDEX
+//                            FILE NAME-INPUT,DISP-SHR,LABEL-Z.?L'241,6'?
+//                            FILE NAME-OCL,LABEL-V.OCL,RECORDS-500
+//         FILE NAME-INDEXZ1,RECORDS-?F'A,Z.?L'241,6'?'?,LABEL-V.INDZ1
+//                            RUN
+//                            TOLIBR V.OCL,F1,,,#LIBRARY
+// IF PROC-'AVAPRT,#LIBRARY'  AVAPRT
+//                            AVAPIN
+//                            DELETE V.OCL,F1
+// IF ?11?/1                  SWITCH 1XXXXXXX

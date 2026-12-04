@@ -1,0 +1,18 @@
+ OPTIONS NOXREF
+*    C*    SUBRDU - SNAP DUMP OF TASK STORAGE TO SYSLIST DEVICE
+*    C*
+*    C                     EXIT SUBRDU
+*    C*
+SUBRDU   START 0
+         ST    RXR1+3,XR1
+         ST    RXR2+3,XR2
+         ST    RTN+3,ARR
+         $SNAP REGION-Y,PLIST-INLINE
+RXR1     LA    #,XR1                   RESTORE XR1
+RXR2     LA    #,XR2                   RESTORE XR2
+RTN      B     #                       RETURN TO CALLER
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+#        EQU   *-*
+         END

@@ -1,0 +1,101 @@
+0001 SS1                    Y
+0002 DCODE    00010202Y  Y          Y     Y            C1
+0003 DFL0002  01320217Y               Y                CTHIS IS THE FIRST SCREEX
+0004 DN TOWARD CREATING A DISK RECORD                          WHICH ANOTHER PRX
+0005 DOGRAM WILL USE TO CREATE A BARCHART.
+0006 DFL0003  01340517Y               Y                CTHE DISK RECORD WILL HAX
+0007 DVE A NAME BY WHICH IT WILL BE CALLED                     WHENEVER YOU WANX
+0008 DT THE BARCHART PRODUCED ON THE SCREEN.
+0009 DFL0004  00500817Y               Y                CPLEASE ENTER THE NAME YX
+0010 DOU WANT THIS CHART TO HAVE:
+0011 DRECKEY  00110868   Y                  Y   Y
+0012 DFL0006  01981217Y               Y                CTHE BARCHART WILL CREATX
+0013 DE BARS FOR UP TO 24 FIELDS                               EACH FIELD WILL X
+0014 DBE 5 DIGITS LONG                                                ENTER THEX
+0015 D CONTENTS OF THE FIELDS HERE:
+0016 DFL0007  00051502   YN   Z             Y
+0017 DFL0008  00051508   YN   Z             Y
+0018 DFL0009  00051514   YN   Z             Y
+0019 DFL0010  00051520   YN   Z             Y
+0020 DFL0011  00051526   YN   Z             Y
+0021 DFL0012  00051532   YN   Z             Y
+0022 DFL0013  00051538   YN   Z             Y
+0023 DFL0014  00051544   YN   Z             Y
+0024 DFL0015  00051550   YN   Z             Y
+0025 DFL0016  00051556   YN   Z             Y
+0026 DFL0017  00051562   YN   Z             Y
+0027 DFL0018  00051568   YN   Z             Y
+0028 DFL0019  00051602   YN   Z             Y
+0029 DFL0020  00051608   YN   Z             Y
+0030 DFL0021  00051614   YN   Z             Y
+0031 DFL0022  00051620   YN   Z             Y
+0032 DFL0023  00051626   YN   Z             Y
+0033 DFL0024  00051632   YN   Z             Y
+0034 DFL0025  00051638   YN   Z             Y
+0035 DFL0026  00051644   YN   Z             Y
+0036 DFL0027  00051650   YN   Z             Y
+0037 DFL0028  00051656   YN   Z             Y
+0038 DFL0029  00051662   YN   Z             Y
+0039 DFL0030  00051668   YN   Z             Y
+0040 DFL0031  00951817Y               Y                CPLEASE PROVIDE THE RANGX
+0041 DE FOR THE NUMBERS YOU HAVEW PROVIDED-                    THEY RANGE FROM
+0042 DFL0032  00051933   YN   Z             Y
+0043 DFL0033  00021939Y               Y                CTO
+0044 DFL0034  00051942   YN   Z             Y
+0045 DFL0035  00281948Y               Y                C. PLEASE FILL IN THE BLX
+0046 DANKS.
+0047 SS2                    Y
+0048 DCODE    00010202Y  Y          Y     Y            C2
+0049 DFL0002  01820221Y               Y                CTHIS IS THE SECOND SCREX
+0050 DEN ON WHICH YOU MUST                                     DESCRIBE THE TITX
+0051 DLE FOR THE CHART WHICH WILL                                     APPEAR ONX
+0052 D THE TO LINE-
+0053 DTITLE   00400521   Y                  Y   Y
+0054 DFL0004  00021913Y                     Y
+0055 DFL0005  00521920Y               Y                CAND YOU MUST DESCRIBE WX
+0056 DHAT YOU WANT TO APPEAR ON THE
+0057 DFL0006  00021976Y                     Y
+0058 DFL0007  00021979Y                     Y
+0059 DFL0008  00022010Y                     Y
+0060 DFL0009  00022013Y                     Y
+0061 DFL0010  00022016Y                     Y
+0062 DFL0011  00552019Y                                CBOTTOM 2 LINES OF THE CX
+0063 DHART. THE LINES BELOW THE BARS.
+0064 DFL0012  00022110Y                     Y
+0065 DFL0013  00022113Y                     Y
+0066 DFL0014  00022116Y                     Y
+0067 DFL0015  00022119Y                     Y
+0068 DFL0016  00022125Y                     Y
+0069 DFL0017  00022143Y                     Y
+0070 DFL0018  00022146Y                     Y
+0071 DFL0019  00022149Y                     Y
+0072 DFL0020  00022170Y                     Y
+0073 DFL0021  00022173Y                     Y
+0074 DFL0022  00022176Y                     Y
+0075 DFL0023  00022179Y                     Y
+0076 DFL0024  00022210Y                     Y
+0077 DFL0025  00022213Y                     Y
+0078 DFL0026  00022216Y                     Y
+0079 DFL0027  00022219Y                     Y
+0080 DFL0028  00022222Y                     Y
+0081 DFL0029  00022225Y                     Y
+0082 DFL0030  00022228Y                     Y
+0083 DFL0031  00022231Y                     Y
+0084 DFL0032  00022234Y                     Y
+0085 DFL0033  00022237Y                     Y
+0086 DFL0034  00022240Y                     Y
+0087 DFL0035  00022243Y                     Y
+0088 DFL0036  00022246Y                     Y
+0089 DFL0037  00022249Y                     Y
+0090 DFL0038  00022252Y                     Y
+0091 DFL0039  00022255Y                     Y
+0092 DFL0040  00022258Y                     Y
+0093 DFL0041  00022261Y                     Y
+0094 DFL0042  00022264Y                     Y
+0095 DFL0043  00022267Y                     Y
+0096 DFL0044  00022270Y                     Y
+0097 DFL0045  00022273Y                     Y
+0098 DFL0046  00022276Y                     Y
+0099 DFL0047  00022279Y                     Y
+0100 DLINE23  00712310   Y
+0101 DLINE24  00692411   Y

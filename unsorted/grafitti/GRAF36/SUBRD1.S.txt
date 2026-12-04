@@ -1,0 +1,54 @@
+* THIS SUBROUTINE CONVERTS A 6-DIGIT DATE FIELD (MMDDYY) INTO A SEQUENTIAL
+*   NUMBER (00001=1/1/1900).
+*
+* PARM1 = 6-DIGIT DATE FIELD (MMDDYY)
+* PARM2 = 5-DIGIT SEQUENTIAL NO.
+SUBRD1   START
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD2(6,1),5(,2)
+         LA    6(,2),2
+         ST    @RTN(,1),2
+         L     @FLD1(,1),2
+         ZAZ   @WRK1(6,1),0(6,2)
+         ZAZ   @WRK2(7,1),@0000(1,1)
+         CLC   @WRK1(2,1),@F0F0
+         JE    $003
+         MVI   $001+1,X'14'
+         LA    @WRK2-1(,1),2
+         J     $002
+$001     AZ    0(6,2),@36525(5)
+$002     SZ    @WRK1-@WRK2(1,2),@0001(1,1)
+         JNL   $001
+         LA    1(,2),2
+         ALC   $001+1(1),@10
+         CLI   $001+1,X'30'
+         JL    $002
+         CLC   @WRK2(2,1),@F0F0
+         JNE   $003
+         CLC   @WRK1-4(2,1),@F0F2
+         JH    $003
+         SZ    @WRK2-2(5,1),@0001(1,1)
+$003     LA    @TBL-1,2
+$004     LA    2(,2),2
+         AZ    @WRK2-2(5,1),0(2,2)
+         SZ    @WRK1-4(2,1),@0001(1,1)
+         JH    $004
+         AZ    @WRK2-2(5,1),@WRK1-2(2,1)
+         L     @FLD2(,1),2
+         ZAZ   0(5,2),@WRK2-2(5,1)
+         L     @RTN(,1),X'10'
+@F0F0    DC    DL2'00'
+@F0F2    DC    DL1'2'
+@36525   DC    DL5'36525'
+@10      DC    XL1'10'
+@TBL     EQU   *
+         DC    CL24'003128313031303131303130'
+@RTN     EQU   X'FF'
+@FLD2    EQU   X'FD'
+@FLD1    EQU   X'FA'
+@WRK1    EQU   X'F7'
+@WRK2    EQU   X'F1'
+@0000    EQU   X'94'
+@0001    EQU   X'95'
+         END

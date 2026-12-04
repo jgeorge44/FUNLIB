@@ -1,0 +1,69 @@
+0001 SFMT1      0124       YY                                  Y
+0002 D          41 119Y                       Y        C
+0003 D          41 219Y                     Y Y          S E N D   L I B R A R X
+0004 DY   M E M B E R S
+0005 D          35 4 6Y               Y       Y         D E S T I N A T I O N  X
+0006 D C O D E S :
+0007 D           8 6 6Y                       Y         LOCATION
+0008 D           8 631Y                       Y         LOCATION
+0009 D           8 656Y                       Y         LOCATION
+0010 D           7 616Y                       Y         LIBRARY
+0011 D           7 641Y                       Y         LIBRARY
+0012 D           7 666Y                       Y         LIBRARY
+0013 DX1         1 8 3   Y            Y         Y
+0014 DX2         1 828   Y            Y         Y
+0015 DX3         1 853   Y            Y         Y
+0016 DX4         110 3   Y            Y         Y
+0017 DX5         11028   Y            Y         Y
+0018 DX6         11053   Y            Y         Y
+0019 DX7         112 3   Y            Y         Y
+0020 DX8         11228   Y            Y         Y
+0021 DX9         11253   Y            Y         Y
+0022 DX10        114 3   Y            Y         Y
+0023 DX11        11428   Y            Y         Y
+0024 DX12        11453   Y            Y         Y
+0025 DX13        116 3   Y            Y         Y
+0026 DX14        11628   Y            Y         Y
+0027 DX15        11653   Y            Y         Y
+0028 DX16        118 3   Y            Y         Y
+0029 DX17        11828   Y            Y         Y
+0030 DX18        11853   Y            Y         Y
+0031 D*
+0032 DD1         8 8 6Y  Y          Y                   ANNE
+0033 DD2         8 831Y  Y          Y                   BHAM
+0034 DD3         8 856Y  Y          Y                   FT34
+0035 DD4         810 6Y  Y          Y                   GLSB
+0036 DD5         81031Y  Y          Y                   KC34
+0037 DD6         81056Y  Y          Y                   LAGR
+0038 DD7         812 6Y  Y          Y                   LBURG
+0039 DD8         81231Y  Y          Y                   OSWL
+0040 DD9         81256Y  Y          Y                   SANM
+0041 DD10        814 6Y  Y          Y                   STOR
+0042 DD11        81431Y  Y          Y                   S34A
+0043 DD12        81456Y  Y          Y                   S34B
+0044 DD13        816 6Y  Y          Y                   S34C
+0045 DD14        81631Y  Y          Y                   VIS
+0046 DD15        81656   Y                      Y
+0047 DD16        818 6   Y                      Y
+0048 DD17        81831   Y                      Y
+0049 DD18        81856   Y                      Y
+0050 D*                                         Y
+0051 DL1         8 816   Y                      Y
+0052 DL2         8 841   Y                      Y
+0053 DL3         8 866   Y                      Y
+0054 DL4         81016   Y                      Y
+0055 DL5         81041   Y                      Y
+0056 DL6         81066   Y                      Y
+0057 DL7         81216   Y                      Y
+0058 DL8         81241   Y                      Y
+0059 DL9         81266   Y                      Y
+0060 DL10        81416   Y                      Y
+0061 DL11        81441   Y                      Y
+0062 DL12        81466   Y                      Y
+0063 DL13        81616   Y                      Y
+0064 DL14        81641   Y                      Y
+0065 DL15        81666   Y                      Y
+0066 DL16        81816   Y                      Y
+0067 DL17        81841   Y                      Y
+0068 DL18        81866   Y                      Y
+0069 D          212326Y                     Y            Command 24 - Cancel

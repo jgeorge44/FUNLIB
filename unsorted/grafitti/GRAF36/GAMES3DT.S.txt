@@ -1,0 +1,14 @@
+GAMES3DT,1
+0004                            GAMES AND ROUTINES - RPG
+0006     1. LUNAR LANDING                       13. PIG LATIN TRANSLATOR
+0007     2. LUNAR LANDING - VERSION 2
+0008     3. STAR TREK                           15. TIME BOMB
+0009     4. QGAMES SELECTIONS                   16. RUSSIAN ROULETTE
+0010     5. COIN TOSS
+0011     6. MIND MAZE (REQUIRES 2 SCREENS)      18. LAY DOWN ON MY COUCH
+0012     7. RUBIKS CUBE - INSTRUCTIONS
+0013     8. RUBIKS CUBE - RUN              -->  20. KAMA SUTRA **
+0015     9. GOLF
+0016    10. MANAGE A COUNTRY
+0017    11. THE HARE & THE HOUND                23. RETURN TO MAIN GAME MENU
+0019                                            24. SIGN OFF **

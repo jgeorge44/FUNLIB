@@ -1,0 +1,55 @@
+0001 SACATH          N            Y
+0002 D          330124Y               Y       Y        CD I S K   V T O C   D IX
+0003 D S P L A Y
+0004 D           30275Y                                CKEY
+0005 D           50302Y                                CLABEL
+0006 D           40313Y                                CDATE
+0007 D           70321Y                                CR  O  T
+0008 D           30333Y                                CLOC
+0009 D           40341Y                                CSIZE
+0010 D           40354Y                                CRECL
+0011 D           40361Y                                CUSED
+0012 D           50367Y                                CAVAIL
+0013 D           30373Y                                CPOS
+0014 D           30377Y                                CLEN
+0015 D*
+0016 SACATD     0519 Y
+0017 D*
+0018 DLABEL1     80101Y  Y            Y
+0019 DFDEFN1    690111Y
+0020 D*
+0021 DFDEFN2    790201Y
+0022 D*
+0023 DFDEFN3    790301Y
+0024 D*
+0025 DFDEFN4    790401Y
+0026 D*
+0027 D*
+0028 DFDEFN5    790601Y
+0029 D*
+0030 DFDEFN6    790701Y
+0031 D*
+0032 DFDEFN7    790801Y
+0033 D*
+0034 DFDEFN8    790901Y
+0035 D*
+0036 D*
+0037 DFDEFN9    791101Y
+0038 D*
+0039 DFDEFN10   791201Y
+0040 D*
+0041 DFDEFN11   791301Y
+0042 D*
+0043 DFDEFN12   791401Y
+0044 D*
+0045 D*
+0046 DFDEFN13   791601Y
+0047 D*
+0048 DFDEFN14   791701Y
+0049 D*
+0050 DFDEFN15   791801Y
+0051 D*
+0052 DFDEFN16   791901Y
+0053 D*
+0054 D*
+0055 D           82073Y               Y                CCMD7-EOJ

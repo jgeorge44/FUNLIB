@@ -1,0 +1,79 @@
+// READ DEVICE-KEYBDF                                                   0001
+// DISPLAY DEVICE-CRTF,MEMBER-GOLIFEFM                                  0002
+*PROCESS LINK(R),SIZE(24)                                               0003
+C                                                                       0004
+C THE GAME OF LIFE                                                      0005
+C                                                                       0006
+      PROGRAM GOLIFE                                                    0007
+C                                                                       0008
+C SCREEN CONTROL FIELDS                                                 0009
+C                                                                       0010
+      INTEGER   CRT,KEY                                                 0011
+      INTEGER*2 ACTN(2),INDCR(7),RETN,ROLL(4)                           0012
+      REAL*8 S,S1,S2,S3                                                 0013
+      DATA ACTN/00,00/,INDCR/7*0/,ROLL/4*00/,CRT/6/,KEY/5/              0014
+      DATA S1/'S1'/,S2/'S2'/,S3/'S3'/                                   0015
+C                                                                       0016
+C WORKING FIELDS                                                        0017
+C                                                                       0018
+      INTEGER*2 X,Y,OLD(60,20),NEW(60,20)                               0019
+      INTEGER*2 SUM,STAR,DUMMY                                          0020
+      INTEGER*2 SHOWX(1200),SHOW(60,20),SEED(58,18),SEEDX(1044),IN(522) 0021
+      INTEGER*2 BLANK2                                                  0022
+      INTEGER*4 BLANK                                                   0023
+      EQUIVALENCE (SHOW(1),SHOWX(1))                                    0024
+      EQUIVALENCE (SEED(1),SEEDX(1))                                    0025
+      DATA BLANK/'    '/,STAR/'* '/,BLANK2/'  '/                        0026
+      DATA OLD/1200*0/                                                  0027
+      CALL DISPLY(S,ACTN,INDCR,RETN,ROLL)                               0028
+C                                                                       0029
+C DISPLAY THE RULES FOR THE GAME OF LIFE                                0030
+C                                                                       0031
+      S = S1                                                            0032
+      WRITE (CRT,*) DUMMY                                               0033
+      READ (KEY,*) DUMMY                                                0034
+C                                                                       0035
+C SEED SCREEN                                                           0036
+C                                                                       0037
+      S = S2                                                            0038
+      WRITE (CRT,*) DUMMY                                               0039
+      READ (KEY,400) (IN(X),X=1,522)                                    0040
+  400 FORMAT (250A2,250A2,22A2)                                         0041
+      CALL UNPAC (IN,1,522,SEEDX,1)                                     0042
+      DO 5 Y = 2,59                                                     0043
+           DO 5 X = 2,19                                                0044
+                IF (SEED(Y-1,X-1).NE.BLANK2) SHOW(Y,X) = STAR           0045
+    5           IF (SEED(Y-1,X-1).NE.BLANK2) OLD(Y,X) = 1               0046
+C                                                                       0047
+C DISPLAY CURRENT GENERATION                                            0048
+C                                                                       0049
+    7 S = S3                                                            0050
+      WRITE (CRT,100) SHOW                                              0051
+  100 FORMAT (200A1,200A1,200A1,200A1,200A1,200A1)                      0052
+      CALL FILL (SHOWX,1,1200,BLANK)                                    0053
+C                                                                       0054
+C CALCULATE NEXT GENERATION                                             0055
+C                                                                       0056
+      DO 4 Y = 2,59                                                     0057
+           DO 4 X = 2,19                                                0058
+                SUM = OLD(Y-1,X-1) + OLD(Y-1,X) + OLD(Y-1,X+1)          0059
+     A              + OLD(Y  ,X-1)              + OLD(Y  ,X+1)          0060
+     B              + OLD(Y+1,X-1) + OLD(Y+1,X) + OLD(Y+1,X+1)          0061
+      GO TO (1,2,3),SUM                                                 0062
+    1 NEW(Y,X) = 0                                                      0063
+      GO TO 4                                                           0064
+    2 NEW(Y,X) = OLD(Y,X)                                               0065
+      GO TO 4                                                           0066
+    3 NEW(Y,X) = 1                                                      0067
+    4 CONTINUE                                                          0068
+C                                                                       0069
+C MOVE NEW GENERATION TO OLD GENERATION                                 0070
+C CREATE DISPLAY ARRAY SWOW                                             0071
+C                                                                       0072
+      DO 6 Y = 2,59                                                     0073
+           DO 6 X = 2,19                                                0074
+           OLD(Y,X) = NEW(Y,X)                                          0075
+    6      IF (NEW(Y,X).EQ.1) SHOW(Y,X) = STAR                          0076
+      GO TO 7                                                           0077
+    8 STOP                                                              0078
+      END                                                               0079

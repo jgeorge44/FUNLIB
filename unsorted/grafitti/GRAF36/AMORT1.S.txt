@@ -1,0 +1,121 @@
+0001 H    P064                      B       1                             AMORT1
+0002 F*
+0003 F*  AMORT1 - AMORTIZATION SCHEDULE
+0004 F*
+0005 FWORKSTN CP  F     256            WORKSTN
+0006 F                                              KID    WSID
+0007 F*
+0008 E                    IN          7  1  A            INTEREST INPUT ARRAY
+0009 E                    WK          6  1               INTEREST WORK ARRAY
+0010 IWORKSTN AA  01   1 C1
+0011 I                                        2   8 IN
+0012 I                                        9  110#P            0505
+0013 I                                       12  170P$            0606
+0014 I        AB  02
+0015 I                                        1   1 QUEST
+0016 IDATAS       DS
+0017 I                                        1  32 LAST
+0018 I                                        1   66YRINT
+0019 I                                        1   6 WK
+0020 I                                        7  159MOINT
+0021 I                                       16  180#P
+0022 I                                       19  240P$
+0023 I                                       25  322PAYMNT
+0024 C*
+0025 C                     SETOF                     808182RESET INDICATORS
+0026 C                     SETOF                     8384  RESET INDICATORS
+0027 C        NKA          SETOF                     60    RESET PRNT ALLOWED
+0028 C         KI          SETON                     LRU2  CMD 9 - SET LR
+0029 C         02                                          1ST TIME OR
+0030 COR       LR          GOTO END                        LR - END
+0031 C         KA          GOTO SKIP01                     PRNT REQ-SKIP01
+0032 C                     EXSR GETINT                     GET INTEREST
+0033 C      05N80          SETON                     8082  NO #P-SET ERROR
+0034 C      06N80          SETON                     8083  NO P$-SET ERROR
+0035 C        N80          EXSR CALC                       DO CALCS
+0036 C                     GOTO END                        GO TO END
+0037 C           SKIP01    TAG
+0038 C        N60          SETON                     8084  PRNT NOT ALLOWED
+0039 C         60          EXSR PRNT                       SET UP PRINTING
+0040 C           END       TAG
+0041 C*
+0042 C********************************************************************
+0043 C*
+0044 CSR         GETINT    BEGSR
+0045 CSR                   SETON                     8081  SET FOR ERROR
+0046 CSR                   Z-ADD1         S       10       INITIALIZE INDEX
+0047 CSR         '0'       LOKUPIN,S                 10    FIND 1ST NUMBER
+0048 CSR      N10          GOTO GETEND                     N/F-GETEND
+0049 CSR                   Z-ADD1         P       10       INITIALIZE INDEX
+0050 CSR         '.'       LOKUPIN,P                     10FIND DEC POINT
+0051 CSR      N10          Z-ADD8         P                N/F-SET P TO 8
+0052 CSR         P         SUB  S         L       10   11  CALC DIFF
+0053 CSR      N11L         COMP 2                    11    L GT 2
+0054 CSR       11          GOTO GETEND                     TOO LARGE-GETEND
+0055 CSR         3         SUB  L         L                SUB L FROM 3
+0056 CSR                   MOVE ' '       WK               BLANK OUT WK
+0057 CSR                   MOVEAIN,S      WK,L             MOVE IN TO WK
+0058 CSR                   MOVEA'0000'    WK,3             MOVE 0'S TO WK
+0059 CSR       101         ADD  P         P                POINT TO NEXT POS
+0060 CSR       10P         COMP 7                      1010P LE 7
+0061 CSR       10          MOVEAIN,P      WK,3             MOVE DECIMALS
+0062 CSR                   SETOF                     8081  RESET ERROR
+0063 CSR         GETEND    ENDSR
+0064 C*
+0065 C********************************************************************
+0066 C*
+0067 CSR         CALC      BEGSR
+0068 CSR         YRINT     DIV  12        MOINT   99       CALC MOINT
+0069 CSR         #P        SUB  1         CNT     30 10    SET UP CNT
+0070 CSR         1         ADD  MOINT     FACTR1 159       SET UP FACTR1
+0071 CSR                   Z-ADDFACTR1    FACTR2 159       SET UP FACTR2
+0072 CSR      N10          GOTO CALC02                     N/POS - CALC02
+0073 CSR         CALC01    TAG
+0074 CSR         FACTR1    MULT FACTR2    FACTR2           RAISE FACTR2 TO
+0075 CSR                   SUB  1         CNT        10    THE #P-1 POWER
+0076 CSR       10          GOTO CALC01                     N/DONE-CALC01
+0077 CSR         1         DIV  FACTR2    FACTR2           GET RECIPRICAL
+0078 CSR         1         SUB  FACTR2    FACTR2           SUB FACTR2 FROM 1
+0079 CSR         MOINT     DIV  FACTR2    FACTR2           DIV MOINT BY FACTR2
+0080 CSR         CALC02    TAG
+0081 CSR         P$        MULT FACTR2    PAYMNT  82H      CALC PAYMNT
+0082 CSR         PAYMNT    MULT #P        PAYTOT  92       CALC PAYTOT
+0083 CSR         PAYTOT    SUB  P$        INTTOT  82       CALC INTTOT
+0084 CSR                   SETON                     6070  PUT
+0085 CSR                   EXCPT                           OUT
+0086 CSR                   SETOF                     70    SCREEN
+0087 CSR         CALEND    ENDSR
+0088 C*
+0089 C********************************************************************
+0090 C*
+0091 CSR         PRNT      BEGSR
+0092 CSR                   SETON                     02U1LRSET INDICATORS
+0093 CSR                   SETOF                     60    RESET PRNT ALLOWED
+0094 CSR                   MOVE 'O'       OP      1        SET UP OP
+0095 CSR                   EXIT SUBR21                     OUTPUT
+0096 CSR                   RLABL          OP               LAST
+0097 CSR                   RLABL          WSID             TO
+0098 CSR                   RLABL          RCODE   1        WORKSTN
+0099 CSR                   RLABL          LAST             LOCAL AREA
+0100 CSR                   ENDSR
+0101 C*
+0102 OWORKSTN D        02
+0103 O       OR        80
+0104 O                                   K5 'AMORT'
+0105 O                       81          40 'INTEREST RATE IS MISSING'
+0106 O                       81          55 ' OR INVALID    '
+0107 O                       82          40 'NUMBER OF PERIODS IS MIS'
+0108 O                       82          55 'SING OR INVALID'
+0109 O                       83          40 'PRINCIPAL AMOUNT IS MISS'
+0110 O                       83          55 'ING OR INVALID '
+0111 O                       84          40 'PRINT REQUEST IS INVALID'
+0112 O                       84          64 ' -- LAST CALCULATION WAS'
+0113 O                       84          76 ' UNSUCESSFUL'
+0114 O        E        70
+0115 O                                   K5 'AMORT'
+0116 O                         YRINT      7 '0 .    '
+0117 O                         #P    Z   10
+0118 O                         P$    Z   16
+0119 O                         PAYMNT1   86
+0120 O                         PAYTOT1   98
+0121 O                         INTTOT1  108

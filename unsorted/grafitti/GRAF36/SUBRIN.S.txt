@@ -1,0 +1,32 @@
+* THIS SUBROUTINE SETS ON THE RPG INDICATOR CORRESPONDING TO A 2-DIGIT NUMERIC FIELD.
+*
+*   RLABL *IN,#1
+*
+*   #1 = 2-DIGIT FIELD REPRESENTING THE INDICATOR TO BE SET ON.
+*
+SUBRIN   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         ALC   @RTN(2,1),@0003
+         L     2(,2),2
+         MVC   @WRK(2,1),0(,2)
+         MVC   $004+2(2),@01C9
+$001     CLC   @WRK(2,1),@F8
+         JL    $002
+         SZ    @WRK(2,1),@F8
+         ALC   $004+2(1),@0001(,1)
+         J     $001
+$002     CLI   @WRK(,1),X'F0'
+         JE    $004
+$003     ALC   $004+1(1),$004+1
+         SZ    @WRK(1,1),@0001(,1)
+         JH    $003
+$004     SBN   0(,1),0
+         L     @RTN(,1),X'10'
+@0003    DC    XL2'03'
+@01C9    DC    XL2'01C9'
+@F8      DC    XL2'F0F8'
+@RTN     EQU   X'FF'
+@WRK     EQU   X'FD'
+@0001    EQU   X'95'
+         END

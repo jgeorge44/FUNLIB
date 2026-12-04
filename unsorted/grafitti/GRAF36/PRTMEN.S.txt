@@ -1,0 +1,276 @@
+0001 U                     N B
+0002 H    P064                      B       1                             PRTMEN
+0003 F*
+0004 F*  PRTMEN - PRINT IMAGE OF A MENU & THE PROCEDURES CALLED BY MENU
+0005 F*            U1 - UPPER CASE MENU
+0006 F*           NU1 - LOWER CASE MENU. WILL PRINT LOWER CASE.
+0007 F*            U2 - FORMAT, NU2 - FIXED FORMAT
+0008 F*
+0009 FMENUDT  IPE F 192  96    2       DISK
+0010 FMENU##  ISE F 240 120    2       DISK                           U3
+0011 FPRINTER O   F 132 132    2OF     PRINTER
+0012 F*
+0013 E                    ARR        30  1
+0014 E                    FREE       80  1
+0015 E                    MEN        24 30
+0016 E                    NEN        24 80
+0017 E                    PR         24115
+0018 E                    NAME       10  1
+0019 IMENUDT  NS  01   1 C/                                                      // COPY LIBRARY
+0020 I       OR   02   1NC0   1NC/                                               NAMEDT,1
+0021 I       OR   03   1 C0
+0022 I                                        1   40MENU#
+0023 I                                        6  85 FREE
+0024 I                                        1  10 MENUNM
+0025 I                                        6  35 ARR
+0026 IMENU##  NS  04   1 C0   2 C0
+0027 I                                        1   40P
+0028 I                                        6 120 PROC
+0029 I        NS  09
+0030 I                                        1   1 QUEST
+0031 ILDA        UDS
+0032 I                                        1  20 LLDA
+0033 I                                        1   6 LMENU
+0034 I                                        7  14 LLIBR
+0035 I*
+0036 C*
+0037 C*
+0038 C                     SETOF                     98
+0039 C   99                GOTO NOT1ST
+0040 C                     SETON                     99  98
+0041 C                     TIME           UTIME   60
+0042 C                     MOVELUTIME     UTIME4  40
+0043 C           NOT1ST    TAG
+0044 C*
+0045 C      02             MOVEAMENUNM    NAME
+0046 C      02   NAME,9    COMP ','                      49
+0047 C      02   NAME,8    COMP ','                      48
+0048 C      02   NAME,7    COMP ','                      47
+0049 C      02   NAME,6    COMP ','                      46
+0050 C      02   NAME,5    COMP ','                      45
+0051 C      02   NAME,4    COMP ','                      44
+0052 C   02 U1             BITON'1'       NAME,1
+0053 C   02 U1             BITON'1'       NAME,2
+0054 C   02 U1             BITON'1'       NAME,3
+0055 C   02 U1             BITON'1'       NAME,4
+0056 C   02 U1             BITON'1'       NAME,5
+0057 C   02 U1             BITON'1'       NAME,6
+0058 C   02 U1             MOVEANAME      MENUNM
+0059 C*
+0060 C      03             SETOF                         30
+0061 C      03             MOVE *ZEROS    X
+0062 C           LUP       TAG
+0063 C      03             ADD  1         X       20
+0064 C   U1 03NU2          BITON'1'       ARR,X
+0065 C   U1 03 U2          BITON'1'       FREE,X
+0066 C  NU2 03   X         COMP 30                       30
+0067 C   U2 03   X         COMP 70                       30
+0068 C      03N30          GOTO LUP
+0069 C      03             Z-ADDMENU#     Y       40
+0070 C  NU2 03             MOVEAARR       MEN,Y
+0071 C   U2 03             MOVEAFREE      NEN,Y
+0072 C   U3 04             MOVEAPROC      PR,P
+0073 C*
+0074 OPRINTER H        98      *AUTO
+0075 O       OR        OF
+0076 O                         UTIME4       '  .  '
+0077 O                                      'PRTMEN     '
+0078 O                                      'MENU NAME *'
+0079 O                         LMENU
+0080 O                                      '*   LIBRARY NAME *'
+0081 O                         LLIBR
+0082 O                                      '*          '
+0083 O                                      '                        '
+0084 O                                      '             '
+0085 O        D  2     02 98
+0086 O                                   43 'MENU:'
+0087 O                         MENUNM    54
+0088 O                    49             54 '    '
+0089 O                    48             54 '     '
+0090 O                    47             54 '      '
+0091 O                    46             54 '       '
+0092 O                    45             54 '        '
+0093 O                    44             54 '         '
+0094 O*
+0095 O***** BELOW IS FIXED FORMATED MENU OUTPUT *****
+0096 O        T  1     LRNU2
+0097 O                                    6 ' 1.'
+0098 O                         MEN,1     37
+0099 O                                   43 '13.'
+0100 O                         MEN,13    74
+0101 O        T  1     LRNU2
+0102 O                                    6 ' 2.'
+0103 O                         MEN,2     37
+0104 O                                   43 '14.'
+0105 O                         MEN,14    74
+0106 O        T  1     LRNU2
+0107 O                                    6 ' 3.'
+0108 O                         MEN,3     37
+0109 O                                   43 '15.'
+0110 O                         MEN,15    74
+0111 O        T  1     LRNU2
+0112 O                                    6 ' 4.'
+0113 O                         MEN,4     37
+0114 O                                   43 '16.'
+0115 O                         MEN,16    74
+0116 O        T  1     LRNU2
+0117 O                                    6 ' 5.'
+0118 O                         MEN,5     37
+0119 O                                   43 '17.'
+0120 O                         MEN,17    74
+0121 O        T  1     LRNU2
+0122 O                                    6 ' 6.'
+0123 O                         MEN,6     37
+0124 O                                   43 '18.'
+0125 O                         MEN,18    74
+0126 O        T  1     LRNU2
+0127 O                                    6 ' 7.'
+0128 O                         MEN,7     37
+0129 O                                   43 '19.'
+0130 O                         MEN,19    74
+0131 O        T  1     LRNU2
+0132 O                                    6 ' 8.'
+0133 O                         MEN,8     37
+0134 O                                   43 '20.'
+0135 O                         MEN,20    74
+0136 O        T  1     LRNU2
+0137 O                                    6 ' 9.'
+0138 O                         MEN,9     37
+0139 O                                   43 '21.'
+0140 O                         MEN,21    74
+0141 O        T  1     LRNU2
+0142 O                                    6 '10.'
+0143 O                         MEN,10    37
+0144 O                                   43 '22.'
+0145 O                         MEN,22    74
+0146 O        T  1     LRNU2
+0147 O                                    6 '11.'
+0148 O                         MEN,11    37
+0149 O                                   43 '23.'
+0150 O                         MEN,23    74
+0151 O        T  3     LRNU2
+0152 O                                    6 '12.'
+0153 O                         MEN,12    37
+0154 O                                   43 '24.'
+0155 O                         MEN,24    74
+0156 O*
+0157 O***** BELOW IS OUTPUT FOR FREE FORMAT MENU PRINTOUT *****
+0158 O*
+0159 O        T  1     LR U2
+0160 O                         NEN,1     84
+0161 O        T  1     LR U2
+0162 O                         NEN,2     84
+0163 O        T  1     LR U2
+0164 O                         NEN,3     84
+0165 O        T  1     LR U2
+0166 O                         NEN,4     84
+0167 O        T  1     LR U2
+0168 O                         NEN,5     84
+0169 O        T  1     LR U2
+0170 O                         NEN,6     84
+0171 O        T  1     LR U2
+0172 O                         NEN,7     84
+0173 O        T  1     LR U2
+0174 O                         NEN,8     84
+0175 O        T  1     LR U2
+0176 O                         NEN,9     84
+0177 O        T  1     LR U2
+0178 O                         NEN,10    84
+0179 O        T  1     LR U2
+0180 O                         NEN,11    84
+0181 O        T  1     LR U2
+0182 O                         NEN,12    84
+0183 O        T  1     LR U2
+0184 O                         NEN,13    84
+0185 O        T  1     LR U2
+0186 O                         NEN,14    84
+0187 O        T  1     LR U2
+0188 O                         NEN,15    84
+0189 O        T  1     LR U2
+0190 O                         NEN,16    84
+0191 O        T  1     LR U2
+0192 O                         NEN,17    84
+0193 O        T  1     LR U2
+0194 O                         NEN,18    84
+0195 O        T  1     LR U2
+0196 O                         NEN,19    84
+0197 O        T  3     LR U2
+0198 O                         NEN,20    84
+0199 O****** BELOW IS OUTPUT FOR PROC'S BEHIND THE MENU ON UPSI U3 *****
+0200 O*
+0201 O        T  106   LR U3 U4
+0202 O       OR  2     LR U3NU4
+0203 O                    U1             24 '** MENU PROCEDURES **'
+0204 O                   NU1             24 '** Menu Procedures **'
+0205 O        T  1     LR U3
+0206 O                         PR,1     122
+0207 O                                    6 ' 1.'
+0208 O        T  1     LR U3
+0209 O                         PR,2     122
+0210 O                                    6 ' 2.'
+0211 O        T  1     LR U3
+0212 O                         PR,3     122
+0213 O                                    6 ' 3.'
+0214 O        T  1     LR U3
+0215 O                         PR,4     122
+0216 O                                    6 ' 4.'
+0217 O        T  1     LR U3
+0218 O                         PR,5     122
+0219 O                                    6 ' 5.'
+0220 O        T  1     LR U3
+0221 O                         PR,6     122
+0222 O                                    6 ' 6.'
+0223 O        T  1     LR U3
+0224 O                         PR,7     122
+0225 O                                    6 ' 7.'
+0226 O        T  1     LR U3
+0227 O                         PR,8     122
+0228 O                                    6 ' 8.'
+0229 O        T  1     LR U3
+0230 O                         PR,9     122
+0231 O                                    6 ' 9.'
+0232 O        T  1     LR U3
+0233 O                         PR,10    122
+0234 O                                    6 '10.'
+0235 O        T  1     LR U3
+0236 O                         PR,11    122
+0237 O                                    6 '11.'
+0238 O        T  1     LR U3
+0239 O                         PR,12    122
+0240 O                                    6 '12.'
+0241 O        T  1     LR U3
+0242 O                         PR,13    122
+0243 O                                    6 '13.'
+0244 O        T  1     LR U3
+0245 O                         PR,14    122
+0246 O                                    6 '14.'
+0247 O        T  1     LR U3
+0248 O                         PR,15    122
+0249 O                                    6 '15.'
+0250 O        T  1     LR U3
+0251 O                         PR,16    122
+0252 O                                    6 '16.'
+0253 O        T  1     LR U3
+0254 O                         PR,17    122
+0255 O                                    6 '17.'
+0256 O        T  1     LR U3
+0257 O                         PR,18    122
+0258 O                                    6 '18.'
+0259 O        T  1     LR U3
+0260 O                         PR,19    122
+0261 O                                    6 '19.'
+0262 O        T  1     LR U3
+0263 O                         PR,20    122
+0264 O                                    6 '20.'
+0265 O        T  1     LR U3
+0266 O                         PR,21    122
+0267 O                                    6 '21.'
+0268 O        T  1     LR U3
+0269 O                         PR,22    122
+0270 O                                    6 '22.'
+0271 O        T  1     LR U3
+0272 O                         PR,23    122
+0273 O                                    6 '23.'
+0274 O        T  1     LR U3
+0275 O                         PR,24    122
+0276 O                                    6 '24.'

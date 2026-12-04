@@ -1,0 +1,96 @@
+ OPTIONS NOXREF
+*    C*
+*    C*    SUBRVI - VARIABLE INDICATOR SET (ON OR OFF)
+*    C*            WORKS WITH INDICATORS 01 THRU 99
+*    C                     EXIT SUBRVI
+*    C                     RLABL          INDIC#  20       01 THRU 99
+*    C                     RLABL          ON#OFF  10       0 MEANS SET OFF, 1 ME
+*    C*
+         TITLE 'RPG II VARIABLE INDICATOR SET'
+SUBRVI   START 0
+         J     NONAME
+         DC    CL13'SUBRVI 1-7-84'
+NONAME   ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE ADDRESS RECALL REG
+         L     RTN+3,XR1                              POINT AT PARAMETER @
+         L     2(,XR1),XR2                            POINT AT FIRST PARAMETER
+         CLC   0(2,XR2),ONE
+         JL    RXR1
+         CLC   0(2,XR2),NINETY9
+         JH    RXR1
+         MVC   INDSAVE(2),0(,XR2)
+         B     OFFSET
+         B     MASK
+         L     5(,XR1),XR2
+         CLI   0(,XR2),C'1'
+         JNE   OFF
+         MVI   SETIND,X'7A'                           SET INDICATOR ON
+         J     DO#IT
+OFF      MVI   SETIND,X'7B'                           SET INDICATOR OFF
+DO#IT    L     @OFFSET,XR1
+SETIND   SBF   0(,XR1),X'FF'
+         ALC   RTN+3(2),SIX                           POINT PAST PARAMETERS
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+         SPACE 2
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+         SPACE 3
+TABLE    EQU   *
+         DC    XL16'07800640052004100308020401020001'
+SIX      DC    XL2'0006'
+ONE      DC    CL2'01'
+NINETY9  DC    CL2'99'
+INDSAVE  DC    CL2'00'
+HEX1     DC    XL2'0001'
+HEX2     DC    XL2'0002'
+HEX8     DC    XL1'08'
+INDSTART DC    XL1'C9'                                START OF RPG INDICATORS
+INDWORK  DC    CL2'00'                                DECIMAL WORK AREA
+BINWORK  DC    XL1'00'                                BINARY WORK AREA
+BINSAVE  DC    XL1'00'
+@OFFSET  DC    XL2'0000'
+ZEROES   DC    XL2'0000'
+         SPACE 3
+OFFSET   ST    OFF1+3,XR1
+         ST    OFF2+3,XR2
+         ST    OFF8+3,ARR
+         MVI   BINWORK,X'01'                          INITIALIZE CONVERT AREA
+         MVC   @OFFSET(2),ZEROES                      ZERO OUT OFFSET CALC AREA
+         MVC   INDWORK(2),INDSAVE                     SET UP INDICATOR WORK AREA
+CALC1    SZ    INDWORK(2),ONE(2)                      - CONVERT
+         JZ    CALC2                                  - DECIMAL INDICATOR #
+         ALC   BINWORK(1),HEX1                        - TO
+         B     CALC1                                  - BINARY
+CALC2    MVC   BINSAVE(1),BINWORK                     SAVE BINARY EQUIVALENT
+CALC3    SLC   BINWORK(1),HEX8                        NOW DIVIDE BY 8
+         JL    OFF#DONE
+         ALC   @OFFSET(2),HEX1
+         B     CALC3
+OFF#DONE ALC   @OFFSET(1),INDSTART
+OFF1     LA    #,XR1                                  RESTORE XR1
+OFF2     LA    #,XR2                                  RESTORE XR2
+OFF8     B     #                                      RETURN TO CALLER
+         SPACE 3
+MASK     ST    MSK1+3,XR1
+         ST    MSK2+3,XR2
+         ST    MSK8+3,ARR
+         MVC   BINWORK(1),BINSAVE                     RESTORE BINARY EQUIVALENT
+MASK1    SLC   BINWORK(1),HEX8                        NOW DIVIDE BY 8
+         JL    ADDBACK
+         B     MASK1
+ADDBACK  ALC   BINWORK(1),HEX8
+         LA    TABLE,XR2
+MASK2    CLC   0(,XR2),BINWORK
+         JE    MASK3
+         A     HEX2,XR2
+         B     MASK2
+MASK3    MVC   SETIND+1(1),1(,XR2)
+MSK1     LA    #,XR1                                  RESTORE XR1
+MSK2     LA    #,XR2                                  RESTORE XR2
+MSK8     B     #                                      RETURN TO CALLER
+         END

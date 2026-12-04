@@ -1,0 +1,59 @@
+         TITLE 'RPG II CONVERT TO BINARY ROUTINE'
+*    C*
+*    C*    SUBRBI - CONVERT DECIMAL NUMBER TO BINARY
+*    C                     EXIT SUBRBI
+*    C                     RLABL          DECIML           DECIMAL NUMBER
+*    C                     RLABL          BINARY           BINARY NUMBER RETURNED BY ROUTINE
+*    C*
+SUBRBI   START 0                       RPG CONVERT TO BINARY SUBROUTINE
+         ST    RXR1+3,XR1              SAVE XR1
+         ST    RXR2+3,XR2              SAVE XR2
+         ST    RTN+3,ARR               SAVE PARM @
+         L     RTN+3,XR1               LOAD PARM @ IN XR1
+         ALC   RTN+3(2),SIX            INCREMENT TO RETURN @
+         MVC   SVSIGN+5(2),2(,XR1)     SET UP TO SAVE SIGN
+SVSIGN   MZZ   SIGN,#                  SAVE SIGN
+         SLC   GET@+3(2),GET@+3        INITIALIZE GET@
+         MVC   PARAM+5(6),5(,XR1)      MOVE PARM TO PARAM
+         LA    PARAM,XR1               LOAD PARAM @ IN XR1
+         MVC   GET@+3(1),0(,XR1)       MOVE LENGTH-1 TO GET@
+         SLC   2(2,XR1),GET@+3         SUBTRACT LENGTH FROM FIELD @
+         MVC   GET@+3(2),2(,XR1)       MOVE FIRST BYTE @ TO GET@
+GET@     LA    #,XR2                   LOAD FIELD @ IN XR2
+         SLC   WORK1+7(8),WORK1+7      INITIALIZE WORK1
+LOOP     SLC   WORK2+7(8),WORK2+7      INITIALIZE WORK2
+         MVC   WORK2+7(1),0(,XR2)      MOVE DEC NUMBER TO WORK2
+         SBF   WORK2+7,X'F0'           SET OFF ZONE BITS
+         ALC   WORK1+7(8),WORK2+7      ADD WORK2 TO WORK1
+         SLC   0(1,XR1),ONE            SUBTRACT ONE FROM LENGTH
+         JL    JUMP1                   LOW - JUMP
+         A     ONE,XR2                 INCREMENT TO NEXT BYTE
+         MVC   WORK2+7(8),WORK1+7      MOVE WORK1 TO WORK2
+         ALC   WORK1+7(8),WORK1+7      MULT WORK1 TIMES 10
+         ALC   WORK1+7(8),WORK1+7      *
+         ALC   WORK1+7(8),WORK2+7      *
+         ALC   WORK1+7(8),WORK1+7      *
+         B     LOOP                    REPEAT LOOP
+JUMP1    ZAZ   WORK2+7(1),SIGN(1)      MOVE SIGN TO WORK2
+         JH    JUMP2                   SIGN POSITIVE - JUMP2
+         SLC   WORK2+7(8),WORK2+7      INITIALIZE WORK2
+         SLC   WORK2+7(8),WORK1+7      SUBTRACT WORK1 FROM WORK2
+         MVC   WORK1+7(8),WORK2+7      MOVE COMPLIMENT TO WORK1
+JUMP2    MVC   MOVE+3(3),5(,XR1)       SET UP OUTPUT MOVE INSTRUCTION
+MOVE     MVC   #(#),WORK1+7            MOVE WORK1 TO OUTPUT FIELD
+RXR1     LA    #,XR1                   RESTORE XR1
+RXR2     LA    #,XR2                   RESTORE XR2
+RTN      B     #                       RETURN TO CALLER
+         EJECT
+         #COMN
+         SPACE
+WORK1    EQU   *
+         DC    XL8'00'
+WORK2    EQU   *
+         DC    XL8'00'
+SIGN     DC    XL1'01'
+ONE      DC    XL2'01'
+*IX      DC    XL2'06'
+PARAM    EQU   *
+         DC    XL6'00'
+         END

@@ -1,0 +1,104 @@
+0001 H     024                              1                             INBKEY
+0002 F*
+0003 F*
+0004 F**************************************************************************
+0005 F*
+0006 F*
+0007 F*  TITLE   - EXTRACT KEY FILE DATA FROM ITEM MASTER.
+0008 F*
+0009 F*  PROCEDURE   JWREORG    -   STEP NUMBER 1
+0010 F*
+0011 F*  PURPOSE - BUILDS UNSORTED WORK FILES THAT WILL BE SORTED AND
+0012 F*            REFORMATTED FOR USE BY P6875 INQUIRY PROGRAM.
+0013 F*            ALSO REORGANIZES DMM0050 AND LISTS DELETIONS.
+0014 F*
+0015 F*  AUTHOR  - DAVE ANNIS
+0016 F*
+0017 F*      DATE  10/17/80
+0018 F*
+0019 F*
+0020 F**************************************************************************
+0021 F*
+0022 F*
+0023 FDMM0050 IPE  2465 145 13AI     4 DISK
+0024 FORGWRK50O    2465 145 13AI     4 DISK
+0025 FWRK6905MO    2560  32            DISK
+0026 FWRK6905AO    2560   8            DISK
+0027 FPRINT   O     132 132     OF     PRINTER
+0028 IDMM0050 NS  01   3NCD
+0029 I       OR   09   3 CD
+0030 I*
+0031 I                                        4  13 ITNBR
+0032 I                                       17  35 MFRNR
+0033 I                                       50  54 ALPHI
+0034 I                                       55  85 ITDSC
+0035 I                                        1 145 REC50
+0036 C                     SETOF                     91
+0037 C   90                GOTO START
+0038 C                     TIME           TMFLD   60
+0039 C                     SETON                     9091
+0040 C           START     TAG
+0041 C   09                GOTO END
+0042 C           SEQ       ADD  1         SEQ     50
+0043 C*                                                    COUNT RECORDS FOR ALPHA KEY FILE.
+0044 C           MFRNR     COMP *BLANK               2121
+0045 C           ALPHI     COMP *BLANK               2222
+0046 C*                                                    DON'T WRITE RECORDS WITH BLANK KEYS.
+0047 C           END       TAG
+0048 O*
+0049 O*
+0050 O****************************************************************
+0051 O*
+0052 O*  RECORD FOR MANUFACTURER NUMBER SEARCH
+0053 O*
+0054 O*
+0055 OWRK6905MD        01 21
+0056 O                         MFRNR     19
+0057 O                         ITNBR     29
+0058 O*
+0059 O*
+0060 O****************************************************************
+0061 O*
+0062 O*  RECORD FOR ALPHA KEY SEARCH
+0063 O*
+0064 O*
+0065 OWRK6905AD        01 22
+0066 O                         SEQ        3P
+0067 O                         ALPHI      8
+0068 O*
+0069 O*
+0070 O****************************************************************
+0071 O*
+0072 O*  OUTPUT NON-DELETED DMM0050 RECORDS
+0073 O*
+0074 O*
+0075 OORGWRK50D        01
+0076 O                         REC50    145
+0077 O*
+0078 O*
+0079 O****************************************************************
+0080 O*
+0081 O*  PRINT LIST OF DELETIONS.
+0082 O*
+0083 O*
+0084 OPRINT   H  104   91
+0085 O       OR        OF
+0086 O                                   29 'RUN DATE'
+0087 O                         UDATE     38 '0  /  /  '
+0088 O                                  126 'PAGE'
+0089 O                         PAGE  1  131
+0090 O        H  2     91
+0091 O       OR        OF
+0092 O                                   19 'SYSTEM NO. PM156965'
+0093 O                                   29 'RUN TIME'
+0094 O                         TMFLD     38 '0  .  .  '
+0095 O                                   64 'ITEMS DELETED THIS WEEK'
+0096 O        H  2     91
+0097 O       OR        OF
+0098 O                                   14 'MATERIAL NO.'
+0099 O                                   32 'MFG. NUMBER'
+0100 O                                   55 'DESCRIPTION'
+0101 O        D  2     09
+0102 O                         ITNBR     16
+0103 O                         MFRNR     40
+0104 O                         ITDSC     75

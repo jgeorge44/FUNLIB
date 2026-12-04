@@ -1,0 +1,135 @@
+     H      16                                                            SCM008
+     FKEYBOARDIP         79            KEYBORD
+     FREPORT  O          79            CRT
+     E                    X       1   6 70
+     C           START     TAG
+     C                     SET01                     KG
+     C           X,1       KEY01          NBRREC  60       NO. OF RECS
+     C   KG                GOTO THEEND
+     C           X,2       KEY01          RECLEN  40       RECORD LENGTH
+     C           X,3       SET
+     C           X,4       KEY01          KEYLEN  20     10KEN LENGTH
+     C           X,5       SET
+     C           X,6       KEY01          CFL     30     11 CNTRL FLD LNG
+     C   10                EXSR SEQ
+     C  N10                EXSR INDEX
+     C  N11                EXSR SORT
+     C                     SETON                     80
+     C                     EXCPT
+     C                     SETOF                     80
+     C                     GOTO START
+     C           THEEND    TAG
+     C                     SETON                     LR
+     C*
+     C*  COMPUTE  SIZE OF  SEQUENTIAL FILES....
+     CSR         SEQ       BEGSR
+     CSR         NBRREC    MULT RECLEN    NOCHAR 100       NO OF CHAR
+     CSR         NOCHAR    DIV  2560      DATBLK  70       DATA BLOCK
+     CSR                   MVR            REMAIN  70 12
+     CSR 12      DATBLK    ADD  1         DATBLK           ROUND UP
+     CSR                   ENDSR
+     C*
+     C*  COMPUTE SIZE OF INDEXED FILES....
+     CSR         INDEX     BEGSR
+     CSR         NBRREC    MULT RECLEN    NOCHAR           NO OF CHAR
+     CSR         NOCHAR    DIV  256       DATSEC  80       DATA SECTORS
+     CSR                   MVR            REMAIN     12
+     CSR 12      DATSEC    ADD  1         DATSEC            ROUND UP
+     CSR         KEYLEN    ADD  3         IEL     20       INDEX ENTRLLNG
+     CSR         256       DIV  IEL       ENTSEC  30       ENTRIES/SECTOR
+     CSR         NBRREC    DIV  ENTSEC    INDSEC  80         INDEX SECTORS
+     CSR                   MVR            REMAIN     12
+     CSR 12      INDSEC    ADD  1         INDSEC             ROUND UP
+     CSR         DATSEC    ADD  INDSEC    TOTSEC  80         TOTAL SECTORS
+     CSR         TOTSEC    DIV  10        INDBLK  70        TOT INDX BLKS
+     CSR                   MVR            REMAIN     12
+     CSR 12      INDBLK    ADD  1         INDBLK            ROUND UP
+     C*
+     C* COMPUTE STORAGE INDEX...
+     CSR         INDSEC    DIV  60        STINDX  70        STORAGE INDEX
+     CSR                   MVR            REMAIN     12
+     CSR 12      STINDX    ADD  1         STINDX            ROUND UP
+     CSR         STINDX    ADD  1         STINDX
+     CSR         STINDX    MULT IEL       STINDX
+     CSR                   ENDSR
+     C*
+     C* COMPUTE SORT SIZE...
+     CSR         SORT      BEGSR
+     CSR         CFL       ADD  3         WSORTA  30       SORTA WRK REC
+     CSR         RECLEN    ADD  CFL       WSORTR  40       SORTR WRKREC
+     CSR         NBRREC    MULT WSORTA    STABLK  70        COMPUTE WORK
+     CSR         STABLK    MULT 1.1       STABLK            FILE FOR
+     CSR         STABLK    DIV  2560      STABLK           ADDROUT SORT
+     CSR                   MVR            REMAIN     12    1
+     CSR 12      STABLK    ADD  1         STABLK
+     CSR         STABLK    ADD  2         STABLK
+     CSR         NBRREC    MULT WSORTR    STRBLK  70       COMPUTE WORK
+     CSR         STRBLK    MULT 1.1       STRBLK            FILE FOR
+     CSR         STRBLK    DIV  2560      STRBLK             SORTR
+     CSR                   MVR            REMAIN     12
+     CSR 12      STRBLK    ADD  1         STRBLK
+     CSR         STRBLK    ADD  2         STRBLK
+     CSR         NBRREC    MULT 3         OUTA    70       COMPUTE OUTPUT
+     CSR         OUTA      DIV  2560      OUTA              SIZE FOR
+     CSR                   MVR            REMAIN     12    ADDROUTS SORT
+     CSR 12      OUTA      ADD  1         OUTA
+     CSR         OUTA      ADD  STABLK    TOTA    70        TOTAL SORTA
+     CSR         NBRREC    MULT RECLEN    NOCHAR            COMPUTE OUTPUT
+     CSR         NOCHAR    DIV  2560      OUTR    70        SIZE FOR
+     CSR                   MVR            REMAIN     12       SORTR
+     CSR 12      OUTR      ADD  1         OUTR
+     CSR         OUTR      ADD  STRBLK    TOTR    70        TOTAL SORTR
+     CSR                   ENDSR
+     OREPORT  E  201   80
+     O                                   50 'SYSTEM/34 FILE SIZINGS'
+     O        E  1     80
+     O                                   17 'NUMBER OF RECORDS'
+     O                         NBRRECJ   26
+     O        E  2     80
+     O                                   13 'RECORD LENGTH'
+     O                         RECLENJ   26
+     O        E  2     80 10
+     O                                   23 'SEQUENTIAL-TOTAL BLOCKS'
+     O                         DATBLKJ   40
+     O        E  1     80N10
+     O                                   21 'INDEXED-KEY LENGTH OF'
+     O                         KEYLENJ   25
+     O        E  1     80N10
+     O                                   20 '-TOTAL BLOCKS'
+     O                         INDBLKJ   40
+     O        E  2        80N10
+     O                                   29 '-OPTIMUN STORAGE INDEX'
+     O                         STINDXJ   40
+     O        E  1        80N11
+     O                                   21 'APPROXIMATE SORT FILE'
+     O                                   27 'SIZE'
+     O        E  1     80   N11
+     O                                   20 'ASSUMING ALL RECORDS'
+     O                                   27 'SORTED'
+     O        E  1     80   N11
+     O                                   23 'CONTROL FIELD LENGTH OF'
+     O                         CFL   J   28
+     O                                   50 'TOTAL'
+     O        E  1     80   N11
+     O                                   29 'WORK'
+     O                                   51 'OUTPUT     BLOCKS'
+     O        E  2     80   N11
+     O                                   29 'FILE'
+     O                                   52 'FILE    REQUIRED'
+     O        E  2     80   N11
+     O                                   13 'SORTA'
+     O                         STABLKJ   30
+     O                         OUTA  J   41
+     O                         TOTA  J   52
+     O        E  2     80   N11
+     O                                   13 'SORTR'
+     O                         STRBLKJ   30
+     O                         OUTR  J   41
+     O                         TOTR  J   52
+**
+ENTER THE NUMBER OF RECORDS IN FILE.     CMD KEY 7 TO END JOB.
+ENTER RECORD LENGTH
+IF INDEXED FILE,ENTER KEY LENGTH
+IF SEQUENTIAL,HIT ENTER KEY.
+IF SORT SIZINGS WANTED,ENTER THE
+  LENGTH OF SORT CONTROL FIELDS.

@@ -1,0 +1,456 @@
+0001 H      16                              1                             CALEND
+0002 FYEAR    CP        172            WORKSTN
+0003 FPRT     O     132 132            PRINTER
+0004 E                    DAYS   12  12  2 0             #DAYS / MONTH
+0005 E                    MON     1  12 22               LETTER-CODES @MON
+0006 E                    MWK        11  2               MON-IMAGE WORK
+0007 E                    LET     1  37 81               LETTER IMAGES
+0008 E                    LWK        11  9               LETTER WORK AREA
+0009 E                    LIN        14  9               LINE BUILD AREA
+0010 E                    CAL        84  2 0             CALENDER IMAGE
+0011 E                    VAC        30  4
+0012 E                    TST        99  1
+0013 IYEAR    NS  41   1 CY
+0014 I                                        2  26 NAME            52
+0015 I                                       27  300YEAR1
+0016 I                                       27  280YR1
+0017 I                                       29  300YR2             19
+0018 I                                       31  31 GUAR
+0019 I                                       32  32 THFRI
+0020 I                                       33  340M1
+0021 I                                       35  360D1
+0022 I                                       37  380M2
+0023 I                                       39  400D2
+0024 I                                       41  420M3
+0025 I                                       43  440D3
+0026 I                                       45  460M4
+0027 I                                       47  480D4
+0028 I                                       49  500M5
+0029 I                                       51  520D5
+0030 I                                       53 172 VAC
+0031 I        NS  42
+0032 C   42                GOTO END
+0033 C                     MOVE ' '       BLNK    9
+0034 C           GUAR      COMP 'Y'                      47
+0035 C           THFRI     COMP 'Y'                      48
+0036 C*
+0037 C*- FIX FEBRUARY IF LEAP YEAR ---------------------------------------
+0038 C*
+0039 C           YR2       DIV  4         YR3     20
+0040 C                     MVR            YR3
+0041 C   19      YR1       DIV  4         YR3
+0042 C   19                MVR            YR3
+0043 C           YR3       COMP 0                        19
+0044 C   19                Z-ADD29        DAYS,2
+0045 C           YEAR1     SUB  YR1       IA      40
+0046 C           YEAR1     DIV  4         YEAR1
+0047 C           YR1       DIV  4         YR3
+0048 C           YEAR1     ADD  IA        IA
+0049 C           YR3       ADD  IA        IA
+0050 C           IA        DIV  7         IA
+0051 C                     MVR            YR3
+0052 C  N19      YR3       ADD  1         YR3
+0053 C           YR3       COMP 6                      19
+0054 C   19      YR3       ADD  7         YR3
+0055 C           YR3       ADD  YR3       SDAY    20
+0056 C********************************************************************
+0057 C*
+0058 C** PRINT CALENDER FOR EACH MONTH
+0059 C*
+0060 C*
+0061 C********************************************************************
+0062 C*- HOUSEKEEPING FOR EACH MONTH -------------------------------------
+0063 C                     Z-ADD1         M       20
+0064 C                     Z-ADD60        CNT     20
+0065 C                     Z-ADD18        RD1     20
+0066 C                     SETON                     81
+0067 C           MLOOP     TAG
+0068 C*
+0069 C*- BLANK OUT CALENDAR IMAGE ----------------------------------------
+0070 C*
+0071 C                     Z-ADD1         X       20
+0072 C           CLOOP     TAG
+0073 C                     Z-ADD37        CAL,X
+0074 C           X         ADD  1         X
+0075 C           X         COMP 84                     5151
+0076 C   51                GOTO CLOOP
+0077 C*- DETERMINE THE MONTH TO BE PROCESSED -----------------------------
+0078 C           M         COMP 5                        05
+0079 C           M         COMP 7                        07
+0080 C           M         COMP 9                        09
+0081 C           M         COMP 11                       11
+0082 C           M         COMP M1                       91
+0083 C           M         COMP M2                       92
+0084 C           M         COMP M3                       93
+0085 C           M         COMP M4                       94
+0086 C           M         COMP M5                       95
+0087 C*- COMPUTE START AND END DAYS FOR EACH MONTH -----------------------
+0088 C  N81      EDAY      SUB  56        SDAY
+0089 C  N81      SDAY      COMP 26                   19  19
+0090 C   19N81   SDAY      SUB  14        SDAY
+0091 C                     SETOF                     19
+0092 C           SDAY      ADD  DAYS,M    EDAY    20
+0093 C           EDAY      ADD  DAYS,M    EDAY
+0094 C                     SETON                     797475
+0095 C                     SETON                     767778
+0096 C           EDAY      COMP 84                     8079
+0097 C   80      EDAY      COMP 82                     8078
+0098 C   80      EDAY      COMP 80                     8077
+0099 C   80      EDAY      COMP 78                     8076
+0100 C   80      EDAY      COMP 76                     8075
+0101 C   80      EDAY      COMP 74                       74
+0102 C           SDAY      COMP 14                     1717
+0103 C                     Z-ADD11        N       20
+0104 C   17                Z-ADD81        N
+0105 C   17      SDAY      COMP 12                       18
+0106 C   09      SDAY      COMP RD1                  88
+0107 C   09 88   RD1       ADD  14        RD1
+0108 C*
+0109 C*- FILL CALENDAR IMAGE WITH LETTER-CODES FOR EACH DAY --------------
+0110 C*
+0111 C                     Z-ADD1         DAY     20
+0112 C           PUTDAY    TAG
+0113 C           SDAY      SUB  1         LD      20
+0114 C                     Z-ADDSDAY      RD      20
+0115 C                     MOVE DAY       RDIGIT  10
+0116 C                     MOVELDAY       LDIGIT  10
+0117 C           RDIGIT    ADD  27        CAL,RD
+0118 C           LDIGIT    ADD  27        CAL,LD
+0119 C           LDIGIT    COMP 0                        51 . LEFT-Z SUPPR
+0120 C   51                Z-ADD37        CAL,LD
+0121 C                     SETOF                     4344
+0122 C*
+0123 C*- REVERSE FIXED AND OPTIONAL HOLIDAYS, SATURDAYS AND SUNDAYS ------
+0124 C*
+0125 C*- NEW YEARS DAY ---------------------------------------------------
+0126 C*
+0127 C   81      DAY       COMP 2                      8188
+0128 C   81      DAY       COMP 1                        45
+0129 C   88 47   RD        COMP 18                       45
+0130 C                     SETOF                     88
+0131 C*
+0132 C*- MEMORIAL DAY ----------------------------------------------------
+0133 C*
+0134 C   05      RD        COMP CNT                      45
+0135 C   45 05             Z-ADD74        CNT
+0136 C   45 05   DAY       COMP 25                   450545
+0137 C*
+0138 C*- JULY FOURTH -----------------------------------------------------
+0139 C*
+0140 C   07      DAY       COMP 4                    878845
+0141 C   07 87   DAY       COMP 5                      0745
+0142 C   07 88   DAY       COMP 3                        45
+0143 C   45 88 47RD        COMP 26                       45
+0144 C   45 87 47RD        COMP 32                       45
+0145 C                     SETOF                     8887
+0146 C*
+0147 C*- LABOR DAY -------------------------------------------------------
+0148 C*
+0149 C   09      RD        COMP RD1                    0945
+0150 C*
+0151 C*- THANKSGIVING ----------------------------------------------------
+0152 C*
+0153 C   11 48   RD        COMP 68                     1145
+0154 C   11      RD        COMP 66                       45
+0155 C*
+0156 C*- CHRISTMAS AND THE DAY BEFORE NEW YEARS --------------------------
+0157 C*
+0158 C   89      DAY       COMP 31                       45
+0159 C   12      DAY       COMP 25                   878845
+0160 C   12 87   DAY       COMP 26                     1245
+0161 C   12 88   DAY       COMP 24                       45
+0162 C   45 88 47RD        COMP 68                       45
+0163 C   45 88 47          SETON                         89
+0164 C   45 87 47RD        COMP 74                       45
+0165 C                     SETOF                     8887
+0166 C*
+0167 C*- OPTIONAL HOLIDAYS -----------------------------------------------
+0168 C*
+0169 C   91N45   DAY       COMP D1                     9145
+0170 C   92N45   DAY       COMP D2                     9245
+0171 C   93N45   DAY       COMP D3                     9345
+0172 C   94N45   DAY       COMP D4                     9445
+0173 C   95N45   DAY       COMP D5                     9545
+0174 C   45                SETON                     43
+0175 C*
+0176 C*    VACATION DAYS UPTO 30
+0177 C*
+0178 C                     Z-ADD1         I
+0179 C                     MOVELM         MMDD    4
+0180 C                     MOVE DAY       MMDD
+0181 C           VACTAG    TAG
+0182 C  N45      MMDD      COMP VAC,I                    45
+0183 C  N45      I         ADD  1         I
+0184 C  N45      I         COMP 31                   49  49
+0185 C  N45N49             GOTO VACTAG
+0186 C*    IF DAY IS A VACATION DAY SET ON 04
+0187 C                     SETOF                     44
+0188 C   45N43             SETON                     44
+0189 C*
+0190 C*- SATURDAY AND SUNDAY ---------------------------------------------
+0191 C*
+0192 C           RD        COMP 14                       45
+0193 C  N45      RD        COMP 16                       45
+0194 C  N45      RD        COMP 28                       45
+0195 C  N45      RD        COMP 30                       45
+0196 C  N45      RD        COMP 42                       45
+0197 C  N45      RD        COMP 44                       45
+0198 C  N45      RD        COMP 56                       45
+0199 C  N45      RD        COMP 58                       45
+0200 C  N45      RD        COMP 70                       45
+0201 C  N45      RD        COMP 72                       45
+0202 C  N45      RD        COMP 84                       45
+0203 C   43N45   CAL,RD    ADD  22        CAL,RD
+0204 C   43N45   CAL,LD    ADD  22        CAL,LD
+0205 C   44N45   CAL,RD    ADD  33        CAL,RD
+0206 C   44N45   CAL,LD    ADD  33        CAL,LD
+0207 C   45      CAL,RD    ADD  11        CAL,RD
+0208 C   45      CAL,LD    ADD  11        CAL,LD
+0209 C                     SETOF                     45
+0210 C           SDAY      ADD  2         SDAY
+0211 C           DAY       ADD  1         DAY
+0212 C           SDAY      COMP EDAY                   51   . ARE WE DONE?
+0213 C   51                GOTO PUTDAY                      . NO
+0214 C*
+0215 C** PUT MONTH IN CALENDER IMAGE -------------------------------------
+0216 C*
+0217 C                     MOVEAMON,M     MWK
+0218 C                     Z-ADD1         X
+0219 C           VLOOP     TAG
+0220 C                     MOVE MWK,X     CAL,X
+0221 C           X         ADD  1         X
+0222 C           X         COMP 10                     5151
+0223 C   51                GOTO VLOOP
+0224 C                     MOVELYR1       DIGIT   10
+0225 C           DIGIT     ADD  27        CAL,N
+0226 C           N         ADD  1         N
+0227 C                     MOVE YR1       DIGIT
+0228 C           DIGIT     ADD  27        CAL,N
+0229 C           N         ADD  1         N
+0230 C                     MOVELYR2       DIGIT
+0231 C           DIGIT     ADD  27        CAL,N
+0232 C           N         ADD  1         N
+0233 C                     MOVE YR2       DIGIT
+0234 C           DIGIT     ADD  27        CAL,N
+0235 C*
+0236 C** PRINT CALANDER PAGE FOR ONE MONTH -------------------------------
+0237 C*
+0238 C                     Z-ADD1         C       20        . SET CHAR PTR
+0239 C*
+0240 C                     SETON                     2023
+0241 C                     EXCPT
+0242 C                     SETOF                     20
+0243 C                     EXCPT
+0244 C                     SETOF                     23
+0245 C*
+0246 C                     SETON                     2119
+0247 C                     EXSR DOLINE
+0248 C                     SETOF                     21
+0249 C                     EXSR DOLINE
+0250 C                     EXSR DOLINE
+0251 C                     EXSR DOLINE
+0252 C                     EXSR DOLINE
+0253 C                     SETON                     22
+0254 C                     EXSR DOLINE
+0255 C                     SETOF                     2219
+0256 C*
+0257 C                     SETON                     2346
+0258 C                     EXCPT
+0259 C                     SETOF                     2346
+0260 C*
+0261 C*- DO ANOTHER MONTH ------------------------------------------------
+0262 C*
+0263 C           M         ADD  1         M
+0264 C           M         COMP 12                   LR  12
+0265 C  NLR                GOTO MLOOP
+0266 C           END       TAG
+0267 C*
+0268 C*- SUBROUTINE TO BUILD AND PRINT CALENDER LINES --------------------
+0269 C*
+0270 CSR         DOLINE    BEGSR
+0271 CSR                   Z-ADD1         #L      20        . LINE CNT 1-9
+0272 CSR                   Z-ADD1         #P      20        . POS CNT 1-14
+0273 CSR                   Z-ADDC         #C      20        . SAVE CHAR PT
+0274 C*
+0275 C** BUILD A LINE, PRINT IT, REPEAT 11 TIMES -------------------------
+0276 C** LEAVE C POINTING TO NEXT LINE TO PRINT --------------------------
+0277 C*
+0278 CSR         MAKELN    TAG
+0279 CSR                   MOVE CAL,#C    #W      20        . GET LETR COD
+0280 C                     SETOF                     4344
+0281 C           38        COMP #W                     5050
+0282 C   50      49        COMP #W                     4343
+0283 C   43      60        COMP #W                   434444
+0284 C   44      #W        SUB  22        #W
+0285 C   43      #W        SUB  11        #W
+0286 C   50      #W        SUB  11        #W
+0287 CSR                   MOVEALET,#W    LWK,2
+0288 C                     MOVE BLNK      LWK,11
+0289 C                     MOVE BLNK      LWK,1
+0290 C   50                EXSR CHANGE
+0291 CSR                   MOVE LWK,#L    LIN,#P
+0292 CSR         #C        ADD  1         #C
+0293 CSR         #P        ADD  1         #P
+0294 CSR         #P        COMP 14                     5151
+0295 CSR 51                GOTO MAKELN
+0296 C*
+0297 C*- LINE BUILT, PRINT IT USING ANY ENABLED OUTPUT LINE --------------
+0298 C*
+0299 CSR                   EXCPT
+0300 C*
+0301 C** RESET POS & CHAR POINTERS, DO NEXT LINE -------------------------
+0302 C*
+0303 CSR                   Z-ADDC         #C
+0304 CSR                   Z-ADD1         #P
+0305 CSR         #L        ADD  1         #L
+0306 CSR         #L        COMP 11                     5151
+0307 CSR 51                GOTO MAKELN
+0308 C*
+0309 C** SET CHAR POINTER TO NEXT LINE TO OUTPUT, THEN GO HOME -----------
+0310 C*
+0311 CSR         C         ADD  14        C
+0312 C*
+0313 CSR                   SETON                     23
+0314 CSR                   EXCPT
+0315 CSR                   SETOF                     23
+0316 CSR                   ENDSR
+0317 C           CHANGE    BEGSR
+0318 C                     MOVEALWK       TST
+0319 C                     Z-ADD1         I
+0320 C           CHGTAG    TAG
+0321 C           ' '       COMP TST,I                    50
+0322 C   50N43N44          MOVE '*'       TST,I
+0323 C   50 43             MOVE 'H'       TST,I
+0324 C   50 44             MOVE 'V'       TST,I
+0325 C  N50                MOVE ' '       TST,I
+0326 C           99        COMP I                    50
+0327 C   50      1         ADD  I         I       20
+0328 C   50                GOTO CHGTAG
+0329 C                     MOVEATST       LWK
+0330 C                     ENDSR
+0331 OYEAR    D        42
+0332 O                                   K4 'YEAR'
+0333 OPRT     E  101   20
+0334 O        E  1     46
+0335 O                                    2 '**'
+0336 O                                   45 'PRINTED BY THE I B M'
+0337 O                                   55 'SYSTEM/34'
+0338 O                      N52          70 'ESPECIALLY FOR'
+0339 O                      N52NAME      96
+0340 O                                  129 '**'
+0341 O        E  1     23
+0342 O                                   24 '************************'
+0343 O                                   48 '************************'
+0344 O                                   72 '************************'
+0345 O                                   96 '************************'
+0346 O                                  120 '************************'
+0347 O                                  129 '*********'
+0348 O        E  1     20
+0349 O                                    9 '** SUNDAY'
+0350 O                                   27 '* MONDAY'
+0351 O                                   46 '* TUESDAY'
+0352 O                                   66 '* WEDNESDAY'
+0353 O                                   83 '* THURSDAY'
+0354 O                                   99 '* FRIDAY'
+0355 O                                  119 '* SATURDAY'
+0356 O                                  129 '**'
+0357 O        E  1     19N23
+0358 O                                    2 '**'
+0359 O                         LIN,1     11
+0360 O                         LIN,2     19
+0361 O                         LIN,3     29
+0362 O                         LIN,4     37
+0363 O                         LIN,5     47
+0364 O                         LIN,6     55
+0365 O                         LIN,7     65
+0366 O                         LIN,8     73
+0367 O                      N21LIN,9     83
+0368 O                         LIN,10    91
+0369 O                         LIN,11   101
+0370 O                         LIN,12   109
+0371 O                         LIN,13   119
+0372 O                         LIN,14   127
+0373 O                                  129 '**'
+0374 O                                   20 '*'
+0375 O                                   38 '*'
+0376 O                                   56 '*'
+0377 O                                   74 '*'
+0378 O                                   92 '*'
+0379 O                                  110 '*'
+0380 O                       21LIN,3     27
+0381 O                       21LIN,4     35
+0382 O                       21LIN,5     43
+0383 O                       21LIN,6     51
+0384 O                       21LIN,7     59
+0385 O                       21LIN,8     67
+0386 O                       21LIN,9     75
+0387 O                   N17 21LIN,11   102
+0388 O                   N17 21LIN,12   110
+0389 O                   N17 21LIN,13   118
+0390 O                   N17 21LIN,14   126
+0391 O                   N18 21          92 ' '
+0392 O                    17 21          92 ' '
+0393 O                    22N74          20 ' '
+0394 O                    22N75          38 ' '
+0395 O                    22N76          56 ' '
+0396 O                    22N77          74 ' '
+0397 O                    22N78          92 ' '
+0398 O                    22N79         110 ' '
+0399 O                    22 17LIN,11   102
+0400 O                    22 17LIN,12   110
+0401 O                    22 17LIN,13   118
+0402 O                    22 17LIN,14   126
+0403 O                    22 17          92 ' '
+** # OF DAYS IN EACH MONTH
+312831303130313130313031
+** CHARACTER CODES FOR EACH MONTH-- 37 IS CODE FOR BLANK
+1001142101182537373737     . JANUARY
+0605021821011825373737     . FEBRUARY
+1301180308373737373737     . MARCH
+0116180912373737373737     . APRIL
+1301253737373737373737     . MAY
+1021140537373737373737     . JUNE
+1021122537373737373737     . JULY
+0121072119203737373737     . AUGUST
+1905162005130205183737     . SEPTEMBER
+1503201502051837373737     . OCTOBER
+1415220513020518373737     . NOVEMBER
+0405030513020518373737     . DECEMBER
+** CHARACTER IMAGES FOR EACH CHARACTER CODE ----------------------------CC
+   AAA     AAAAA   AA   AA  AA   AA  AAAAAAA  AAAAAAA  AA   AA  AA   AA  AA   AA 01
+ BBBBBB   BBBBBBB  BB   BB  BB   BB  BBBBBB   BB   BB  BB   BB  BBBBBBB  BBBBBB  02
+  CCCCC   CCCCCCC  CC   CC  CC       CC       CC       CC   CC  CCCCCCC   CCCCC  03
+ DDDDDD   DDDDDDD  DD   DD  DD   DD  DD   DD  DD   DD  DD   DD  DDDDDDD  DDDDDD  04
+ EEEEEEE  EEEEEEE  EE       EE       EEEEE    EE       EE       EEEEEEE  EEEEEEE 05
+ FFFFFFF  FFFFFFF  FF       FF       FFFFF    FF       FF       FF       FF      06
+  GGGGG   GGGGGGG  GG   GG  GG       GG GGGG  GG   GG  GG   GG  GGGGGGG   GGGGG  07
+ HH   HH  HH   HH  HH   HH  HH   HH  HHHHHHH  HH   HH  HH   HH  HH   HH  HH   HH 08
+  IIIII    IIIII     III      III      III      III      III     IIIII    IIIII  09
+      JJ       JJ       JJ       JJ       JJ  JJ   JJ  JJ   JJ  JJJJJJJ   JJJJJ  10
+ KK   KK  KK  KKK  KK KKK   KKKKK    KKKK     KKKKK    KK KKK   KK  KKK  KK   KK 11
+ LL       LL       LL       LL       LL       LL       LL       LLLLLLL  LLLLLLL 12
+ MM   MM  MMM MMM  MMMMMMM  MMMMMMM  M MMM M  M  M  M  M     M  MM   MM  MM   MM 13
+ NN   NN  NNN  NN  NNN  NN  NNNN NN  NN N NN  NN NNNN  NN  NNN  NN  NNN  NN   NN 14
+  OOOOO   OOOOOOO  OO   OO  OO   OO  OO   OO  OO   OO  OO   OO  OOOOOOO   OOOOO  15
+ PPPPP    PPPPPPP  PP   PP  PP   PP  PPPPPP   PP       PP       PP       PP      16
+  QQQQQ   QQQQQQQ  QQ   QQ  QQ   QQ  QQ   QQ  QQ Q QQ  QQ QQQQ  QQQQQQQ   QQQQ Q 17
+ RRRRRR   RRRRRRR  RR   RR  RR   RR  RRRRRR   RR   RR  RR   RR  RR   RR  RR   RR 18
+  SSSSS   SSSSSSS  SS   SS  SS        SSSSS        SS  SS   SS  SSSSSSS   SSSSS  19
+ TTTTTTT  TTTTTTT    TTT      TTT      TTT      TTT      TTT      TTT      TTT   20
+ UU   UU  UU   UU  UU   UU  UU   UU  UU   UU  UU   UU  UU   UU  UUUUUUU   UUUUU  21
+ VV   VV  VV   VV  VVV VVV   VV VV    VV VV    VVVVV     VVV      VVV       V    22
+ WW   WW  WW   WW  W     W  W  W  W  W WWW W  WWWWWWW  WWWWWWW  WWW WWW  WW   WW 23
+ XX   XX  XX   XX  XXX XXX   XXXXX     XXX     XXXXX   XXX XXX  XX   XX  XX   XX 24
+ YY   YY  YY   YY  YY   YY  YYY YYY   YYYYY     YYY      YYY      YYY      YYY   25
+ ZZZZZZZ  ZZZZZZZ      ZZZ     ZZZ     ZZZ     ZZZ     ZZZ      ZZZZZZZ  ZZZZZZZ 26
+  00000   0000000  00   00  00   00  00   00  00   00  00   00  0000000   00000  27
+   111     1111    11111      111      111      111      111    1111111  1111111 28
+  22222   2222222  22  222     2222    2222    2222    2222     2222222  2222222 29
+  33333   3333333  33   33       33    3333        33  33   33  3333333   33333  30
+     44      444     4444    44 44   44  44   4444444  4444444      44       44  31
+ 5555555  5555555  55       555555   5555555       55  55   55  5555555   55555  32
+  66666   6666666  66   66  66       666666   66   66  66   66  6666666   66666  33
+ 7777777  7777777      777     777      777     777      777     777      777    34
+  88888   8888888  88   88  88   88   88888   88   88  88   88  8888888   88888  35
+  99999   9999999  99   99  99   99   999999       99  99   99  9999999   99999  36
+                                                                                 37

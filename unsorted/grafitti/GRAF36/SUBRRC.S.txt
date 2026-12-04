@@ -1,0 +1,40 @@
+ OPTIONS NOXREF
+*    C*    SUBRRC - ALLOWS RPG II PROGRAM TO SET RETURN CODE (?CD?)
+*    C*
+*    C*
+*    C                     Z-ADD1234      RTCODE  40
+*    C                     EXIT SUBRRC
+*    C                     RLABL          RTCODE           WILL BE CONVERTED TO NUMERIC
+*    C*
+SUBRRC   START 0                                      RPG II SET RETURN CODE
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE RETURN @
+         L     RTN+3,XR1                              POINT @ PARAMETER LIST
+         L     2(,XR1),XR1                            POINT @ PARAMETER
+         MVC   WORK(4),0(,XR1)
+         MNN   RCODE+1,WORK
+         MZN   RCODE+1,WORK-1
+         MNN   RCODE,WORK-2
+         MZN   RCODE,WORK-3
+         LA    INFOLIST,XR2
+         SVC   4,0
+         DC    XL1'0F'
+         ALC   RTN+3(2),THREE
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+THREE    DC    XL2'0003'
+INFOLIST EQU    *
+         DC    XL1'80'                                USE THIS TERMINAL, AND PUT
+         DC    XL1'10'                                RETURN CODE PUT
+         DC    AL2(RCODE)
+         DC    XL3'000000'
+RCODE    EQU   *
+         DC    XL2'0000'
+WORK     DC    CL4'    '
+         END

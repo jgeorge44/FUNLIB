@@ -1,0 +1,179 @@
+0001 SO/E000        NNY     Y
+0002 DRECTYP     10102Y  Y          Y     Y             2
+0003 DCON01     130236Y               Y     Y            INTERACTIVE
+0004 DCON02     130436Y               Y     Y            ORDER ENTRY
+0005 DCON03     141033Y               Y       Y         Enter Your ID:
+0006 DOPID       31049   Y         Y      Y
+0007 DTEXT      75240299              99    99         M
+0008 SO/E010        NYY     Y
+0009 DRECTYP     10102Y  Y          Y     Y             3
+0010 DCON01     130236Y               Y     Y            INTERACTIVE
+0011 DCON02     130436Y               Y     Y            ORDER ENTRY
+0012 DCON03     211026Y                                 Enter Customer Number
+0013 DCUSNR      61051   YN   Z   YY  Y
+0014 DCON04      41336Y                                 -OR-
+0015 DCON05     131532Y                                 Customer Name
+0016 DCUSNM     251551   Y     60     Y         Y
+0017 DCON06      31636Y                                 and
+0018 DCON07     171732Y                                 Start of Zip Code
+0019 DSCZIP      21751   YN       YY  Y         Y
+0020 DCON08     252210Y                                 PRESS FLD.XIT.TO CONTINX
+0021 DUE
+0022 DCON10     192316Y                                 CK12 TO END SESSION
+0023 DTEXT      75240299              99    99         M
+0024 SCUSR01        NY89    Y   73
+0025 DRECTYP     10102Y  Y          Y     Y             4
+0026 DCON01     270106Y               Y       Y         CUSTOMER SEARCH BY NAMEX
+0027 D/ZIP
+0028 DCUSNM     250151Y               Y
+0029 DSCZIP      20178Y               Y
+0030 DCON02     100202Y                                 Line  Cust
+0031 DCON03      80225Y                                 Customer
+0032 DCON04      70251Y                                 Address
+0033 DCON05      70270Y                                 Address
+0034 DCON06     100303Y                                 No. Number
+0035 DCON07      40327Y                                 Name
+0036 DCON08      30353Y                                 One
+0037 DCON09      30372Y                                 Two
+0038 DCON10     362102Y               Y       Y         Select Customer by EnteX
+0039 Dring Line No.
+0040 DLINE       12144   YN           Y
+0041 DCON11     2522 6Y                                 PRESS REC ADV TO CONTINX
+0042 DUE
+0043 DCON12     202236Y                                 CK08 TO PAGE FORWARD
+0044 DCON13     172261Y                                 CK09 TO PAGE BACK
+0045 DCON14     142312Y                                 CK11 TO CANCEL
+0046 DCON15     202336Y                                 CK10 TO WIDEN SEARCH
+0047 DCON16     202361Y                                 CK07 TO RETR PRIOR
+0048 DTEXT      75240299              99    99         M
+0049 SO/E020        NYY     Y   83
+0050 DRECTYP     10102Y  Y          Y     Y             5
+0051 DCON01     120106Y                       Y         Order Number
+0052 D&JORNO     50119Y
+0053 DCON02     130136Y               Y     Y            ORDER ENTRY
+0054 DCON03      40166Y                       Y         Date
+0055 DUDATE      80171Y
+0056 DCON04      70219Y               Y       Y         Sold To
+0057 DCON05     360241Y               Y       Y         Enter Ship-To I.D. or NX
+0058 Dame & Address
+0059 DCUSNR      60302Y
+0060 DCUSNM     250311Y
+0061 DSHPNR      20347   YN           Y
+0062 DSHPNM     250351   Y            Y         Y
+0063 DCUSA1     250411Y
+0064 DSHPA1     250451   Y            Y         Y
+0065 DCUSA2     250511Y
+0066 DSHPA2     250551   Y            Y         Y
+0067 DCUSA3     250611Y
+0068 DSHPA3     250651   Y            Y         Y
+0069 DCON06     252210Y                                 PRESS REC.ADV.TO CONTINX
+0070 DUE
+0071 DCON08     252236Y                                 CK07 TO RETRY PRIOR ENTX
+0072 DRY
+0073 DCON10     142316Y                                 CK11 TO CANCEL
+0074 DTEXT      75240299              99    99         M
+0075 SO/E030        NYY     Y   68
+0076 DRECTYP     10102Y  Y          Y     Y             6
+0077 DCON01     120106Y                       Y         Order Number
+0078 D&JORNO     50119Y
+0079 DCON02     130136Y               Y     Y            ORDER ENTRY
+0080 DCON03      40166Y                       Y         Date
+0081 DUDATE      80171Y
+0082 DCON04      70219Y                       Y         Sold To
+0083 DCON05Z     70261Y                       Y         Ship To
+0084 DCUSNR      60302Y
+0085 DCUSNM     250311Y
+0086 DSHPNR      20347Y
+0087 DSHPNM     250351Y
+0088 DCUSA1     250411Y
+0089 DSHPA1     25045126                                          SAME
+0090 DCUSA2     250511Y
+0091 DSHPA2     250551Y
+0092 DCUSA3     250611Y
+0093 DSHPA3     250651Y
+0094 DCON06     252210Y                                 PRESS REC.ADV.TO CONTINX
+0095 DUE
+0096 DCON08     252236Y                                 CK07 TO RETRY PRIOR ENTX
+0097 DRY
+0098 DCON10     142316Y                                 CK11 TO CANCEL
+0099 DCON05     150802Y               Y       Y         Customer's P.O.
+0100 DCUSPO     10 818   Y     68               Y
+0101 DCON05A     90831Y               Y       Y         P.O. Date
+0102 DCUSPD      60841   YN   Z32               Y
+0103 DCON05B    140850Y               Y       Y         Order Due Date
+0104 DDUDTE      60865   YN   Z                 Y
+0105 DTEXT      75240299              99    99         M
+0106 SO/E040        NY89    Y   86
+0107 DRECTYP     10102Y  Y          Y     Y             7
+0108 DCON01     120106Y                       Y         Order Number
+0109 D&JORNO     50119Y
+0110 DCON02     130136Y               Y     Y            ORDER ENTRY
+0111 DCON03      40166Y                       Y         Date
+0112 DUDATE      80171Y
+0113 DCON04      70219Y                       Y         Sold To
+0114 DCON05      70261Y                       Y         Ship To
+0115 DCUSNR      60302Y
+0116 DCUSNM     250311Y
+0117 DSHPNR      20346Y
+0118 DSHPNM     25035126                                          SAME
+0119 DCON06     150402Y                       Y         Customer's P.O.
+0120 DCUSPO     100418Y
+0121 DCON07      90431Y                       Y         P.O. Date
+0122 DCUSPD      80441Y
+0123 DCON08     140450Y                       Y         Order Due Date
+0124 DDUDTE      80465Y
+0125 DCON10     790602Y                       Y         Line   Item No.        X
+0126 DQty     Price Description               Qty Shipped Note
+0127 DCON14      51902Y               Y                 Enter
+0128 DCON15      81909Y               Y                 Item No.
+0129 DITNBR      81918   YN   Z86               Y
+0130 DCON16      81928Y               Y                 Quantity
+0131 DQTYOR      71937   YN   B62               Y
+0132 DCON17     131946Y               Y                 Special Price
+0133 DSPPRIC     61960   YN   B                 Y
+0134 DCON17A     81968Y               Y                 Line No.
+0135 DORLINE     21977   YN   B61               Y
+0136 DCON18     132002Y               63  65  Y         Qty Available
+0137 DQTYOH      5201666              63  65
+0138 DCON19     232026Y               63  65  Y         Less Than Qty Ordered -
+0139 DCON20     232050Y               63  65            PRESS CK16 FOR SUBS/QTY
+0140 DSITM01     821 264              64  55  Y
+0141 DSITM02     8212264              64  55  Y
+0142 DSITM03     8214264              64  55  Y
+0143 DSITM04     8216264              64  55  Y
+0144 DSITQ01     5211364              64  55
+0145 DSITQ02     5213364              64  55
+0146 DSITQ03     5215364              64  55
+0147 DSITQ04     5217364              64  55
+0148 DCON21     252210Y                                 PRESS REC.ADV.TO CONTINX
+0149 DUE
+0150 DCON22     232236Y                                 CK07 TO RETRY PRIOR EN.
+0151 DCON25     202261Y                                 CK08 TO PAGE FORWARD
+0152 DCON26     172361Y                                 CK09 TO PAGE BACK
+0153 DCON23     142316Y                                 CK11 TO CANCEL
+0154 DCON24     132336Y                                 CK02 TO TOTAL
+0155 DTEXT      75240299              99  2499         M
+0156 SO/E070    1807NYY     Y
+0157 DRECTYP     10102Y  Y          Y     Y             8
+0158 DCON14     150202Y                                 TOTALS -  Items
+0159 DITTOT      30218Y
+0160 DCON15      90222Y                                 / Ordered
+0161 DQTYOTO     90232Y
+0162 DCON16      90244Y                                 / Shipped
+0163 DQTYSTO     90254Y
+0164 DCON17     140302Y               Y                 Shipping Info.
+0165 DSHIN1     300318   Y            Y
+0166 DSHIN2     300350   Y            Y
+0167 DCON18     150402Y               Y                 Invoicing Info.
+0168 DININ1     250421   Y            Y
+0169 DININ2     250451   Y            Y
+0170 DCON21     250510Y                                 PRESS REC.ADV.TO CONTINX
+0171 DUE
+0172 DCON22     290536Y                                 CK07 TO RETRY PRIOR ENTX
+0173 DRY
+0174 DCON23     140616Y                                 CK11 TO CANCEL
+0175 DTEXT      75070299              99    99         M
+0176 SO/E045    V 01  89    Y 8959
+0177 DLINEXX    79010259
+0178 SO/E       0811
+0179 DFAKE       10802Y

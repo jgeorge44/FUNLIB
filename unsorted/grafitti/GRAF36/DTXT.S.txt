@@ -1,0 +1,24 @@
+DTXT,1
+0001 Enter Orders
+0002 Enter Cash Receipts
+0003 Enter Inventory Recpts./Adj.
+0004 Customer Master Inquiry
+0005 Customer Master Additions
+0006 Inventory Master Inquiry
+0007 Customer Master Listing
+0008 Inventory Master Listing
+0009 Y-T-D Sales by Customer
+0010 Y-T-D Sales by Item
+0011 5251 Functional Demonstration
+0012 Query Master Files
+0013 Print Packing Slips
+0014 Print C/R Audit List
+0015 Print Inv R/A Audit List
+0017 Sample Barchart
+0018 Software Development
+0019 Display Contents of Fixed Disk
+0020 Display Contents of Diskette
+0021 Get Session Status
+0022 Get Workstation Status
+0023 Get Date and Time of Day
+0024 Sign Off

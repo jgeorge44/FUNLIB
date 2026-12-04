@@ -1,0 +1,71 @@
+0001 H                              B       1                             ZMRTDS
+0002 F*                       *****  *****  ****   *****  ***     ****
+0003 F*                           *  * * *  *   *    *    *  *   *
+0004 F*                          *   * * *  *   *    *    *   *  *
+0005 F*                         *    * * *  ****     *    *   *   ***
+0006 F*                        *     *   *  * *      *    *   *      *
+0007 F*                       *      *   *  *  *     *    *  *       *
+0008 F*                       *****  *   *  *   *    *    ***    ****
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 05/23/80     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - BUILDS SAVDS INPUT SPEC SOURCE MEMBER
+0014 F*                        INCLUDES ALL FIELDS
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FSYMBFLE IP         24 14AI     1 DISK
+0029 FWORKSTN CD F       20            WORKSTN
+0030 FSOURCEO O     960  96    2       DISK
+0031 ISYMBFLE NS  01   1 CK  10 C*
+0032 I                                        2   7 FLDNAM
+0033 I                                       20  20 DECPOS
+0034 I                                       21  240FLDLEN
+0035 I        NS  08   1 CA
+0036 I                                        2   7 PROGNM
+0037 I        NS  09
+0038 IWORKSTN NS
+0039 I                                        1   1 ANSWER
+0040 I           UDS
+0041 I                                      201 202 WSID
+0042 C  N99                READ WORKSTN                  10
+0043 C  N99                SETON                     99
+0044 C   01                EXCPT
+0045 C   01                READ WORKSTN              10
+0046 C   01 KG             SETON                     LR
+0047 C   01      ANSWER    COMP 'Y'                      10
+0048 C   01 10   TO        ADD  1         FROM    40
+0049 C   01 10   TO        ADD  FLDLEN    TO      40
+0050 OWORKSTN E
+0051 O                                   K8 'ZMRTDS  '
+0052 O                         PROGNM     6
+0053 O                         FLDNAM    12
+0054 O                         FLDLENZ   16
+0055 O                         DECPOS    17
+0056 OSOURCEO D        1P
+0057 O                                   23 '// COPY LIBRARY-S,NAME-'
+0058 O                                   28 'SAVDS'
+0059 O                         WSID      30
+0060 O        D        1P
+0061 O                                    6 'I'
+0062 O                                   11 'SAVDS'
+0063 O                                   20 'DS'
+0064 O        D        01 10
+0065 O                                    6 'I'
+0066 O                         FROM  Z   47
+0067 O                         TO    Z   51
+0068 O                         DECPOS    52
+0069 O                         FLDNAM    58
+0070 O        T        LR
+0071 O                                    7 '// CEND'

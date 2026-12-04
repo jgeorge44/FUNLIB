@@ -1,0 +1,45 @@
+*        *************************************************************
+*        *  'FASTLIST' PROCEDURE                                     *
+*        *                        PREPARED BY DAVE WESTON, JAN 1982. *
+*        *                        MODIFIED BY DON MCCLORY, SEPT 1982.*
+*        *************************************************************
+*
+*  QUICKLY PRINTS A LINE LISTING OF ALL THE RECORDS IN A FILE.
+*        NO FORMATTING.  ONE RECORD PER LINE.  UP TO 120 CHARS FROM EACH RECORD
+*        NUMBERS EACH LINE / RECORD.
+*        FILE IS PROCESSED SEQUENTIALLY, REGARDLESS OF HOW ORGANIZED.
+*  PARAMETERS - 'FASTLIST FILE-NAME,RECL,RECNBR (IF JOB FILE-I.E. NOT ON VTOC)
+*
+//  IF EVOKED-YES  IF ?1?/   CANCEL
+//  IF EVOKED-YES  IF ?2?/   CANCEL
+//    IF JOBQ-YES  IF ?1?/   CANCEL
+//    IF JOBQ-YES  IF ?2?/   CANCEL
+//  IF ?1?/   * 'File-name?  (or "Enter" to cancel).'
+//       IF ?1R?/  CANCEL
+// IFF ?3?/ GOTO OVER120
+//       IFF  DATAF1-?1?     PAUSE '?1? not found.'
+//       IFF  DATAF1-?1?     RESET FASTLIST
+//  TAG OVER120
+//  IF ?2?/   * 'Record length? (e.g. 064 ... maximum 120)'
+//       IF ?2R?/  RESET FASTLIST
+//       IF ?2?>120     * 'Maximum record length limited to 120...try again.'
+//       IF ?2?>120     ?2F''?   GOTO OVER120
+//  IF EVOKED-YES  GOTO NOMSG
+//  IF JOBQ-YES    GOTO NOMSG
+//  * 'FASTLIST will print ?2? characters from each record in ?1? file...'
+//  TAG NOMSG
+//  IF DATAF1-?WS?FAST  DELETE ?WS?FAST,F1
+//  LOAD #GSORT
+//       FILE NAME-INPUT,LABEL-?1?
+// IF ?3?/      FILE NAME-OUTPUT,LABEL-?WS?FAST,RECORDS-?F'A,?1?'?
+// IFF ?3?/     FILE NAME-OUTPUT,LABEL-?WS?FAST,RECORDS-?3?
+//       RUN
+     HSORTRE    4A        3X 120
+     O C   1  10EQC
+     I
+     FFC         *
+     FDC   1 ?2?
+//       END
+//  LOAD FASTLIST
+//       FILE NAME-DSPLY,LABEL-?WS?FAST,RETAIN-S
+//       RUN

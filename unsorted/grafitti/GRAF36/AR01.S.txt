@@ -1,0 +1,1233 @@
+0001 H     020                              1       4                     AR01
+0002 F********************************************************************
+0003 F*  NOTE STATEMENT NUMBER 789 HAS A CONSTANT THAT SHOULD BE
+0004 F*  TRANSLATED. IT IS A NOTE FOR ALPHA SEARCH RECORDS DISPLAYED
+0005 F*  FROM THE ADD AREA. ITS MEANING IS TO PREVENT CONFUSION SINCE
+0006 F*  ADDED RECORDS ARE SHOWN AT THE END OF THE LIST OF SELECTED
+0007 F*  RECORDS.
+0008 F*                                                                   AR01
+0009 F********************************************************************
+0010 FWORKSTN CP  F     645            WORKSTN                            AR01  031777
+0011 F                                              KNUM        4         AR01
+0012 F                                              KSAVDS HOLD           AR01
+0013 F                                              KIND       99         AR01
+0014 F                                              KID    WSID           AR01
+0015 F*                                                                   AR01
+0016 FRECDTL  UD  F  64  64L14AI     1 DISK                               AR01
+0017 FCUSTMST UC  F 244 244R 6AI     4 DISK                               AR01
+0018 FCXREF   IC  F  64  64R           DISK                               AR01
+0019 FCASHDTL UC  F  32  32R           DISK                               AR01
+0020 E                    AST      0007  3
+0021 E                    TERM        8  6 0
+0022 E                    INV         7  6 0
+0023 E                    DTE         7  6 0
+0024 E                    ORG         7  9 2
+0025 E                    NET         7  9 2             OLG-AMTRC-DIS
+0026 E                    DIS         7  7 2
+0027 E                    CN          9  6 0 CM     25
+0028 E                    CA1         9 25   CA2    12
+0029 I* 01,02,03 ARE INDICATORS FROM SCREENS CR010,CR020,CR030
+0030 IWORKSTN NS  01   1 CA   2 C1
+0031 I                                        3   80CUSTNO          39
+0032 I                                        9  33 CUSTNA          40
+0033 I                                       34  350ZIPCD           41
+0034 I                                       34  350SCZIP
+0035 I        NS  02   1 CA   2 C2
+0036 I                                       34  390CHKNO           39
+0037 I                                       40  482AMOUNT          40
+0038 I                                       49  540CHKDAT          41
+0039 I                                        3   80CUSTNO
+0040 I        NS  03   1 CA   2 C3
+0041 I                                        3   80CUSTNO
+0042 I                                        9  33 CUSNM
+0043 I                                       34  390CHKNO
+0044 I                                       40  470CHKDTE
+0045 I                                       48  602REMAIN
+0046 I                                       61 134 L1
+0047 I                                      135 208 L2
+0048 I                                      209 282 L3
+0049 I                                      283 356 L4
+0050 I                                      357 430 L5
+0051 I                                      431 504 L6
+0052 I                                      505 578 L7
+0053 I                                      579 5790LI
+0054 I                                      580 5850INVNO
+0055 I                                      586 5942AMTPD           41
+0056 I* 04 INPUT FROM SCREEN CUSR01
+0057 I        NS  04   1 CC   2 CS
+0058 I       OR   05
+0059 I* 05 IS CATCH ALL OR INDICATOR FOR FIRST TIME
+0060 I                                        3   30L#
+0061 ICUSTMST NS  20   1 CM   2 CA
+0062 I                                        4   90CUSNR
+0063 I                                       11  35 CUSNM
+0064 I                                       36  60 CUSA1
+0065 I                                       61  85 CUSA2
+0066 I                                      111 1120Z1P2
+0067 I                                    P 139 1422PRBAL
+0068 I                                    P 143 1462CHGDT
+0069 I                                    P 147 1502CRDTD
+0070 I                                    P 151 1582AMDUE
+0071 ICXREF   NS  33   1 CX   2 C2
+0072 I       OR   33   1 C                                                      032977
+0073 I                                        3   40CUSZP
+0074 I                                        5  29 CNAM
+0075 I                                       30  350CNUM
+0076 I                                        1   2 RCDCD
+0077 I        NS  20   1 CX   2 C1
+0078 I                                        3  29 HKEY
+0079 I                                       30  330EOPD
+0080 I                                        1   2 RCDCD
+0081 I                                       34  370EOAD
+0082 IRECDTL  NS  07   1 CI   2 CS
+0083 I                                        3   80CUSNR
+0084 I                                        9  140INVNR
+0085 I                                       15  15 TRTYP
+0086 I                                    P  16  190TRNDT
+0087 I                                    P  20  242INVAM
+0088 I                                    P  25  292AMTRC
+0089 I                                    P  30  332CDSAM
+0090 I                                       34  36 ASTER
+0091 I                                        3  140FLD12A
+0092 ICASHDTL NS  14   1 CC   2 CL
+0093 I                                        3   60START
+0094 I                                        7  100END
+0095 I                                       11  140NEXT
+0096 I        NS  08   1 CC   2 CR
+0097 I                                        3   80CUSNR1
+0098 I                                        9  140INVNR1
+0099 I                                    P  15  180PMTDT1
+0100 I                                    P  19  232AMTRC1
+0101 I                                    P  24  272CDSAM1
+0102 I                                    P  28  310CHKNO1
+0103 I                                        3  140FLD12B
+0104 IHOLD        DS
+0105 I                                        3  44 INV
+0106 I                                       46  470PCNT
+0107 I                                       48  48 SW
+0108 I                                       49  49 SW2
+0109 I                                       50  560CKDAT
+0110 I                                       60  630REC
+0111 I                                       64  71 FLD7
+0112 I                                       75  88 KEY
+0113 I                                       89  890LI
+0114 I                                       90  900L
+0115 I                                       91  960FLD6
+0116 I                                      104 166 NET
+0117 I                                      168 1690PCNT2
+0118 I                                      170 1700S
+0119 I                                      171 1740NEW
+0120 I                                      175 1780SETST
+0121 I                                      179 1872AMOUNT
+0122 I                                      188 241 CN
+0123 I                                      242 2450HISTOP
+0124 I                                      246 2460#CNT
+0125 I                                      247 2480#CNTA
+0126 I                                      249 2520LOSTOP
+0127 I                                      253 2560LOLIM
+0128 I                                      257 2600HISTRT
+0129 I                                      261 287 #LOW
+0130 I                                      288 314 #HI
+0131 I                                      315 3160WRK1
+0132 I                                      317 342 WRK2
+0133 I                                      343 367 #ARG2L
+0134 I                                      368 3690#ARG1L
+0135 I                                      370 394 #ARG2H
+0136 I                                      395 3960#ARG1H
+0137 I                                      397 4052RESULT
+0138 I                                      406 4110IDATE
+0139 I                                      406 4070IMO
+0140 I                                      408 4090IDA
+0141 I                                      410 4110IYR
+0142 I                                      408 4110#KEY
+0143 I                                      412 432 AST
+0144 I                                      433 4380CHKDAT
+0145 I                                      439 463 CUSTNM
+0146 C*  HOUSEKEEPING
+0147 C                     SETOF                     060910
+0148 C                     SETOF                     111315
+0149 C                     SETOF                     161718
+0150 C                     SETOF                     212223
+0151 C                     SETOF                     242526
+0152 C                     SETOF                     272829
+0153 C                     SETOF                     303132
+0154 C                     SETOF                     343538
+0155 C                     SETOF                     424344
+0156 C                     SETOF                     454647
+0157 C                     SETOF                     606364
+0158 C                     SETOF                     656667
+0159 C                     SETOF                     686970
+0160 C                     SETOF                     717273
+0161 C                     SETOF                     747576
+0162 C                     SETOF                     777980
+0163 C                     SETOF                     818283
+0164 C                     SETOF                     848588
+0165 C                     SETOF                     909193
+0166 C                     SETOF                     949697
+0167 C                     SETOF                     9899
+0168 C         03          SETOF                     3940
+0169 C     N12 05TCNT      ADD  1         TCNT    10
+0170 C         05          GOTO END
+0171 C  N04                EXSR CKTEST
+0172 C         91          GOTO END                        INVALID CMD KEY
+0173 C         01
+0174 COR       02          EXSR CR010
+0175 C         03          EXSR CR030
+0176 C         91          GOTO END
+0177 C         01          EXSR T01                        A1 PROCESS
+0178 C         02          EXSR T02                        A2 PROCESS
+0179 C         03          EXSR T03                        A3 PROCESS
+0180 C         04          EXSR SEARCH
+0181 C                     SETON                     12
+0182 C           END       TAG
+0183 C     N90 32TCNT      SUB  1         TCNT           LRCK12-ES
+0184 C         91          SETON                     90    ERROR MSG
+0185 C*
+0186 C  N90 03 35
+0187 CORN90 03 94          SETON                     790910
+0188 C         79          Z-ADDRESULT    AMOUNT
+0189 C   79                MOVE 'X'       SW2
+0190 C         79          SETON                     90
+0191 C     N91 03          EXSR SETIND
+0192 C         79          EXCPT
+0193 C         79          SETOF                     9010
+0194 C   03 90             SETON                     11
+0195 C  N90    32WSID      REL  WORKSTN
+0196 C  N90    32          SETOF                     39
+0197 CLR                   MOVE ' '       BLANK  30
+0198 C*
+0199 CSR         SETIND    BEGSR
+0200 CSR                   SETON                     636465
+0201 CSR                   SETON                     666768
+0202 CSR                   SETON                     6913
+0203 CSR                   ENDSR
+0204 C*
+0205 CSR         T01       BEGSR
+0206 CSR       32          GOTO OUTT1
+0207 CSR 41 40 39          SETON                     42    NO DATA ENTERED
+0208 CSR       42          GOTO OUTT1
+0209 CSR    40 39          SETON                     43    NO CUST NO-NAME
+0210 CSR 41N40 39          SETON                     44    NO ZIP CODE
+0211 CSRN41N40 39          EXSR SEARCH
+0212 CSR      N39          EXSR CUSCHN
+0213 CSR   N40N39          SETON                     46    BOTH CUSTNO-NA
+0214 CSRN46N39N45          SETON                     47    GOOD CUST NO.
+0215 CSR 47                EXSR NEWNUM
+0216 CSR    38             SETOF                     47
+0217 CSR 38                SETON                     9042
+0218 CSR       46          SETON                     42
+0219 CSR         OUTT1     TAG
+0220 CSR       42
+0221 COR       43
+0222 COR       44
+0223 COR       45
+0224 COR       46          SETON                     90
+0225 CSR       43          SETON                     36
+0226 CSR       44          SETON                     37
+0227 CSR       42          SETOF                     4344
+0228 CSR       43          SETOF                     44
+0229 CSR                   ENDSR
+0230 CSR         T02       BEGSR
+0231 CSR 32
+0232 COR 34
+0233 COR 27                EXSR RELNUM
+0234 CSR       32                                          CK12
+0235 COR       34                                          CK14
+0236 COR       27          GOTO OUTT2                      CK07
+0237 CSR                   EXSR CUSCHN
+0238 CSR       45                                          INVALID CUST
+0239 COR       39                                          NO CHECK NO
+0240 COR       40                                          NO AMOUNT
+0241 COR       41          SETON                     90    NO DATE
+0242 CSR 39 40 41          SETON                     42    NO ENTRY
+0243 CSR       39
+0244 COR       42          SETON                     96
+0245 CSR    40N96          SETON                     97
+0246 CSR 41N96N97          SETON                     98
+0247 CSR       90          GOTO OUTT2
+0248 CSR                   MOVE CHKDAT    CKDAT   70
+0249 CSR                   MOVE ' '       SW
+0250 CSR                   MOVE ' '       SW2
+0251 CSR                   EXSR CLEAR
+0252 CSR                   EXSR FORMAT
+0253 CSR                   EXSR FORMA2
+0254 CSR                   EXSR CHECKL                     HOW MANY LINES
+0255 CSR                   EXSR SETIND
+0256 CSR                   EXSR CHAINA
+0257 CSR       88          GOTO OUTT2
+0258 CSR                   Z-ADDNEXT      SETST   40
+0259 CSR                   SETON                     86
+0260 CSR                   EXCPT
+0261 CSR                   SETOF                     86
+0262 CSR         OUTT2     TAG
+0263 CSR                   ENDSR
+0264 C*START PROCESSING TRANSACTION TYPE 03
+0265 CSR         T03       BEGSR
+0266 CSR       27          EXSR A3CK07
+0267 CSR       27          GOTO T03OUT
+0268 CSR       28          EXSR A3CK08
+0269 CSR       28          GOTO T03OUT
+0270 CSR       29          EXSR A3CK09
+0271 CSR       29          GOTO T03OUT
+0272 CSR       31          EXSR A3CK11
+0273 CSR       31          GOTO T03OUT
+0274 CSR       32          EXSR A3CK12
+0275 CSR       32          GOTO T03OUT
+0276 CSR       34          EXSR A3CK14
+0277 CSR       34          GOTO T03OUT
+0278 CSR       35          EXSR A3CK15
+0279 CSR       35          GOTO T03OUT
+0280 CSR                   EXSR A3REC
+0281 CSR         T03OUT    TAG
+0282 CSR                   ENDSR
+0283 C* PROCESS A3 SCREEN WITH RECORD ADVANCE KEY - PAY INVOICE BY LINE
+0284 CSR         A3REC     BEGSR
+0285 CSR                   EXSR CUSCHN
+0286 CSR       45          GOTO RECOUT
+0287 CSR                   SETON                     94    REC ADV A3
+0288 CSR         LI        COMP 1                      39
+0289 CSR      N39LI        COMP 7                    39
+0290 CSR       39          GOTO RECOUT
+0291 CSR         INVNO     COMP INV,LI               4040
+0292 CSR      N40INVNO     COMP 000000                   40
+0293 CSR       40          GOTO RECOUT
+0294 CSR                   MOVE INVNO     FLD6
+0295 CSR                   EXSR FORMAT
+0296 CSR                   READ RECDTL                   80
+0297 CSR       80          GOTO RECOUT
+0298 CSR         CUSTNO    COMP CUSNR                8080
+0299 CSR       80          GOTO RECOUT
+0300 CSR                   EXSR AGE
+0301 CSR         INVAM     SUB  AMTRC     NETW    92
+0302 CSR         NETW      SUB  CDSAM     NETW
+0303 CSR         NETW      COMP NET,LI               3838
+0304 CSR       41          Z-ADDNETW      AMTPD
+0305 CSR         AMOUNT    SUB  AMTPD     RESULT  92   8283MIC 0180 ON 82
+0306 C* A3REC CONTINUED
+0307 CSR         NETW      COMP AMTPD                  8418MIC 0190
+0308 CSR 84
+0309 COR 38
+0310 COR       82          Z-ADD0         AMTPD
+0311 CSR       84
+0312 COR 38
+0313 COR       82          SETON                     89
+0314 CSR       89          Z-ADD0         CDSAM
+0315 CSR    06N18          Z-ADD0         CDSAM
+0316 CSR                   EXCPT
+0317 CSR                   SETOF                     89
+0318 CSR       82
+0319 COR 38
+0320 COR       84          GOTO RECOUT
+0321 CSR         AMTRC     ADD  AMTPD     AMTRC
+0322 CSR                   EXSR ADDTRN
+0323 CSR       88AMTRC     SUB  AMTPD     AMTRC
+0324 CSR       88          Z-ADD0         CDSAM
+0325 CSR                   SETON                     89
+0326 CSR   N88             MOVE '***'     ASTER
+0327 CSR                   EXCPT                           UPDATE RECDTL.
+0328 CSR                   SETOF                     89
+0329 CSR      N88          EXSR CUST
+0330 CSR         RECOUT    TAG
+0331 CSR       39          SETON                     96
+0332 CSR    40N96          SETON                     97
+0333 CSR 82N96N97
+0334 COR 84N96N97          SETON                     98
+0335 CSR                   EXSR A3PUT
+0336 CSR                   ENDSR
+0337 C* READY FOR A3 SCREEN AFTER REC ADV FOR INV.PAYMENT
+0338 CSR         A3PUT     BEGSR
+0339 CSR       82
+0340 COR 38
+0341 COR       84
+0342 COR       45
+0343 COR       39
+0344 COR       40
+0345 COR       80
+0346 COR       88          SETON                     90    SOME ERROR
+0347 CSR       90          GOTO PUTEND
+0348 CSR                   SETON                     96
+0349 CSR         NET,LI    SUB  AMTPD     NET,LI           MODIFY DISPLAY
+0350 CSR       83          MOVE 'X'       SW
+0351 CSR                   Z-ADDLI        L
+0352 CSR                   MOVE '***'     AST,L
+0353 CSR                   EXSR CHECKL
+0354 CSR         PUTEND    TAG
+0355 CSR                   ENDSR
+0356 C* REQUEST TO RETRY LAST PAYMENT
+0357 CSR         A3CK07    BEGSR
+0358 C*
+0359 CSR         SW2       COMP ' '                  9090  ONLY VALID AS
+0360 C*R 02N90             EXSR RELNUM
+0361 CSR                   ENDSR                           1ST A3 ENTRY
+0362 C* PAGE FORWARD REQUEST
+0363 CSR         A3CK08    BEGSR
+0364 CSR         INV,7     COMP 0                      9090WAS LAST SCREEN
+0365 CSR       90          SETON                     16
+0366 CSR       90          GOTO OUT08                      FULL OF INVOICE
+0367 C*                                                    TO GET NEXT
+0368 CSR                   Z-ADDINV,7     FLD6             HIGHER INV.
+0369 CSR                   EXSR CUSCHN
+0370 CSR       45          GOTO OUT08
+0371 CSR                   EXSR FORMAT
+0372 C* THIS READ WILL RETRIEVE INV FROM LAST PAGE LINE 7
+0373 CSR                   READ RECDTL                   80
+0374 CSR                   EXSR FORMA2
+0375 CSRN90      PCNT      ADD  1         PCNT             CNT PAGE FWD.        112577
+0376 CSR         OUT08     TAG
+0377 CSR                   ENDSR
+0378 C* PAGE BACKWARD REQUEST
+0379 CSR         A3CK09    BEGSR
+0380 CSR         PCNT      COMP 0                        90
+0381 CSR       90          SETON                     16
+0382 CSR                   Z-ADD0         FLD6
+0383 CSR                   EXSR CUSCHN
+0384 CSR       45          GOTO OUT09
+0385 CSR                   EXSR CLEAR
+0386 CSR                   EXSR FORMAT
+0387 CSR       90          GOTO OUT09
+0388 CSR                   Z-ADDPCNT      PCNT2   20
+0389 CSR         PCNT      SUB  1         PCNT
+0390 CSR         LOOPD     TAG
+0391 C*
+0392 CSR         PCNT2     SUB  1         PCNT2          92
+0393 CSR      N92          EXSR SKIP
+0394 CSR      N92          GOTO LOOPD
+0395 CSR         OUT09     TAG
+0396 CSR                   EXSR FORMA2
+0397 CSR                   ENDSR
+0398 C* SCREEN 03 PROMPT FOR NEXT CUSTOMER
+0399 CSR         A3CK14    BEGSR
+0400 CSR 03      SW        COMP 'X'                  9090
+0401 CSR 03 90   SW2       COMP 'X'                      90
+0402 CSR   N90             SETON                     99
+0403 CSR 99                EXSR RELNUM
+0404 CSR                   ENDSR
+0405 C* SCREEN 03 PROMPT END SESSION
+0406 CSR         A3CK12    BEGSR
+0407 CSR    03   SW        COMP 'X'                  9090
+0408 CSR    03 90SW2       COMP 'X'                      90
+0409 CSR   N90             EXSR RELNUM
+0410 CSR                   ENDSR
+0411 C* TO ENTER REMAINDER OF CHECK AS UNAPPLIED TO INV 999999.
+0412 CSR         A3CK15    BEGSR
+0413 C*
+0414 CSR         AMOUNT    COMP 0.00                     90
+0415 CSR       90          GOTO CK15OT
+0416 CSR                   Z-ADD0         CDSAM
+0417 CSR                   Z-ADD999999    INVNO
+0418 CSR                   Z-ADDAMOUNT    AMTPD
+0419 CSR                   EXSR ADDTRN
+0420 CSR      N88          Z-ADD0         RESULT
+0421 CSR      N88          SETON                     83
+0422 CSR      N88          EXSR CUST
+0423 CSR       88          Z-ADD0         AMTPD
+0424 CSR       88          SETON                     90
+0425 CSR       83          MOVE 'X'       SW      1        ENABLE CK12&14
+0426 CSR         CK15OT    TAG
+0427 CSR                   ENDSR
+0428 C* BYPASS 7 RECORDS
+0429 CSR         SKIP      BEGSR
+0430 CSR         LOOPC     TAG
+0431 CSR                   SETOF                     07
+0432 CSR                   READ RECDTL                   80
+0433 CSR      N07
+0434 COR       80          GOTO OUTSK
+0435 CSR         S         ADD  1         S       10
+0436 CSR         S         COMP 7                        81
+0437 CSR      N81          GOTO LOOPC
+0438 CSR                   Z-ADD0         S
+0439 CSR         OUTSK     TAG
+0440 CSR                   ENDSR
+0441 C* SETLL TO 1ST INV.FOR CUSTOMER(02) OR SPECIFIC INV. FROM 03 SCREEN
+0442 CSR         FORMAT    BEGSR
+0443 CSR                   Z-ADD0         L       10       LINE INDEX
+0444 CSR       02          Z-ADD0         FLD6    60
+0445 CSR 02                Z-ADD0         PCNT             RESET                112577
+0446 CSR                   MOVE FLD6      KEY    14
+0447 CSR                   MOVE CUSTNO    FLD7    8
+0448 CSR                   MOVEL'IS'      FLD7
+0449 CSR                   MOVELFLD7      KEY
+0450 CSR         KEY       SETLLRECDTL
+0451 CSR                   ENDSR
+0452 C* LOOP TO SET UP A3 SCREEN WITH UP TO 7 INVOICES
+0453 CSR         FORMA2    BEGSR
+0454 CSR         LOOPA     TAG
+0455 CSR                   SETOF                     07
+0456 CSR                   READ RECDTL                   80
+0457 CSR      N07
+0458 COR       80          GOTO OUTFOR
+0459 CSR         CUSTNO    COMP CUSNR                8181
+0460 CSR 81      L         COMP 0                        16NO ITEMS ON PAG      112577
+0461 CSR 81 16             SETON                     90    SET FOR LAST PAGE    112577
+0462 CSR       81          GOTO OUTFOR
+0463 CSRN16                EXSR CLEAR                      CLEAR ARRAYS         112877
+0464 CSR                   SETON                     16    FRST TIME SW         112877
+0465 CSR         L         ADD  1         L
+0466 CSR         L         COMP 7                        77
+0467 CSR                   MOVE ASTER     AST,L
+0468 CSR                   MOVE TRNDT     DTE,L
+0469 CSR                   MOVE INVNR     INV,L
+0470 CSR                   MOVE INVAM     ORG,L
+0471 CSR         INVAM     SUB  AMTRC     NET,L
+0472 CSR                   EXSR AGE
+0473 CSR         NET,L     SUB  CDSAM     NET,L
+0474 CSR                   MOVE CDSAM     DIS,L
+0475 CSR      N77          GOTO LOOPA
+0476 CSR         OUTFOR    TAG
+0477 CSR                   EXSR CHECKL
+0478 CSR         DTE,1     COMP 0                        21
+0479 CSR         DTE,2     COMP 0                        22
+0480 CSR         DTE,3     COMP 0                        23
+0481 CSR         DTE,4     COMP 0                        24
+0482 CSR         DTE,5     COMP 0                        25
+0483 CSR         DTE,6     COMP 0                        26
+0484 CSR         DTE,7     COMP 0                        17
+0485 CSR                   ENDSR
+0486 C* CANCEL THIS RECEIPT AND ALL CREDITS - RETURN TO CR010.
+0487 CSR         A3CK11    BEGSR
+0488 C* GET VALUE OF 'NEXT' FROM RECORD ONE
+0489 CSR                   EXSR CHAINA
+0490 CSR       88          GOTO OUT11
+0491 CSR                   Z-ADDNEXT      REC
+0492 CSR                   SETON                     86
+0493 CSR                   EXCPT
+0494 CSR                   SETOF                     86
+0495 CSR                   Z-ADDSETST     REC
+0496 CSR         LOOPE     TAG
+0497 CSR                   EXSR CHAIN
+0498 CSR      N08          GOTO OUT11
+0499 CSR         CHKNO1    COMP CHKNO                    92
+0500 CSR       92          EXSR DELETE
+0501 CSR         REC       ADD  1         REC
+0502 CSR         REC       COMP NEXT                 92  92
+0503 CSR      N92          GOTO LOOPE
+0504 CSR         OUT11     TAG
+0505 CSR       88          SETON                     90
+0506 CSR      N90          EXSR CHAINA
+0507 CSR                   SETON                     86
+0508 CSR                   Z-ADDSETST     REC
+0509 C*
+0510 CSR      N90          EXCPT
+0511 CSR                   SETOF                     86
+0512 CSRN90                EXSR RELNUM
+0513 CSR                   ENDSR
+0514 C* BACK OUT PAYMENT FROM RECDTL RECORD
+0515 C*
+0516 CSR         DELETE    BEGSR
+0517 C*
+0518 C*
+0519 C*
+0520 C*
+0521 CSR      N93          Z-ADDREC       NEW     40       SAVE 1ST RE
+0522 CSR                   SETON                     93    WITH DSL.CHKND
+0523 CSR                   MOVE INVNR1    KEY
+0524 CSR                   MOVE CUSNR1    FLD7
+0525 CSR                   MOVEL'IS'      FLD7
+0526 CSR                   MOVELFLD7      KEY
+0527 CSR                   SETON                     87
+0528 CSR                   EXCPT
+0529 CSR                   SETOF                     87
+0530 CSR         KEY       SETLLRECDTL
+0531 CSR                   SETOF                     07
+0532 CSR                   READ RECDTL                   80
+0533 CSR       80
+0534 COR      N07          GOTO OUTDE
+0535 CSR         FLD12A    COMP FLD12B                   94
+0536 CSR       94AMTRC     SUB  AMTRC1    AMTRC
+0537 CSR       94CDSAM     SUB  CDSAM1    CDSAM
+0538 CSR                   EXCPT
+0539 CSR      N94INVNR1    COMP 999999                   94
+0540 CSR       94          EXSR CUST
+0541 CSR         OUTDE     TAG
+0542 CSR      N94          SETON                     90
+0543 CSR                   SETOF                     94
+0544 CSR                   ENDSR
+0545 C*
+0546 C* UPDATE CONTROL CASHDTL AND UPDATE DETAIL TRANSACTION
+0547 CSR         ADDTRN    BEGSR
+0548 C*
+0549 CSR                   EXSR CHAINA                     CONTROL REC WS
+0550 C*
+0551 CSR       88          GOTO ADDOUT
+0552 CSR         NEXT      COMP END                  60  60
+0553 CSR       60          GOTO ADDOUT
+0554 CSR         NEXT      ADD  1         REC     40       NEW DETAIL R.R.
+0555 CSR                   SETON                     86
+0556 CSR                   EXCPT
+0557 CSR                   SETOF                     86
+0558 CSR                   Z-ADDNEXT      REC
+0559 CSR                   EXSR CHAIN
+0560 CSR                   SETON                     87
+0561 CSR                   EXCPT
+0562 CSR                   SETOF                     87
+0563 CSR         ADDOUT    TAG
+0564 CSR                   ENDSR
+0565 C* UPDATE CUSTMST
+0566 CSR         CUST      BEGSR
+0567 CSR                   SETON                     19
+0568 CSR                   EXSR CUSCHN
+0569 CSR       45          GOTO CUSTO
+0570 CSR    31 94CRDTD     SUB  AMTRC1    CRDTD
+0571 CSR    03 35
+0572 COR    03 94CRDTD     ADD  AMTPD     CRDTD
+0573 CSR    31 94CRDTD     SUB  CDSAM1    CRDTD
+0574 CSR    03 35
+0575 COR    03 94CRDTD     ADD  CDSAM     CRDTD
+0576 CSR                   SETON                     95
+0577 CSR                   EXCPT
+0578 CSR                   SETOF                     95
+0579 CSR         CUSTO     TAG
+0580 CSR                   SETOF                     19
+0581 CSR                   ENDSR
+0582 C* ZERO ARRAYS
+0583 CSR         CLEAR     BEGSR
+0584 CSR                   Z-ADD0         INV
+0585 CSR                   Z-ADD0         DTE
+0586 CSR                   Z-ADD0         ORG
+0587 CSR                   Z-ADD0         NET
+0588 CSR                   Z-ADD0         DIS
+0589 CSR                   MOVE ' '       AST
+0590 CSR                   ENDSR
+0591 C* CHAIN TO CUSTOMER FILE
+0592 CSR         CUSCHN    BEGSR
+0593 CSR         CUSTNO    CHAINCUSTMST              45    45 INVALID CUST
+0594 C*
+0595 CSR   N19N45          SETON                     95
+0596 CSR       95          EXCPT
+0597 CSR       95          SETOF                     95
+0598 CSR                   ENDSR
+0599 C* GET CASHDTL CONTROL RECORD
+0600 CSR         CHAINA    BEGSR
+0601 CSR                   MOVE WSID      WSID2   10
+0602 C*R         WSID2     ADD  1         WSID2
+0603 CSR         WSID2     MULT 200       REC
+0604 CSR         REC       ADD  1         REC
+0605 CSR                   EXSR CHAIN
+0606 CSR       85
+0607 COR      N14          SETON                     88
+0608 CSR                   ENDSR
+0609 C* CHECK LINE INDEX FOR OUTPUT CONDITIONING
+0610 CSR         CHECKL    BEGSR
+0611 CSR         L         COMP 6                        76
+0612 CSR         L         COMP 5                        75
+0613 CSR         L         COMP 4                        74
+0614 CSR         L         COMP 3                        73
+0615 CSR         L         COMP 2                        72
+0616 CSR         L         COMP 1                        71
+0617 CSR         L         COMP 0                        70
+0618 CSR         L         COMP 7                        77
+0619 CSR                   ENDSR
+0620 C* REL RECORD CHAIN TO CASHDTL
+0621 CSR         CHAIN     BEGSR
+0622 CSR         REC       CHAINCASHDTL              85
+0623 CSR                   ENDSR
+0624 C* PROCESS SCREEN CR10 AND  CR20. CR20 CK VALID ARE 7,12,14
+0625 C* ONLY CK12 AND RECORD ADVANCE ARE VALID FOR CR010
+0626 CSR         CR010     BEGSR
+0627 CSR 27 01
+0628 COR 28
+0629 COR 29
+0630 COR 30
+0631 COR 31
+0632 COR 34 01
+0633 COR 35                SETON                     91
+0634 CSR                   ENDSR
+0635 C* CHECK SCREEN CR30 FOR VALID CK 7,8,9,11,12,14,15 -CK10 INVALID
+0636 C* CHECK SCREEN SR01 FOR VALID CK 8,9,10,11 INVALID 7,12,14,15
+0637 CSR         CR030     BEGSR
+0638 CSR 03                GOTO SKIP1
+0639 CSR 27
+0640 COR 32
+0641 COR 34
+0642 COR 35                SETON                     91
+0643 CSR         SKIP1     TAG
+0644 CSR 03 30             SETON                     91
+0645 CSR                   ENDSR
+0646 C* NOT USED C.KEYS SETON 90. OTHERS ANALYZED BY INPUT SCREEN
+0647 CSR         CKTEST    BEGSR
+0648 CSR KA
+0649 COR KB
+0650 COR KC
+0651 COR KD
+0652 COR KE
+0653 COR KF                SETON                     91
+0654 CSR 91                GOTO EXIT
+0655 CSR KG                SETON                     27
+0656 CSR KH                SETON                     28
+0657 CSR KI                SETON                     29
+0658 CSR KJ                SETON                     30
+0659 CSR KK                SETON                     31
+0660 CSR KL                SETON                     32
+0661 CSR KM                SETON                     91
+0662 C* CK 7-12,14,15 ARE VALID TO SOME SCREENS
+0663 CSR KN                SETON                     34
+0664 CSR KP                SETON                     35
+0665 CSR KQ                SETON                     91
+0666 CSR KR
+0667 COR KS
+0668 COR KT
+0669 COR KU
+0670 COR KV
+0671 COR KW
+0672 COR KX                SETON                     91
+0673 CSR KYN91             SETON                     91
+0674 CSR         EXIT      TAG
+0675 CSR                   ENDSR
+0676 CSR         AGE       BEGSR
+0677 C* AGING ROUTINE FOR DISCOUNT
+0678 CSR                   MOVE TRNDT     IDATE
+0679 CSR         UYEAR     SUB  IYR       YEARS   20
+0680 CSR         YEARS     MULT 12        MONTHS  40
+0681 CSR         MONTHS    ADD  UMONTH    MONTHS
+0682 CSR         MONTHS    SUB  IMO       MONTHS
+0683 CSR         MONTHS    MULT 30        MONTHS
+0684 CSR         UDAY      SUB  IDA       DAYS    30
+0685 CSR         MONTHS    ADD  DAYS      DAYS
+0686 CSR         IMO       COMP 02                       18
+0687 CSR         IMO       COMP 11                       06
+0688 CSR      N06IMO       COMP 04                       06
+0689 CSR      N06IMO       COMP 06                       06
+0690 CSR      N06IMO       COMP 09                       06
+0691 CSR   N18N06DAYS      ADD  1         DAYS
+0692 CSR       18DAYS      ADD  2         DAYS
+0693 CSR         DAYS      COMP 30                     0606 GIV DISCOUNT
+0694 CSR       06INVAM     MULT .01       HOLDA   72H
+0695 CSR       06          Z-ADDHOLDA     CDSAM
+0696 CSR                   ENDSR
+0697 CSR         NEWNUM    BEGSR
+0698 CSR                   Z-ADD1         P       10
+0699 C*  TEST FOR CUST NO IN USE BY ANOTHER W/S
+0700 CSR         LOOPP     TAG
+0701 CSR         TERM,P    COMP CUSTNO                   38
+0702 CSR 38                GOTO NEWOUT
+0703 CSR         P         ADD  1         P
+0704 CSR         P         COMP 8                    38
+0705 CSRN38                GOTO LOOPP
+0706 CSR                   SETOF                     38
+0707 CSR                   MOVE WSID      P
+0708 CSR                   MOVE CUSTNO    TERM,P
+0709 CSR         NEWOUT    ENDSR
+0710 CSR         RELNUM    BEGSR
+0711 CSR                   MOVE WSID      P
+0712 CSR                   Z-ADD0         TERM,P
+0713 CSR                   ENDSR
+0714 C********************************************************************
+0715 C*
+0716 C*  MAINLINE ROUTINE FOR CUSR01
+0717 C*
+0718 C********************************************************************
+0719 CSR         SEARCH    BEGSR
+0720 CSR                   SETOF                     494890
+0721 CSR 04      WRK1      COMP 99                       31CNCL IF TO WIDE      112277
+0722 CSR 04 31                                             FORCE CANCEL         112577
+0723 COR KK                GOTO #CANCL                     CLEAN-UP & XIT       112277
+0724 CSR KH                                                                     112277
+0725 COR KI                GOTO PAGING                     PG FWD OR BACK       112277
+0726 CSR KJ
+0727 CORN52                GOTO #SRCH                      FIND RECORDS
+0728 C********************************************************************
+0729 C*
+0730 C*  TEST FOR INVALID COMMAND KEYS
+0731 C*
+0732 C*
+0733 C********************************************************************
+0734 CSR KG
+0735 COR KL
+0736 COR KQ
+0737 COR KR
+0738 COR KS
+0739 COR KT                SETON                     48    INVALID C.K.
+0740 CSR KU
+0741 COR KV
+0742 COR KW
+0743 COR KX
+0744 COR KY                SETON                     48    INVALID C.K.
+0745 CSR KA
+0746 COR KB
+0747 COR KC
+0748 COR KD
+0749 COR KE
+0750 COR KF                SETON                     48    INVALID C.K.
+0751 CSR KG                SETON                     48    INVALID C.K.
+0752 CSR 48                SETON                     90    SET ERROR
+0753 CSR 48                MOVEL'0010'    MIC#    6
+0754 CSR 48                GOTO XITSR                      EXIT SUBR            112577
+0755 C********************************************************************
+0756 C*
+0757 C*  GET CUSTOMER RECORD
+0758 C*
+0759 C********************************************************************
+0760 CSR         L#        COMP 1                      49  * TEST FOR
+0761 CSRN49      CN,L#     CHAINCUSTMST              49    READ CUSTMSTR
+0762 CSR 49                SETON                     90    SET ERROR
+0763 CSR 49                MOVEL'0140'    MIC#
+0764 CSR 49                GOTO XITSR                      EXIT SUBR            112577
+0765 CSR                   MOVE CN,L#     CUSTNO           *********************
+0766 CSR                   SETOF                     505152
+0767 CSR                   SETOF                     545758
+0768 CSR                   SETOF                     610439
+0769 CSR                   SETOF                     555659
+0770 CSR                   SETON                     0147
+0771 CSR                   SETOF                     5362                       032477
+0772 CSR                   GOTO EXITSR                     DO NEXT SCREEN       031377
+0773 C********************************************************************
+0774 C*
+0775 C*  FILL FIELDS FOR DISPLAY
+0776 C*
+0777 C********************************************************************
+0778 CSR         DSPLY     TAG
+0779 CSR                   Z-ADD0         L#               INITIALIZE
+0780 CSR                   Z-ADD0         CN               SET TO ZERO
+0781 CSR                   Z-ADD0         #CNT             RESET SCRN CNT
+0782 CSR                   SETOF                     59    RESET ADD AREA READ  112577
+0783 CSR                   GOTO #GET                       READ RECORD
+0784 CSR         DSPLY1    TAG
+0785 CSR         L#        ADD  1         L#               INCREMENT
+0786 CSR                   MOVE CUSNR     CN,L#            *
+0787 CSR                   MOVE CUSNM     CM,L#            * FIRST
+0788 CSR                   MOVE CUSA1     CA1,L#           * LINE
+0789 C**************  CONSTANT FOLLOWS  **********************************
+0790 CSR                   MOVEL'*ADDED*' CA2,L#           * IF AN ADDED        112677
+0791 C********************************************************************
+0792 CSRN57                MOVELCUSA2     CA2,L#           *
+0793 CSR         L#        COMP 9                        50
+0794 CSRN50                GOTO #GET                       READ RECORD
+0795 C********************************************************************
+0796 C*
+0797 C*  WRITE SCREEN AS A RESULT OF THE SEARCH
+0798 C*
+0799 C********************************************************************
+0800 CSR         #DSPLY    TAG
+0801 CSR                   SETON                     1315  DISPLAY DATA         112577
+0802 CSR         L#        COMP 0                        90NO DATA              031377
+0803 CSR 90                MOVEL'0210'    MIC#             MESSAGE              031377
+0804 CSR 90                SETOF                     13    BLANK OUT DATA       112577
+0805 CSR 90                GOTO #CANCL                     EXIT                 031377
+0806 CSR         PCNT      ADD  1         PCNT             COUNT PAGES          112577
+0807 CSR                   GOTO XITSR                      DO IT AGAIN          032677
+0808 C********************************************************************
+0809 C*
+0810 C*  READ FILES AND GET MASTER RECORDS
+0811 C*
+0812 C********************************************************************
+0813 CSR         #GET      TAG
+0814 CSR 57N59             GOTO #ADDA                      CHECK ADD AREA
+0815 CSR 57 59             GOTO #DSPLY                     DISPLAY SCREEN
+0816 CSR         #KEY      ADD  1         #KEY    40       INCREMENT
+0817 CSR 58N61   #KEY      COMP LOSTOP               55  55EQ LOW STOP          032577
+0818 CSR 58 55N61          Z-ADDHISTRT    #KEY       61  61SET TO HI START      112577
+0819 CSR 62      #KEY      COMP HISTOP                   55EQ HIGH LIM          031877
+0820 CSR 62 55             GOTO #ADDA                      CHK ADD AREA         031877
+0821 CSR         #KEY      CHAINCXREF                49    READ POINTER
+0822 CSR 49                GOTO #DSPLY                     E-O-F EXIT           032977
+0823 CSR         #KEY      COMP EOPD                 49    END OF PRIME DATA    033177
+0824 CSR 49                GOTO #ADDA                      LOOK IN ADD AREA     033177
+0825 CSR 62                GOTO #RTRN                      RETURN               031877
+0826 CSR         #ARG1H    COMP CUSZP                  54  ** TEST FOR          032877
+0827 CSRN54      #ARG2H    COMP CNAM                   54  ** HI LIMIT          032877
+0828 CSR 54N57             Z-ADD#KEY      HISTOP  40 62    SET NEW LIMIT        032477
+0829 CSR 54                GOTO #ADDA                      DO ADD AREA          031877
+0830 C********************************************************************
+0831 C*
+0832 C* GET CUSTOMER RECORD DATA AND PASS IT TO DISPLAY
+0833 C*
+0834 C********************************************************************
+0835 CSR         #RTRN     TAG
+0836 CSR         #CNT      ADD  1         #CNT    10       REC.S ON SCREEN
+0837 CSR         CNUM      CHAINCUSTMST              49    READ DATA
+0838 CSR 49                GOTO #GET                       FILE ERR-IGNORE      032977
+0839 CSR                   GOTO DSPLY1
+0840 C********************************************************************
+0841 C*
+0842 C*  ADD AREA SCAN INITIALIZE ROUTINE
+0843 C*
+0844 C********************************************************************
+0845 CSR         #ADDA     TAG                             ADD AREA SEARCH
+0846 CSR 57                GOTO #ADDA1                     BYPASS
+0847 CSR                   MOVE #KEY      #SAVE   40
+0848 CSR                   Z-ADD1         #KEY             GET LATEST REC
+0849 CSR         #KEY      CHAINCXREF                49    VERSION
+0850 CSR         EOPD      COMP EOAD                     51 NO ADDS             032377
+0851 CSR 51                SETON                     5759  SET LST PAGE         112677
+0852 CSR 51                MOVE #SAVE     #KEY             RESET VALUE          112677
+0853 CSR 51                GOTO #DSPLY                     WRITE DISPLAY        032377
+0854 CSR                   MOVE EOPD      #KEY             START OF ADDS
+0855 CSR         #SAVE     COMP #KEY                 51    * CURRENTLY
+0856 CSR 51                MOVE #SAVE     #KEY             * USING
+0857 CSR 51                GOTO #ADDA1                     * ADD AREA
+0858 CSR         #LOW      COMP HKEY                 51    NONE IN AREA         032377
+0859 CSR 51                SETON                     5759  SET LST PAGE         112677
+0860 CSR 51                GOTO #DSPLY                     WRITE DISPLAY        032377
+0861 CSR                   SETON                     57    SET IN PROGRESS      032477
+0862 C*
+0863 C********************************************************************
+0864 C*
+0865 C*  SCAN ADD AREA
+0866 C*
+0867 C********************************************************************
+0868 C*
+0869 CSR         #ADDA1    TAG
+0870 CSR         #KEY      ADD  1         #KEY             INCREMENT
+0871 CSR         #KEY      COMP EOAD                 59    END OF ADD AREA
+0872 CSR 59                GOTO #DSPLY                     OUTPUT SCREEN
+0873 CSR         #KEY      CHAINCXREF                49
+0874 CSR         #ARG1L    COMP CUSZP                55    * IS                 032677
+0875 CSRN55      #ARG2L    COMP CNAM                 55    * IT
+0876 CSR 55                GOTO #ADDA1                     LESS THAN
+0877 CSR         #ARG1H    COMP CUSZP                  55  * WITHIN             032877
+0878 CSRN55      #ARG2H    COMP CNAM                   55  * RANGE              032677
+0879 CSRN55      #CNTA     ADD  1         #CNTA   20       COUNT ADD RECS       032677
+0880 CSR 55                GOTO #ADDA1                     *   NO   *           032677
+0881 CSR                   GOTO #RTRN                      ** YES **            032677
+0882 C********************************************************************
+0883 C*
+0884 C*  ALPHA SEARCH FOR A MATCH OF DATA ENTERED
+0885 C*
+0886 C********************************************************************
+0887 CSR         #SRCH     TAG
+0888 CSR                   EXSR #SETUP                     SET UP HI & LO
+0889 CSR 50                GOTO #CANCL                     CANCEL & RETURN
+0890 C********************************************************************
+0891 C**  BINARY SEARCH
+0892 C********************************************************************
+0893 CSR                   Z-ADD1         #KEY             READ CTL RECORD
+0894 CSR         #KEY      CHAINCXREF                49    CNTL RECORD
+0895 CSRN58                MOVE EOPD      $HI     40       SET INITIAL          031377
+0896 CSR                   MOVE 0002      $LO     40       LIMITS
+0897 CSR         #SERCH    TAG
+0898 CSR         $HI       SUB  $LO       $DIF    40       * FIND REC NO.
+0899 CSR         $DIF      DIV  2         $DIF           55 EXIT ON ZERO        032277 DEL NXT
+0900 CSR         $LO       ADD  $DIF      #KEY    40       GET NEXT REC NO
+0901 CSR         #KEY      CHAINCXREF                49
+0902 CSR         #ARG1L    COMP CUSZP                56  50* TEST
+0903 CSR 50      #ARG2L    COMP CNAM                 56  50* FOR
+0904 CSR 50      0         COMP CNUM                 56    * HIGH
+0905 CSR 56                MOVE #KEY      $LO              LOOK LOWER
+0906 CSRN56                MOVE #KEY      $HI              LOOK HIGHER
+0907 CSRN55                GOTO #SERCH
+0908 CSRN56      #KEY      SUB  1         #KEY             READ 1 MORE          032577
+0909 CSR         #KEY      ADD  1         LOLIM   40       SET START
+0910 CSR                   GOTO DSPLY                      DISPLAY DATA
+0911 C********************************************************************
+0912 C*
+0913 C*  CANCEL ROUTINE FOR SCREEN CUSR01
+0914 C*
+0915 C********************************************************************
+0916 CSR         #CANCL    TAG
+0917 CSR 01 39                                             RESET ON CR010 SCREEN032677
+0918 COR 04 31                                             TOO WIDE CNCL        112577
+0919 COR KK                SETOF                     525850CANCEL CMD KEY       032677
+0920 CSR                   SETOF                     5154                       031377
+0921 CSRNKKN31             SETON                     90    O/P ERR LINE         031377
+0922 CSR                   SETOF                     576162                     032477
+0923 CSR                   SETOF                     555659
+0924 CSR                   GOTO XITSR                      RETURN TO FIRST
+0925 C********************************************************************
+0926 C*
+0927 C*  CALCULATE START RECORD ADDRESS FOR NEXT PAGE
+0928 C*
+0929 C********************************************************************
+0930 CSR         PAGING    TAG
+0931 CSR KI      PCNT      COMP 1                        53 FIRST PAGE          112577
+0932 CSR 53 KI             MOVEL'0250'    MIC#             * FIRST PAGE         031377
+0933 CSR KH 57 59          MOVEL'0270'    MIC#             LAST PAGE            112577
+0934 CSR KH 57 59                                                               112577
+0935 COR 53 KI             SETON                     90    * WRITE MSG          031377
+0936 CSR 90                GOTO XITSR                                           031377
+0937 CSR KH                GOTO PGFWD                      PG FWD - EXIT
+0938 CSRN57                GOTO #NOADD                     NOT RDING ADDA
+0939 CSR         #CNT      SUB  #CNTA     $DIFF   50
+0940 CSR         $DIFF     ADD  9         $DIFF        56  RE-READ ALL
+0941 CSR                   Z-ADDHISTOP    #KEY             ADDS
+0942 CSR                   Z-ADD#KEY      #SAVE            RANGE TST            112877
+0943 CSRN56      #KEY      SUB  $DIFF     #KEY             SET IN PRIME
+0944 CSR                   GOTO #KYTST                     TST KEY IN RNG
+0945 CSR         #NOADD    TAG
+0946 CSR                   Z-ADD#KEY      #SAVE            RANGE TST            112877
+0947 CSR         #KEY      SUB  #CNT      #KEY             RESET PAGE
+0948 CSR         #KEY      SUB  8         #KEY             BACK 1 FULL PGE
+0949 CSR         #KYTST    TAG
+0950 CSRN58                GOTO #KTSTE                     EXIT IF NOT WIDEN    112877
+0951 CSR         #KEY      COMP HISTRT               56  56 CALC REQD ?         112877
+0952 CSR 56                GOTO #KTSTE                      NO
+0953 CSR         #KEY      COMP LOSTOP               56  56 BETWEEN ?           112877
+0954 CSR 56      #KEY      SUB  HISTRT    $DIFF            HOW MUCH             112877
+0955 CSR 56      LOSTOP    ADD  $DIFF     #KEY             ADJUST FROM LOSTOP   112877
+0956 CSR 56                SETOF                     61    SET TO TEST          112877
+0957 CSR 56                GOTO #KTSTE                     EXIT
+0958 CSR         #SAVE     COMP LOSTOP                 56  ALWAYS BELOW?        112877
+0959 CSR 56                GOTO #KTSTE                     EXIT                 112877
+0960 CSR         HISTRT    SUB  LOSTOP    $DIFF            GET DIFF             112877
+0961 CSR         #KEY      SUB  $DIFF     #KEY             ADJUST               112877
+0962 CSR                   SETOF                     61    SET TO TEST LOSTOP   112877
+0963 CSR         #KTSTE    TAG
+0964 CSR         #KEY      COMP LOLIM                  5353BELOW LO LIMIT
+0965 CSR 53                Z-ADDLOLIM     #KEY             SET TO BEGIN
+0966 CSR                   SETOF                     5759                       031377
+0967 CSR         #KEY      SUB  1         #KEY             ADJUST
+0968 CSR                   Z-ADD0         #CNTA
+0969 CSR         PCNT      SUB  2         PCNT             BACK UP TWO PGS      112577
+0970 CSR         PGFWD     TAG
+0971 CSR                   SETOF                     59                         112277
+0972 CSR                   GOTO DSPLY
+0973 C********************************************************************
+0974 C*
+0975 C*  EXIT ALPHA SEARCH ROUTINE
+0976 C*
+0977 C********************************************************************
+0978 CSR         EXITSR    TAG
+0979 CSR                   SETOF                     5759  RESET ADDA READ      031377 FROM 794
+0980 CSR         XITSR     TAG                             $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+0981 CSR                   ENDSR
+0982 C********************************************************************
+0983 C*
+0984 C*  ROUTINE TO SET UP HIGH & LOW LIMITS AND WIDEN THEM
+0985 C*
+0986 C********************************************************************
+0987 CSR         #SETUP    BEGSR
+0988 CSR    52             GOTO WIDEN
+0989 CSR                   Z-ADD0         #CNTW   20       INITIAL VALUE
+0990 CSR                   MOVE CUSTNA    #LOW   27        SET UP -
+0991 CSR                   MOVELSCZIP     #LOW             ARGUMENT
+0992 CSR                   MOVE #LOW      #HI    27        INITIAL STOP
+0993 CSR         #FIND     TAG
+0994 CSR                   MOVE #HI       #TST    1        TES FOR LAST
+0995 CSR         #TST      COMP ' '                  51    SIG. CHAR. ENT.
+0996 CSR 51                GOTO SAVE
+0997 CSR         #CNTW     ADD  1         #CNTW            COUNT BLANKS
+0998 CSR                   MOVEL#HI       #LESS1 26        * SHIFT
+0999 CSR                   MOVE #LESS1    #HI              * RIGHT
+1000 CSR                   GOTO #FIND                      GOTO TEST
+1001 CSR         SAVE      TAG
+1002 CSR         #CNTW     ADD  1         WRK1    20       SAVE NEXT COUNT
+1003 CSR                   MOVEL#HI       WRK2   26        NEXT WIDEN
+1004 CSR                   GOTO #LIMIT
+1005 CSR         WIDEN     TAG
+1006 CSR                   SETOF                     61    RESET
+1007 CSR                   MOVE LOLIM     LOSTOP  40       LOW LIMIT STOP       112577
+1008 CSR                   Z-ADDHISTOP    HISTRT  40     50HI LIMIT START       112577
+1009 CSR 50      #KEY      ADD  1         HISTRT           SET TO LAST          112577
+1010 CSR                   Z-ADD0         HISTOP           RESET                112577
+1011 CSR                   SETON                     58    SET FOR WIDEN
+1012 CSR                   MOVE WRK1      #CNTW            RESTORE
+1013 CSR         #CNTW     ADD  1         WRK1             SET FOR NEXT
+1014 CSR         WRK1      COMP 28                   50  50ENTIRE FILE          032977
+1015 CSR 50                MOVEL'0200'    MIC#             TOO WIDE             031377
+1016 CSR 50                MOVE '99'      WRK1             TOO WIDE SW          112277
+1017 CSR 50                SETON                     90    WRITE MSG            031377
+1018 CSR 50                GOTO #OUT                       EXIT WITH ERROR
+1019 CSR                   MOVE WRK2      #LESS1           RESTORE
+1020 CSR                   MOVE WRK2      #HI              * RESET
+1021 CSR                   MOVEL#HI       WRK2             * NEXT WIDEN
+1022 CSR 58                MOVE #LESS1    #LES1  26        SET FOR CALC LO
+1023 CSR         #LIMIT    TAG
+1024 CSR                   Z-ADD0         #CNTA            RESET                112677
+1025 CSR                   MOVEL#LESS1    #HI              ** FILL WITH
+1026 CSR                   MOVE '9'       #HI              ** NINES
+1027 CSR 58                MOVEL#LES1     #LOW             * FILL WITH
+1028 CSR 58                MOVE ' '       #LOW             * BLANKS
+1029 CSR         #CNTW     SUB  1         #CNTW          51 COUNT FLD FULL
+1030 CSR 51                GOTO #OUT                       EXIT
+1031 CSR                   MOVE #HI       #LESS1           SET FOR
+1032 CSR 58                MOVE #LOW      #LES1            NEXT LOOP
+1033 CSR                   GOTO #LIMIT
+1034 CSR         #OUT      TAG
+1035 CSR                   Z-ADD0         PCNT             RESET
+1036 CSR                   SETON                     52    FRST TIME SWTCH
+1037 CSR                   MOVE #LOW      #ARG2L 25        * SEARCH
+1038 CSR                   MOVEL#LOW      #ARG1L  20       * WORK
+1039 CSR                   MOVE #HI       #ARG2H 25        * FIELDS
+1040 CSR                   MOVEL#HI       #ARG1H  20       *
+1041 CSR                   SETOF                     625759                     032377
+1042 CSR                   ENDSR
+1043 C*
+1044 OWORKSTN D        91 01
+1045 O                                   K8 'CR010   '
+1046 O                                    4 '0010'
+1047 O        D        04NKKN31
+1048 O       OR        01 39N90
+1049 O                                   K6 'CUSR01'
+1050 O                         #LOW      27
+1051 O                       13CN        81 '      '                            112577
+1052 O                         CM     B 306                                     112577
+1053 O                         CA1    B 531                                     112577
+1054 O                         CA2    B 639                                     112577
+1055 O                       90MIC#     645                                     031777
+1056 O        D        02 91
+1057 O                                   K8 'CR020   '
+1058 O                                   43 '0010'                              031777
+1059 OWORKSTN D        03 91
+1060 O                                   K8 'CR030   '
+1061 O                                  588 '0010'                              031777
+1062 O        D        05N12
+1063 O                                   K5 'CR010'
+1064 O        D        02 27N90
+1065 O       OR        02 34N90
+1066 O       OR        03 99N90
+1067 O       OR        03 31N90
+1068 O       OR        04 KK
+1069 O       OR        04 31
+1070 O                                   K5 'CR010'
+1071 O        D        90 01N91
+1072 O                                   K5 'CR010'
+1073 O                       39MIC#       6                                     033177 FROM 1062
+1074 O                       42           4 '0090'
+1075 O                       36           4 '0095'
+1076 O                       37           4 '0105'
+1077 O                       46           4 '0100'
+1078 O                 45                 4 '0080'
+1079 O                       38        0004 '0330'
+1080 O        D        47 01N32
+1081 O       OR        03 27N90
+1082 O                                   K5 'CR020'
+1083 O                         CUSTNO    14
+1084 O                         CUSNM     39
+1085 O                         UDATE Y    8
+1086 O        D        02 90N91
+1087 O                                   K5 'CR020'
+1088 O                    45             43 '0080'                              031777
+1089 O                    41             43 '0165'                              031777
+1090 O                    40             43 '0160'                              031777
+1091 O                    39             43 '0150'                              031777
+1092 O                    42             43 '0090'                              031777
+1093 O        D        02N90
+1094 O       AND      N27N32N34
+1095 O       OR        03N90 28
+1096 O       OR        03N90 29
+1097 O                                   K5 'CR030'
+1098 O                         UDATE Y    8
+1099 O                         CUSTNOZ   14
+1100 O                         CUSNM     39
+1101 O                         CHKNO Z   45
+1102 O                         CHKDATY   53
+1103 O                         AMOUNTJ   66
+1104 O                         INV,1 Z   80
+1105 O                         INV,2 Z  154
+1106 O                         INV,3 Z  228
+1107 O                         INV,4 Z  302
+1108 O                         INV,5 Z  376
+1109 O                         INV,6 Z  450
+1110 O                         INV,7 Z  524
+1111 O                N21      DTE,1 Y   95
+1112 O                N22      DTE,2 Y  169
+1113 O                N23      DTE,3 Y  243
+1114 O                N24      DTE,4 Y  317
+1115 O                N25      DTE,5 Y  391
+1116 O                N26      DTE,6 Y  465
+1117 O                N17      DTE,7 Y  539
+1118 O                N21      ORG,1 J  113
+1119 O                N22      ORG,2 J  187
+1120 O                N23      ORG,3 J  261
+1121 O                N24      ORG,4 J  335
+1122 O                N25      ORG,5 J  409
+1123 O                N26      ORG,6 J  483
+1124 O                N17      ORG,7 J  557
+1125 O                N21      NET,1 J  128
+1126 O                N22      NET,2 J  202
+1127 O                N23      NET,3 J  276
+1128 O                N24      NET,4 J  350
+1129 O                N25      NET,5 J  424
+1130 O                N26      NET,6 J  498
+1131 O                N17      NET,7 J  572
+1132 O                N21      DIS,1 J  140
+1133 O                N22      DIS,2 J  214
+1134 O                N23      DIS,3 J  288
+1135 O                N24      DIS,4 J  362
+1136 O                N25      DIS,5 J  436
+1137 O                N26      DIS,6 J  510
+1138 O                N17      DIS,7 J  584
+1139 O                      N21AST,1   0072
+1140 O                      N22AST,2   0146
+1141 O                      N23AST,3   0220
+1142 O                      N24AST,4   0294
+1143 O                      N25AST,5   0368
+1144 O                      N26AST,6   0442
+1145 O                      N17AST,7   0516
+1146 O                                   67 '1'
+1147 O                                  141 '2'
+1148 O                                  215 '3'
+1149 O                                  289 '4'
+1150 O                                  363 '5'
+1151 O                                  437 '6'
+1152 O                                  511 '7'
+1153 O        D        03 90N91
+1154 O       AND      N79
+1155 O                                   K5 'CR030'
+1156 O                         UDATE Y    8
+1157 O                         CUSTNOZ   14
+1158 O                         CUSNM     39
+1159 O                         CHKNO Z   45
+1160 O                         CHKDATY   53
+1161 O                         AMOUNTJ   66
+1162 O                         L1       140
+1163 O                         L2       214
+1164 O                         L3       288
+1165 O                         L4       362
+1166 O                         L5       436
+1167 O                         L6       510
+1168 O                         L7       584
+1169 O                                  588 '0020'
+1170 O                       40         588 '0170'
+1171 O                       80         588 '0210'
+1172 O                 16 28            588 '0205'
+1173 O                 16 29            588 '0250'
+1174 O                       88         588 '0340'
+1175 O                       60         588 '0350'
+1176 O                       45         588 '0080'
+1177 O                       82         588 '0180'
+1178 O                       84         588 '0190'
+1179 O                       39         588 '0325'
+1180 O                       38        0588 '0330'
+1181 O        E        79 90
+1182 O                                   K5 'CR030'
+1183 O                         UDATE Y    8
+1184 O                         CUSTNOZ   14
+1185 O                         CUSNM     39
+1186 O                         CHKNO Z   45
+1187 O                         CHKDATY   53
+1188 O                         AMOUNTJ   66
+1189 O                         L1       140
+1190 O                         L2       214
+1191 O                         L3       288
+1192 O                         L4       362
+1193 O                         L5       436
+1194 O                         L6       510
+1195 O                         L7       584
+1196 O                       71AST,1   0072
+1197 O                       72AST,2   0146
+1198 O                       73AST,3   0220
+1199 O                       74AST,4   0294
+1200 O                       75AST,5   0368
+1201 O                       76AST,6   0442
+1202 O                       77AST,7   0516
+1203 O                       71NET,1 J  128
+1204 O                       72NET,2 J  202
+1205 O                       73NET,3 J  276
+1206 O                       74NET,4 J  350
+1207 O                       75NET,5 J  424
+1208 O                       76NET,6 J  498
+1209 O                       77NET,7 J  572
+1210 O                                  588 '0000'
+1211 OCUSTMST E        95
+1212 O                         CRDTD    150P
+1213 O                       19UDATE    138                                     033177
+1214 OCASHDTL E        86
+1215 O                      N02REC       14
+1216 O                 93      NEW       14
+1217 OCASHDTL E        87N31
+1218 O                                    2 'CR'
+1219 O                         CUSTNO     8
+1220 O                         INVNO     14
+1221 O                         CKDAT     18P
+1222 O                         AMTPD     23P
+1223 O                         CDSAM     27P
+1224 O                         CHKNO     31P
+1225 O        E        87 31
+1226 O                         BLANK     32
+1227 ORECDTL  E        89
+1228 O                         AMTRC     29P
+1229 O                         CDSAM     33P
+1230 O                         ASTER   0036
+1231 O        E        94 31
+1232 O                         AMTRC     29P
+1233 O                         CDSAM     33P

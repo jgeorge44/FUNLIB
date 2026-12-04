@@ -1,0 +1,67 @@
+0001 H      16                                     01                     DRAW01
+0002 F* CREATE/UPDATE PICTURE FILE AT WORKSTATION
+0003 FPICTURE UC  F 128 128R           DISK
+0004 FWS      CD  F    1920            WORKSTN
+0005 E                    A          24 79
+0006 E                    B          24128
+0007 IPICTURE NS  01   1NCX
+0008 I                                        8  86 A,X       07
+0009 I                                        1 128 B,X       07
+0010 IWS      NS  05
+0011 I                                        11896 A
+0012 C                     EXSR FIRST
+0013 C           LOOP      TAG
+0014 C                     EXSR DISKIN
+0015 C                     SETOF                     KAKB
+0016 C                     READ WS
+0017 C   KA                Z-ADD1         START
+0018 C   KB      START     SUB  24        START        0202
+0019 C   KB 02             Z-ADD1         START
+0020 C  NKANKB             EXSR DISKO
+0021 C  NKG                GOTO LOOP
+0022 C                     SETON                     LR
+0023 C/SPACE 2
+0024 C           FIRST     BEGSR
+0025 C                     Z-ADD1         START   50
+0026 C                     READ WS
+0027 C                     ENDSR
+0028 C/SPACE 2
+0029 C           DISKIN    BEGSR
+0030 C                     SETON                     07
+0031 C                     Z-ADDSTART     RR      50
+0032 C                     Z-ADD1         X       20
+0033 C           IN1       TAG
+0034 C           RR        CHAINPICTURE              02
+0035 C   02                MOVEL'* END *' A,X
+0036 C   02                GOTO INX
+0037 C           RR        ADD  1         RR
+0038 C           X         ADD  1         X
+0039 C           X         COMP 24                   02
+0040 C  N02                GOTO IN1
+0041 C           INX       TAG
+0042 C                     SETON                     03
+0043 C                     EXCPT
+0044 C                     SETOF                     0307
+0045 C                     ENDSR
+0046 C/SPACE 2
+0047 C           DISKO     BEGSR
+0048 C                     Z-ADD1         X
+0049 C           DISK1     TAG
+0050 C           START     CHAINPICTURE              02
+0051 C   02                Z-ADD1         START
+0052 C   02                GOTO DISKX
+0053 C                     SETON                     04
+0054 C                     EXCPT
+0055 C                     SETOF                     04
+0056 C           START     ADD  1         START
+0057 C           X         ADD  1         X
+0058 C           X         COMP 24                   02
+0059 C  N02                GOTO DISK1
+0060 C           DISKX     ENDSR
+0061 C/SPACE 2
+0062 OWS      E        03
+0063 O                                   K8 'S1      '
+0064 O                         A      B1896
+0065 OPICTURE E        04
+0066 O                         B,X    B 128
+0067 O                         A,X    B  86

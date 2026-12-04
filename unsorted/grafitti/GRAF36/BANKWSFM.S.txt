@@ -1,0 +1,21 @@
+0001 SAMOUNTS   0124
+0002 D          17 132Y                                CCOMPOUND INTEREST
+0003 D          75 305Y                                CDO NOT ENTER ANY DECIMAX
+0004 DLS. USE 'FIELD EXIT' AFTER KEYING IN DIGITS.
+0005 D          22 621Y                                CENTER STARTING BALANCE
+0006 D          21 721Y                                CENTER ANNUAL INT RATE
+0007 D          21 821Y                                CENTER MONTHLY DEPOSIT
+0008 D          22 921Y                                CENTER NUMBER OF MONTHS
+0009 DPRINC      9 644Y  YN   BY                Y
+0010 DANNINT     4 749Y  YN   B                 Y
+0011 DDEPOST     9 844Y  YN   B                 Y
+0012 DNUMBNO     4 949Y  YN   B    Y            Y
+0013 D          10 656Y                                CXXXXXXX.XX
+0014 D          10 756Y                                C     X.XXX
+0015 D          10 856Y                                CXXXXXXX.XX
+0016 D          10 956Y                                C      XXXX
+0017 D          121325Y                                CAMOUNT SAVED
+0018 D          151425Y                                CINTEREST EARNED
+0019 DPRINC1    131341Y  N
+0020 DINT       131441Y  N
+0021 D          1524 3Y                                CCMD 7 - EOJ

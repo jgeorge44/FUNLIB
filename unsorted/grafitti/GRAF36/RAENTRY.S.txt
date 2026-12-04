@@ -1,0 +1,115 @@
+0001 JRAENTRY RAENTRI         DEMO    0434
+0002 TINVADJ  DEMO    INVADJ
+0003 MITEMMST DEMO    ITEM    ITNBR8            06
+0004 SINV010  IW
+0005 D            0236                Y     Y          P'INTERACTIVE'
+0006 D            0426                Y     Y          P'INVENTORY RECEIPTS/ADJX
+0007 DUSTMENTS'
+0008 D            1026                        Y        P'Enter Your ID'
+0009 DOPID        1046Y  Y  Y  01         Y     Y
+0010 D            1526                        Y        P'Select Function'
+0011 DRCDT        1546Y  YN   Z04     Y         Y
+0012 D            1726                                 P'RECEIPTS     -1'
+0013 D            1926                                 P'ADJUSTMENTS  -2'
+0014 D            2206                                 P'PRESS REC ADV TO CONTIX
+0015 DNUE'
+0016 D            2312                                 P'CK12 TO END SESSION'
+0017 CIW                   EXSR CMDCHK
+0018 CIW 20                MSG  'INVALID COMMAND KEYX
+0019 C PRESSED'
+0020 CIW KL                SETON                     EW    END-OF-SESSION
+0021 CIW KL                GOTO ENDIW
+0022 CIW         OPID      COMP '     '                  01
+0023 CIW 01                MSG  'INVALID I.D.'
+0024 CIW         RCDT      COMP '1'                  040403 RECEIPTS 03
+0025 CIWN03      RCDT      COMP '2'                  040402 ADJUSTMENTS 02
+0026 CIW 04                MSG  'FUNCTION SELECTED NX
+0027 COT VALID NOW'
+0028 CIW 02                MOVEL'ADJUSTME'FUNCTI 11
+0029 CIW 02                MOVE 'NTS'     FUNCTI
+0030 CIW 03                MOVEL'RECEIPTS'FUNCTI
+0031 CIW                   MOVE UDATE     DATE
+0032 CIW         ENDIW     TAG
+0033 SINV020                            Y
+0034 D            0231                Y                P'INVENTORY'
+0035 DFUNCTI      0241Y               Y
+0036 D            0726                        Y        P'Transaction Quantity'
+0037 DTRAMT       0750Y  YS   Z05     Y         Y
+0038 D            0926                        Y        P'Item Number'
+0039 DITNBR       0950Y  YN   Z06     Y         Y
+0040 D            1126                        Y        P'P.O./Memo Reference'
+0041 DREFER       1150Y  Y     07     Y         Y
+0042 D            2206                                 P'PRESS REC ADV TO CONTIX
+0043 DNUE'
+0044 D            2312                                 P'CK12 TO END SESSION'
+0045 C                     SETOF                     05
+0046 C                     EXSR CMDCHK
+0047 C   20                MSG  'INVALID COMMAND KEYX
+0048 C PRESSED'
+0049 C   KL                SETON                     EW    END-OF-SESSION
+0050 C   KL                GOTO END01                      EXIT
+0051 C                     MOVE ITNBR     ITNBR8  80
+0052 C                     GET  ITEMMST              06
+0053 C   06                MSG  'ITEM NUMBER IS INVAX
+0054 CLID'
+0055 C           TRAMT     COMP 0                      1415
+0056 C   15                MSG  'QUANTITY ZERO'      05
+0057 C   03 14             MSG  'RECEIPT QUANTITY CAX05
+0058 CN NOT BE NEGATIVE'
+0059 C           REFER     COMP ' '                      07
+0060 C   07                MSG  'REFERENCE INFORMATIX
+0061 CON IS BLANK'
+0062 C           END01     TAG
+0063 SINV030                             Y
+0064 D            0231                Y                P'INVENTORY'
+0065 DFUNCTI      0241Y               Y
+0066 D            0726                        Y        P'Transaction Quantity'
+0067 DTRAMT       0750Y J
+0068 D            0926                        Y        P'Item Number'
+0069 DITNBR       0950Y
+0070 D            1126                        Y        P'P.O./Memo Reference'
+0071 DREFER       1150Y
+0072 D            1426                        Y        P'Item Description'
+0073 DITDSC       1450Y
+0074 D            1715                        Y        P'PLEASE VERIFY ENTRY ANX
+0075 DD ACCEPT, RETRY, OR CANCEL'
+0076 D            2206                                 P'PRESS REC ADV TO ACCEPX
+0077 DT, CK07 TO RETRY'
+0078 D            2312                                 P'CK11 TO CANCEL'
+0079 C                     EXSR CMDCHK
+0080 C   20 KK
+0081 COR 20 KG             GOTO PROCES
+0082 C   KL
+0083 COR 20                MSG  'INVALID COMMAND KEYX
+0084 C PRESSED'
+0085 C           PROCES    TAG
+0086 C   KG                PUTS INV020
+0087 C   KK                GOTO END03
+0088 C                     GET  ITEMMST              06    REREAD RECORD
+0089 C           TRAMT     ADD  QTYOH     NEWOH   50   08
+0090 C   08                MSG  'QUANTITY ONHAND WILX
+0091 CL BE NEGATIVE'
+0092 C                     MOVE NEWOH     QTYOH
+0093 C                     PUT  ITEMMST
+0094 C   02                PUT  INVADJ               11
+0095 C   03                PUT  INVADJ               17
+0096 C           END03     TAG
+0097 C                     Z-ADD0         TRAMT
+0098 C                     Z-ADD0         ITNBR
+0099 CSR         CMDCHK    BEGSR
+0100 CSR                   SETOF                     20
+0101 CSR KG
+0102 COR KH
+0103 COR KI
+0104 COR KJ
+0105 COR KK
+0106 COR KQ                SETON                     20
+0107 CSR KR
+0108 COR KS
+0109 COR KT
+0110 COR KU
+0111 COR KV
+0112 COR KW
+0113 COR KX
+0114 COR KY                SETON                     20
+0115 CSR                   ENDSR

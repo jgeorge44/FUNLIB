@@ -1,0 +1,25 @@
+         TITLE 'RPG II WAIT ROUTINE'
+SUBRWT   START 0                       RPG II LINKAGE TO INTERVAL TIMER WAIT
+         ST    RXR1+3,XR1              SAVE XR1
+         ST    RXR2+3,XR2              SAVE XR2
+         ST    RTN+3,ARR               SAVE PARM @
+         L     RTN+3,XR1               LOAD PARM @ IN XR1
+         MVC   MOVE+4(2),2(,XR1)       SET UP MOVE INSTRUCTION
+         LA    TRB,XR2                 LOAD @ OF TRB IN XR2
+MOVE     MVC   $TRBTIME(6,XR2),#       MOVE TIME FIELD TO TRB
+         LA    3(,XR1),XR1             INCREMENT XR1 TO RETURN @
+         ST    RTN+3,XR1               SAVE RETURN @
+         SPACE
+         $SIT  ITYPE-WAIT,TYPE-DEC
+         SPACE
+RXR1     LA    #,XR1                   RESTORE XR1
+RXR2     LA    #,XR2                   RESTORE XR2
+RTN      B     #                       RETURN TO CALLER
+         SPACE 2
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+         SPACE
+TRB      $TRB  V-ALL
+         END

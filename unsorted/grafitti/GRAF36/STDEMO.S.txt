@@ -1,0 +1,512 @@
+0001 H      16                      B                                     STDEMO
+0002 FSMF     ID       1584            SPECIAL       SUBRSM
+0003 FREPORT  CP  F    1088            WORKSTN                                  0003
+0004 F                                              KSLN   L
+0005 E                    INP        33 48               SPREAD RECORD
+0006 E                    PRG        16  6               PROG NAME              0008
+0007 E                    PSZ        16  3 0             SIZE                   0009
+0008 E                    PWS        16  2               WORK STATION           0011
+0009 E                    PST        16  1               STATUS                 0012
+0010 E                    PID     1  25  1   PNM     6   SYS PROG NAMES
+0011 E                    DLN      1088  1               DISPLAY LINE           0014
+0012 E                    HSZ        16  2 0             SIZE HEADINGS
+0013 E                    BLN        18  1               BINARY ROW
+0014 IREPORT  NS
+0015 I                                        1   60NOTHNG
+0016 ISMF     AA  01                                                            0016
+0017 I                                        11584 INP
+0018 I*
+0019 I*
+0020 I*
+0021 I            DS
+0022 I                                        11584 INP
+0023 I                                        11088 DLN
+0024 I*
+0025 I*
+0026 I*
+0027 I            DS
+0028 I                                        1  48 REC
+0029 I*
+0030 I*
+0031 I*            DEFINITION OF COMMON AREA
+0032 I*
+0033 I*
+0034 I*
+0035 I                                        1   10RETURN
+0036 I                                        2   30REC#
+0037 I                                        4   4 INUSZ
+0038 I* UNUSED SPACE                          6  48
+0039 I*
+0040 I*
+0041 I*            DEFINITION OF TASK AREA
+0042 I                                        1   1 INSTAT
+0043 I                                        2   2 INTMSS
+0044 I                                        3   3 INTWSC
+0045 I                                        4   4 INTID#
+0046 I                                        5   5 INPRI#
+0047 I                                        6  13 INTUID
+0048 I                                       14  14 MRTFLG
+0049 I                                       15  15 NRTFLG
+0050 I                                       16  23 INTPRC
+0051 I                                       24  31 INTPGM
+0052 I                                       32  33 INTJID
+0053 I                                       34  34 NEPFLG
+0054 I* UNUSED SPACE                         35  48
+0055 I*
+0056 I*
+0057 I*
+0058 I*            DATA STRUCTURE FOR LOCAL DATA AREA
+0059 I*
+0060 I*
+0061 IDUMMY      UDS
+0062 I                                        1   20SECOND
+0063 I                                        3   40SCALE
+0064 I                                        5   8 OPT
+0065 C                     EXSR SETUP                      SETUP ROUTINE
+0066 C           LOOP      TAG
+0067 C                     EXSR CLEAR                      CLEAR FOR NEXT
+0068 C                     EXSR STATUS                     GET STATUS INFO
+0069 C                     EXSR MOVARY                     MOVE DATA TO
+0070 C*                                                    WORK ARRAYS
+0071 C                     EXSR DSPLY                      WRITE TO SCREEN
+0072 C                     EXSR DELAY                      DELAY FOR TIME
+0073 C                     GOTO LOOP                       DO NEXT SNAP
+0074 C*
+0075 C*
+0076 C******************************************    *********************
+0077 C*
+0078 C*
+0079 C           STATUS    BEGSR
+0080 C                     READ SMF
+0081 C                     ENDSR
+0082 C*
+0083 C*
+0084 C*
+0085 C******************************************    *********************
+0086 C*
+0087 C*
+0088 C           MOVARY    BEGSR
+0089 C                     MOVE INP,1     REC              COMMON AREA
+0090 C           REC#      SUB  1         TASK#   20
+0091 C           TASK#     COMP 32                   61    > 32 TASK ?
+0092 C* COMPUTE CURRENT USER AREA SIZE                                          0235
+0093 C                     MOVELBIT       CNVI
+0094 C                     MOVE INUSZ     CNVI                                  0236
+0095 C                     EXSR CNVDEC                                          0237
+0096 C                     Z-ADDCNVO      USIZE   30                            0238
+0097 C           USIZE     ADD  USIZE     USIZE                                 0239
+0098 C                     TIME           XTIME   60
+0099 C*
+0100 C*   GET TASK STATUS
+0101 C           TASK#     ADD  1         TSKEND  20
+0102 C                     Z-ADD1         X                SAVE POINTER
+0103 C                     Z-ADD1         K       20       SPREAD POINTER
+0104 C           MOLOP     TAG                             UNSPREAD REC.
+0105 C           K         ADD  1         K
+0106 C                     MOVE INP,K     REC
+0107 C                     EXSR TASK                       MOVE TO SAVE AR
+0108 C           K         COMP TSKEND                   58ALL DONE
+0109 C     N58             GOTO MOLOP                      NO. CONTINUE
+0110 C                     ENDSR
+0111 C*
+0112 C*
+0113 C*
+0114 C******************************************    *********************
+0115 C*
+0116 C*
+0117 C           TASK      BEGSR
+0118 C*  MOVE TASK DATA TO SAVE ARRAYS
+0119 C           X         COMP 16                   51    > 16 SAVED
+0120 C                     TESTB'7'       INSTAT         52NON-SWAP TASK
+0121 C                     TESTB'1'       INSTAT         53SWAPPABLE TASK
+0122 C                     MOVELINTPGM    HOLDNM  1        1ST CHAR PROG
+0123 C           HOLDNM    COMP ' '                  54  54NAME >= X40
+0124 C      54   HOLDNM    COMP '9'                    5454     <= XF9
+0125 C*                                                    54 IS YES
+0126 C* ACCUMULATE TOTAL SWAPPABLE PROGRAM SIZES
+0127 C                     MOVELBIT       CNVI
+0128 C                     MOVE INTMSS    CNVI
+0129 C                     EXSR CNVDEC                     CONVERT TO DEC.
+0130 C  N52      CNVO      ADD  TOTPSZ    TOTPSZ  40       ADD SWAPPABLE
+0131 C  N52      CNVO      ADD  TOTPSZ    TOTPSZ  40       ADD SWAPPABLE
+0132 C*
+0133 C      51             GOTO TSKEND                     SAVE FULL EXIT
+0134 C*
+0135 C*  10= BOTH USER AND SYSTEM DISPLAY
+0136 C*  11 = SYSTEM TASK DISPLAY ONLY
+0137 C*  12 = USER TASK DISPLAY ONLY
+0138 C*  54 = THIS IS A USER TASK
+0139 C*
+0140 C   54 11             GOTO TSKEND
+0141 C  N54 12             GOTO TSKEND
+0142 C*
+0143 C           CNVO      ADD  CNVO      PSZ,X            SIZE
+0144 C      54             MOVELINTPGM    PRG,X            USER PROG NAME
+0145 C     N54             EXSR ICFNAM                     GET SYS NAME
+0146 C      52             MOVE 'N'       PST,X            NON-SWAPPLBLE
+0147 C      53             MOVE 'S'       PST,X            SWAPPABLE TASK
+0148 C     N52N53          MOVE 'A'       PST,X            ACTIVE TASK
+0149 C                     MOVE INTJID    PWS,X            WS ID
+0150 C*
+0151 C           X         ADD  1         X                INC SAVE POINT
+0152 C           TSKEND    ENDSR
+0153 C*                                                                         0315
+0154 C********************************************************************      0316
+0155 C*                                                                         0317
+0156 C*                                                                         0334
+0157 CSR         CNVDEC    BEGSR                                                0335
+0158 CSR                   EXIT SUBRBO                                          0336
+0159 CSR                   RLABL          CNVI    2                             0337
+0160 CSR                   RLABL          CNVO    40                            0338
+0161 CSR                   ENDSR                                                0339
+0162 C*                                                                         0340
+0163 C*                                                                         0341
+0164 C******************************************    *******
+0165 C**
+0166 C**
+0167 C           ICFNAM    BEGSR                           *** ICFNAM ***
+0168 C* FOR ICF AND COMMUNICATION FUNCTIONS
+0169 C* INCLUDE APPROP. FUNCTION NAME
+0170 C                     Z-ADD1         L
+0171 C           ICFLP1    TAG
+0172 C           INTID#    COMP PID,L                    70
+0173 C      70             GOTO ICFJMP
+0174 C           L         COMP 25                       70
+0175 C      70             GOTO ICFJMP
+0176 C           L         ADD  1         L
+0177 C                     GOTO ICFLP1
+0178 C           ICFJMP    TAG
+0179 C                     MOVE PNM,L     PRG,X
+0180 C                     ENDSR
+0181 C*
+0182 C******************************************    **********************      0342
+0183 C*                                                                         0343
+0184 C*                                                                         0344
+0185 CSR         CLEAR     BEGSR                           CLEAR ARRAYS         0345
+0186 CSR                   Z-ADD0         X       20       ARRAY POINTER        0346
+0187 C*R                   MOVE '        'PRC                                   0347
+0188 CSR                   MOVE '      '  PRG                                   0348
+0189 CSR                   Z-ADD0         PSZ                                   0349
+0190 C*R                   MOVE '       ' PTY                                   0350
+0191 CSR                   MOVE '  '      PWS                                   0351
+0192 CSR                   MOVE ' '       PST                                   0352
+0193 C*R                   MOVE '        'PPR                                   0353
+0194 CSR                   Z-ADD0         TOTPSZ
+0195 CSR                   ENDSR                                                0355
+0196 C*                                                                         0356
+0197 C*                                                                         0357
+0198 C*                                                                         0358
+0199 C******************************************    **********************      0359
+0200 C*                                                                         0360
+0201 C*                                                                         0361
+0202 CSR         DSPLY     BEGSR                           DISPLAY ON CRT       0362
+0203 C                     MOVE BIT       DLN              SET TO BINARY 0
+0204 C   99                EXSR SCALNG                     AUTO SCALE
+0205 C                     EXSR INDIC                      SET SIZE INDICA
+0206 CSR         TOTPSZ    DIV  USIZE     OVRCMT  42       CAL OVER COMMIT      0363
+0207 C                     SETON                       56
+0208 C                     EXCPT
+0209 C                     SETOF                       56
+0210 C*                    DEBUGREPORT                                          0367
+0211 C                     Z-ADD1         P       40       LINE POINTER
+0212 CSR                   Z-ADD19        L       20       VARABLE LN #         0368
+0213 C*                                                    NOW THE BARS         0390
+0214 CSR         DSP01     TAG                                                  0392
+0215 CSR         L         SUB  1         L                                     0393
+0216 C           L         COMP 3                        70
+0217 CSR         L         COMP 2                        58ARE BARS COMP.       0394
+0218 CSR 58                GOTO DSP02                      IF YES EXIT          0395
+0219 CSR                   EXSR DBARS                      CONSTRUCT BARS       0396
+0220 C                     GOTO DSP01
+0221 CSR         DSP02     TAG                             FINSHED WITH         0400
+0222 C                     SETON                       57
+0223 C                     EXCPT
+0224 CSR                   SETOF                       57
+0225 CSR                   ENDSR                             'THE BARS'         0401
+0226 C*                                                                         0402
+0227 C*                                                                         0403
+0228 C*                                                                         0404
+0229 C******************************************    **********************      0405
+0230 C*                                                                         0406
+0231 C*                                                                         0407
+0232 C*                                                                         0408
+0233 CSR         DBARS     BEGSR                           CONSTRUCT BARS       0409
+0234 C*
+0235 C                     MOVE BIT       DLN,P
+0236 C                     BITON'37'      DLN,P            INSERT CURSOR
+0237 C           P         ADD  1         P
+0238 C                     MOVE BLN,L     DLN,P            BINARY ROW
+0239 C           P         ADD  1         P
+0240 C                     MOVE BLN,10    DLN,P            BINARY COLUMN
+0241 C           P         ADD  1         P
+0242 C*
+0243 C                     Z-ADD1         B       20       REVERSE IMAGE
+0244 C                     SETOF                       59
+0245 C           DBAR1     TAG                                LOOP
+0246 C           PSZ,B     SUB  HDINC     PSZ,B      414042
+0247 C   42                GOTO DBAR4
+0248 C   73 40   PSZ,B     ADD  3         BARWK   20 424040
+0249 C   74 40   PSZ,B     ADD  4         BARWK      424040
+0250 C* 71=1 SCALE  72=2 SCALE 73=3 SCALE 74=4 SCALE
+0251 C* 40=FINISHED 41+INTERIM 42=LAST 43=SWAPPED 44=ACTIVE 45=NON-SWAP
+0252 C           DBAR4     TAG
+0253 C           PST,B     COMP 'N'                  434445
+0254 C      40             BITON'2'       DLN,P            FINISHED
+0255 C     N40 43          BITON'27'      DLN,P            SWAPPED
+0256 C     N40 44          BITON'267'     DLN,P            ACTIVE
+0257 C     N40 45          BITON'2367'    DLN,P            NON-SWAPPABLE
+0258 C           P         ADD  1         P
+0259 C      42 43          MOVEA'SWP'     DLN,P
+0260 C      42 44          MOVEA'ACT'     DLN,P
+0261 C      42 45          MOVEA'NON'     DLN,P
+0262 C*
+0263 C           DBAR2     TAG
+0264 C   59      P         ADD  1         P
+0265 C           P         ADD  3         P
+0266 C           B         COMP TASK#                59    FINISHED TASK?
+0267 C           B         ADD  1         B
+0268 C           B         COMP 16                   58    FINISHED LINE?
+0269 C  N58 59             GOTO DBAR2                      END LINE
+0270 C  N58                GOTO DBAR1                      END TASK
+0271 C*
+0272 C           DBAR3     TAG
+0273 C                     BITON'2'       DLN,P            TRAILING ATR
+0274 C           P         ADD  1         P
+0275 CSR                   ENDSR                                                0460
+0276 C*                                                                         0461
+0277 C*                                                                         0462
+0278 C*                                                                         0463
+0279 C******************************************    **********************      0464
+0280 C           SCALNG    BEGSR                           AUTO SCALE
+0281 C                     Z-ADD16        SCAWRK  20
+0282 C                     EXSR SCAL2                      16K SCALE "?"
+0283 C   58                Z-ADD1         HDINC
+0284 C      58             GOTO SCLEND
+0285 C                     Z-ADD32        SCAWRK
+0286 C                     EXSR SCAL2                      32K SCALE'?'
+0287 C   58                Z-ADD2         HDINC
+0288 C   58                GOTO SCLEND
+0289 C                     Z-ADD48        SCAWRK
+0290 C                     EXSR SCAL2                      48K SCALE '?'
+0291 C   58                Z-ADD3         HDINC
+0292 C   58                GOTO SCLEND
+0293 C                     Z-ADD4         HDINC            64K SCALE
+0294 C*
+0295 C           SCLEND    TAG
+0296 C                     EXSR HDSIZ
+0297 C                     ENDSR
+0298 C*                                                                         0465
+0299 C*
+0300 C*
+0301 C           SCAL2     BEGSR                           DO ALL PROG FIT
+0302 C*                                                    THIS SCALE ?
+0303 C                     SETOF                     58
+0304 C                     Z-ADD0         S       20
+0305 C           SC2LOP    TAG
+0306 C           S         ADD  1         S
+0307 C           PSZ,S     COMP SCAWRK               59
+0308 C  N59      S         COMP 16                       58
+0309 C  N58N59             GOTO SC2LOP
+0310 C                     ENDSR
+0311 C*                                                                         0466
+0312 C*                                                                         0467
+0313 C*
+0314 C*
+0315 C*
+0316 C******************************************    *******************
+0317 C*
+0318 C*
+0319 CSR         DELAY     BEGSR
+0320 CSR                   EXIT SUBRWT
+0321 CSR                   RLABL          HHMMSS
+0322 CSR                   ENDSR
+0323 C*
+0324 C*
+0325 C*
+0326 C*
+0327 C*
+0328 C********************************************************************
+0329 C*
+0330 C*
+0331 CSR         INDIC     BEGSR
+0332 C           PSZ,1     COMP 0                    21
+0333 C           PSZ,2     COMP 0                    22
+0334 C           PSZ,3     COMP 0                    23
+0335 C           PSZ,4     COMP 0                    24
+0336 C           PSZ,5     COMP 0                    25
+0337 C           PSZ,6     COMP 0                    26
+0338 C           PSZ,7     COMP 0                    27
+0339 C           PSZ,8     COMP 0                    28
+0340 C           PSZ,9     COMP 0                    29
+0341 C           PSZ,10    COMP 0                    30
+0342 C           PSZ,11    COMP 0                    31
+0343 C           PSZ,12    COMP 0                    32
+0344 C           PSZ,13    COMP 0                    33
+0345 C           PSZ,14    COMP 0                    34
+0346 C           PSZ,15    COMP 0                    35
+0347 C           PSZ,16    COMP 0                    36
+0348 CSR                   ENDSR
+0349 C******************************************    **********************
+0350 C**
+0351 C**
+0352 C           SETUP     BEGSR
+0353 C           SECOND    COMP 5                      58
+0354 C  N58      SECOND    COMP 60                   58
+0355 C   58                Z-ADD15        SECOND           SET DEFAULT
+0356 C                     MOVEL0000      HHMMSS  60
+0357 C                     MOVE SECOND    HHMMSS
+0358 C*
+0359 C*
+0360 C*
+0361 C           SCALE     COMP 16                       58
+0362 C  N58      SCALE     COMP 32                       58
+0363 C  N58      SCALE     COMP 48                       58
+0364 C  N58      SCALE     COMP 64                       58
+0365 C  N58                SETON                     99    AUTO SCALE
+0366 C     N99   SCALE     DIV  16        HDINC   10
+0367 C     N99             EXSR HDSIZ
+0368 C*
+0369 C* TASK SELECTION OPTION
+0370 C           OPT       COMP 'SYS '                   11SYSTEM ONLY
+0371 C           OPT       COMP 'USER'                   12USER ONLY
+0372 C           OPT       COMP 'BOTH'                   10BOTH SYS/USER
+0373 C  N11N12             SETON                         10DEFAULT BOTH
+0374 C*
+0375 C                     BITOF'01234567'BIT     1
+0376 C                     MOVE BIT       BLN              SET TO BINARY
+0377 C                     BITON'7'       BLN,1
+0378 C                     BITON'6'       BLN,2
+0379 C                     BITON'67'      BLN,3
+0380 C                     BITON'5'       BLN,4
+0381 C                     BITON'57'      BLN,5
+0382 C                     BITON'56'      BLN,6
+0383 C                     BITON'567'     BLN,7
+0384 C                     BITON'4'       BLN,8
+0385 C                     BITON'47'      BLN,9
+0386 C                     BITON'46'      BLN,10
+0387 C                     BITON'467'     BLN,11
+0388 C                     BITON'45'      BLN,12
+0389 C                     BITON'457'     BLN,13
+0390 C                     BITON'456'     BLN,14
+0391 C                     BITON'4567'    BLN,15
+0392 C                     BITON'3'       BLN,16
+0393 C                     BITON'37'      BLN,17
+0394 C                     BITON'36'      BLN,18
+0395 C                     ENDSR
+0396 C*
+0397 C*
+0398 C*
+0399 CSR         HDSIZ     BEGSR                           SET SCALING
+0400 C*
+0401 C                     SETOF                     7374
+0402 C           HDINC     COMP 2                      7172 1&2 SCALES
+0403 C  N71N72   HDINC     COMP 4                      7374 3&4 SCALES
+0404 CSR                   Z-ADD17        H       20
+0405 CSR                   Z-ADD0         HSZ
+0406 CSR                   Z-ADD0         HDCNT   20
+0407 CSR         HDLOP     TAG
+0408 CSR         H         SUB  1         H
+0409 CSR         H         COMP 0                        58
+0410 CSR 58                GOTO HDEND
+0411 CSR         HDCNT     ADD  HDINC     HDCNT
+0412 CSR                   Z-ADDHDCNT     HSZ,H
+0413 CSR                   GOTO HDLOP
+0414 CSR         HDEND     ENDSR
+0415 OREPORT  E        56                                                       0476
+0416 O*                                                                         0477
+0417 O*       SCREEN 1                                                          0478
+0418 O*                                                                         0479
+0419 O                                   K8 'SCREEN01'                          0480
+0420 O                         XTIME      8 '  :  :  '                          0481
+0421 O                         HSZ       56 '  K'
+0422 O                       36PSZ,16   200 '   K'
+0423 O                       35PSZ,15   197 '   K'
+0424 O                       34PSZ,14   194 '   K'
+0425 O                       33PSZ,13   191 '   K'
+0426 O                       32PSZ,12   188 '   K'
+0427 O                       31PSZ,11   185 '   K'
+0428 O                       30PSZ,10   182 '   K'
+0429 O                       29PSZ,9    179 '   K'
+0430 O                       28PSZ,8    176 '   K'
+0431 O                       27PSZ,7    173 '   K'
+0432 O                       26PSZ,6    170 '   K'
+0433 O                       25PSZ,5    167 '   K'
+0434 O                       24PSZ,4    164 '   K'
+0435 O                       23PSZ,3    161 '   K'
+0436 O                       22PSZ,2    158 '   K'
+0437 O                       21PSZ,1    155 '   K'                              0484
+0438 O                         PRG,1     62                                     0483
+0439 O                         PRG,2    110
+0440 O                         PRG,3     68
+0441 O                         PRG,4    116
+0442 O                         PRG,5     74
+0443 O                         PRG,6    122
+0444 O                         PRG,7     80
+0445 O                         PRG,8    128
+0446 O                         PRG,9     86
+0447 O                         PRG,10   134                                     0483
+0448 O                         PRG,11    92
+0449 O                         PRG,12   140
+0450 O                         PRG,13    98
+0451 O                         PRG,14   146
+0452 O                         PRG,15   104
+0453 O                         PRG,16   152
+0454 O                         PWS,1    202                                     0485
+0455 O                         PWS,2    204
+0456 O                         PWS,3    206
+0457 O                         PWS,4    208
+0458 O                         PWS,5    210
+0459 O                         PWS,6    212
+0460 O                         PWS,7    214
+0461 O                         PWS,8    216
+0462 O                         PWS,9    218
+0463 O                         PWS,10   220                                     0485
+0464 O                         PWS,11   222
+0465 O                         PWS,12   224
+0466 O                         PWS,13   226
+0467 O                         PWS,14   228
+0468 O                         PWS,15   230
+0469 O                         PWS,16   232
+0470 O                         TASK#    306
+0471 O                         USIZE    310 '   K'
+0472 O                         TOTPSZ   315 '    K'
+0473 O                         OVRCMT4  320
+0474 O                       61         255 'MORE THAN ---32-- TASK'
+0475 O                       61         280 'EXECUTING STORAGE COMMIT'
+0476 O                       61         304 'MENT CALCULATION INVALID'
+0477 O                    10            344 'USER/SYSTEM TASK DISPLAY'
+0478 O                    11            344 '   SYSTEM TASK DISPLAY  '
+0479 O                    12            344 '    USER TASK DISPLAY   '
+0480 O        E        57                                                       0486
+0481 O*                                                                         0487
+0482 O*                                                                         0488
+0483 O*       SCREEN 2                                                          0489
+0484 O*                                                                         0490
+0485 O                                   K8 'SCREEN02'                          0491
+0486 O                         DLN     1088
+**    PID AND PNM ARRAYS  PID ARRAY HAS BINARY VALUES ENTERED WITH PATCH
+ÙINTBSC            'FD'
+ÜSNA-44            'FC'
+ÛSDLC-S            'FB'
+³SRJE              'FA'
+9REBLD             'F9'
+8SNA-GS            'F8'
+7SNA-44            'F7'
+6SDLC-P            'F6'
+5BSC               'F5'
+4MRJE              'F4'
+3EXTRAC            'F3'
+2JOBQ              'F2'
+1SPOOL            'F1'
+0CMD-PR            'F0'
+ÕINTRA             'EF'
+ÓBSCEL             'EE'
+ÒIMS               'ED'
+ÖCICS              'EC'
+ÔCCP               'EB'
+²PEER              'EA'
+ZSNUF              'E9'
+X3270-S            'E7'
+W3270-B            'E6'
+V3270IH            'E5'
+NSCHED             NO MATCH ON ID USE SCHED

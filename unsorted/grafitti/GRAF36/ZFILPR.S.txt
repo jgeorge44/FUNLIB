@@ -1,0 +1,78 @@
+0001 H                              B       1                             ZFILPR
+0002 F* U@FLPR PROGRAM PRINTS FILE CROSS RESERENCE                        ZFILPR
+0003 F*                                                                   ZFILPR
+0004 F*                                                                   ZFILPR
+0005 F*                                                                   ZFILPR
+0006 F*                                                                   ZFILPR
+0007 F*                                                                   ZFILPR
+0008 F*                                                                   ZFILPR
+0009 FFLXRF   IP  F     122            DISK                               ZFILPR
+0010 FPRINTER O   F     132    2OF     PRINTER                            ZFILPR
+0011 IFLXRF   NS  01                                                      ZFILPR
+0012 I                                        1   8 PROGNM                ZFILPR
+0013 I                                        9  16 PROCNM                ZFILPR
+0014 I                                       17  24 FILNAM                ZFILPR
+0015 I                                       25  32 LABEL L5              ZFILPR
+0016 I                                       33 112 COMMEN                ZFILPR
+0017 I*                                                                   ZFILPR
+0018 I*                                                                   ZFILPR
+0019 I/SPACE 3
+0020 I*                                                                   ZFILPR
+0021 I           UDS
+0022 I                                      240 240 LDAKEY
+0023 I                                      241 256 LDANAM
+0024 C*                                                                   ZFILPR
+0025 C   L5      FILCTR    ADD  1         FILCTR  90       NO. OF FILES   ZFILPR
+0026 C   01      LBLCNT    ADD  1         LBLCNT  50
+0027 C   L5      LDAKEY    COMP '&'                      20* USE LDANAM
+0028 C*                                                                   ZFILPR
+0029 C*                                                                   ZFILPR
+0030 C           RECCTR    ADD  1         RECCTR 150       NO. INPUT RECS ZFILPR
+0031 C           RECCTR    COMP 1                        30FIRST TIME THRUZFILPR
+0032 C*                                                                   ZFILPR
+0033 C*                                                                   ZFILPR
+0034 OPRINTER H  202   30                                                 ZFILPR
+0035 O       OR        OF                                                 ZFILPR
+0036 O                         UDATE Y    8                               ZFILPR
+0037 O                                   50 'FILE NAME CROSS REFERENC'    ZFILPR
+0038 O                                   74 'E LISTING               '    ZFILPR
+0039 O                         PAGE  Z   84                               ZFILPR
+0040 O                                   79 'PAGE'                        ZFILPR
+0041 OPRINTER H  2        30                                              ZFILPR
+0042 O       OR        OF                                                 ZFILPR
+0043 O                    20   LDANAM    84                               ZFILPR
+0044 O                                   85 '*'                           ZFILPR
+0045 OPRINTER H  1        30                                              ZFILPR
+0046 O       OR        OF                                                 ZFILPR
+0047 O                                    8 'FILE '                       ZFILPR
+0048 O                                   20 'FILE'                        ZFILPR
+0049 O                                   30 'PROGRAM'                     ZFILPR
+0050 O                                   41 'PROCEDURE'                   ZFILPR
+0051 O                                   76 'OCL STATEMENT           '    ZFILPR
+0052 OPRINTER H  2        30                                              ZFILPR
+0053 O       OR           OF                                              ZFILPR
+0054 O                                    8 'LABEL'                       ZFILPR
+0055 O                                   20 'NAME'                        ZFILPR
+0056 O                                   30 'NAME   '                     ZFILPR
+0057 O                                   41 'NAME     '                   ZFILPR
+0058 OPRINTER DF11     01 L5                                              ZFILPR
+0059 O                         LBLCNT1B  15
+0060 O                                   33 'LABEL REFERENCES'
+0061 OPRINTER DF11     01 L5                                              ZFILPR
+0062 O                                   24 '************************'    ZFILPR
+0063 O                                   48 '************************'    ZFILPR
+0064 O                                   72 '************************'    ZFILPR
+0065 O                                   96 '************************'    ZFILPR
+0066 O                                  120 '************************'    ZFILPR
+0067 O                                  132 '************************'    ZFILPR
+0068 OPRINTER DF 1     01                                                 ZFILPR
+0069 O                         LABEL      8                               ZFILPR
+0070 O                         FILNAM    20                               ZFILPR
+0071 O                         PROGNM    30                               ZFILPR
+0072 O                         PROCNM    41                               ZFILPR
+0073 O                         COMMEN   132                               ZFILPR
+0074 OPRINTER TF 1  60    LR                                              ZFILPR
+0075 O                                    1 ' '                           ZFILPR
+0076 OPRINTER T 22     LR                                                 ZFILPR
+0077 O                         FILCTRZ   20                               ZFILPR
+0078 O                                   46 'DIFFERENT FILE LABELS   '    ZFILPR

@@ -1,0 +1,201 @@
+0001 H     010                              1                             UCNV
+0002  * A PROGRAM TO CALCULATE & DISPLAY UNIT CONVERSIONS
+0003  *  AUTHOR LEE SANDERS 5/31/80
+0004 F*
+0005 FWORKSTN CP         74            WORKSTN
+0006 F*
+0007  ******************************************************************
+0008  *                                                                *
+0009  *                   TABLE DEFINITIONS                            *
+0010  *                                                                *
+0011  *  TABS01 & TABS02 - # OF THE CONVERSION ( 1 THRU 22) TO BE DONE *
+0012  *  TABS03 - # OF THE CONVERSION CONSTANT ( 1 0F 11 ) USED        *
+0013  *  TABDES - DESCRIBES THE TYPE OF CONVERSION BEING DONE          *
+0014  *  TABCNV - DESCRIBES THE TYPE OF THE UNIT BEING CONVERTED       *
+0015  *  TABCON - TABLE OF CONSTANT VALUES USED IN CALCULATIONS        *
+0016  *                                                                *
+0017  ******************************************************************
+0018 E                    TABS01  1  22  2 0 TABDES 35
+0019 E                    TABS02  1  22  2 0 TABCNV 20
+0020 E                    TABS03  1  11  2 0 TABCON 11 9
+0021 I*
+0022  ******************************************************************
+0023  *                                                                *
+0024  *                 FUNCTION OF INDICATORS                         *
+0025  * KG - END OF JOB                                                *
+0026  * 25 - VERIFIES SELECTION #, CONDITIONS TABLE SELECTION, &       *
+0027  *      CONDITIONS TIME TO DO CONVERSION CALCS                    *
+0028  * 26 - CONDITIONS TIME TO GET ANOTHER CONVERSION SELECTION       *
+0029  * 27 - SELECTION < 11                                            *
+0030  * 28 - SELECTION = 11                                            *
+0031  * 29 - SELECTION > 11                                            *
+0032  * 30 - CONDITIONS FARENHEIT TO CENTIGRADE CALCS                  *
+0033  * 31 - CONDITIONS CENTIGRADE TO FARENHEIT CALCS                  *
+0034  * 45 - 26 & 45  SIGNALS PROMPT FOR NEW SELECTION                 *
+0035  *      26 & N45 DISPLAY CONVERSION ANSWER                        *
+0036  * 90 - SELECTION # ERROR                                         *
+0037  * LR - FINI                                                      *
+0038  ******************************************************************
+0039 IWORKSTN NS
+0040 I                                        1   20SELECT
+0041 I                                        1  142INUM
+0042 I*
+0043 C*
+0044 C   KG                SETON                     LR     CHECK FOR
+0045 C   KG                GOTO END                         END OF JOB
+0046 C*
+0047 C* CHECK FOR TIME TO PROMPT FOR ANOTHER CONVERSION SELECTION
+0048 C*
+0049 C   26 45             SETOF                     2645
+0050 C   26N45             SETON                     45
+0051 C   26 45             GOTO END
+0052 C*
+0053 C   25                GOTO CALC                       DO CALCULATIONS
+0054 C*                                                    VERIFY SELECT#
+0055 C           SELECT    LOKUPTABS01    TABDES         25& GET DESCRIPT.
+0056 C  N25                SETON                     90
+0057 C  N25                GOTO END                        INDICATE ERROR
+0058 C*
+0059 C   90                SETOF                     90    PREVIOUS ERROR
+0060 C*                                                     RESET
+0061 C* GET FROM & TO DESCRIPTIONS & CONVERSION CONSTANT
+0062 C*
+0063 C           SELECT    LOKUPTABS02    TABCNV         25
+0064 C                     MOVE TABCNV    FROM   20        CONVERT FROM
+0065 C*
+0066 C           SELECT    COMP 11                   292728CHECK TYPE OF
+0067 C   27      SELECT    COMP 6                        30CALC BEING DONE
+0068 C   29      SELECT    COMP 17                       31
+0069 C*
+0070 C  N29      SELECT    ADD  11        TOSEL   20       GET DESCRIPTION
+0071 C   29      SELECT    SUB  11        TOSEL            OF CONVERTED
+0072 C           TOSEL     LOKUPTABS02    TABCNV         25 VALUE
+0073 C*
+0074 C  N29      SELECT    LOKUPTABS03    TABCON         25CONVERSION
+0075 C   29      TOSEL     LOKUPTABS03    TABCON         25 CONSTANT
+0076 C*
+0077 C* GO SHOW TYPE OF CONVERSION TO BE DONE &
+0078 C* GET VALUE TO BE CONVERTED
+0079 C*
+0080 C                     GOTO END
+0081 C*
+0082 C* COMES HERE TO DO CALCULATIONS
+0083 C*
+0084 C           CALC      TAG
+0085 C*
+0086 C                     SETOF                     25
+0087 C                     SETON                     26
+0088 C   28
+0089 COR 27N30
+0090 COR 29N31             EXSR SUBR01
+0091 C*
+0092 C   27 30             EXSR SUBR02
+0093 C*
+0094 C   29 31             EXSR SUBR03
+0095 C*
+0096 C                     SETOF                     272829SETOF WORKING
+0097 C                     SETOF                     3031   INDICATORS
+0098 C*
+0099 C           END       TAG
+0100  * SUBR01 - DOES CONVERSION OF SELECTIONS 1-5, 7-16, & 18-22
+0101  *            BY MULTIPLYING OR DIVIDING AS INDICATED
+0102 CSR         SUBR01    BEGSR
+0103 CSR 27
+0104 COR 28      INUM      MULT TABCON    ANSER  142H
+0105 CSR 29      INUM      DIV  TABCON    ANSER     H
+0106 CSR                   ENDSR
+0107  * SUBR02 - DOES FARENHEIT TO CENTIGRADE CONVERSION
+0108 CSR         SUBR02    BEGSR
+0109 CSR         INUM      SUB  TABCON    ANSER
+0110 CSR         ANSER     MULT 5         ANSER
+0111 CSR         ANSER     DIV  9         ANSER     H
+0112 CSR                   ENDSR
+0113  * SUBR03 - DOES CENTIGRADE TO FARENHEIT CONVERSION
+0114 CSR         SUBR03    BEGSR
+0115 CSR         INUM      MULT 9         ANSER
+0116 CSR         ANSER     DIV  5         ANSER
+0117 CSR         ANSER     ADD  TABCON    ANSER     H
+0118 CSR                   ENDSR
+0119 O*
+0120  * SCRN01 - PROMPTS FOR DESIRED CONVERSION
+0121  *             & DISPLAYS SELECTION ERROR
+0122  * SCRN02 - DISPLAYS TYPE OF CONVERSION BEING DONE
+0123  *             & PROMPTS FOR UNIT AMOUNT - INUM
+0124  * SCRN03 - DISPLAYS ANSWER
+0125 O*
+0126 OWORKSTN D        90NKG
+0127 O       OR        26 45NKG
+0128 O                                   K6 'SCRN01'
+0129 O                    90   SELECT3B   2
+0130 O                    90             26 'INVALID SELECTION NUMBER'
+0131 O*
+0132 O        D        25N26NKG
+0133 O                                   K6 'SCRN02'
+0134 O                         TABDES    35
+0135 O                         FROM      55
+0136 O*
+0137 O        D        26N45NKG
+0138 O                                   K6 'SCRN03'
+0139 O                         INUM  LB  17
+0140 O                         FROM      37
+0141 O                         ANSER LB  54
+0142 O                         TABCNV    74
+0143 O*
+**  TABSEL & TABDES - SELECT # & DESCRIPTION
+01INCHES TO CENTIMETERS
+02FEET TO METERS
+03YARDS TO METERS
+04STATUTE MILES TO KILOMETERS
+05STATUTE MILES TO NAUTICAL MILES
+06FARENHEIT TO CENTIGRADE
+07FLUID OUNCES TO LITERS
+08GALLONS TO LITERS
+09OUNCES TP GRAMS
+10POUNDS TO KILOGRAMS
+11MILES/HOUR TO KILOMETERS/HOUR
+12CENTIMETERS TO INCHES
+13METERS TO FEET
+14METERS TO YARDS
+15KILOMETERS TO STATUTE MILES
+16NAUTICAL MILES TO STATUTE MILES
+17CENTIGRADE TO FARENHEIT
+18LITERS TO FLUID OUNCES
+19LITERS TO GALLONS
+20GRAMS TO OUNCES
+21KILOGRAMS TO POUNDS
+22KILOMETERS/HOUR TO MILES/HOUR
+**  TABS02 & TABCNV - SELECT # & DESCRIPTION OF VALUE BEING CONVERTED
+01INCHES
+02FEET
+03YARDS
+04STATUTE MILES
+05STATUTE MILES
+06FARENHEIT DEGREES
+07FLUID OUNCES
+08GALLONS
+09OUNCES (AV.)
+10POUNDS
+11MILES PER HOUR
+12CENTIMETERS
+13METERS
+14METERS
+15KILOMETERS
+16NAUTICAL MILES
+17CENTIGRADE DEGREES
+18LITERS
+19LITERS
+20GRAMS
+21KILOGRAMS
+22KILOMETERS PER HOUR
+**  TABS03 & TABCON - SELECT # & CALCULTATION CONSTANTS
+010254
+02003048
+03009144
+0401609344
+050086897624
+0632
+0700029535296
+080378541184
+092834952313
+100045359237
+1101609344

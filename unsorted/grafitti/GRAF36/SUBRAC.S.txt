@@ -1,0 +1,75 @@
+ OPTIONS NOXREF
+*    C*    SUBRAC - ARRAY COMPRESSION SUBROUTINE
+*    C*             (WORKS WITH ALPHA OR NUMBERIC ARRAYS)
+*    C                     EXIT SUBRAC
+*    C                     RLABL          ARRAY            MAX ELEMENT LENGTH =
+*    C*    THE NEXT PARAMETER IS ** NOT ** OPTIONAL
+*    C                     RLABL          BLANK   1
+*    C*    TO COMPRESS A NUMERIC ARRAY, PLACE A 0 IN THE FIELD
+*    C*    BEFORE ENTRY TO SUBROUTINE.  ANY CHARACTER MAY BE USED, BUT
+*    C*    WHO WOULD WANT TO ???
+*    C*
+*    C*
+         PRINT NODATA
+SUBRAC   START 0                                      ARRAY COMPRESSION ROUTINE
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE PARM @
+         L     RTN+3,XR1                              LOAD PARM @ IN XR1
+         CLI   3(,XR1),X'10'                          ARE THERE TWO PARAMETERS ?
+         JH    ONLYONE
+         ALC   RTN+3(2),THREE                         ADD 3 TO COVER EXTRA PARAM
+         L     5(,XR1),XR2                            POINT AT 'EMPTY' CHARACTER
+         MVC   EMPTY(1),0(,XR2)                       USE CHARACTER PASSED
+         J     BLANKIT
+ONLYONE  MVI   EMPTY,X'40'                            ASSUME ALPHA ARRAY
+BLANKIT  MVC   EMPTY-1(255),EMPTY                      AND COMPARISONS
+         SPACE 3
+         MVC   COMPRESS+1(1),0(,XR1)                  SET
+         MVC   COMP#2+1(1),0(,XR1)                       UP
+         MVC   MOVE+1(1),0(,XR1)                           OPERAND
+         MVC   CLEAR+1(1),0(,XR1)                                 LENGTHS
+         SPACE 3
+         L     2(,XR1),XR1                            POINT AT ARRAY SPEC
+         MVC   RIGHT(2),LAST(,XR1)
+         MVC   ENTLEN(2),LENGTH(,XR1)
+         L     1(,XR1),XR1
+         SPACE 3
+COMPRESS CLC   0(256,XR1),EMPTY
+         JNE   INCREM1
+         ST    ENDTEST,XR1
+         L     ENDTEST,XR2
+COMP#2   CLC   0(256,XR2),EMPTY
+         JE    INCREM2
+MOVE     MVC   0(256,XR1),0(,XR2)
+CLEAR    MVC   0(256,XR2),EMPTY
+         B     COMPRESS
+INCREM1  A     ENTLEN,XR1
+         ST    ENDTEST,XR1
+         CLC   ENDTEST,RIGHT
+         BNH   COMPRESS
+         J     RETURN
+INCREM2  A     ENTLEN,XR2
+         ST    ENDTEST,XR2
+         CLC   ENDTEST,RIGHT
+         BNH   COMP#2
+RETURN   ALC   RTN+3(2),THREE                         INCREMENT TO RETURN @
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+         SPACE 3
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+FIRST    EQU   1
+LAST     EQU   3
+LOKUP    EQU   5
+LENGTH   EQU   7
+NAME     EQU   13
+THREE    DC    IL2'3'
+ENDTEST  DC    XL2'0000'
+RIGHT    DC    XL2'0000'
+ENTLEN   DC    XL2'0000'
+EMPTY    DC    CL256' '
+         END

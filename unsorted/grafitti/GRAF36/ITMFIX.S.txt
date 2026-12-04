@@ -1,0 +1,123 @@
+0001 H                                                                    ITMFIX
+0002 F*  PROGRAM TO CREATE REASONABLE VALUES IN ITEM MASTER FIELDS        ITMFIX
+0003 FITEMMST UPE F2490 249  8AI     4 DISK                               ITMFIX
+0004 FITEM    IC  F2490 249R 8AI     4 DISK                               ITMFIX
+0005 FPRT     O   F 132 132    2OF     PRINTER                            ITMFIX
+0006 E                    ST      1   7  3 0             STOCK FACTORS    ITMFIX
+0007 E                    LC      1   5  2               LOCATION PREFIX  ITMFIX
+0008 E                    BF      1   4  3 2             BALANCE FACTORS  ITMFIX
+0009 E                    BL          4  5 0             STOCK BALANCES   ITMFIX
+0010 IITEMMST NS  01                                                      ITMFIX
+0011 I                                        4  110ITNBR                 ITMFIX
+0012 I                                       71  730LOC#                  ITMFIX
+0013 I                                    P  77  802LSTPC                 ITMFIX
+0014 I                                       32  58 DSC                   ITMFIX
+0015 IITEM    NS  02                                                      ITMFIX
+0016 I                                       32  58 ITDSC                 ITMFIX
+0017 C                     Z-ADD0         NOSTK   30       NO STOCK OUTS  ITMFIX
+0018 C*  CALC LOCATION                                                    ITMFIX
+0019 C           ITNBR     MULT 123.33    LOC#             GET LOC #      ITMFIX
+0020 C           L         COMP 5                        90* MAX          ITMFIX
+0021 C   90                Z-ADD0         L       10       * RESET        ITMFIX
+0022 C           L         ADD  1         L                * GET LOC PREFIITMFIX
+0023 C*  GET BALANCES                                                     ITMFIX
+0024 C           B         COMP 7                        90* MAX          ITMFIX
+0025 C   90                Z-ADD0         B       10       * RESET        ITMFIX
+0026 C           B         ADD  1         B                * GET FACTOR   ITMFIX
+0027 C           ITNBR     MULT ST,B      WRK     50       ON HAND        ITMFIX
+0028 C           ITNBR     COMP 400                  90                   ITMFIX
+0029 C   90      WRK       DIV  3.333     WRK              REDUCE SIZE    ITMFIX
+0030 C           WRK       MULT BF        BL        H      GET BALANCES   ITMFIX
+0031 C*  CALC PROFIT, COST, SLS QTY, ETC                                  ITMFIX
+0032 C           72        ADD  B         UPPYR   30       PERCENT COST   ITMFIX
+0033 C           BL,1      MULT .006      ADJMO   50                      ITMFIX
+0034 C           BL,1      MULT .011      ADJYR   50                      ITMFIX
+0035 C           9999.99   DIV  LSTPC     SAQYR   70                      ITMFIX
+0036 C           SAQYR     DIV  BL,2      T       32     90               ITMFIX
+0037 C   90                Z-ADD.05       T                MINIMUM        ITMFIX
+0038 C           T         COMP L                    90                   ITMFIX
+0039 C   90      BL,2      MULT L         SAQYR            * WHICHEVER    ITMFIX
+0040 C  N90      BL,2      MULT T         SAQYR            * IS SMALLER   ITMFIX
+0041 C           SAQYR     DIV  12        SAQMO   70                      ITMFIX
+0042 C           SAQMO     MULT LSTPC     SALMO   72H      *              ITMFIX
+0043 C           SAQYR     MULT LSTPC     SALYR   72H      *              ITMFIX
+0044 C                     MOVE UPPYR     WRKP    32                      ITMFIX
+0045 C           LSTPC     MULT WRKP      CSTPC   73       COST           ITMFIX
+0046 C           100       SUB  UPPYR     UPPYR            ADJ TO PERCENT ITMFIX
+0047 C                     MOVE UPPYR     WRKP             PERCENT PROFIT ITMFIX
+0048 C           SAQMO     MULT CSTPC     SACMO   72H      *              ITMFIX
+0049 C           SAQYR     MULT CSTPC     SACYR   72H      *              ITMFIX
+0050 C           SALYR     SUB  SACYR     UPRYR   72       * PROFIT AND   ITMFIX
+0051 C           BL,1      MULT .95       TMEBL   70       *              ITMFIX
+0052 C           BL,2      MULT CSTPC     CSTAM   73       *              ITMFIX
+0053 C           UPRYR     DIV  SALYR     WRKP                            ITMFIX
+0054 C                     MOVE WRKP      UPPYR            ACTUAL % PROFITITMFIX
+0055 C           BL,3      MULT 1.1       USEMO   50       * USEAGE       ITMFIX
+0056 C           USEMO     MULT 4         USEYR   50       *              ITMFIX
+0057 C           BL,2      MULT .5        RECMO   50       *              ITMFIX
+0058 C           RECMO     MULT 4         RECYR   50       *              ITMFIX
+0059 C           I#        COMP 125                      90END OF NEW DESCITMFIX
+0060 C   90                Z-ADD0         I#      80                      ITMFIX
+0061 C           I#        ADD  1         I#                              ITMFIX
+0062 C           I#        CHAINITEM                       GET DESC       ITMFIX
+0063 OPRT     H  201   1P                                                 ITMFIX
+0064 O       OR        OF                                                 ITMFIX
+0065 O                                   72 'ITEM UPDATE LOG'             ITMFIX
+0066 O                         UDATE Y   10                               ITMFIX
+0067 O                         PAGE  Z  100                               ITMFIX
+0068 O        H  3     1P                                                 ITMFIX
+0069 O       OR        OF                                                 ITMFIX
+0070 O                                   25 'BEFORE'                      ITMFIX
+0071 O                                   65 'AFTER'                       ITMFIX
+0072 O        D  1     01                                                 ITMFIX
+0073 O                         ITNBR Z    8                               ITMFIX
+0074 O                         DSC       35                               ITMFIX
+0075 O                         I#    Z   48                               ITMFIX
+0076 O                         ITDSC     75                               ITMFIX
+0077 O                         BL       100 '&0    '                      ITMFIX
+0078 OITEMMST D        01                                                 ITMFIX
+0079 O                         ITDSC     58                               ITMFIX
+0080 O                         LC,L      70                               ITMFIX
+0081 O                         LOC#      73                               ITMFIX
+0082 O                         CSTPC    105P                              ITMFIX
+0083 O                         BL,1     108P                              ITMFIX
+0084 O                         BL,2     111P                              ITMFIX
+0085 O                         BL,3     116P                              ITMFIX
+0086 O                         BL,4     119P                              ITMFIX
+0087 O                         UDATE    125                               ITMFIX
+0088 O                         USEMO    137P                              ITMFIX
+0089 O                         USEYR    140P                              ITMFIX
+0090 O                         RECMO    148P                              ITMFIX
+0091 O                         RECYR    151P                              ITMFIX
+0092 O                         SAQMO    155P                              ITMFIX
+0093 O                         SAQYR    159P                              ITMFIX
+0094 O                         ADJMO    165P                              ITMFIX
+0095 O                         ADJYR    168P                              ITMFIX
+0096 O                         SALMO    172P                              ITMFIX
+0097 O                         SALYR    176P                              ITMFIX
+0098 O                         SACMO    180P                              ITMFIX
+0099 O                         SACYR    184P                              ITMFIX
+0100 O                         UPRYR    192P                              ITMFIX
+0101 O                         UPPYR    194P                              ITMFIX
+0102 O                         NOSTK    196P                              ITMFIX
+0103 O                         TMEBL    204P                              ITMFIX
+0104 O                         CSTAM    208P                              ITMFIX
+**       STOCK TABLE X #
+012
+007
+024
+010
+021
+016
+018
+**       LOCATIONS X 125
+AA
+AB
+BC
+BB
+CC
+**       BALANCE FACTOR   X.XX
+220                MAX BAL
+100                ON HAND
+030                ON ORDER
+005                   BACKORDERED

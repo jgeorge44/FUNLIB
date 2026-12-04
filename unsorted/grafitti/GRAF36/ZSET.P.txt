@@ -1,0 +1,12 @@
+// MEMBER USER1-ZMSG
+// IF    ?1R'0006'?/P1       GOTO LOAD
+// IF    ?1?/P2              GOTO LOAD
+// IF    ?1?/P3              GOTO LOAD
+// IF    ?1?/                GOTO LOAD
+// IF    ?1?/CRT             GOTO SYS
+// PAUSE 'INVALID SET PARAMETER'
+// CANCEL
+// TAG LOAD
+SET ,,,,,,?1'P1'?
+// TAG SYS
+SYSLIST ?1?

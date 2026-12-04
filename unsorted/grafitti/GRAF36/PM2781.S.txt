@@ -1,0 +1,89 @@
+0001 H      16                                                            PM2781
+0002 FWKSTN   CP    500 500            WORKSTN
+0003 E                    UIN         8  1 0
+0004 E                    UTXT        8  3
+0005 IWKSTN   NS  01   1 C
+0006 I        NS  99   1 C1
+0007 I                                        2  51 AA
+0008 I                                       52 101 BB
+0009 I                                      102 151 CC
+0010 I                                      152 201 DD
+0011 I                                      202 251 EE
+0012 I                                      252 257 FF
+0013 I                                      258 265 UIN
+0014 I           UDS
+0015 I                                        1  50 A
+0016 I                                       51 100 B
+0017 I                                      101 150 C
+0018 I                                      151 200 D
+0019 I                                      201 250 E
+0020 I                                      251 256 F
+0021 C   99                GOTO TAG99
+0022 C*
+0023 C                     MOVE A         AA
+0024 C                     MOVE B         BB
+0025 C                     MOVE C         CC
+0026 C                     MOVE D         DD
+0027 C                     MOVE E         EE
+0028 C                     MOVE F         FF
+0029 C                     Z-ADD*ZEROS    UIN
+0030 C*
+0031 C      U1             Z-ADD1         UIN,1
+0032 C      U2             Z-ADD1         UIN,2
+0033 C      U3             Z-ADD1         UIN,3
+0034 C      U4             Z-ADD1         UIN,4
+0035 C      U5             Z-ADD1         UIN,5
+0036 C      U6             Z-ADD1         UIN,6
+0037 C      U7             Z-ADD1         UIN,7
+0038 C      U8             Z-ADD1         UIN,8
+0039 C*
+0040 C      U1             SETON                     11
+0041 C      U2             SETON                     12
+0042 C      U3             SETON                     13
+0043 C      U4             SETON                     14
+0044 C      U5             SETON                     15
+0045 C      U6             SETON                     16
+0046 C      U7             SETON                     17
+0047 C      U8             SETON                     18
+0048 C*
+0049 C                     MOVE 'OFF'     UTXT
+0050 C   11                MOVE 'ON '     UTXT,1
+0051 C   12                MOVE 'ON '     UTXT,2
+0052 C   13                MOVE 'ON '     UTXT,3
+0053 C   14                MOVE 'ON '     UTXT,4
+0054 C   15                MOVE 'ON '     UTXT,5
+0055 C   16                MOVE 'ON '     UTXT,6
+0056 C   17                MOVE 'ON '     UTXT,7
+0057 C   18                MOVE 'ON '     UTXT,8
+0058 C                     GOTO END
+0059 C*
+0060 C           TAG99     TAG                             T A G 9 9
+0061 C*
+0062 C   KY      UIN,1     COMP 1                        U1
+0063 C   KY      UIN,2     COMP 1                        U2
+0064 C   KY      UIN,3     COMP 1                        U3
+0065 C   KY      UIN,4     COMP 1                        U4
+0066 C   KY      UIN,5     COMP 1                        U5
+0067 C   KY      UIN,6     COMP 1                        U6
+0068 C   KY      UIN,7     COMP 1                        U7
+0069 C   KY      UIN,8     COMP 1                        U8
+0070 C*
+0071 C   KY                MOVE AA        A
+0072 C   KY                MOVE BB        B
+0073 C   KY                MOVE CC        C
+0074 C   KY                MOVE DD        D
+0075 C   KY                MOVE EE        E
+0076 C   KY                MOVE FF        F
+0077 C*
+0078 C           END       TAG                             E N D
+0079 OWKSTN   D        01
+0080 O                                   K3 'FMT'
+0081 O                         AA        50
+0082 O                         BB       100
+0083 O                         CC       150
+0084 O                         DD       200
+0085 O                         EE       250
+0086 O                         FF       256
+0087 O                         UIN      264
+0088 O                         UTXT     288
+0089 O        DR       99

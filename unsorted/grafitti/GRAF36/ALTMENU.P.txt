@@ -1,0 +1,21 @@
+* FUNCTION ALTER THE MENU AND LIBRARY, THIS ALLOWS THE OPERATOR TO GO TO
+* ANY LIBRARY AND MENU DESIRED
+* PARAMETERS USED
+*   PARAM 1 - MENU NAME
+*   PARAM 2 - LIBRARY NAME
+// IF  ?1?/        * ' '
+// IF  ?1?/        * '---> Key in the Menu NAME to Sign On to.'
+// IF  ?1R?/       * '~~~~ No Menu Name Given  --- CANCEL ---'
+// IF  ?1?/        CANCEL
+*
+*
+// IF  ?2?/        * ' '
+// IF  ?2?/        * '---> Key the LIBRARY NAME to Sign On to.'
+// IF  ?2R?/       * '~~~~ No Library Name Given --- CANCEL ---'
+// IF  ?2?/        CANCEL
+// LOCAL OFFSET-001,DATA-'                                                                                             '
+// LOCAL OFFSET-090,DATA-'                                                                                             '
+// LOCAL OFFSET-180,DATA-'                                                                     '
+// LIBRARY NAME-?2?
+// MENU ?1?
+// LIBRARY NAME-?2?,SESSION-YES

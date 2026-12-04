@@ -1,0 +1,176 @@
+0001 H                                                                    ORDPRT
+0002 FORDPRINTIP  F1540 154            DISK
+0003 FREPORT  O   F     132     OF    LPRINTER
+0004 FCUSTMST IC  F     244R06AI     4 DISK
+0005 LREPORT   51FL 44OL
+0006 IORDPRINTNS  01   1 CB   2 CL
+0007 I                                        1   2 RCDCD
+0008 I                                        3   70OURSO L1
+0009 I                                        8  130CUSNR
+0010 I                                       14  23 CUSPO
+0011 I                                       24  290CUSPD
+0012 I                                       30  350DUDTE
+0013 I                                       36  410SODTE
+0014 I                                       42  430SLSNR
+0015 I                                       44  440PRTFL
+0016 I                                       45  530SAVOTO
+0017 I                                       54  620SAVSTO
+0018 I                                       63  650SAVTOT
+0019 I                                       66  66 FINISH
+0020 I                                       67  710SAVREL
+0021 I                                       72  730PGELST
+0022 I                                       74  750PGEACT
+0023 I                                       76  760PGLLST
+0024 I        NS  02   1 CB   2 CM
+0025 I                                        1   2 RCDCD
+0026 I                                        3   70OURSO L1
+0027 I                                        8  32 SHPNM           06
+0028 I                                       33  57 SHPA1
+0029 I                                       58  82 SHPA2
+0030 I                                       83 107 SHPA3
+0031 I                                      108 1120SHPZ
+0032 I        NS  03   1 CB   2 CN
+0033 I                                        1   2 RCDCD
+0034 I                                        3   70OURSO L1
+0035 I                                        8  34 SHIN1
+0036 I                                       38  64 SHIN2
+0037 I        NS  04   1 CB   2 CP
+0038 I                                        1   2 RCDCD
+0039 I                                        3   70OURSO L1
+0040 I                                        8  32 INVIN1
+0041 I                                       33  57 INVIN2
+0042 I        NS  05   1 CB   2 CQ
+0043 I                                        1   1 RCDCD
+0044 I                                        3   70OURSO L1
+0045 I                                        8  150ITNBR
+0046 I                                       16  220QTYOR
+0047 I                                       23  290QTYSH       11
+0048 I                                       33  382UNITP
+0049 I                                       53  79 ITDSC
+0050 ICUSTMST NS  20   1 CM   2 CA                                                       0002
+0051 I                                        1   2 RCD                                  0003
+0052 I                                        3   3 ACREC                                0004
+0053 I                                        4   90CUSNR                                0005
+0054 I                                       11  35 CUSNM                                0007
+0055 I                                       36  60 CUSA1                                0008
+0056 I                                       61  85 CUSA2                                0009
+0057 I                                       86 110 CUSA3                                0010
+0058 I                                      111 1150ZIP                                  0011
+0059 I*            THE LOCAL AREA IS USED TO STORE THE CONSTANTS
+0060 I*            WHICH SHOULD APPEAR ON THE PRINTOUT
+0061 I*            LAYOUT OF THE LOCAL AREA
+0062 I*    1 -  75 ORDER HEADER LINE CONSTANTS
+0063 I*   76 - 150 ITEM HEADING CONSTANTS
+0064 I*  151 - 175 PRINTOUT TITLE
+0065 I*  176 - 187 CONSTANT 'SOLD TO'
+0066 I*  188 - 199 CONSTANT 'SHIP TO'
+0067 I*  200 - 209 CONSTANT 'SAME'
+0068 I*  210 - 219 CONSTANT 'T O T A L'
+0069 I*  220 - 225 CONSTANT 'PAGE'
+0070 ILOCAL      UDS
+0071 I                                        1  75 TEXTL1
+0072 I                                       76 150 TEXTL2
+0073 I                                      151 175 TEXTHD
+0074 I                                      176 187 TEXTSO
+0075 I                                      188 199 TEXTSH
+0076 I                                      200 209 TEXTSA
+0077 I                                      210 218 TEXTTO
+0078 I                                      221 224 TEXTPA
+0079 C   L1      CUSNR     CHAINCUSTMST
+0080 C   05 11             Z-ADDQTYSH     QTYOR
+0081 C   05      QTYOR     MULT UNITP     VALUE   82
+0082 C   05      VALUE     ADD  TOTAL     TOTAL   92
+0083 OREPORT  D  102   L1
+0084 O       OR        OFNL1
+0085 O                                   24 '************************'
+0086 O                                   48 '************************'
+0087 O                                   72 '************************'
+0088 O                                   80 '************************'
+0089 O        D  2     L1
+0090 O       OR        OFNL1
+0091 O                                   24 '************************'
+0092 O                                   48 '************************'
+0093 O                                   72 '************************'
+0094 O                                   80 '************************'
+0095 O        D        L1
+0096 O       OR        OFNL1
+0097 O                         TEXTHD    53
+0098 O        D   10   L1
+0099 O       OR        OFNL1
+0100 O                         TEXTSO    12
+0101 O                         CUSNM     38
+0102 O                 L1      PAGE      73
+0103 O                         TEXTPA    70
+0104 O        D 11     L1
+0105 O       OR        OFNL1
+0106 O                         CUSA1     38
+0107 O        D  1     L1
+0108 O       OR        OFNL1
+0109 O                         CUSA2     38
+0110 O        D  2     L1
+0111 O       OR        OFNL1
+0112 O                         ZIP       47                                     040177
+0113 O                         CUSA3     38                                     040177
+0114 O        D  1     02
+0115 O       OR        OFNL1
+0116 O                         TEXTSH    12
+0117 O                         SHPNM     38
+0118 O                 06      TEXTSA    33
+0119 O        D  1     02
+0120 O       OR        OFNL1
+0121 O                         SHPA1     38
+0122 O        D  1     02
+0123 O       OR        OFNL1
+0124 O                         SHPA2     38
+0125 O        D  2     02
+0126 O       OR        OFNL1
+0127 O                         SHPA3     38
+0128 O        D  1     02
+0129 O       OR        OFNL1
+0130 O                                   24 '************************'
+0131 O                                   48 '************************'
+0132 O                                   72 '************************'
+0133 O                                   80 '************************'
+0134 O        D  1     02
+0135 O       OR        OFNL1
+0136 O                                    1 '*'
+0137 O                         TEXTL1    79
+0138 O                                   80 '*'
+0139 O        D  1     02
+0140 O       OR        OFNL1
+0141 O                                    1 '*'
+0142 O                                   80 '*'
+0143 O                         CUSNR     11
+0144 O                         CUSPO     50
+0145 O                         OURSO     21
+0146 O                         UDATE Y   34
+0147 O                         DUDTE Y   71
+0148 O        D  1     02
+0149 O       OR        OFNL1
+0150 O                                   24 '*-----------------------'
+0151 O                                   48 '------------------------'
+0152 O                                   72 '------------------------'
+0153 O                                   80 '-----------------------*'
+0154 O        D  1     02
+0155 O       OR        OFNL1
+0156 O                                    1 '*'
+0157 O                         TEXTL2    80
+0158 O                                   80 '*'
+0159 O        D  2     02
+0160 O       OR        OFNL1
+0161 O                                   24 '************************'
+0162 O                                   48 '************************'
+0163 O                                   72 '************************'
+0164 O                                   80 '************************'
+0165 O        D  1     05
+0166 O                         ITNBR     12
+0167 O                         ITDSC     40
+0168 O                         QTYOR Z   49
+0169 O                         UNITP 2   60
+0170 O                         VALUE 2   73
+0171 O        T  147   L1
+0172 O                         SHIN1  B  27
+0173 O        T        L1
+0174 O                         SHIN2  B  27
+0175 O                         TEXTTO    60
+0176 O                         TOTAL 2B  73

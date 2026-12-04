@@ -1,0 +1,18 @@
+0001 SFMT01      124        Y
+0002 D          44 320Y                     Y            D I S K   S P A C E   X
+0003 DC A L C U L A T O R
+0004 D          12 821Y                                 NAME OF FILE
+0005 DNAME       8 846Y  Y                      Y
+0006 D          10 856Y                                 (OPTIONAL)
+0007 D          171021Y                                 NUMBER OF RECORDS
+0008 DRCDS       71047Y  Y                      Y
+0009 D          191218Y                                 OR NUMBER OF BLOCKS
+0010 DBLKS       51249Y  Y                      Y
+0011 D          131421Y                                 RECORD LENGTH
+0012 DRECL       41450Y  Y                      Y
+0013 D          101621Y                                 KEY LENGTH
+0014 DKEYL       31651Y  Y                      Y
+0015 D          141656Y                                 (INDEXED ONLY)
+0016 D          131821Y                                 PRINT RESULT?
+0017 DPRNT       11846Y  Y                      Y
+0018 D          212350Y                                 CMD 7 - END PROGRAM

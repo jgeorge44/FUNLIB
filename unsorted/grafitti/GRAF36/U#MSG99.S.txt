@@ -1,0 +1,61 @@
+0001 H                                                                    U#MSG9
+0002 F*  THIS PROGRAM WILL PRODUCE A MESSAGE TO BE SENT TO A LOCATION
+0003 F*   EVERY 5 MINUTES BASED ON THE USERS LOCATION AND OR USER ID.
+0004 F*
+0005 FU#MSG1  UC  F  96  96R           DISK
+0006 FU#MSG2  O   F  96  96    2       DISK
+0007 IU#MSG1  NS  01
+0008 I                                        1   2 WSFROM
+0009 I                                        3   50ORIGIN
+0010 I                                        6   80DEST
+0011 I                                        9  28 FROM
+0012 I                                       29  48 TO
+0013 I                                       50  520NOSENT
+0014 I                                       54  590ITIME
+0015 I                                       60  650IDATE
+0016 I                                       66  710RTIME
+0017 I                                       72  770RDATE
+0018 I                                       78  79 MCLASS
+0019 I                                       96  96 STATUS
+0020 C* READ THE MESSAGE FILE MASTER FOR PENDING
+0021 C* MESSAGES................................
+0022 C*
+0023 C           TAG       TAG
+0024 C           1         ADD  RRN       RRN     50
+0025 C           RRN       CHAINU#MSG1               68
+0026 C           1         ADD  NOSENT    NOSENT
+0027 C                     TIME           MTIME   60
+0028 C  N68                SETON                     50
+0029 C   50                EXCPT
+0030 C                     SETOF                     50
+0031 C  N68                SETON                     51
+0032 C  N68                EXCPT
+0033 C                     SETOF                     51
+0034 C  N68                GOTO TAG
+0035 C* CHECK THE TIME AND SEND MESSAGE EVERY 5
+0036 C* MINUTES.................................
+0037 C*
+0038 C           LOOP      TAG
+0039 C                     TIME           CLOCK   60
+0040 C                     MOVELCLOCK     TIMER   40
+0041 C                     MOVE TIMER     MIN5    10
+0042 C           MIN5      COMP 5                        69
+0043 C  N69                GOTO LOOP
+0044 C                     SETON                     LR
+0045 OU#MSG2  D        1P
+0046 O                                   24 '// COPY LIBRARY-P,NAME-M'
+0047 O                                   30 'ESSAGE'
+0048 OU#MSG1  E        50
+0049 O                         NOSENT    52
+0050 O                         MTIME     85
+0051 OU#MSG2  E        51
+0052 O                                   24 '// MSG W4,ARE YOU REALLY'
+0053 O                                   45 ' WORKING OR PLAYING..'
+0054 O                                   59 ' IT''S XX.XX.XX'
+0055 O                         MTIME     59 '  .  .  '
+0056 O        E        51
+0057 O                                   24 '// MSG W2,HI THERE NANCY'
+0058 O                                   48 'I''M KEEPING MY EYE ON Y'
+0059 O                                   60 'OU -- SWEETY'
+0060 O        T        LR
+0061 O                                    7 '// CEND'

@@ -1,0 +1,31 @@
+0001 H      14                      B                                     DRAW2
+0002 F* ADD RECORDS TO TOP & BOTTOM OF PICTURE FILE
+0003 F* ADD 'ID' RECORD TO END
+0004 FCOPYIN  IP  F1280 128    2       DISK
+0005 FCOPYO   O   F1280 128    2       DISK
+0006 FKEY     ID  F  40  40            KEYBORD
+0007 ICOPYIN  NS  01
+0008 I                                        1 128 DATA
+0009 C           SEQ       ADD  1         SEQ     50
+0010 C   02                GOTO RUN
+0011 C                     SETON                     02
+0012 C           'ADD TOP' KEY            NUMBER  20     03
+0013 C           LOOP      TAG
+0014 C  N03                EXCPT
+0015 C  N03      NUMBER    SUB  1         NUMBER       0303
+0016 C  N03                GOTO LOOP
+0017 C           RUN       TAG
+0018 CLR         'END ADD' KEY            NUMBER       0303
+0019 CLR         LOOPLR    TAG
+0020 CLRN03                EXCPT
+0021 CLRN03      NUMBER    SUB  1         NUMBER       0303
+0022 CLRN03                GOTO LOOPLR
+0023 CLR         'NAME ?'  KEY            NAME    8      03
+0024 CLRN03                MOVE NAME      BLANK 128
+0025 CLRN03                EXCPT
+0026 OCOPYO   D        01
+0027 O                         DATA     128
+0028 O                         SEQ        7
+0029 O        E        01
+0030 O       OR        LR
+0031 O                         BLANK    128

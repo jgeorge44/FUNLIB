@@ -1,0 +1,42 @@
+00010SSCRNA     0124      YY                                   G
+00020DRCD     00010103Y  Y          Y     Y            CA
+00030DFL0002  00380422Y               Y                CPROGRAM/PROCEDURE/FILE X
+00040DCROSS REFERENCE
+00050DFL0003  00550614Y                                CENTER THE TYPE OF CROSSX
+00060D REFERENCE YOU WOULD LIKE TO DO.
+00070DFL0004  00240822Y                                C1 = DISPLAY ALL PROGRAMX
+00080DS
+00090DFL0005  00210922Y                                C2 = DISPLAY ALL FILES
+00100DFL0006  00261022Y                                C3 = FILE/PROGRAM CROSS X
+00110DREF
+00120DFL0007  00281122Y                                C4 = FILE/PROCEDURE CROSX
+00130DS REF
+00140DFL0008  00281222Y                                C5 = CALLED/CALLING CROSX
+00150DS REF
+00160DFL0009  00311322Y                                C6 = PROGRAM/PROCEDURE CX
+00170DROSS REF
+     DFA0001  00361422Y                                C7 = PRINTER ID / PROCEDX
+     DURE CROSS REF
+00180DINPUT   00011522   YN                     Y
+00190DFL0011  00072363Y               Y                CCK7=EOJ
+00200SSCRNB     1705      YY                                   G
+00210DRCD     00010103Y  Y          Y     Y            CB
+00220DFL0002  00050126Y                                CENTER
+00230DFL0003  00280132Y
+00240DFL0004  00230230Y                                CLEAVE BLANK TO SEE ALL.
+00250DNAME    00080436   Y                      Y
+00260SSCRNC     0124      YY                                   AG
+00270DHEAD1   00070103Y               Y       Y
+00280DFA0001  0005011324              24    24
+00290DHEAD    00180130Y               Y       Y
+00300DFL0003  00132401Y                                CCK1=NEXT TYPE
+00310DFL0004  00122429Y                                CLAST REBUILD
+00320DFL0005  00082442Y
+00330DTIME    00052452Y
+00340DFL0007  00072473Y                                CCK7=EOJ
+00350SSCRND     V 01      YY                                   AG
+00360DFL1     00150102Y               96
+00370DFL0002  00150118Y                       62
+00380DFA0003  00150134Y                       63
+00390DFA0004  00150150Y                       64
+00400DFA0005  00150166Y                       65

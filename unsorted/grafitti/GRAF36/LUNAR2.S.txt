@@ -1,0 +1,266 @@
+0001 H    P064                      B              03                     LUNAR2
+0002 F*
+0003 F*  LUNAR2 - NEW LUNAR LANDER
+0004 F*
+0005 FWORKSTN CP  F    1840            WORKSTN                            LUNAR2
+0006 F*
+0007 E                    AR         22 59                                LUNAR2
+0008 E                    L          15  2 0                              LUNAR2
+0009 E                    ARF        59  1                                LUNAR2
+0010 E                    MSG     1  17 45                                LUNAR2
+0011 E                    GAF     1  22  3 0D                             LUNAR2
+0012 IWORKSTN NS  02   1 C                                                LUNAR2
+0013 I        NS  03   1NC9                                               LUNAR2
+0014 I                                        1   20BURN                  LUNAR2
+0015 I        NS  04   1 C9                                               LUNAR2
+0016 C*
+0017 C      02             EXSR BEGIN                                     LUNAR2
+0018 C      02             GOTO END                                       LUNAR2
+0019 C      04             SETON                     LR                   LUNAR2
+0020 C      04             GOTO END                                       LUNAR2
+0021 C           BURN      COMP 30                   121110               LUNAR2
+0022 C      12             Z-ADD30        BURN       1012                 LUNAR2
+0023 C           BURN      MULT 18        BUR     30                      LUNAR2
+0024 C           Y         COMP 15                   16                   LUNAR2
+0025 C   16                Z-ADD1         Y                               LUNAR2
+0026 C                     Z-ADDBURN      L,Y                             LUNAR2
+0027 C                     ADD  1         Y                               LUNAR2
+0028 C                     Z-ADDBURN      WK4     31                      LUNAR2
+0029 C           LP        TAG                                            LUNAR2
+0030 C     N02   WK4       DIV  1.5       WK4       H15                   LUNAR2
+0031 C      32             SETON                     15                   LUNAR2
+0032 C      17             SETON                     15                   LUNAR2
+0033 C                     SUB  2         WK4     31                      LUNAR2
+0034 C      15N17          SUB  BUR       FUEL                            LUNAR2
+0035 C      15             SUB  WK4       VEL          17                 LUNAR2
+0036 C      15             SUB  VEL       DIST         18                 LUNAR2
+0037 C  N17 15N18          EXSR IMP                                       LUNAR2
+0038 C      17 15          Z-ADD0         IMP                             LUNAR2
+0039 C      15             EXSR WARN                                      LUNAR2
+0040 C      15             EXSR GRAF                                      LUNAR2
+0041 C      15             EXSR LAND                                      LUNAR2
+0042 C      15             EXSR DISPLY                                    LUNAR2
+0043 C      15             ADD  1         T       30                      LUNAR2
+0044 C  N32 15N17WK4       COMP 1                    15                   LUNAR2
+0045 C      15             GOTO LP                                        LUNAR2
+0046 C                     SETON                     05                   LUNAR2
+0047 C     NLR             EXCPT                                          LUNAR2
+0048 C                     SETOF                     05                   LUNAR2
+0049 C                     ADD  1         TR      30                      LUNAR2
+0050 C                     SETON                     19                   LUNAR2
+0051 C           END       TAG                                            LUNAR2
+0052 C*
+0053 CSR         BEGIN     BEGSR                                          LUNAR2
+0054 CSR                   TIME           TIM1    60                      LUNAR2
+0055 CSR                   Z-ADD5000      FUEL    40                      LUNAR2
+0056 CSR                   Z-ADD400       DIST    52                      LUNAR2
+0057 CSR                   Z-ADD50        VEL     31                      LUNAR2
+0058 CSR                   Z-ADD6         IMP     52                      LUNAR2
+0059 CSR                   MOVE MSG,1     AR,3                            LUNAR2
+0060 CSR                   MOVE MSG,2     AR,4                            LUNAR2
+0061 CSR                   MOVE MSG,3     AR,5                            LUNAR2
+0062 CSR                   MOVE MSG,4     AR,6                            LUNAR2
+0063 CSR                   MOVE MSG,5     AR,7                            LUNAR2
+0064 CSR                   MOVE MSG,6     AR,8                            LUNAR2
+0065 CSR                   MOVE MSG,7     AR,9                            LUNAR2
+0066 CSR                   MOVE MSG,8     AR,10                           LUNAR2
+0067 CSR                   MOVE MSG,9     AR,11                           LUNAR2
+0068 CSR                   MOVELMSG,10    FULMSG                          LUNAR2
+0069 CSR                   Z-ADD1         TI      30                      LUNAR2
+0070 CSR                   Z-ADD1         LI      30                      LUNAR2
+0071 CSR                   Z-ADD1         Y       20                      LUNAR2
+0072 CSR                   Z-ADD1         T                               LUNAR2
+0073 CSR                   Z-ADD2         WKT3                            LUNAR2
+0074 CSR                   EXSR GRAF                                      LUNAR2
+0075 CSR                   SETON                     9105                 LUNAR2
+0076 CSR                   EXCPT                                          LUNAR2
+0077 CSR                   SETOF                     9105                 LUNAR2
+0078 CSR                   MOVE ' '       BLK    59                       LUNAR2
+0079 CSR                   MOVE BLK       AR                              LUNAR2
+0080 CSR                   ENDSR                                          LUNAR2
+0081 C*
+0082 CSR         WARN      BEGSR                                          LUNAR2
+0083 CSR         FUEL      COMP 1000                   3030               LUNAR2
+0084 CSR         FUEL      COMP 500                    3131               LUNAR2
+0085 CSR         FUEL      COMP 1                      32                 LUNAR2
+0086 CSR                   MOVELMSG,10    FULMSG                          LUNAR2
+0087 CSR    31             MOVELMSG,11    FULMSG 13                       LUNAR2
+0088 CSR    32             MOVELMSG,12    FULMSG                          LUNAR2
+0089 CSR       32          Z-ADD0         FUEL                            LUNAR2
+0090 CSR         VEL       COMP 80                   40  40               LUNAR2
+0091 CSR         VEL       COMP 5                      4141               LUNAR2
+0092 CSR         DIST      COMP 10                     5050               LUNAR2
+0093 CSR         DIST      COMP 5                      5151               LUNAR2
+0094 CSR         IMP       COMP 3                      6060               LUNAR2
+0095 CSR         IMP       COMP 1                      6161               LUNAR2
+0096 CSR                   SETOF                     90                   LUNAR2
+0097 CSR    32             SETON                     90                   LUNAR2
+0098 CSR    40 60          SETON                     90                   LUNAR2
+0099 CSR    51             SETON                     90                   LUNAR2
+0100 CSR    61             SETON                     90                   LUNAR2
+0101 CSR                   ENDSR                                          LUNAR2
+0102 C*
+0103 CSR         IMP       BEGSR                                          LUNAR2
+0104 CSR         VEL       MULT VEL       VEL2    82                      LUNAR2
+0105 CSR         4         MULT DIST      WK1     62                      LUNAR2
+0106 CSR                   ADD  WK1       VEL2                            LUNAR2
+0107 CSR                   SQRT VEL2      VEL2                            LUNAR2
+0108 CSR         VEL2      SUB  VEL       WK2     62                      LUNAR2
+0109 CSR         WK2       DIV  2         IMP       H                     LUNAR2
+0110 CSR                   ENDSR                                          LUNAR2
+0111 C*
+0112 CSR         DISPLY    BEGSR                                          LUNAR2
+0113 CSR         TEST      TAG                                            LUNAR2
+0114 CSR                   TIME           TIM1    60                      LUNAR2
+0115 CSR         TIML      COMP TIM1                     07               LUNAR2
+0116 CSR    07             GOTO TEST                                      LUNAR2
+0117 CSR                   SETON                     91                   LUNAR2
+0118 CSR                   EXCPT                                          LUNAR2
+0119 CSR                   SETOF                     91                   LUNAR2
+0120 CSR                   TIME           TIML    60                      LUNAR2
+0121 CSR                   ENDSR                                          LUNAR2
+0122 C*
+0123 CSR         GRAF      BEGSR                                          LUNAR2
+0124 CSR                   MOVEA'| '      ARF,TI                          LUNAR2
+0125 CSR                   MOVEAARF       AR,LI                           LUNAR2
+0126 CSR                   MOVE ' '       ARF                             LUNAR2
+0127 CSR                   Z-ADD1         LI      30                      LUNAR2
+0128 CSR                   Z-ADDDIST      TST     30H                     LUNAR2
+0129 CSR         TST       LOKUPGAF,LI                 2525               LUNAR2
+0130 CSR    25             MOVEAAR,LI     ARF                             LUNAR2
+0131 CSR         T         DIV  2         TI        H                     LUNAR2
+0132 CSR    25             MOVEA'M'       ARF,TI                          LUNAR2
+0133 CSR   N25             MOVEA'#'       ARF,TI                          LUNAR2
+0134 CSR    25             MOVEAARF       AR,LI                           LUNAR2
+0135 CSR   N25             MOVEAARF       AR,22                           LUNAR2
+0136 CSR                   ENDSR                                          LUNAR2
+0137 C*
+0138 CSR         LAND      BEGSR                                          LUNAR2
+0139 CSR         DIST      COMP .75                    2626               LUNAR2
+0140 CSR                   Z-ADDDIST      DIST         2626               LUNAR2
+0141 CSR    26   VEL       COMP 5                    27                   LUNAR2
+0142 CSR         VEL       ADD  13        M       20                      LUNAR2
+0143 CSR    27 26          Z-ADD17        M                               LUNAR2
+0144 CSR    27 26          SETON                     89                   LUNAR2
+0145 CSR    26 27          EXCPT                                          LUNAR2
+0146 CSR    26 27          EXSR DELY                                      LUNAR2
+0147 CSR    26 27          SETOF                     89                   LUNAR2
+0148 CSR    26 27          EXCPT                                          LUNAR2
+0149 CSR    26 27          EXSR DELY                                      LUNAR2
+0150 CSR    26 27          SETON                     88                   LUNAR2
+0151 CSR    26 27          EXCPT                                          LUNAR2
+0152 CSR    26 27          EXSR DELY                                      LUNAR2
+0153 CSR    26             Z-ADD0         DIST                            LUNAR2
+0154 CSR    26             Z-ADD0         IMP                             LUNAR2
+0155 CSR                   SETOF                     2788                 LUNAR2
+0156 CSR    26             MOVE MSG,M     AR,5                            LUNAR2
+0157 CSR                   SETON                     202191               LUNAR2
+0158 CSR    26             EXCPT                                          LUNAR2
+0159 CSR                   SETOF                     202191               LUNAR2
+0160 CSR    26             EXSR DELY                                      LUNAR2
+0161 CSR    26             SETON                     LR                   LUNAR2
+0162 CSR    26             SETOF                     15                   LUNAR2
+0163 CSR                   ENDSR                                          LUNAR2
+0164 C*
+0165 CSR         DELY      BEGSR                                          LUNAR2
+0166 CSR         LPT       TAG                                            LUNAR2
+0167 CSR   N95             TIME           WKT1    60                      LUNAR2
+0168 CSR         WKT1      COMP WKT2                     95               LUNAR2
+0169 CSR                   TIME           WKT2    60                      LUNAR2
+0170 CSR    95             GOTO LPT                                       LUNAR2
+0171 CSR         WKT3      SUB  1         WKT3    10   9696               LUNAR2
+0172 CSR   N96             GOTO LPT                                       LUNAR2
+0173 CSR                   Z-ADD2         WKT3                            LUNAR2
+0174 CSR                   ENDSR                                          LUNAR2
+0175 C*
+0176 OWORKSTN E        91                                                 LUNAR2
+0177 O                                   K8 'ZLUN1   '                    LUNAR2
+0178 O                         AR,1    0059                               LUNAR2
+0179 O                         AR,2    0118                               LUNAR2
+0180 O                         FULMSG  0131                               LUNAR2
+0181 O                         AR,3    0190                               LUNAR2
+0182 O                         FUEL  3 0194                               LUNAR2
+0183 O                         AR,4    0253                               LUNAR2
+0184 O                         AR,5    0312                               LUNAR2
+0185 O                         AR,6    0371                               LUNAR2
+0186 O                         VEL   3 0376                               LUNAR2
+0187 O                         AR,7    0435                               LUNAR2
+0188 O                         AR,8    0494                               LUNAR2
+0189 O                         AR,9    0553                               LUNAR2
+0190 O                         DIST  3 0560                               LUNAR2
+0191 O                         AR,10   0619                               LUNAR2
+0192 O                         AR,11   0678                               LUNAR2
+0193 O                         AR,12   0737                               LUNAR2
+0194 O                         TIM1    0745 '  :  :  '                    LUNAR2
+0195 O                         AR,13   0804                               LUNAR2
+0196 O                         AR,14   0863                               LUNAR2
+0197 O                         AR,15   0922                               LUNAR2
+0198 O                         IMP   3 0927                               LUNAR2
+0199 O                         AR,16   0986                               LUNAR2
+0200 O                         AR,17   1045                               LUNAR2
+0201 O                         AR,18   1104                               LUNAR2
+0202 O                         AR,19   1163                               LUNAR2
+0203 O                         L,1     1165                               LUNAR2
+0204 O                         L,2     1167                               LUNAR2
+0205 O                         L,3     1169                               LUNAR2
+0206 O                         L,4     1171                               LUNAR2
+0207 O                         L,5     1173                               LUNAR2
+0208 O                         AR,20   1232                               LUNAR2
+0209 O                         L,6     1234                               LUNAR2
+0210 O                         L,7     1236                               LUNAR2
+0211 O                         L,8     1238                               LUNAR2
+0212 O                         L,9     1240                               LUNAR2
+0213 O                         L,10    1242                               LUNAR2
+0214 O                         AR,21   1301                               LUNAR2
+0215 O                         L,11    1303                               LUNAR2
+0216 O                         L,12    1305                               LUNAR2
+0217 O                         L,13    1307                               LUNAR2
+0218 O                         L,14    1309                               LUNAR2
+0219 O                         L,15    1311                               LUNAR2
+0220 O                         AR,22   1370                               LUNAR2
+0221 O        E        05                                                 LUNAR2
+0222 O                                   K5 'ZLUN3'                       LUNAR2
+0223 O                         BURN  3    2                               LUNAR2
+0224 O        E        27                                                 LUNAR2
+0225 O                                   K5 'ZLUN2'                       LUNAR2
+**
+  YOU ARE INITIALLY 400 METERS ABOVE
+THE LUNAR SURFACE TRAVELING 50 M/SEC
+WITH 5000 LITERS OF FUEL ABOARD. EACH
+TIME YOU FIRE THE ROCKETS WILL BURN
+15 X THAT AMOUNT OF FUEL. A BURN OF 03 WILL
+REDUCE YOUR VELOCITY 0.0M/SEC. A MAXIMUM
+BURN OF 30.  WILL REDUCE YOUR VELOCITY
+32.5 M/SEC. YOU HAVE 6.0 SECONDS TO IMPACT.
+            GOOD  LUCK!
+ FUEL
+ FUEL LOW
+ FUEL GONE
+YOU HAVE MADE A PERFECT LANDING!!
+YOUR LANDING WAS NOT BAD. GOOD JOB!
+YOUR LANDING WAS TOO FAST!!
+YOU CRASH LANDED! YOU WILL NOT SURVIVE!
+YOU HAVE CRASHED AND BURNED!!
+**
+400
+300
+200
+100
+090
+080
+070
+060
+050
+040
+030
+020
+010
+009
+008
+007
+006
+005
+004
+003
+002
+001

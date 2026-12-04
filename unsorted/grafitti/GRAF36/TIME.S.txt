@@ -1,0 +1,42 @@
+0001 H      12                      B                                     TIME
+0002 FKEYBORD CP     12  12            WORKSTN                            TIME
+0003 IKEYBORD NS  01                                                      TIME
+0004 I            DS                                                      TIME
+0005 I                                        1   8 PTIME                 TIME
+0006 I                                        1   2 PHOUR                 TIME
+0007 I                                        3   3 COL1                  TIME
+0008 I                                        4   5 PMIN                  TIME
+0009 I                                        6   6 COL2                  TIME
+0010 I                                        7   8 PSEC                  TIME
+0011 I            DS                                                      TIME
+0012 I                                        1   60TIME                  TIME
+0013 I                                        1   20HOUR                  TIME
+0014 I                                        3   40MIN                   TIME
+0015 I                                        5   6 SEC                   TIME
+0016 C                     MOVE ':'       COL1                            TIME
+0017 C                     MOVE ':'       COL2                            TIME
+0018 C                     SETON                     01                   TIME
+0019 C           LOOP      TAG                                            TIME
+0020 C                     TIME           TIME                            TIME
+0021 C           SEC       COMP LSEC                     10               TIME
+0022 C   10                GOTO LOOP                                      TIME
+0023 C                     SETOF                     7574                 TIME
+0024 C           HOUR      COMP 12                   757474               TIME
+0025 C   75      HOUR      SUB  12        HOUR                            TIME
+0026 C   75                MOVE 'P.M.'    AMPM    4                       TIME
+0027 C   74                MOVE 'A.M.'    AMPM                            TIME
+0028 C                     SETOF                     73                   TIME
+0029 C   40                SETON                     45                   TIME
+0030 C   41                SETOF                     457340               TIME
+0031 C           MIN       COMP 0                    414140               TIME
+0032 C   40N45             SETON                     73                   TIME
+0033 C                     MOVE HOUR      PHOUR                           TIME
+0034 C                     MOVE MIN       PMIN                            TIME
+0035 C                     MOVE SEC       PSEC                            TIME
+0036 C                     MOVE SEC       LSEC    2                       TIME
+0037 C                     EXCPT                                          TIME
+0038 C                     GOTO LOOP                                      TIME
+0039 OKEYBORD E        01                                                 TIME
+0040 O                                   K8 'TIME01  '                    TIME
+0041 O                         PTIME      8                               TIME
+0042 O                         AMPM      12                               TIME

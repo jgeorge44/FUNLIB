@@ -1,0 +1,4 @@
+GOLFDT,1
+0007                     -- G O L F   H A N D I C A P S --
+0009                     1.  ENTER/UPDATE SCORES VIA DFU
+0010                     2.  CALCULATE AND LIST HANDICAPS

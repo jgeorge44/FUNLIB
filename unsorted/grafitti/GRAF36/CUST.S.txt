@@ -1,0 +1,37 @@
+0001 FCUSTMST UC  F     244R 6AI     4 DISK                               CUSINQ
+0002 ICUSTMST NS  20   1 CM   2 CA
+0003 I                                        1   2 RCDCD
+0004 I                                        3   3 ACREC
+0005 I                                        4   90CUSNR
+0006 I                                       11  35 CUSNM
+0007 I                                       36  60 CUSA1
+0008 I                                       61  85 CUSA2
+0009 I                                       86 110 CUSA3
+0010 I                                      111 1150ZIP
+0011 I                                      117 117 TXCD1
+0012 I                                      118 118 TXCD2
+0013 I                                      119 119 TXCD3
+0014 I                                    P 120 1212TAXP1
+0015 I                                    P 122 1232TAXP2
+0016 I                                    P 124 1252TAXP3
+0017 I                                      127 1320SMTDT
+0018 I                                      133 1380DLTPM
+0019 I                                    P 139 1422PRBAL
+0020 I                                    P 143 1462CHGDT
+0021 I                                    P 147 1502CRDTD
+0022 I                                    P 151 1582AMDUE
+0023 I                                    P 159 1622BPAMT
+0024 I                                    P 163 1662PAMT1
+0025 I                                    P 167 1702PAMT2
+0026 I                                    P 171 1742PAMT3
+0027 I                                    P 175 1782PAMT4
+0028 I                                    P 179 1800SLSNR
+0029 I                                    P 181 1842CSALA
+0030 I                                    P 185 1860CORDA
+0031 I                                    P 187 1912ASALA
+0032 I                                    P 192 1940AORDS
+0033 I                                      195 2000DTLOA                 CUSINQ
+0034 I                                    P 201 2042CCSTA                 CUSINQ
+0035 I                                    P 205 2092ACSTA                 CUSINQ
+0036 I                                    P 201 2042CCSTA                 CUSINQ
+0037 I                                    P 205 2092ACSTA                 CUSINQ

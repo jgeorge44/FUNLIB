@@ -1,0 +1,18 @@
+0001 H                                                                    INBMAN
+0002 FIN      IP   2560  32            DISK
+0003 FOUT     O    2560  32 22AI     1 DISK
+0004 IIN      AA  01
+0005 I                                        1  19 MANU  L1        20
+0006 I*  MANUFACTURER"S NUMBER
+0007 I                                       20  29 KOHMAT
+0008 I*  KOHLER MATERIAL NUMBER
+0009 C   01N20   SEQ       ADD  1         SEQ     50
+0010 C*                                                                   INCREMENT THE
+0011 C*                                                                   SEQUENCE NUMBER
+0012 CL1         SEQ       SUB  SEQ       SEQ
+0013 C*                                                                   ZERO OUT SEQ. NUM.
+0014 C*                                                                   ON BREAK IN MANU. NUM.
+0015 OOUT     D        01N20
+0016 O                         MANU      19
+0017 O                         SEQ       22P
+0018 O                         KOHMAT    32

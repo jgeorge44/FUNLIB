@@ -1,0 +1,11 @@
+0001 FCXREF   UC         37R           DISK
+0002 ICXREF   NS  13  34 CX  35 D2
+0003 I                                        1   20CUSZP
+0004 I                                        3  27 CNAM
+0005 I                                       28  330CNUM
+0006 I                                       34  35 RCDCD
+0007 I        NS  12  36 CX  37 D1
+0008 I                                        1  27 HKEY
+0009 I                                       28  310EOPD
+0010 I                                       32  350EOAD
+0011 I                                       36  37 RCDCD

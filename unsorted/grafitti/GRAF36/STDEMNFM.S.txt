@@ -1,0 +1,5 @@
+0001 SNAME      0124 YY     Y
+0002 D           20110Y  Y          Y     Y            C01
+0003 D          33 524Y                                CENTER COMPANY NAME LEFTX
+0004 D JUSTIFIED
+0005 DNAME      40 721   YB        Y        Y   Y

@@ -1,0 +1,58 @@
+0001 H                                      1                             ITMLST
+0002 FITEMMST IPE F 249 249  8AI     4 DISK                               ITMLST
+0003 FPRT     O   F 132 132    2OF     PRINTER                            ITMLST
+0004 IITEMMST NS  10                                                      ITMLST
+0005 I                                        4  110ITNBR                 ITMLST
+0006 I                                    P  25  270ITCLC                 ITMLST
+0007 I                                       32  58 ITDSC                 ITMLST
+0008 I                                       64  67 UMSR                  ITMLST
+0009 I                                       69  73 WHSLC                 ITMLST
+0010 I                                    P 109 1110QTYOH                 ITMLST
+0011 I                                    P 112 1130QTYRES                ITMLST
+0012 I                                    P 114 1160QTYOO                 ITMLST
+0013 I                                    P 117 1190QTYBO                 ITMLST
+0014 C   99                SETOF                     98
+0015 C  N99                TIME           TIME    60
+0016 C  N99                SETON                     9998
+0017EOPRT     H  206   98                                                 ITMLST
+0018EO       OR        OF                                                 ITMLST
+0019EO                                   51 '* * I N V E N T O R Y  S'    ITMLST
+0020EO                                   72 ' T O C K  S T A T U S'       ITMLST
+0021EO                                   76 ' * *'                        ITMLST
+0022EO                         UDATE Y    8                               ITMLST
+0023EO                         PAGE  Z  104                               ITMLST
+0024EO                                  100 'PAGE '                       ITMLST
+0025 O                                    9 '-'
+0026 O                         TIME      17 '0 .  .  '
+0027EOPRT     H  1     98                                                 ITMLST
+0028EO       OR        OF                                                 ITMLST
+0029EO                                    7 'ITEM'                        ITMLST
+0030EO                                   17 'ITEM'                        ITMLST
+0031EO                                   43 'ITEM'                        ITMLST
+0032EO                                   53 'UNIT OF'                     ITMLST
+0033EO                                   64 'WAREHOUSE'                   ITMLST
+0034EO                                   74 'QUANTITY'                    ITMLST
+0035EO                                   84 'QUANTITY'                    ITMLST
+0036EO                                   94 'QUANTITY'                    ITMLST
+0037EO                                  104 'QUANTITY'                    ITMLST
+0038EOPRT     H  2     98                                                 ITMLST
+0039EO       OR        OF                                                 ITMLST
+0040EO                                    8 'NUMBER'                      ITMLST
+0041EO                                   21 'DESCRIPTION'                 ITMLST
+0042EO                                   44 'CLASS'                       ITMLST
+0043EO                                   53 'MEASURE'                     ITMLST
+0044EO                                   63 'LOCATION'                    ITMLST
+0045EO                                   73 'ON HAND'                     ITMLST
+0046EO                                   84 'RESERVED'                    ITMLST
+0047EO                                   94 'ON ORDER'                    ITMLST
+0048 O                                  107 'BACKORDERED'
+0049EOPRT     D  1     10                                                 ITMLST
+0050EO                         ITNBR Z    8                               ITMLST
+0051EO                         ITDSC     37                               ITMLST
+0052EO                         ITCLC Z   44                               ITMLST
+0053EO                         UMSR      51                               ITMLST
+0054EO                         WHSLC     62                               ITMLST
+0055EO                         QTYOH K   73                               ITMLST
+0056EO                         QTYRESK   82                               ITMLST
+0057EO                         QTYOO K   93                               ITMLST
+0058EO                         QTYBO K  103                               ITMLST

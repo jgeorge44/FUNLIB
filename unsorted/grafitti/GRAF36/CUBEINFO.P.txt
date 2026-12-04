@@ -1,0 +1,31 @@
+***************************************************************************
+*****                                                                 *****
+*****                            C U B E - 3 4                        *****
+*****                                                                 *****
+*****    PROGRAM PROPERTY OF :                   AUTHOR OF PROGRAM :  *****
+*****    BILL MCLEAN                             BILL MCLEAN          *****
+*****    GREENVILLE, S.C.                        SWIRL, INC.          *****
+*****                                                                 *****
+*****                                                                 *****
+*****    T H E   G A M E                                              *****
+*****    ---------------                                              *****
+*****                                                                 *****
+*****    1. - THE PROGRAM DOES A SCRAMBLE SUB-ROUTINE WHEN IT IS      *****
+*****         INITIALLY LOADED. (YOU MAY WANT TO MODIFY THIS)         *****
+*****         THIS SUB-ROUTINE MAY BE BY-PASSED TO BRING THE CUBE     *****
+*****         UP TO THE SCREEN IN ITS COMPLETED FORMAT BY TAKING      *****
+*****         OUT THE '**' ON THE LINE THAT SAYS "GOTO BYPASS" &      *****
+*****         RE-COMPILING THE CUBE34 PROGRAM.                        *****
+*****    2. - THE VIEW OF THE BACK OF THE CUBE IS REVERSED , IT CAN   *****
+*****         BE CONFUSING BUT REMEMBER , IT IS AS YOU WERE LOOKING   *****
+*****         THRU THE CUBE , NOT TURNING IT AROUND TO LOOK AT IT.    *****
+*****                                                                 *****
+*****    W R I T T E N   F O R :                                      *****
+*****                             I.B.M. SYSTEM 34                    *****
+*****                                                                 *****
+*****                                                                 *****
+*****                                                                 *****
+*****    BEST PERFORMANCE RECORDED TO DATE IS 194 MOVES.              *****
+*****                                                                 *****
+*****                                                                 *****
+***************************************************************************

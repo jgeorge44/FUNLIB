@@ -1,0 +1,17 @@
+// LOAD #GSORT
+// SWITCH XXXXXXX1
+// FILE NAME-INPUT,LABEL-?L'1,6'?,RETAIN-S
+// FILE NAME-OUTPUT,LABEL-?L'7,7'?,RECORDS-200
+// RUN
+     HSORTR    16A        3X  32
+     O C   1   2EQCCL
+     OOC   1   2EQC
+     OOC   3   8EQC
+     I
+     FNC   3   8                       CUST
+     FNP  28  31                       CHKNO
+     FNC   9  14                       INVNR
+     FDC   1  32
+// END
+ARPRT03
+// IF SWITCH-XXXXXXX1  CANCEL

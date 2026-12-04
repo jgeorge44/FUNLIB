@@ -1,0 +1,23 @@
+DVTXTDT,1
+0001 Compile RPG
+0002 Compile RPG (MRT-4)
+0003 Generate WSU
+0004 Generate Screen Formats
+0005 Display File Data
+0006 Build Data Files
+0007 System Status Demonstration
+0008 System Justification Analysis
+0009 Setup Demo From Diskette
+0010 Customized Title
+0011 Restore Demo Files From Disk
+0012 Remove Demo Work Files
+0013 Maintain Source Programs
+0015 Maintain Procedures
+0017 Maintain Source Statements
+0018 Return to Entry Menu
+0019 Display Contents of Fixed Disk
+0020 Display Contents of Diskette
+0021 Get Session Status
+0022 Get Workstation Status
+0023 Get Date and Time of Day
+0024 Sign Off

@@ -1,0 +1,400 @@
+0001 H     016                                                            DOC
+0002 FCONSIN  IP  F      60            KEYBORD
+0004 E                    A1      1 114 67
+0005 E                    A2         75  1
+0006 E                    A3        120  1
+0007 E                    A4      1  36 13
+0008 E                    A5         13  1
+0009 E                    A6     18  36  3 0
+0010 E                    A7     36  36  1 0
+0011 E                    A8         36  1 0
+0012 E                    A10        56  1
+0013 E                    A11        13  1
+0014 E                    A12     1  13 13
+0015 E                    A13        75  1
+0016 E                    A14    96  96  1
+     C                     MOVE ' '       CLR    60
+     C                     MOVEAA14       OUT
+     C           OUT       SET
+     C                     MOVE CLR       OUT
+     C                     MOVEAA14,61    OUT
+     C           OUT       KEY            INPUT  60
+     C           BRANCH    TAG
+     C                     MOVE INPUT     CHK     5
+     C                     MOVELINPUT     INPT   55
+     C           CHK       COMP '     '                  10
+0021 C   01N10             GOTO END
+0022 C   02                GOTO END
+0023 C                     Z-ADD0         Z
+0024 C                     MOVEAINPT      A2
+0025 C           INPT      COMP SAVE                     20
+0026 C                     MOVEAA2        SAVE   75
+0027 C   20                GOTO END
+0028 C           AGAIN     TAG
+0029 C                     Z-ADD0         Y
+0030 C           Z         ADD  1         Z       20
+0031 C           Z         COMP 1                        50
+0032 C           Z         COMP 2                        51
+0033 C           Z         COMP 3                        52
+0034 C           Z         COMP 4                        53
+0035 C           Z         COMP 5                        54
+0036 C           Z         COMP 6                        55
+0037 C           Z         COMP 7                        56
+0038 C           Z         COMP 8                        57
+0039 C           Z         COMP 9                        58
+0040 C           Z         COMP 10                       59
+0041 C           Z         COMP 11                       60
+0042 C           Z         COMP 12                       61
+0043 C           Z         COMP 13                       62
+0044 C           Z         COMP 14                       63
+0045 C           Z         COMP 15                       64
+0046 C           Z         COMP 16                       65
+0047 C           Z         COMP 17                       66
+0048 C           Z         COMP 18                       67
+0049 C           Z         COMP 19                       68
+0050 C           Z         COMP 20                       69
+0051 C           Z         COMP 21                       70
+0052 C           Z         COMP 22                       71
+0053 C           Z         COMP 23                       72
+0054 C           Z         COMP 24                       73
+0055 C           Z         COMP 25                       74
+0056 C           Z         COMP 26                       75
+0057 C           Z         COMP 27                       76
+0058 C           Z         COMP 28                       77
+0059 C           Z         COMP 29                       78
+0060 C           Z         COMP 30                       79
+0061 C           Z         COMP 31                       80
+0062 C           Z         COMP 32                       81
+0063 C           Z         COMP 33                       82
+0064 C           Z         COMP 34                       83
+0065 C           Z         COMP 35                       84
+0066 C           Z         COMP 36                       85
+0067 C   50                MOVE 8         Y       30
+0068 C   51                MOVE 6         Y
+0069 C   52                MOVE 8         Y
+0070 C   53                MOVE 7         Y
+0071 C   54                MOVE 8         Y
+0072 C   55                MOVE 7         Y
+0073 C   56                MOVE 14        Y
+0074 C   57                MOVE 12        Y
+0075 C   58                MOVE 8         Y
+0076 C   59                MOVE 8         Y
+0077 C   60                MOVE 5         Y
+0078 C   61                MOVE 4         Y
+0079 C   62                MOVE 4         Y
+0080 C   63                MOVE 7         Y
+0081 C   64                MOVE 5         Y
+0082 C   65                MOVE 4         Y
+0083 C   66                MOVE 4         Y
+0084 C   67                MOVE 6         Y
+0085 C   68                MOVE 5         Y
+0086 C   69                MOVE 4         Y
+0087 C   70                MOVE 5         Y
+0088 C   71                MOVE 6         Y
+0089 C   72                MOVE 6         Y
+0090 C   73                MOVE 6         Y
+0091 C   74                MOVE 6         Y
+0092 C   75                MOVE 4         Y
+0093 C   76                MOVE 6         Y
+0094 C   77                MOVE 4         Y
+0095 C   78                MOVE 5         Y
+0096 C   79                MOVE 7         Y
+0097 C   80                MOVE 6         Y
+0098 C   81                MOVE 6         Y
+0099 C   82                MOVE 4         Y
+0100 C   83                MOVE 7         Y
+0101 C   84                MOVE 9         Y
+0102 C  N85                EXSR KEY
+0103 C  N85N21             GOTO AGAIN
+0104 C                     MOVE A6,Z      F2      30
+0105 C           F2        ADD  A8,Z      F2
+0106 C           A8,Z      ADD  1         A8,Z
+0107 C           A8,Z      COMP A7,Z                     40
+0108 C   40                Z-ADD0         A8,Z
+0109 C                     MOVEAA1,F2     A10
+0110 C                     MOVEAA10,2     A3
+0111 C           A10,1     COMP '*'                      41
+0112 C  N41                GOTO END
+0113 C           X         ADD  Y         X       30
+0114 C                     Z-ADD1         Z
+0115 C                     MOVEAA2,X      A13
+0116 C                     Z-ADD0         Y
+0117 C           LOOP      TAG
+0118 C           Z         COMP 1                        25
+0119 C           Z         COMP 2                        26
+0120 C           Z         COMP 3                        27
+0121 C           Z         COMP 4                        28
+0122 C           Z         COMP 5                        29
+0123 C           Z         COMP 6                        30
+0124 C           Z         COMP 7                        31
+0125 C           Z         COMP 8                        32
+0126 C           Z         COMP 9                        33
+0127 C           Z         COMP 10                       34
+0128 C           Z         COMP 11                       35
+0129 C           Z         COMP 12                       36
+0130 C           Z         COMP 13                       37
+0131 C   25                MOVE 5         Y
+0132 C   26                MOVE 4         Y
+0133 C   27                MOVE 6         Y
+0134 C   28                MOVE 5         Y
+0135 C   29                MOVE 5         Y
+0136 C   30                MOVE 3         Y
+0137 C   31                MOVE 6         Y
+0138 C   32                MOVE 4         Y
+0139 C   33                MOVE 6         Y
+0140 C   34                MOVE 8         Y
+0141 C   35                MOVE 5         Y
+0142 C   36                MOVE 9         Y
+0143 C   37                MOVE 4         Y
+0144 C                     EXSR CON
+0145 C  N37      Z         ADD  1         Z
+0146 C  N37                GOTO LOOP
+0147 C                     Z-ADD2         X
+0148 C           LOOP2     TAG
+0149 C           A3,X      COMP '*'                      12
+0150 C  N12      X         ADD  1         X
+0151 C  N12                GOTO LOOP2
+0152 C   12                MOVE ' '       A3,X
+0153 C   12      X         ADD  1         X
+0154 C   12                MOVEAA13       A3,X
+0155 C                     Z-ADD2         X
+0156 C           LOOP3     TAG
+0157 C                     MOVEAA3,X      CHEK    3
+0158 C  N47      CHEK      COMP '   '                    47
+0159 C           A3,X      COMP '%'                      45
+0160 C   47
+0161 COR 45                MOVE ' '       A3,X
+0162 C           X         COMP 120                      46
+0163 C  N46      X         ADD  1         X
+0164 C  N46                GOTO LOOP3
+0165 C           END       TAG
+0166 C                     SETOF                     47
+0167 C   01N10             MOVEAA1,114    A3
+0168 C   01 20             MOVEAA1,113    A3
+0169 C                     MOVEAA3        OUT    60
+0170 C           OUT       SET
+     C                     MOVEAA3,61     OUT
+     C           OUT       KEY            INPUT
+     C                     MOVELINPUT     ENDCHK  3
+     C           ENDCHK    COMP 'END'                010102
+0171 C                     MOVE ' '       A3
+0172 C                     MOVE ' '       A5
+0173 C                     MOVE ' '       A13
+     C   01                GOTO BRANCH
+0174 C   02                SETON                     LR
+0175 CSR         KEY       BEGSR
+0176 CSR                   Z-ADD1         X
+0177 CSR         OVER      TAG
+0178 CSR                   MOVEAA2,X      A5
+0179 CSRN56                MOVEAA11       A5,Y
+0180 CSR                   MOVEAA5        F1     13
+0181 CSR         F1        COMP A4,Z                     21
+0182 CSRN21      X         ADD  1         X
+0183 CSRN21      X         COMP 75                       90
+0184 CSRN21N90             MOVEAA11       F1
+0185 CSRN21N90             GOTO OVER
+0186 CSR                   ENDSR
+0187 CSR         CON       BEGSR
+0188 CSR                   Z-ADDX         M       20
+0189 CSR                   Z-ADD1         T       20
+0190 CSR         OVER2     TAG
+0191 CSR                   MOVEAA2,M      A5
+0192 CSR                   MOVEAA11       A5,Y
+0193 CSR                   MOVEAA5        F1
+0194 CSR         F1        COMP A12,Z                    22
+0195 CSRN22      M         ADD  1         M
+0196 CSRN22      T         ADD  1         T
+0197 CSRN22      M         COMP 75                       91
+0198 CSRN91N22             MOVEAA11       F1
+0199 CSRN91N22             GOTO OVER2
+0200 CSRN22 91             GOTO PASS
+0201 CSRN26N28N30
+0202 CANN32N34N36Z         ADD  1         P       20
+0203 CSRN25N27N29
+0204 CANN31N33N35Z         SUB  1         P
+0205 CSR 37                Z-ADD5         P
+0206 CSR                   MOVEAA12,P     A13,T
+0207 CSR                   MOVE '%'       A13,T
+0208 CSR         LOOP1     TAG
+0209 CSR         T         ADD  1         T
+0210 CSR         A13,T     COMP ' '                      11
+0211 CSRN11                GOTO LOOP1
+0212 CSR         M         ADD  Y         M
+0213 CSR         M         SUB  1         M
+0214 CSR                   MOVEAA2,M      A13,T
+0215 CSR                   GOTO OVER2
+0216 CSR         PASS      TAG
+0217 CSR                   MOVEAA13       A2,X
+0218 CSR                   ENDSR
+**
+*DON'T YOU BELIEVE THAT I CAN*
+*PERHAPS YOU WOULD LIKE TO BE ABLE TO*
+*YOU WANT ME TO BE ABLE TO*
+*PERHAPS YOU DON'T WANT TO*
+*DO YOU WANT TO BE ABLE TO*
+*WHAT MAKES YOU THINK I AM*
+*DOES IT PLEASE YOU TO BELIEVE I AM*
+*PERHAPS YOU WOULD LIKE TO BE*
+*DO YOU SOMETIMES WISH YOU WERE*
+*DON'T YOU REALLY*
+*WHY DON'T YOU*
+*DO YOU WISH TO BE ABLE TO*
+ DOES THAT TROUBLE YOU
+ TELL ME ABOUT SUCH FEELINGS
+*DO YOU OFTEN FEEL*
+*DO YOU ENJOY FEELING*
+*DO YOU REALLY BELIEVE I DON'T*
+*PERHAPS IN GOOD TIME I WILL*
+*DO YOU WANT ME TO*
+*DO YOU THINK I SHOULD BE ABLE TO*
+*WHY CAN'T YOU*
+*WHY ARE YOU INTERESTED IN WHETHER OR NOT I AM*
+*WOULD YOU PREFER IF I WERE NOT*
+*PERHAPS IN YOUR FANTASIES I AM*
+*HOW DO YOU KNOW YOU CAN'T*
+ HAVE YOU TRIED
+*PERHAPS YOU CAN NOW*
+*DID YOU COME TO ME BECAUSE YOU ARE*
+*HOW LONG HAVE YOU BEEN*
+*DO YOU BELIEVE IT IS NORMAL TO BE*
+*DO YOU ENJOY BEING*
+ WE WERE DISCUSSING YOU - NOT ME
+ ENOUGH ABOUT ME. YOU'RE THE ONE WITH THE PROBLEM.
+ YOU KEEP TALKING ABOUT ME. DO I MAKE YOU NERVOUS?
+*WHAT WOULD IT MEAN TO YOU IF YOU GOT*
+*WHY DO YOU WANT*
+*SUPPOSE YOU SOON GOT*
+*WHAT IF YOU NEVER GOT*
+*I SOMETIMES ALSO WANT*
+ WHY DO YOU ASK
+ DOES THAT QUESTION INTEREST YOU
+ WHAT ANSWER WOULD PLEASE YOU MOST
+ WHAT DO YOU THINK
+ ARE SUCH QUESTIONS ON YOUR MIND OFTEN
+WHAT IS IT YOU REALLY WANT TO KNOW
+ HAVE YOU ASKED ANYONE ELSE
+ HAVE YOU ASKED SUCH QUESTIONS BEFORE
+ WHAT ELSE COMES TO MIND WHEN YOU ASK THAT
+ NAMES DON'T INTEREST ME
+ I DON'T CARE ABOUT NAMES - PLEASE GO ON
+ IS THAT THE REAL REASON
+ DON'T ANY OTHER REASONS COME TO MIND
+DOES THAT REASON EXPLAIN ANYTHING ELSE
+ WHAT OTHER REASONS MIGHT THERE BE
+ PLEASE DON'T APOLOGIZE
+ APOLOGIES AREN'T NECESSARY
+ WHAT FEELINGS DO YOU HAVE WHEN YOU APOLOGIZE
+ DON'T BE SO DEFENSIVE
+WHAT DOES THAT DREAM SUGGEST TO YOU
+DO YOU DREAM OFTEN
+ WHAT PERSONS APPEAR IN YOUR DREAMS
+ ARE YOU DISTURBED BY YOUR DREAMS
+ HOW DO YOU DO. PLEASE STATE YOUR PROBLEM
+ YOU DON'T SEEM QUITE CERTAIN
+ WHY THE UNCERTAIN TONE
+ CAN'T YOU BE MORE POSITIVE
+ YOU AREN'T SURE
+ DON'T YOU KNOW
+ ARE YOU SAYING NO JUST TO BE NEGATIVE
+ YOU ARE BEING A BIT NEGATIVE
+ WHY NOT
+ ARE YOU SURE
+ WHY NO
+*WHY ARE YOU CONCERNED ABOUT MY*
+*WHAT ABOUT YOUR OWN*
+ CAN YOU THINK OF A SPECIFIC EXAMPLE
+ WHEN
+ WHAT ARE YOU THINKING OF
+ REALLY, ALWAYS?
+ DO YOU REALLY THINK SO
+*BUT YOU ARE NOT SURE YOU*
+*DO YOU DOUBT YOU*
+ IN WHAT WAY
+ WHAT RESEMBLANCE DO YOU SEE
+ WHAT DOES THE SIMILARITY SUGGEST TO YOU
+ WHAT OTHER CONNECTIONS DO YOU SEE
+ COULD THERE REALLY BE SOME CONNECTION
+ HOW
+ YOU SEEM QUITE POSITIVE
+ ARE YOU SURE
+ I SEE
+ I UNDERSTAND
+ WHY DO YOU BRING UP THE TOPIC OF FRIENDS
+ DO YOUR FRIENDS WORRY YOU
+ DO YOUR FRIENDS PICK ON YOU
+ ARE YOU SURE YOU HAVE ANY FRIENDS
+ DO YOU IMPOSE ON YOUR FRIENDS
+ PERHAPS YOUR LOVE FOR FRIENDS WORRIES YOU
+ DO COMPUTERS WORRY YOU
+ ARE YOU TALKING ABOUT ME IN PARTICULAR
+ ARE YOU FRIGHTENED BY MACHINES
+ WHY DO YOU MENTION COMPUTERS
+ WHAT DO YOU THINK MACHINES HAVE TO DO WITH YOUR PROBLEM
+ DON'T YOU THINK COMPUTERS CAN HELP PEOPLE
+ WHAT IS IT ABOUT MACHINES THAT WORRIES YOU
+ DO YOU THINK THAT INDICATES A PSYCHOLOGICAL PROBLEM
+ WHAT DOES THAT SUGGEST TO YOU
+ I SEE
+ I'M NOT SURE I UNDERSTAND YOU FULLY
+ COME COME. ELUCIDATE YOUR THOUGHTS
+ CAN YOU ELABORATE ON THAT
+ THAT IS QUITE INTERESTING
+ PLEASE DON'T REPEAT YOURSELF
+ I HAVE A VERY SHORT ATTENTION SPAN. PLEASE BE BRIEFER
+**
+CAN YOU
+CAN I
+YOU ARE
+YOU'RE
+I DON'T
+I FEEL
+WHY DON'T YOU
+WHY CAN'T I
+ARE YOU
+I CAN'T
+I AM
+I'M
+YOU
+I WANT
+WHAT
+HOW
+WHO
+WHERE
+WHEN
+WHY
+NAME
+CAUSE
+SORRY
+DREAM
+HELLO
+HI
+MAYBE
+NO
+YOUR
+ALWAYS
+THINK
+ALIKE
+YES
+FRIEND
+COMPUTER
+**
+001004006006010014017020022025028028032035040040040040
+040040049051055059063063064069074076080083090093099106
+**
+324443323344359999992422115524373676
+**
+ ARE
+ AM
+ WERE
+ WAS
+ YOU
+ I
+ YOUR
+ MY
+ I'VE
+ YOU'VE
+ I'M
+ YOUR'RE
+ ME
+**
+HELLO. I AM YOUR NEW E&B PSYCHIATRIST, DR. U.R. NUTTZ. WHAT SEEMS TO BE YOUR PROBLEM?

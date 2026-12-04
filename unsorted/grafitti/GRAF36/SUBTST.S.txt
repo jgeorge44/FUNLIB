@@ -1,0 +1,23 @@
+0001 H                                                                    SUBTST
+0002 FITEMMST IPE F2490 249  8AI     4 DISK                               SUBTST
+0003 FITEMSUB O   F4096  64  8AI     1 DISK                      U        SUBTST
+0004 E                    A1      1   7  3 0                              SUBTST
+0005 E                    A2          7  3 0                              SUBTST
+0006 E                    SUB         7  8 0                              SUBTST
+0007 IITEMMST NS  01                                                      SUBTST
+0008 I                                        4  110ITNBR                 SUBTST
+0009 C           A1        ADD  ITNBR     A2               GET NEW RANGE  SUBTST
+0010 C                     Z-ADD1         X       10       ARRAY INDEX    SUBTST
+0011 C           000       LOKUPA2,X                     50 OVFL          SUBTST
+0012 C   50                Z-ADD1         A2,X             SET TO 1       SUBTST
+0013 C                     Z-ADDA2        SUB              GET ITEM NO.S  SUBTST
+0014 OITEMSUB D        01                                                 SUBTST
+0015 O                         SUB       64                               SUBTST
+** CALC ARRAY - A1 -
+125
+250
+375
+500
+625
+750
+875

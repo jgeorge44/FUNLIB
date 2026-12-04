@@ -1,0 +1,22 @@
+0001 SCALCUL    0124NY  28      28
+0002 DFL0001  07630238Y                                CCALCULAT               X
+0003 D                                                                         X
+0004 D                            DESK CALCULATOR FUNCTIONS SUCH AS ADD (+),SUBX
+0005 DTRACT(-),DIVIDE(/),MULTIPLY(*), OR EXPONENTIATION(E) ARE PROVIDED IN THE X
+0006 DFORMAT   A + B = X. IF FACTOR B IS LEFT   BLANK THE PREVIOUS RESULT(X) WIX
+0007 DLL BE SUBSTITUTED. FACTORS A OR B MAY BE ENTERED AS X,P(FOR PI), OR K(FORX
+0008 D CONSTANT). K MAY BE CREATED BY ENTERING  A + B = K.      ** EXPONENTIATIX
+0009 DON IS LIMITED TO INTEGER POWERS **                                       X
+0010 D                                                                         X
+0011 DFACTOR A      OP     FACTOR B      =     RESULT X           CONSTANT(K)  X
+0012 D                                                                         X
+0013 D
+0014 DA         161202Y  Y
+0015 DOP         11220Y  Y
+0016 DB         161222Y  Y
+0017 DFL0005     11239Y                                C=
+0018 DX          11241Y  Y                             CX
+0019 DXN        171243Y
+0020 DK         171261Y
+0021 DERROR     40140528              28
+0022 DFL0006    401625Y                                CCMD 7 & ENTER TO END

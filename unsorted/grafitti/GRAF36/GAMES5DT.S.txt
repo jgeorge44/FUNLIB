@@ -1,0 +1,18 @@
+GAMES5DT,1
+0003                         G A M E S   I N   B A S I C
+0005  1. Hunt the WUMPUS                      16. Guessing game
+0006  2. Chess - The King of games            17. S/34 Insanity
+0007  3. Football - The S/34 Bowl game        18. BASIC Humor
+0008  4. Quest - an adventure game
+0009  5. Kingdom - A chance to rule
+0010  6. Dictator - You are the ruler
+0011  7. Maze - Escape the killer robots
+0012  8. Star Trek - Command the Enterprise
+0013  9. Mastermind - Six colors
+0014 10. Mastermind - By the numbers
+0015 11. Craps - Place your bet please!
+0016 12. Red Dog - AKA Aceducy & In-Between
+0017 13. Reverse - Logic & numbers
+0018 14. Roadrace - You're the driver
+0019 15. Lunar lander - Pilot the Eagle
+0020                                          24.  Return to MAIN MENU

@@ -1,0 +1,138 @@
+0001 H    B                                                               OHIO
+0002 F********************************************************************OHIO
+0003 F***** THIS PROGRAM WILL RUN SCRIPT OHIO ON THE '5251' DISPLAY. *****OHIO
+0004 F*****                                                          *****OHIO
+0005 F***** MODIFICATIONS -                                          *****OHIO
+0006 F***** YOU MAY WANT TO CHANGE THE VALUE OF FACTOR 2 IN STATEMENT*****OHIO
+0007 F***** NUMBER '0038 '. A SMALLER NUMBER WILL CAUSE THE MARCHING *****OHIO
+0008 F***** TO START SOONER AFTER THE INITIAL BLOCK'O' IS DISPLAYED. *****OHIO
+0009 F***** A LARGER NUMBER WILL CAUSE THE MARCHING TO START AFTER   *****OHIO
+0010 F***** A LONGER DELAY AFTER THE INITIAL BLOCK'O' IS DISPLAYED.  *****OHIO
+0011 F*****                                                          *****OHIO
+0012 F***** YOU MAY WANT TO CHANGE THE VALUE OF FACTOR 2 IN STATEMENT*****OHIO
+0013 F***** NUMBER '0056 '. A SMALLER NUMBER WILL CAUSE THE MARCHING *****OHIO
+0014 F***** TO GO FASTER. A BIGGER NUMBER WILL CAUSE THE MARCHING TO *****OHIO
+0015 F***** GO SLOWER.                                               *****OHIO
+0016 F*****                                                          *****OHIO
+0017 F***** THE LAST OUTPUT SOURCE STATEMENTS, CONDITIONED BY        *****OHIO
+0018 F***** INDICATOR '05', DISPLAY THE FINAL MESSAGE AFTER THE      *****OHIO
+0019 F***** MARCHING IS FINISHED. YOU WILL WISH TO CHANGE THESE TO   *****OHIO
+0020 F***** SHOW YOUR COMPANY, ORGANIZATION, ETC AND A MESSAGE       *****OHIO
+0021 F***** ABOUT THE NEXT GAME. BE SURE TO POSITION YOUR MESSAGES   *****OHIO
+0022 F***** HIGH ENOUGH ON THE SCREEN SO THAT YOU DO NOT OVERLAY     *****OHIO
+0023 F***** ANY OF THE 'SCRIPT OHIO' ON THE LOWER PART OF THE SCREEN.*****OHIO
+0024 F********************************************************************OHIO
+0025 FTERMOUT CP  F    1919            WORKSTN                            OHIO
+0026 E                    F       1  22 79               SCREEN DATA&WORK OHIO
+0027 E                    P1     25 105  2               MOVEMENTS        OHIO
+0028 E                    P2     25 105  2               MOVEMENTS        OHIO
+0029 E                    P3     25 105  2                                OHIO
+0030 E                    P4     25 105  2                                OHIO
+0031 E                    FLD        79  1               SINGLE LINE WORK OHIO
+0032 ITERMOUT NS  07   1 C                                                OHIO
+0033 C  N07                GOTO END                                       OHIO
+0034 C                     SETON                     02LR                 OHIO
+0035 C                     EXCPT                           OUTPUT BLOCK'O'OHIO
+0036 C           LUP       TAG                             CREATE A DELAY OHIO
+0037 C           I         ADD  1         I       40       BETWEEN BLCK'O'OHIO
+0038 C           I         COMP 2000                 90    & START OF     OHIO
+0039 C  N90                GOTO LUP                        MARCHING.      OHIO
+0040 C           LOOP      TAG                                            OHIO
+0041 C           1         ADD  X         X       30       START ROUTINE  OHIO
+0042 C                     MOVE P1,X      Y1      20       TO MAKE MOVES  OHIO
+0043 C                     MOVE P2,X      Z1      20                      OHIO
+0044 C                     MOVEAF,Y1      FLD                             OHIO
+0045 C                     MOVE ' '       FLD,Z1                          OHIO
+0046 C   03                MOVE 'O'       FLD,Z1                          OHIO
+0047 C                     MOVEAFLD       F,Y1                            OHIO
+0048 C                     MOVE P3,X      Y2      20                      OHIO
+0049 C                     MOVE P4,X      Z2      20                      OHIO
+0050 C                     MOVEAF,Y2      FLD                             OHIO
+0051 C                     MOVE 'O'       FLD,Z2                          OHIO
+0052 C   03                MOVE ' '       FLD,Z2                          OHIO
+0053 C                     MOVEAFLD       F,Y2                            OHIO
+0054 C                     Z-ADD1         Y       50                      OHIO
+0055 C           LOOP1     TAG                             CREATE A DELAY OHIO
+0056 C           Y         COMP 2500                     04TO SLOW DOWN   OHIO
+0057 C           1         ADD  Y         Y                THE SPEED OF   OHIO
+0058 C  N04                GOTO LOOP1                      THE MARCHING   OHIO
+0059 C           X         COMP 99                   03  03               OHIO
+0060 C           X         COMP 105                      05LAST SCENE&MSG OHIO
+0061 C           X         COMP 101                  06  06               OHIO
+     C   05                SETON                     89
+0062 C                     EXCPT                           OUTPUT SCENE   OHIO
+0063 C  N05                GOTO LOOP                       GO BACK FOR NXTOHIO
+0064 C           END       TAG                                            OHIO
+0065 OTERMOUT E        02                                                 OHIO
+0066 O                                   K6 'OHIOF1'                      OHIO
+0067 O                         F,1       79                               OHIO
+0068 O                         F,2      158                               OHIO
+0069 O                         F,3      237                               OHIO
+0070 O                         F,4      316                               OHIO
+0071 O                         F,5      395                               OHIO
+0072 O                         F,6      474                               OHIO
+0073 O                         F,7      553                               OHIO
+0074 O                         F,8      632                               OHIO
+0075 O                         F,9      711                               OHIO
+0076 O                         F,10     790                               OHIO
+0077 O                         F,11     869                               OHIO
+0078 O                         F,12     948                               OHIO
+0079 O                         F,13    1027                               OHIO
+0080 O                         F,14    1106                               OHIO
+0081 O                         F,15    1185                               OHIO
+0082 O                         F,16    1264                               OHIO
+0083 O                         F,17    1343                               OHIO
+0084 O                         F,18    1422                               OHIO
+0085 O                         F,19    1501                               OHIO
+0086 O                         F,20    1580                               OHIO
+0087 O                         F,21    1659                               OHIO
+0088 O                         F,22    1738                               OHIO
+0089 O                       05         124 'EVERYBODY WILL BEAT'         OHIO
+0090 O                       05         365 'OHIO STATE THIS YEAR'        OHIO
+**       ARRAY 'F'
+                              OOOOOOOOOOOOOOOOO
+                              OOOOOOOOOOOOOOOOO
+                              OOOOOOO        OO
+                              OOO            OO
+                              OOO            OO
+                              OOO            OO
+                              OOO            OO
+                              OOOOOOOOOOOOOOOOO
+                              OOOOOOOOOOOOOOOOO
+
+
+
+
+
+
+
+
+
+
+
+
+
+**       ARRAY 'P1'
+03030303030405060708080808080808080808080808080706
+05040302020202020202020202020202020203040506070809
+09090909090909090909090909090908070605040302010101
+01010101010101010101010101010203040506070809101115
+1515151515
+**       ARRAY 'P2'
+37363534333333333333343536373839404142434445464646
+46464646454443424140393837363534333232323232323232
+33343536373839404142434445464747474747474747474645
+44434241403938373635343332313131313131313131302954
+5352515049
+**       ARRAY 'P3'
+10111212121212121314151617181920212222222222222120
+19181716151413131415161717171717171716151413121314
+15171819202122181717171718192021222222222120191817
+22222222222120191822222222222120191817171717171616
+1515151515
+**       ARRAY 'P4'
+30292827262524232221201919192021222324252627282930
+31323232313029282727282930313334353637383938373737
+37373737373737383940414243444444454647484949494949
+50515253545554545556575859606162626160595857565555
+5453525150

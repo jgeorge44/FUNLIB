@@ -1,0 +1,16 @@
+GAMES1DT,1
+0004                            PRINT ROUTINES - GAMES
+0006    CALENDARS                               POSTER ROUTINES
+0007      1. PRINT A 12 PAGE CALENDAR             9. PRINT BLOCK LETTERS
+0008      2. PRINT A 2 PAGE CALENDAR             10. PRINT A MAZE
+0009      3. PRINT A 2 PAGE CALENDAR             11. PRINT A LOVE-IS POSTER
+0010           WITH PICTURE (FILE REQUIRED)      12. PRINT A PICTURE (FILE
+0011      4. PRINT A SNOOPY CALENDAR                   REQUIRED) #1
+0012                                             13. PRINT A PICTURE (FILE
+0013    BIORYTHM ROUTINES                              REQUIRED) #2
+0014      5. BIORYTHM #1
+0015      6. BIORYTHM #2
+0016      7. BIORYTHM #3                     --> 22. ADDITIONAL PRINT PICTURES
+0017      8. BIORYTHM #4
+0018                                             23. RETURN TO MAIN MENU
+0020                                             24. SIGN OFF **

@@ -1,0 +1,478 @@
+0001 H      14                      B                                     TTT
+0002 F*   TIC-TAC-TOE
+0003 F*
+0004 F*
+0005 FKEY     IP      3   3            KEYBORD
+0006 FGAME1   O   F  80  80            CRT
+0007 C                     MOVE '   '     ANS     3
+0008 C                     SETON                     10
+0009 C           AGAIN     TAG
+0010 C           MCNT      SUB  MCNT      MCNT    10
+0011 C                     SETOF                     111213
+0012 C                     SETOF                     141516
+0013 C                     SETOF                     171819
+0014 C                     SETOF                     212223
+0015 C                     SETOF                     242526
+0016 C                     SETOF                     272829
+0017 C                     SETOF                     414243
+0018 C                     SETOF                     444546
+0019 C                     SETOF                     474875
+0020 C                     SETOF                     707174
+0021 C                     SETOF                     76
+0022 C                     MOVE ' '       BOX1
+0023 C                     MOVE ' '       BOX2
+0024 C                     MOVE ' '       BOX3
+0025 C                     MOVE ' '       BOX4
+0026 C                     MOVE ' '       BOX5
+0027 C                     MOVE ' '       BOX6
+0028 C                     MOVE ' '       BOX7
+0029 C                     MOVE ' '       BOX8
+0030 C                     MOVE ' '       BOX9
+0031 C                     BITOF'01'      FIRST   1
+0032 C                     EXCPT
+0033 C           BACK      TAG
+0034 C           MOVE      TAG
+0035 C           MCNT      ADD  1         MCNT
+0036 C           TAGAIN    TAG
+0037 C                     SET01
+0038 C                     SET02
+0039 C   10                SET03
+0040 C           ' '       KEY            GIANS   1
+0041AC**
+0042 C                     SETOF                     10
+0043 C                     SETOF                     010203
+0044 C                     SETOF                     040506
+0045 C                     SETOF                     070809
+0046 C                     SETOF                     515253
+0047 C                     SETOF                     545556
+0048 C                     SETOF                     575859
+0049 C                     SETOF                     095060
+0050 C                     SETOF                     707172
+0051 C                     SETOF                     747577
+0052 C                     SETON                     76
+0053 C                     SETON                     99
+0054 C                     EXCPT
+0055 C                     SETOF                     99
+0056AC**
+0057 C           GIANS     COMP '5'                  30  05
+0058 C   05 15             GOTO ERROR
+0059 C   05 25             GOTO ERROR
+0060 C   30                GOTO HI
+0061 C   05                MOVE 'X'       BOX5    1
+0062 C   05                SETON                     15
+0063 C   05                GOTO OUTA
+0064AC**
+0065 C           GIANS     COMP '4'                      04
+0066 C   04 14             GOTO ERROR
+0067 C   04 24             GOTO ERROR
+0068 C   04                MOVE 'X'       BOX4    1
+0069 C   04                SETON                     14
+0070 C   04                GOTO OUTA
+0071AC**
+0072 C           GIANS     COMP '3'                      03
+0073 C   03 13             GOTO ERROR
+0074 C   03 23             GOTO ERROR
+0075 C   03                MOVE 'X'       BOX3    1
+0076 C   03                SETON                     13
+0077 C   03                GOTO OUTA
+0078AC**
+0079 C           GIANS     COMP '2'                      02
+0080 C   02 12             GOTO ERROR
+0081 C   02 22             GOTO ERROR
+0082 C   02                MOVE 'X'       BOX2    1
+0083 C   02                SETON                     12
+0084 C   02                GOTO OUTA
+0085AC**
+0086 C           GIANS     COMP '1'                      01
+0087 C   01 11             GOTO ERROR
+0088 C   01 21             GOTO ERROR
+0089 C   01                MOVE 'X'       BOX1    1
+0090 C   01                SETON                     11
+0091 C   01                GOTO OUTA
+0092AC**
+0093 C           HI        TAG
+0094AC**
+0095 C           GIANS     COMP '6'                      06
+0096 C   06 16             GOTO ERROR
+0097 C   06 26             GOTO ERROR
+0098 C   06                MOVE 'X'       BOX6    1
+0099 C   06                SETON                     16
+0100 C   06                GOTO OUTA
+0101AC**
+0102 C           GIANS     COMP '7'                      07
+0103 C   07 17             GOTO ERROR
+0104 C   07 27             GOTO ERROR
+0105 C   07                MOVE 'X'       BOX7    1
+0106 C   07                SETON                     17
+0107 C   07                GOTO OUTA
+0108AC**
+0109 C           GIANS     COMP '8'                      08
+0110 C   08 18             GOTO ERROR
+0111 C   08 28             GOTO ERROR
+0112 C   08                MOVE 'X'       BOX8    1
+0113 C   08                SETON                     18
+0114 C   08                GOTO OUTA
+0115AC**
+0116 C           GIANS     COMP '9'                      09
+0117 C   09 19             GOTO ERROR
+0118 C   09 29             GOTO ERROR
+0119 C   09                MOVE 'X'       BOX9    1
+0120 C   09                SETON                     19
+0121AC**
+0122 C           OUTA      TAG
+0123 C                     EXSR WINNER
+0124 C   90                GOTO WON
+0125 C                     TESTB'01'      FIRST          31
+0126 C   31                GOTO BYPASS
+0127AC**
+0128 C   11                SETON                     2555
+0129 C   13                SETON                     2555
+0130 C   17                SETON                     2555
+0131 C   19                SETON                     2555
+0132 C   25                MOVE 'O'       BOX5
+0133 C   25                GOTO SKIP0
+0134AC**
+0135 C   15                SETON                     2151
+0136 C   21                MOVE 'O'       BOX1
+0137 C   21                GOTO SKIP0
+0138AC**
+0139 C   12                SETON                     2353
+0140 C   23                MOVE 'O'       BOX3
+0141 C   23                GOTO SKIP0
+0142AC**
+0143 C   14                SETON                     2757
+0144 C   27                MOVE 'O'       BOX7
+0145 C   27                GOTO SKIP0
+0146AC**
+0147 C   16                SETON                     2959
+0148 C   29                MOVE 'O'       BOX9
+0149 C   29                GOTO SKIP0
+0150AC**
+0151 C   18                SETON                     2757
+0152 C   27                MOVE 'O'       BOX7
+0153 C   27                GOTO SKIP0
+0154AC**
+0155 C           BYPASS    TAG
+0156 C                     EXSR WINNER
+0157 C   90                GOTO WON
+0158AC**
+0159 C   12 13N21          SETON                     2151
+0160 C   11 13N22          SETON                     2252
+0161 C   11 12N23          SETON                     2353
+0162 C   51                GOTO STOP
+0163 C   52                GOTO STOP
+0164 C   53                GOTO STOP
+0165AC**
+0166 C   15 16N24          SETON                     2454
+0167 C   14 16N25          SETON                     2555
+0168 C   14 15N26          SETON                     2656
+0169 C   54                GOTO STOP
+0170 C   55                GOTO STOP
+0171 C   56                GOTO STOP
+0172BC**
+0173 C   18 19N27          SETON                     2757
+0174 C   17 19N28          SETON                     2858
+0175 C   17 18N29          SETON                     2959
+0176 C   57                GOTO STOP
+0177 C   58                GOTO STOP
+0178 C   59                GOTO STOP
+0179AC**
+0180 C   14 17N21          SETON                     2151
+0181 C   11 17N24          SETON                     2454
+0182 C   11 14N27          SETON                     2757
+0183 C   51                GOTO STOP
+0184 C   54                GOTO STOP
+0185 C   57                GOTO STOP
+0186AC**
+0187 C   15 18N22          SETON                     2252
+0188 C   12 18N25          SETON                     2555
+0189 C   12 15N28          SETON                     2858
+0190 C   52                GOTO STOP
+0191 C   55                GOTO STOP
+0192 C   58                GOTO STOP
+0193AC**
+0194 C   16 19N23          SETON                     2353
+0195 C   13 19N26          SETON                     2656
+0196 C   13 16N29          SETON                     2959
+0197 C   53                GOTO STOP
+0198 C   56                GOTO STOP
+0199 C   59                GOTO STOP
+0200AC**
+0201 C   15 19N21          SETON                     2151
+0202 C   11 19N25          SETON                     2555
+0203 C   11 15N29          SETON                     2959
+0204 C   51                GOTO STOP
+0205 C   55                GOTO STOP
+0206 C   59                GOTO STOP
+0207AC**
+0208 C   15 17N23          SETON                     2353
+0209 C   13 17N25          SETON                     2555
+0210 C   13 15N27          SETON                     2757
+0211 C   53                GOTO STOP
+0212 C   55                GOTO STOP
+0213 C   57                GOTO STOP
+0214AC**
+0215 C           MCNT      COMP 2                    75
+0216 C   75                GOTO HOP
+0217AC**
+0218 C**         T R A P S
+0219 C   13 14 25          SETON                     2151
+0220 C   11 19 25          SETON                     2252
+0221 C   11 16 25          SETON                     2353
+0222 C   21 15 19          SETON                     2757
+0223 C   14 19 25          SETON                     2757
+0224 C   13 17 25          SETON                     2858
+0225 C   16 17 25          SETON                     2959
+0226 C   51                GOTO SKIP0
+0227 C   52                GOTO SKIP0
+0228 C   53                GOTO SKIP0
+0229 C   57                GOTO SKIP0
+0230 C   58                GOTO SKIP0
+0231 C   59                GOTO SKIP0
+0232 C           HOP       TAG
+0233AC**
+0234 C   11                GOTO PASS1
+0235 C   12                GOTO PASS1
+0236 C   13                GOTO PASS1
+0237 C  N21N22N19          SETON                     2151
+0238 C  N21N23N19          SETON                     2151
+0239 C  N22N23N51          SETON                     2353
+0240 C                     GOTO SKIP0
+0241AC**
+0242 C           PASS1     TAG
+0243 C   14                GOTO PASS2
+0244 C   15                GOTO PASS2
+0245 C   16                GOTO PASS2
+0246 C  N24N25             SETON                     2454
+0247 C  N24N26             SETON                     2454
+0248 C  N25N26N54          SETON                     2656
+0249 C                     GOTO SKIP0
+0250AC**
+0251 C           PASS2     TAG
+0252 C   17                GOTO PASS3
+0253 C   18                GOTO PASS3
+0254 C   19                GOTO PASS3
+0255 C  N27N28N13          SETON                     2757
+0256 C  N27N29N13          SETON                     2757
+0257 C  N28N29N57          SETON                     2959
+0258 C                     GOTO SKIP0
+0259AC**
+0260 C           PASS3     TAG
+0261 C   11                GOTO PASS4
+0262 C   14                GOTO PASS4
+0263 C   17                GOTO PASS4
+0264 C  N21N24N19          SETON                     2151
+0265 C  N21N27N19          SETON                     2151
+0266 C  N24N27N51          SETON                     2757
+0267 C                     GOTO SKIP0
+0268AC**
+0269 C           PASS4     TAG
+0270 C   12                GOTO PASS5
+0271 C   15                GOTO PASS5
+0272 C   18                GOTO PASS5
+0273 C  N25N28             SETON                     2858
+0274 C  N22N28             SETON                     2858
+0275 C  N22N25N58          SETON                     2252
+0276 C                     GOTO SKIP0
+0277AC**
+0278 C           PASS5     TAG
+0279 C   13                GOTO PASS6
+0280 C   16                GOTO PASS6
+0281 C   19                GOTO PASS6
+0282 C  N26N29N11          SETON                     2959
+0283 C  N23N29N11          SETON                     2959
+0284 C  N23N26N59          SETON                     2353
+0285 C                     GOTO SKIP0
+0286 C           PASS6     TAG
+0287AC**
+0288 C   11                GOTO PASS7
+0289 C   15                GOTO PASS7
+0290 C   19                GOTO PASS7
+0291 C  N25N29             SETON                     2959
+0292 C  N21N29             SETON                     2959
+0293 C  N21N25N59          SETON                     2151
+0294 C                     GOTO SKIP0
+0295AC**
+0296 C           PASS7     TAG
+0297 C   13                GOTO PASS8
+0298 C   15                GOTO PASS8
+0299 C   17                GOTO PASS8
+0300 C  N25N27             SETON                     2757
+0301 C  N23N27             SETON                     2757
+0302 C  N23N25N57          SETON                     2353
+0303 C                     GOTO SKIP0
+0304AC**
+0305 C           PASS8     TAG
+0306 C  N21N11             SETON                     2151
+0307 C   51                GOTO OUTD
+0308 C  N22N12             SETON                     2252
+0309 C   52                GOTO OUTD
+0310 C  N23N13             SETON                     2353
+0311 C   53                GOTO OUTD
+0312 C  N24N14             SETON                     2454
+0313 C   54                GOTO OUTD
+0314 C  N25N15             SETON                     2555
+0315 C   55                GOTO OUTD
+0316 C  N26N16             SETON                     2656
+0317 C   56                GOTO OUTD
+0318 C  N27N17             SETON                     2757
+0319 C   57                GOTO OUTD
+0320 C  N28N18             SETON                     2858
+0321 C   58                GOTO OUTD
+0322 C  N29N19             SETON                     2959
+0323AC**
+0324 C                     GOTO TIE
+0325 C           OUTD      TAG
+0326 C           SKIP0     TAG
+0327 C           STOP      TAG
+0328 C                     BITON'01'      FIRST
+0329 C   51                MOVE 1         MYMOVE  10
+0330 C   52                MOVE 2         MYMOVE
+0331 C   53                MOVE 3         MYMOVE
+0332 C   54                MOVE 4         MYMOVE
+0333 C   55                MOVE 5         MYMOVE
+0334 C   56                MOVE 6         MYMOVE
+0335 C   57                MOVE 7         MYMOVE
+0336 C   58                MOVE 8         MYMOVE
+0337 C   59                MOVE 9         MYMOVE
+0338 C   21                MOVE 'O'       BOX1
+0339 C   22                MOVE 'O'       BOX2
+0340 C   23                MOVE 'O'       BOX3
+0341 C   24                MOVE 'O'       BOX4
+0342 C   25                MOVE 'O'       BOX5
+0343 C   26                MOVE 'O'       BOX6
+0344 C   27                MOVE 'O'       BOX7
+0345 C   28                MOVE 'O'       BOX8
+0346 C   29                MOVE 'O'       BOX9
+0347 C                     SETON                     09
+0348 C                     EXCPT
+0349 C                     GOTO MOVE
+0350 C           WON       TAG
+0351 C                     SETON                     70
+0352 C           TIE       TAG
+0353 C  N70                SETON                     71
+0354 C                     SETON                     09
+0355 C   21                MOVE 'O'       BOX1
+0356 C   22                MOVE 'O'       BOX2
+0357 C   23                MOVE 'O'       BOX3
+0358 C   24                MOVE 'O'       BOX4
+0359 C   25                MOVE 'O'       BOX5
+0360 C   26                MOVE 'O'       BOX6
+0361 C   27                MOVE 'O'       BOX7
+0362 C   28                MOVE 'O'       BOX8
+0363 C   29                MOVE 'O'       BOX9
+0364 C                     EXCPT
+0365 C                     SET04
+0366 C                     KEY05          ANS     3
+0367 C           ANS       COMP 'YES'                    72
+0368 C   72                GOTO AGAIN
+0369 C           END       TAG
+0370 C                     SET06
+0371 C                     SETON                     LR
+0372 C   LR                GOTO END1
+0373 C           ERROR     TAG
+0374 C                     SETON                     0977
+0375 C                     SETOF                     76
+0376 C                     EXCPT
+0377 C                     GOTO TAGAIN
+0378 C           END1      TAG
+0379 C           WINNER    BEGSR
+0380 C                     SETOF                     90
+0381 C   22 23N11          SETON                     2151
+0382 C   21 23N12          SETON                     2252
+0383 C   21 22N13          SETON                     2353
+0384 C   21 22 23          GOTO WIN
+0385 C   25 26N14          SETON                     2454
+0386 C   24 26N15          SETON                     2555
+0387 C   24 25N16          SETON                     2656
+0388 C   24 25 26          GOTO WIN
+0389 C   28 29N17          SETON                     2757
+0390 C   27 29N18          SETON                     2858
+0391 C   27 28N19          SETON                     2959
+0392 C   27 28 29          GOTO WIN
+0393 C   24 27N11          SETON                     2151
+0394 C   21 27N14          SETON                     2454
+0395 C   21 24N17          SETON                     2757
+0396 C   21 24 27          GOTO WIN
+0397 C   25 28N12          SETON                     2252
+0398 C   22 28N15          SETON                     2555
+0399 C   22 25N18          SETON                     2858
+0400 C   22 25 28          GOTO WIN
+0401 C   26 29N13          SETON                     2353
+0402 C   23 29N16          SETON                     2656
+0403 C   23 26N19          SETON                     2959
+0404 C   23 26 29          GOTO WIN
+0405 C   25 29N11          SETON                     2151
+0406 C   21 29N15          SETON                     2555
+0407 C   21 25N19          SETON                     2959
+0408 C   21 25 29          GOTO WIN
+0409 C   25 27N13          SETON                     2353
+0410 C   23 27N15          SETON                     2555
+0411 C   23 25N17          SETON                     2757
+0412 C   23 25 27          GOTO WIN
+0413 C                     GOTO WINX
+0414 C           WIN       TAG
+0415 C                     SETON                     90
+0416 C           WINX      ENDSR
+0417 OGAME1   E  101   10
+0418 O                                   60 '      *       *      '
+0419 O        E  1     10
+0420 O                                   60 '  1   *   2   *   3  '
+0421 O        E  1     10
+0422 O                                   60 '      *       *      '
+0423 O        E  1     10
+0424 O                                   60 '* * * * * * * * * * *'
+0425 O        E  1     10
+0426 O                                   60 '      *       *      '
+0427 O        E  1     10
+0428 O                                   60 '  4   *   5   *   6  '
+0429 O        E  1     10
+0430 O                                   60 '      *       *      '
+0431 O        E  1     10
+0432 O                                   60 '* * * * * * * * * * *'
+0433 O        E  1     10
+0434 O                                   60 '      *       *      '
+0435 O        E  1     10
+0436 O                                   60 '  7   *   8   *   9  '
+0437 O        E     01 10
+0438 O                                   60 '      *       *      '
+0439 O        E  1     09
+0440 O                                   60 '      *       *      '
+0441 O        E  1     09
+0442 O                                   35 '1 2 3'
+0443 O                                   60 '      *       *      '
+0444 O                         BOX1      42
+0445 O                         BOX2      50
+0446 O                         BOX3      58
+0447 O        E  1     09
+0448 O                                   60 '      *       *      '
+0449 O        E  1     09
+0450 O                                   60 '* * * * * * * * * * *'
+0451 O        E  1     09
+0452 O                                   60 '      *       *      '
+0453 O        E  1     09
+0454 O                                   35 '4 5 6'
+0455 O                                   60 '      *       *      '
+0456 O                         BOX4      42
+0457 O                         BOX5      50
+0458 O                         BOX6      58
+0459 O                N70N71 76          12 'I CHOOSE BOX'
+0460 O                N70N71 76MYMOVE    14
+0461 O                 71                10 'WE TIED'
+0462 O                 70                 8 'I WON'
+0463 O                 77                12 'INVALID MOVE'
+0464 O        E  1     09
+0465 O                                   60 '      *       *      '
+0466 O        E  1     09
+0467 O                                   60 '* * * * * * * * * * *'
+0468 O        E  1     09
+0469 O                                   60 '      *       *      '
+0470 O        E  1     09
+0471 O                                   35 '7 8 9'
+0472 O                                   60 '      *       *      '
+0473 O                         BOX7      42
+0474 O                         BOX8      50
+0475 O                         BOX9      58
+0476 O        E  3     09
+0477 O                                   60 '      *       *      '
+0478 O        E 33     99

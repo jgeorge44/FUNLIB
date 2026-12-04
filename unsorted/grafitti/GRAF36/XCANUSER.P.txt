@@ -1,0 +1,13 @@
+*        PROC - XCANUSER
+*
+*        UNIVERSAL CANCEL PROCEDURE
+*
+// * ' '
+// IF    ?1?/       * '**********   USER CANCELED PROCEDURE - ?L'151,8'?   **********'
+// ELSE             * '**********   USER CANCELED PROCEDURE - ?1?   **********'
+// * '+      '
+// * '++     '
+// * '+++    '
+// * '++++   '
+// * '+++++  '
+// CANCEL

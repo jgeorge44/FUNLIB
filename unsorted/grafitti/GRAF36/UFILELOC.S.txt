@@ -1,0 +1,13 @@
+0001 FFILELOC I   F  16  16  8AI     2 DISK
+0002 IFILELOC NS  01   1 C
+0003 I       OR        1 CB
+0004 I                                        1   1 ID                    RECORD ID
+0005 I                                        2   9 NAME                  FILE LABEL
+0006 I                                       10  100DRIVE                 DISK DRIVE 1,2,3 OR 4
+0007 I                                       11  120SEQ                   FILE SEQUENCE
+0008 I                                       13  150DIR                   LIBRARY DIRECTORY SIZE
+0009 C*
+0010 C******************************************************
+0011 C*
+0012 C* VFILELO1 - UPDATE USER FIELDS
+0013 C* VFILELO2 - LIST SORTED BY DRIVE/SEQUENCE

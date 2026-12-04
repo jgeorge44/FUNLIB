@@ -1,0 +1,56 @@
+ OPTIONS NOXREF
+*    C*    SUBR#L - RETURNS NUMBER OF LINES PER LINE FOR A PRINTER FILE.
+*    C*             THIS ROUTINE IS USEFUL IN CONJUNCTION WITH SUBRLC BELOW
+*    C                     EXIT SUBR#L
+*    C                     RLABL          FILENM  8        NAME OF PRINTER FILE
+*    C                     RLABL          #LINES  30       RETURNED FROM ROUTINE.
+*    C*
+SUBR#L   START 0                                      RETURNS NUMBER OF LINES PER PAGE
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE RETURN @
+         L     $IOCB(,XR1),XR2                        POINT TO IOCB
+         L     $DTF(,XR2),XR2                         POINT TO FIRST DTF
+         L     RTN+3,XR1                              POINT TO PARAMETERS
+         L     2(,XR1),XR1                            POINT TO @ OF FILE NAME
+DTFTEST  EQU   *
+         CLC   $NAME(8,XR2),0(,XR1)                   COMPARE FILE NAME TO REQUEST
+         JE    FOUND
+NEXTDTF  CLI   $CHAIN-1(,XR2),X'FF'
+         JE    RETURN
+NOCHECK  L     $CHAIN(,XR2),XR2
+         B     DTFTEST
+FOUND    CLI   $DEVICE(,XR2),X'E0'                    IS THIS A PRINTER ?
+         JNE   RETURN
+         MVC   BINLIN(1),LPPAGE(,XR2)
+         MVC   LINECT(3),ZEROES
+COUNT    AZ    LINECT(3),ONE(1)
+         SLC   BINLIN(1),HEX01
+         BNZ   COUNT
+         L     RTN+3,XR1                              POINT TO PARAMETERS
+         L     5(,XR1),XR1                            POINT TO SECOND PARAMETER
+         MVC   0(3,XR1),LINECT
+RETURN   ALC   RTN+3(2),SIX                           INCREMENT ADDRESS RECALL REGISTER
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+SIX      DC    XL2'0006'
+ONE      DC    XL1'F1'
+HEX01    DC    XL1'01'
+BINLIN   DC    XL1'00'                                BINARY LINE COUNT
+LINECT   DC    XL3'F0F0F0'
+ZEROES   DC    XL3'F0F0F0'
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+$DEVICE  EQU   0
+*NAME    EQU   X'19'      S/34                        RIGHTMOST BYTE OF FILE NAME
+$NAME    EQU   X'1C'      S/36
+$IOCB    EQU   X'99'                                  INPUT OUTPUT CONTROL BLOCK
+$DTF     EQU   X'05'                                  DTF DISPLACEMENT IN IOCB
+*CHAIN   EQU   X'07'      S/34                        DTF FORWARD CHAIN ADDRESS
+$CHAIN   EQU   X'09'      S/36
+*PPAGE   EQU   X'23'      S/34                        DISPLACEMENT OF LINES PER PAGE
+LPPAGE   EQU   X'26'      S/36
+         END

@@ -1,0 +1,200 @@
+0001 H                                      1                             RESPOL
+0002  *  RELOAD A SPOOL-TO-DISK FILE TO PRINT SPOOL FOLLOWING             RESPOL
+0003  *  THE COPYPRT PROCEDURE...                                         RESPOL
+0004  *                                                                   RESPOL
+0005 FSPOOLIN IPE F1500 150    2       DISK                               RESPOL
+0006 FSPOOLOUTO   F 132 132    2OF     PRINTER                            RESPOL
+0007 FKEYBOARDID         79            KEYBORD                            RESPOL
+0008 E                    MSG     1  13 79                                RESPOL
+0009 E                    TMP        79  1                                RESPOL
+0010 ISPOOLIN NS  01   1 CH                                               RESPOL
+0011 I*  SPOOL FILE HEADER RECORD...                                      RESPOL
+0012 I                                        1   1 SPLHED                RESPOL
+0013 I                                        4   9 SPLID                 RESPOL
+0014 I                                       12  19 SPPROC                RESPOL
+0015 I                                       22  29 SPJOB                 RESPOL
+0016 I                                       32  39 SPUSER                RESPOL
+0017 I                                       42  49 SPFILE                RESPOL
+0018 I                                       52  53 SPLOGC                RESPOL
+0019 I                                       56  59 SPFORM                RESPOL
+0020 I                                    B  61  620SPCOPY                RESPOL
+0021 I                                    B  65  660SPPAGE                RESPOL
+0022 I                                    B  69  720SPRCCT                RESPOL
+0023 I                                    B  74  750SPLINS                RESPOL
+0024 I*  DATA RECORDS...                                                  RESPOL
+0025 I        NS  02                                                      RESPOL
+0026 I                                    B   1   20SPPG#                 RESPOL
+0027 I                                        1   2 BRAK  L1              RESPOL
+0028 I                                    B   3   40SPLN#                 RESPOL
+0029 I                                    B   5   80SPREC#                RESPOL
+0030 I                                       11 142 RECORD                RESPOL
+0031 C*  PROCESS HEADER RECORD...                                         RESPOL
+0032 C   01                EXSR MESAGE                                    RESPOL
+0033 C   01                GOTO TAG03                                     RESPOL
+0034 C*                                                                   RESPOL
+0035 C*  NEW PAGE BREAK...                                                RESPOL
+0036 C   L1                Z-ADD1.        LNECNT  40                      RESPOL
+0037 C   L1                SETON                     09                   RESPOL
+0038 C   L1                EXCPT                                          RESPOL
+0039 C   L1                SETOF                     09                   RESPOL
+0040 C*                                                                   RESPOL
+0041 C*  CALCULATE PAPER TRAVEL DISTANCE...                               RESPOL
+0042 C           SPLN#     SUB  LNECNT    TEMPA   40   5151 NEG/ZERO      RESPOL
+0043 C   51                SETON                     1020                 RESPOL
+0044 C   51                EXCPT                                          RESPOL
+0045 C   51                SETOF                     1020                 RESPOL
+0046 C   51                GOTO TAG03                                     RESPOL
+0047 C*                                                                   RESPOL
+0048 C*  TRIPLE SPACE CONTROL...                                          RESPOL
+0049 C           TEMPA     DIV  3.        TEMPB   40     52  ZERO         RESPOL
+0050 C                     MVR            TEMPC   40     53  ZERO         RESPOL
+0051 C   52                GOTO TAG02                                     RESPOL
+0052 C*                                                                   RESPOL
+0053 C           TAG01     TAG                                            RESPOL
+0054 C*                                                                   RESPOL
+0055 C           LNECNT    ADD  3.        LNECNT                          RESPOL
+0056 C           TEMPB     COMP 1.                       21  EQUAL        RESPOL
+0057 C   21 53             SETON                     20                   RESPOL
+0058 C                     SETON                     13                   RESPOL
+0059 C                     EXCPT                                          RESPOL
+0060 C                     SETOF                     1320                 RESPOL
+0061 C           TEMPB     SUB  1.        TEMPB          21  ZERO         RESPOL
+0062 C     N21             GOTO TAG01                                     RESPOL
+0063 C*                                                                   RESPOL
+0064 C           TAG02     TAG                                            RESPOL
+0065 C*                                                                   RESPOL
+0066 C*  SINGLE AND DOUBLE SPACE CONTROL...                               RESPOL
+0067 C   53                GOTO TAG03                                     RESPOL
+0068 C           TEMPC     COMP 2.                     1112  LESS/EQUAL   RESPOL
+0069 C      11   LNECNT    ADD  1.        LNECNT                          RESPOL
+0070 C      12   LNECNT    ADD  2.        LNECNT                          RESPOL
+0071 C                     SETON                     20                   RESPOL
+0072 C                     EXCPT                                          RESPOL
+0073 C                     SETOF                     111220               RESPOL
+0074 C*                                                                   RESPOL
+0075 C           TAG03     TAG                                            RESPOL
+0076 C*                                                                   RESPOL
+0077 C*  DISPLAY EOJ MESSAGE...                                           RESPOL
+0078 CLR         MSG,13    SET                                            RESPOL
+0079 C/SPACE 3                                                            RESPOL
+0080 C*---------------------------------------------------------------    RESPOL
+0081 C*  DISPLAY HEADER INFORMATION...                                    RESPOL
+0082 C           MESAGE    BEGSR                                          RESPOL
+0083 C*                                                                   RESPOL
+0084 C                     MOVE ' '       TMP                             RESPOL
+0085 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0086 C*                                                                   RESPOL
+0087 C*  CLEAR SCREEN...                                                  RESPOL
+0088 C                     Z-ADD24.       I       20                      RESPOL
+0089 C           TAG04     TAG                                            RESPOL
+0090 C           TUBEIT    SET                                            RESPOL
+0091 C           I         SUB  1         I              56  ZERO         RESPOL
+0092 C  N56                GOTO TAG04                                     RESPOL
+0093 C*                                                                   RESPOL
+0094 C                     MOVEAMSG,1     TMP,1                           RESPOL
+0095 C                     MOVE UMONTH    DATA2   2                       RESPOL
+0096 C                     MOVEADATA2     TMP,21                          RESPOL
+0097 C                     MOVE '/'       TMP,23                          RESPOL
+0098 C                     MOVE UDAY      DATA2                           RESPOL
+0099 C                     MOVEADATA2     TMP,24                          RESPOL
+0100 C                     MOVE '/'       TMP,26                          RESPOL
+0101 C                     MOVE UYEAR     DATA2                           RESPOL
+0102 C                     MOVEADATA2     TMP,27                          RESPOL
+0103 C                     MOVEATMP,1     TUBEIT 79                       RESPOL
+0104 C           TUBEIT    SET                                            RESPOL
+0105 C*                                                                   RESPOL
+0106 C                     MOVE ' '       TMP                             RESPOL
+0107 C                     MOVEAMSG,2     TMP,1                           RESPOL
+0108 C                     MOVEASPLID     TMP,21                          RESPOL
+0109 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0110 C           TUBEIT    SET                                            RESPOL
+0111 C*                                                                   RESPOL
+0112 C                     MOVEAMSG,3     TMP,1                           RESPOL
+0113 C                     MOVEASPPROC    TMP,21                          RESPOL
+0114 C                     MOVEAMSG,4     TMP,1                           RESPOL
+0115 C                     MOVEASPJOB     TMP,21                          RESPOL
+0116 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0117 C           TUBEIT    SET                                            RESPOL
+0118 C*                                                                   RESPOL
+0119 C                     MOVEAMSG,5     TMP,1                           RESPOL
+0120 C                     MOVEASPUSER    TMP,21                          RESPOL
+0121 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0122 C           TUBEIT    SET                                            RESPOL
+0123 C*                                                                   RESPOL
+0124 C                     MOVEAMSG,6     TMP,1                           RESPOL
+0125 C                     MOVEASPFILE    TMP,21                          RESPOL
+0126 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0127 C           TUBEIT    SET                                            RESPOL
+0128 C*                                                                   RESPOL
+0129 C                     MOVEAMSG,7     TMP,1                           RESPOL
+0130 C                     MOVEASPLOGC    TMP,21                          RESPOL
+0131 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0132 C           TUBEIT    SET                                            RESPOL
+0133 C*                                                                   RESPOL
+0134 C                     MOVEAMSG,8     TMP,1                           RESPOL
+0135 C                     MOVEASPFORM    TMP,21                          RESPOL
+0136 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0137 C           TUBEIT    SET                                            RESPOL
+0138 C*                                                                   RESPOL
+0139 C                     MOVEAMSG,9     TMP,1                           RESPOL
+0140 C                     MOVELSPCOPY    DATA10 10                       RESPOL
+0141 C                     MOVEADATA10    TMP,21                          RESPOL
+0142 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0143 C           TUBEIT    SET                                            RESPOL
+0144 C*                                                                   RESPOL
+0145 C                     MOVEAMSG,10    TMP,1                           RESPOL
+0146 C                     MOVELSPPAGE    DATA10                          RESPOL
+0147 C                     MOVEADATA10    TMP,21                          RESPOL
+0148 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0149 C           TUBEIT    SET                                            RESPOL
+0150 C*                                                                   RESPOL
+0151 C                     MOVEAMSG,11    TMP,1                           RESPOL
+0152 C                     MOVELSPRCCT    DATA10                          RESPOL
+0153 C                     MOVEADATA10    TMP,21                          RESPOL
+0154 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0155 C           TUBEIT    SET                                            RESPOL
+0156 C*                                                                   RESPOL
+0157 C                     MOVEAMSG,12    TMP,1                           RESPOL
+0158 C                     MOVE '        'DATA10                          RESPOL
+0159 C                     MOVELSPLINS    DATA10                          RESPOL
+0160 C                     MOVEADATA10    TMP,21                          RESPOL
+0161 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0162 C           TUBEIT    SET                                            RESPOL
+0163 C*                                                                   RESPOL
+0164 C                     MOVE ' '       TMP                             RESPOL
+0165 C                     MOVEATMP,1     TUBEIT                          RESPOL
+0166 C*                                                                   RESPOL
+0167 C                     Z-ADD10.       I       20                      RESPOL
+0168 C           TAG05     TAG                                            RESPOL
+0169 C           TUBEIT    SET                                            RESPOL
+0170 C           I         SUB  1         I              56  ZERO         RESPOL
+0171 C  N56                GOTO TAG05                                     RESPOL
+0172 C*                                                                   RESPOL
+0173 C                     SETON                     09                   RESPOL
+0174 C                     EXCPT                                          RESPOL
+0175 C                     SETOF                     09                   RESPOL
+0176 C                     Z-ADD0.        LNECNT                          RESPOL
+0177 C*                                                                   RESPOL
+0178 C                     ENDSR                                          RESPOL
+0179 C*                                                                   RESPOL
+0180 C*---------------------------------------------------------------    RESPOL
+0181 OSPOOLOUTE 0001   09                                                 RESPOL
+0182 O       OR 00     10                                                 RESPOL
+0183 O       OR 1      11                                                 RESPOL
+0184 O       OR 2      12                                                 RESPOL
+0185 O       OR 3      13                                                 RESPOL
+0186 O                    20   RECORD B 132                               RESPOL
+**
+SPOOL FILE TRANSFER
+SPOOL ID:
+PROCEDURE NAME:
+JOB NAME:
+USER ID:
+PRINTER FILE NAME:
+LOGICAL PRINTER:
+FORMS NUMBER:
+NUMBER OF COPIES:
+NUMBER OF PAGES:
+RECORD COUNT:
+LINES PER PAGE:
+THE PRINT FILE HAS BEEN PLACED IN THE SPOOL QUEUE.  PRESS ENTER TO CONTINUE...

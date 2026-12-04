@@ -1,0 +1,192 @@
+0001 H                                                                    DIALIT
+0002 FWORKSTN CD  F     285            WORKSTN
+0003 E                    AR      1  40 92
+0004 E                    AO        280  1
+0005 E                    AD        280  1
+0006 IWORKSTN NS  01
+0007 I                                        1   5 NUMBER          03
+0008 I            DS
+0009 I                                        1   5 NUMBER
+0010 I                                        1   10N1
+0011 I                                        2   20N2
+0012 I                                        3   30N3
+0013 I                                        4   40N4
+0014 I                                        5   50N5
+0015 I            DS
+0016 I                                        1  92 TEMP
+0017 I                                        1   20Z
+0018 I                                        3  92 DESCR
+0019 I            DS
+0020 I                                        1   60RUNTIM
+0021 I                                        1   40U0
+0022 I                                        5   60RUNSEC
+0023 C                     READ WORKSTN                  LR
+0024 C   LR                GOTO END
+0025 C                     MOVE ' '       BLANKS256
+0026 C           LOOP      TAG
+0027 C                     SETON                     02
+0028 C                     EXCPT
+0029 C                     SETOF                     02
+0030 C                     READ WORKSTN                  LR
+0031 C   KA                SETON                     LR
+0032 C   LR                GOTO END
+0033 C   03                EXSR RANDOM
+0034 C                     EXSR SETUP
+0035 C                     EXSR ADJUST
+0036 C                     GOTO LOOP
+0037 C           END       TAG
+0038 C*******************************************************************
+0039 C* ADJUST FOR WORDS SPANNING END OF LINE                    ADJUST *
+0040 C*******************************************************************
+0041 CSR         ADJUST    BEGSR
+0042 CSR                   Z-ADD70        Y       30
+0043 C                     EXSR ADJM
+0044 CSR                   Z-ADD140       Y
+0045 CSR                   EXSR ADJM
+0046 CSR                   Z-ADD210       Y
+0047 CSR                   EXSR ADJM
+0048 CSR                   ENDSR
+0049 C*******************************************************************
+0050 C*                                                            ADJM *
+0051 C*******************************************************************
+0052 CSR         ADJM      BEGSR
+0053 CSR         Y         ADD  1         X       30
+0054 CSR         AO,Y      COMP ' '                      90
+0055 CSR 90                GOTO ENDSR
+0056 CSR         AO,X      COMP ' '                      89
+0057 CSR 89                EXSR ADJL
+0058 CSRN89                EXSR ADJR
+0059 CSR         ENDSR     ENDSR
+0060 C*******************************************************************
+0061 C*                                                            ADJL *
+0062 C*******************************************************************
+0063 CSR         ADJL      BEGSR
+0064 CSR         X         ADD  1         Y
+0065 CSR                   MOVE BLANKS    WORK2
+0066 CSR                   MOVEAAO,Y      WORK2 256
+0067 CSR                   MOVEAWORK2     AO,X
+0068 CSR                   MOVE ' '       AO,280
+0069 CSR                   ENDSR
+0070 C*******************************************************************
+0071 C*                                                            ADJR *
+0072 C*******************************************************************
+0073 CSR         ADJR      BEGSR
+0074 CSR         ALOOP     TAG
+0075 CSR         Y         SUB  1         Y
+0076 CSR         AO,Y      COMP ' '                      90
+0077 CSRN90                GOTO ALOOP
+0078 CSR         Y         ADD  1         Y
+0079 CSR                   MOVE BLANKS    WORK2
+0080 CSR                   MOVEAAO,Y      WORK2
+0081 CSR                   MOVEABLANKS    AO,Y
+0082 CSR                   MOVEAWORK2     AO,X
+0083 CSR                   ENDSR
+0084 C*******************************************************************
+0085 C*                                                           SETUP *
+0086 C*******************************************************************
+0087 CSR         SETUP     BEGSR
+0088 CSR         N1        ADD  1         X1      20
+0089 CSR         N2        ADD  11        X2      20
+0090 CSR         N3        ADD  21        X3      20
+0091 CSR         N4        ADD  31        X4      20
+0092 CSR         N5        COMP 3                    111113
+0093 CSR 11      N5        COMP 2                    1111
+0094 CSR 11                Z-ADD1         N5
+0095 CSRN11                Z-ADDX1        FACTOR
+0096 CSRN11                Z-ADDX2        X1
+0097 CSR 13                Z-ADDX4        X1
+0098 CSR 13                Z-ADDX2        X4
+     CSRN11                Z-ADDFACTOR    X2
+0099 CSR                   Z-ADD1         X       30
+0100 CSR                   MOVE AR,X1     TEMP
+0101 CSR                   MOVEADESCR     AO,X
+0102 CSR         X         ADD  Z         X
+0103 CSRN11      X         SUB  1         X
+0104 CSRN11                MOVE ','       AO,X
+0105 CSRN11      X         ADD  2         X
+0106 CSR                   MOVE AR,X2     TEMP
+0107 CSR                   MOVEADESCR     AO,X
+0108 CSR         X         ADD  Z         X
+0109 CSR                   MOVE AR,X3     TEMP
+0110 CSR                   MOVEADESCR     AO,X
+0111 CSR         X         ADD  Z         X
+0112 CSR                   MOVE AR,X4     TEMP
+0113 CSR                   MOVEADESCR     AO,X
+0114 CSR         X         ADD  Z         X
+0115 CSR 13      X         SUB  1         X
+0116 CSR 13                MOVE '.'       AO,X
+0117 CSR                   BITON'1'       AO,1
+0118 C                     ENDSR
+0119 C*******************************************************************
+0120 C*                                                          RANDOM *
+0121 C*******************************************************************
+0122 CSR         RANDOM    BEGSR
+0123 CSR                   TIME           RUNTIM  60
+0124 CSR         RUNSEC    MULT 200       FACTOR  50
+0125 CSR         FACTOR    ADD  91        FACTOR
+0126 CSR         U0        DIV  2         WORK1   51
+0127 CSR                   MOVE WORK1     TEST    1
+0128 CSR         TEST      COMP '0'                      90
+0129 CSR 90      U0        ADD  1         U0
+0130 CSR                   MOVE U0        TEST
+0131 CSR         TEST      COMP '5'                      90
+0132 CSR 90      U0        ADD  2         U0
+0133 CSR         FACTOR    MULT U0        U1      40
+0134 CSR         FACTOR    MULT U1        U2      40
+0135 CSR         FACTOR    MULT U2        U3      40
+0136 CSR         FACTOR    MULT U3        U4      40
+0137 CSR         FACTOR    MULT U4        U5      40
+0138 CSR                   MOVELU1        N1      10
+0139 CSR                   MOVELU2        N2      10
+0140 CSR                   MOVELU3        N3      10
+0141 CSR                   MOVELU4        N4      10
+0142 CSR         U5        DIV  3         FACTOR
+0143 CSR                   MVR            N5      10
+0144 CSR         N5        ADD  1         N5
+0145 CSR                   ENDSR
+0146 C*******************************************************************
+0147 OWORKSTN E        01
+0148 O                                   K6 'DIALIT'
+0149 O                         NUMBER     5
+0150 O                         AO     B 285
+** ARRAY - AR
+15in particular,
+19on the other hand,
+09however,
+11similarly,
+28as a resultant implication,
+15in this regard
+44based on integral subsystem considerations,
+13for example,
+06thus,
+30in respect to specific goals,
+60a large portion of the interface coordination communication
+41a constant flow of effective information
+42the characterization of specific criteria
+45initiation of critical subsystem development
+34the fully integrated test program
+35the product configuration baseline
+34any associated supporting element
+52the incorporation of additional mission constraints
+37the independent functional principle
+69a primary interrelation between system and/or subsystem technologies
+49must utilize and be functionally interwoven with
+90maximizes the probability of project success and minimizes the cost and time required for
+36adds explicit performance limits to
+53necessitates that urgent consideration be applied to
+74requires considerable systems analysis and trade-off studies to arrive at
+47is further compounded when taking into account
+45presents extremely interesting challenges to
+64recognizes the importance of other systems and the necessity of
+40effects a significant implementation of
+43adds overriding performance constraints to
+30the sophisticated application.
+42the anticipated fourth-generation concept.
+36the subsystem compatibility testing.
+60the structural design, based on system engineering concepts.
+36the preliminary qualification limit.
+56the evolution of specifications over a given time frame.
+50the philosophy of commonality and standardization.
+43the greater price/performance capabilities.
+32any discrete configuration mode.
+27the total system rationale.

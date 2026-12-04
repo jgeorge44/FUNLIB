@@ -1,0 +1,765 @@
+0001 SZCINFL               Y                                   G
+0002 D        00060105Y                                CZCINFL
+0003 D        00470215Y                       Y        CCHANGE INDICATORS AND FX
+0004 DIELD NAMES IN RPG SOURCE
+0005 D        02660407Y                                CModifies an existing RPX
+0006 DG source member.  Selected indicators                    and field names X
+0007 Dwill be replaced with new values.  Indicators                   from all X
+0008 Dspec types are affected.  Field names from input and                   ouX
+0009 Dtput specs are affected,
+0010 D        02770734Y                                Cas well as result fieldX
+0011 Ds and the                     first six characters of factor 1 and factorX
+0012 D 2 field names from                  calc specs.  There is no provision fX
+0013 Dor handling arrays so care                  must be taken when changing aX
+0014 D field name used as an array index.
+0015 D        00241321Y                                CSOURCE MEMBER NAME.....X
+0016 D.
+0017 DMEMBER  00081346Y  Y                      Y
+0018 D        00241421Y                                CLIBRARY NAME...........X
+0019 D.
+0020 DLIBRNM  00081446Y  Y                      Y
+0021 D        00051907Y               Y                CNOTE:
+0022 D        01831915Y                                CYour current source memX
+0023 Dber will be replaced with the                            modified versionX
+0024 D, but will be saved in the same library                         with the X
+0025 Dname ZINFLSAV.
+0026 D        00142346Y                                CCMD 7...CANCEL
+0027 SZCINFL1              Y                                   G
+0028 DSCRNID  00010103Y  Y          Y     Y            C1
+0029 D        00060106Y                                CZCINFL
+0030 D        00500117Y                       Y        CCHANGE INDICATORS AND/OX
+0031 DR FIELD NAMES IN RPG SOURCE
+0032 D        00120321Y                                CMEMBER NAME-
+0033 DMEMBER  00080334Y               Y
+0034 D        00080346Y                                CLIBRARY-
+0035 DLIBNAM  00080355Y               Y
+0036 D        02080512Y                                CThese arrays will be seX
+0037 Darched for each indicator and field                      name in the sourX
+0038 Dce member.  If a match is found NEW value                       is substiX
+0039 Dtuted.  No error checking is performed.
+0040 D        00700907Y                       Y        C                       X
+0041 D       INDICATORS
+0042 D        00701007Y                                COLD-NEW  OLD-NEW  OLD-NX
+0043 DEW  OLD-NEW  OLD-NEW  OLD-NEW  OLD-NEW  OLD-NEW
+0044 DOIN,1   00021108Y  Y
+0045 DNIN,1   00021111Y  Y
+0046 DOIN,2   00021117Y  Y
+0047 DNIN,2   00021120Y  Y
+0048 DOIN,3   00021126Y  Y
+0049 DNIN,3   00021129Y  Y
+0050 DOIN,4   00021135Y  Y
+0051 DNIN,4   00021138Y  Y
+0052 DOIN,5   00021144Y  Y
+0053 DNIN,5   00021147Y  Y
+0054 DOIN,6   00021153Y  Y
+0055 DNIN,6   00021156Y  Y
+0056 DOIN,7   00021162Y  Y
+0057 DNIN,7   00021165Y  Y
+0058 DOIN,8   00021171Y  Y
+0059 DNIN,8   00021174Y  Y
+0060 DOIN,9   00021208Y  Y
+0061 DNIN,9   00021211Y  Y
+0062 DOIN,10  00021217Y  Y
+0063 DNIN,10  00021220Y  Y
+0064 DOIN,11  00021226Y  Y
+0065 DNIN,11  00021229Y  Y
+0066 DOIN,12  00021235Y  Y
+0067 DNIN,12  00021238Y  Y
+0068 DOIN,13  00021244Y  Y
+0069 DNIN,13  00021247Y  Y
+0070 DOIN,14  00021253Y  Y
+0071 DNIN,14  00021256Y  Y
+0072 DOIN,15  00021262Y  Y
+0073 DNIN,15  00021265Y  Y
+0074 DOIN,16  00021271Y  Y
+0075 DNIN,16  00021274Y  Y
+0076 DOIN,17  00021308Y  Y
+0077 DNIN,17  00021311Y  Y
+0078 DOIN,18  00021317Y  Y
+0079 DNIN,18  00021320Y  Y
+0080 DOIN,19  00021326Y  Y
+0081 DNIN,19  00021329Y  Y
+0082 DOIN,20  00021335Y  Y
+0083 DNIN,20  00021338Y  Y
+0084 DOIN,21  00021344Y  Y
+0085 DNIN,21  00021347Y  Y
+0086 DOIN,22  00021353Y  Y
+0087 DNIN,22  00021356Y  Y
+0088 DOIN,23  00021362Y  Y
+0089 DNIN,23  00021365Y  Y
+0090 DOIN,24  00021371Y  Y
+0091 DNIN,24  00021374Y  Y
+0092 DOIN,25  00021408Y  Y
+0093 DNIN,25  00021411Y  Y
+0094 DOIN,26  00021417Y  Y
+0095 DNIN,26  00021420Y  Y
+0096 DOIN,27  00021426Y  Y
+0097 DNIN,27  00021429Y  Y
+0098 DOIN,28  00021435Y  Y
+0099 DNIN,28  00021438Y  Y
+0100 DOIN,29  00021444Y  Y
+0101 DNIN,29  00021447Y  Y
+0102 DOIN,30  00021453Y  Y
+0103 DNIN,30  00021456Y  Y
+0104 DOIN,31  00021462Y  Y
+0105 DNIN,31  00021465Y  Y
+0106 DOIN,32  00021471Y  Y
+0107 DNIN,32  00021474Y  Y
+0108 DOIN,33  00021508Y  Y
+0109 DNIN,33  00021511Y  Y
+0110 DOIN,34  00021517Y  Y
+0111 DNIN,34  00021520Y  Y
+0112 DOIN,35  00021526Y  Y
+0113 DNIN,35  00021529Y  Y
+0114 DOIN,36  00021535Y  Y
+0115 DNIN,36  00021538Y  Y
+0116 DOIN,37  00021544Y  Y
+0117 DNIN,37  00021547Y  Y
+0118 DOIN,38  00021553Y  Y
+0119 DNIN,38  00021556Y  Y
+0120 DOIN,39  00021562Y  Y
+0121 DNIN,39  00021565Y  Y
+0122 DOIN,40  00021571Y  Y
+0123 DNIN,40  00021574Y  Y
+0124 D        00771703Y                       Y        C                       X
+0125 D          FIELD NAMES
+0126 D        00771803Y                                COLD----NEW      OLD----X
+0127 DNEW      OLD----NEW      OLD----NEW      OLD----NEW
+0128 DOFL,1   00061903Y  Y
+0129 DNFL,1   00061910Y  Y
+0130 DOFL,2   00061919Y  Y
+0131 DNFL,2   00061926Y  Y
+0132 DOFL,3   00061935Y  Y
+0133 DNFL,3   00061942Y  Y
+0134 DOFL,4   00061951Y  Y
+0135 DNFL,4   00061958Y  Y
+0136 DOFL,5   00061967Y  Y
+0137 DNFL,5   00061974Y  Y
+0138 DOFL,6   00062003Y  Y
+0139 DNFL,6   00062010Y  Y
+0140 DOFL,7   00062019Y  Y
+0141 DNFL,7   00062026Y  Y
+0142 DOFL,8   00062035Y  Y
+0143 DNFL,8   00062042Y  Y
+0144 DOFL,9   00062051Y  Y
+0145 DNFL,9   00062058Y  Y
+0146 DOFL,10  00062067Y  Y
+0147 DNFL,10  00062074Y  Y
+0148 DOFL,11  00062103Y  Y
+0149 DNFL,11  00062110Y  Y
+0150 DOFL,12  00062119Y  Y
+0151 DNFL,12  00062126Y  Y
+0152 DOFL,13  00062135Y  Y
+0153 DNFL,13  00062142Y  Y
+0154 DOFL,14  00062151Y  Y
+0155 DNFL,14  00062158Y  Y
+0156 DOFL,15  00062167Y  Y
+0157 DNFL,15  00062174Y  Y
+0158 DOFL,16  00062203Y  Y
+0159 DNFL,16  00062210Y  Y
+0160 DOFL,17  00062219Y  Y
+0161 DNFL,17  00062226Y  Y
+0162 DOFL,18  00062235Y  Y
+0163 DNFL,18  00062242Y  Y
+0164 DOFL,19  00062251Y  Y
+0165 DNFL,19  00062258Y  Y
+0166 DOFL,20  00062267Y  Y
+0167 DNFL,20  00062274Y  Y
+0168 D        00202461Y                                CCMD 7...CANCEL
+00010SZCOPY01   0124      YYY                                  G
+00020D        00360223Y               Y       Y        CZCOPY.........COPY FILEX
+00030D DISK TO DISK
+00040D        00230611Y                                CINPUT FILE LABEL.......
+00050DPARA1   0008063501 Y                  Y   Y
+00060D        00050649Y                                C(REQ)
+00070D        00230711Y                                COUTPUT FILE LABEL......
+00080DPARA2   0008073502 Y                  Y   Y
+00090D        00050749Y                                C(REQ)
+00100D        00230911Y                                CKEYWORD................
+00110DPARA3   0008093503 Y                  Y   Y
+00120D        00270949Y                                C(OPT) (UNIT/RECORDS/BLOX
+00130DCKS/
+00140D        00251055Y                                C(RECORDS/RETAIN/LOCATIOX
+00150DN/
+00160D        00071155Y                                C(DFILE)
+00170D        00231211Y                                CKEYWORD VALUE..........
+00180DPARA4   0008123504 Y                  Y   Y
+00190D        00051249Y                                C(OPT)
+00200D        00231411Y                                CKEYWORD................
+00210DPARA5   0008143505 Y                  Y   Y
+00220D        00181449Y                                C(OPT) (RECORD/KEY)
+00230D        00231511Y                                CSELECT FROM............
+00240DPARA6   0008153506 Y                  Y   Y
+00250D        00051549Y                                C(OPT)
+00260D        00231611Y                                CSELECT TO..............
+00270DPARA7   0008163507 Y                  Y   Y
+00280D        00051649Y                                C(OPT)
+00290D        00122232Y               Y                CCMD-7 CANCEL
+00010SZDSP01    0124      YYY                                  G
+00020D        00300226Y               Y       Y        CZDSP.......DISPLAY FILEX
+00030D IN HEX
+00040D        00230724Y                                CENTER FILE LABEL.......
+00050DPARA1   0008074801 Y                      Y
+00060D        00230924Y                                CKEY OR RECORD..........
+00070DPARA2   00080948Y  Y                      Y
+00080D        00231124Y                                CDISPLAY FROM...........
+00090DPARA3   00081148Y  Y                      Y
+00100D        00051163Y                                C(OPT)
+00110D        00231324Y                                CDISPLAY TO.............
+00120DPARA4   00081348Y  Y                      Y
+00130D        00051363Y                                C(OPT)
+00140D        00231524Y                                COUTPUT AT CRT/PRINTER..
+00150DPARA5   00081548Y  Y                      Y       CRT
+00160D        00121934Y               Y                CCMD-7 CANCEL
+0001 SZFLXR01   0124        Y
+     D        00240328Y                                CLIBRARY CROSS REFERENCEX
+     DS
+0002 D        00460612Y                                CENTER PROCEDURES TO INCX
+0003 DLUDE IN CROSS-REFER----
+0004 DPARA01  0008066001 Y     Y            Y   Y
+0005 D        00380721Y                                CEXAMPLE: 'ALL' OR 'AR.AX
+0006 DLL' OR 'AP.ALL'
+0007 D        00461012Y                                CENTER LIBRARY NAME TO GX
+0008 DET PROCS FROM----------
+0009 DPARA02  0008106002 Y                  Y   Y
+0010 D        00461312Y                                CENTER # OF RECORDS TO AX
+0011 DLLOCATE TO WORK FILE---
+0012 DPARA03  0008136003 Y                  Y   Y       4000
+0013 D        00461612Y                                CDO YOU WANT TO DELETE WX
+0014 DORK FILES AFTER X-REF--
+0015 DPARA04  0008166004 Y                  Y   Y       YES
+     D        00251837Y                                CPress CK24 to Cancel JoX
+     Db
+0001 SZLST
+0002 D        00240226Y               Y       Y        CZLST---FILE LIST UTILITX
+0003 DY
+0004 D        00510412Y                                CPRINTS THE FIRST 132 CHX
+0005 DARACTERS OF SELECTED RECORDS
+0006 D        00530512Y                                CONE LINE PER RECORD, UNX
+0007 DFORMATTED & NO HEX CONVERSION.
+0008 D        00410813Y                                CINPUT FILE LABEL.......X
+0009 D..................
+0010 DFILLBL  00080855   Y                      Y
+0011 D        00411013Y                                CREAD BY KEY-INDEXED ONLX
+0012 DY (REORG/BLANK)...
+0013 DREORG   00051055   Y                      Y
+0014 DDUMMY   00031061   Y          Y     Y
+0015 D        00411213Y                                CPRINT SPACING (1/2/3)..X
+0016 D..................
+0017 DSPACE   00011255   YN                     Y
+0018 DDUMMY   00071257   Y          Y     Y
+0019 D        00411413Y                                CSELECTION MODE (INCLUDEX
+0020 D/OMIT)............
+0021 DINCLUD  00071455   Y                      Y
+0022 DDUMMY   00011463   Y          Y     Y
+0023 D        00411613Y                                CCOMPARISON TYPE (EQ/NE/X
+0024 DLT/GT/GE/LE)......
+0025 DCOMP    00021655   Y                      Y
+0026 DDUMMY   00061658   Y          Y     Y
+0027 D        00411813Y                                CSEARCH STRING START POSX
+0028 D (0/1-4096).......
+0029 DSTART   00041855   YN                     Y
+0030 DDUMMY   00041860   Y          Y     Y
+0031 D        00412013Y                                CSEARCH STRING VALUE ('SX
+0032 DTRING'/XHHHHHH)...
+0033 DSTRING  00082055   Y                      Y
+0034 D        00412213Y                                CMAXIMUM # OF RECORDS TOX
+0035 D PRINT (1-999999).
+0036 DMAXREC  00062255   YN                     Y
+0037 DDUMMY   00022262   Y          Y     Y
+0001 SZMOVE                Y                                   G
+0002 D        00050104Y                                CZMOVE
+0003 D        00370221Y                                CMOVE FIELDS IN INPUT ANX
+0004 DD OUTPUT SPECS
+0005 D        02660407Y                                CModifies an existing RPX
+0006 DG source member.  Input and output field                 specs for a specX
+0007 Dified FILE NAME will have their beginning and                   ending poX
+0008 Dsitions modified by MOVE VALUE and ADD/SUB if their                    cuX
+0009 Drrent ending position is
+0010 D        00120734Y                       Y        Cgreater than
+0011 D        00190747Y                                CLAST UNCHANGED POS.
+0012 D        00241021Y                                CSOURCE MEMBER NAME.....X
+0013 D.
+0014 DMEMBER  00081046Y  Y                      Y
+0015 D        00241121Y                                CLIBRARY NAME...........X
+0016 D.
+0017 DLIBRNM  00081146Y  Y                      Y
+0018 D        00241321Y                                CFILE NAME..............X
+0019 D.
+0020 DFILNAM  00081346Y  Y                      Y
+0021 D        00241421Y                                CLAST UNCHANGED POS.....X
+0022 D.
+0023 DSTART   00041446   YN   Z                 Y
+0024 D        00241521Y                                CMOVE VALUE.............X
+0025 D.
+0026 DMOVE    00041546   YN   Z                 Y
+0027 D        00241621Y                                CADD/SUB................X
+0028 D.
+0029 DADDSUB  00031646Y  Y                      Y      CADD
+0030 D        00051907Y               Y                CNOTE:
+0031 D        01831915Y                                CYour current source memX
+0032 Dber will be replaced with the                            modified versionX
+0033 D, but will be saved in the same library                         with the X
+0034 Dname ZMOVESAV.
+0035 D        00142346Y                                CCMD 7...CANCEL
+0001 SZSIZE     0124        Y                                  G
+0002 D        00420318Y                     Y          C CHANGE THE SIZE (RECORX
+0003 DD COUNT) OF A FILE
+0004 D        00350710Y                                CENTER NAME OF FILE TO CX
+0005 DHANGE-------
+0006 D        0008074801 Y                      Y
+0007 D        00350910Y                                CENTER # OF RECORDS NEW X
+0008 DFILE TO HAVE
+0009 D        0006094802 YN   Z                 Y
+0010 D        00121236Y               Y                CCMD-7 CANCEL
+     SZVTOC
+     D        00150236Y                                CZVTOC PROCEDURE
+     D        00650408Y                                CThe purpose of this proX
+     Dcedure is to produce an indexed file with
+     D        00650508Y                                Centries for each file oX
+     Dn the system.  The file has the following
+     D        00650608Y                                Cfile layout            X
+     D
+     D        00310822Y                                CDESCRIPTION      START X
+     D   END
+     D        00310922Y                                CFile Label           1 X
+     D     8
+     D        00311022Y                                CDisk Drive           9 X
+     D    10
+     D        00311122Y                                CRecord Length       11 X
+     D    14
+     D        00311222Y                                CRecords Used        15 X
+     D    20
+     D        00311322Y                                CRecords Available   21 X
+     D    26
+     D        00311422Y                                CFile Type           27 X
+     D    27
+     D        00311522Y                                CKey Position        28 X
+     D    30
+     D        00311622Y                                CKey Length          31 X
+     D    32
+     D        00311722Y                                CRecords Allocated   33 X
+     D    37
+     D        00311822Y                                CFile Retain         38 X
+     D    38
+     D        00311922Y                                CPreferred Disk      39 X
+     D    40
+     D        00242238Y                                CPress CK24 to Cancel JoX
+     Db
+     SZFULL
+     D        00150235Y                                CZFULL PROCEDURE
+     D        00710405Y                                CThe purpose of this proX
+     Dgram is to print a report of the files which are
+     D        00710505Y                                Cover xx% full.         X
+     D
+     D        00410815Y                                CEnter XX percent full tX
+     Do be compared with
+     D        00020860Y  Y                  Y   Y
+     D        00060866Y  Y          Y     Y
+     D        00211344Y                                CPress CK24 to Cancel
+     SZOUTP
+     D        00150233Y                                CZOUTP PROCEDURE
+     D        00730405Y                                CThis procedure will creX
+     Date RPG output specifications for the input files
+     D        00730505Y                                Cwhich are in the specifX
+     Died RPG source member. The output specifications
+     D        00730605Y                                Cwill be contained in thX
+     De source member OUTPUTxx, where xx is your WS ID;
+     D        00730705Y                                Cthis will be in the libX
+     Drary specified.
+     D        00451016Y                                CINPUT SPECIFICATIONS ARX
+     DE IN SOURCE MEMBER ...
+     D        00081064Y  Y                  Y   Y
+     D        00451116Y                                CLIBRARY NAME...........X
+     D......................
+     D        00081164Y  Y                  Y   Y       #LIBRARY
+     D        00201937Y                                CPress CK24 to Cancel
+     SZINQ
+     D        00140230Y                                CZINQ PROCEDURE
+     D        00710405Y                                CThis procedure allows tX
+     Dhe user to search a library for references for
+     D        00710505Y                                Ca file.  Note that prioX
+     Dr to running this procedure, the requestor must
+     D        00710605Y                                Crun ZXREF which builds X
+     Dthe cross reference files and indexes for the
+     D        00710705Y                                Cparticular library and X
+     Dmust RETAIN THE WORK FILES CREATED.
+     D        00720905Y                                CNote that only the firsX
+     Dt 6 characters of the library name are used
+     D        00721005Y                                Cin the work file labelsX
+     D used by this program, therefore if two libraries
+     D        00721105Y                                Cbegin with the same 6 cX
+     Dharacters, the operator should be careful he is
+     D        00721205Y                                Cusing the correct filesX
+     D (it may be necessary to rerun ZXREF)
+     D        00121419Y                                CLIBRARY NAME
+     D        00081434Y  Y                  Y   Y
+     D        00251741Y                                CPress CK24 to Cancel JoX
+     Db
+     SZPROC
+     D        00150236Y                                CZPROC PROCEDURE
+     D        00740405Y                                CThis procedure will proX
+     Dduce a procedure cross reference report showing all
+     D        00740505Y                                Cthe references to a parX
+     Dticular procedure within a library. Note that this
+     D        00740605Y                                Cprocedure tests for theX
+     D existance of the work files which are built by
+     D        00740705Y                                CZXREF.  If these files X
+     Dare on the system for a DIFFERENT LIBRARY than
+     D        00740805Y                                Cyou want for this reporX
+     Dt, they must be deleted prior to running this
+     D        00740905Y                                Cprocedure.             X
+     D
+     D        00541216Y                                CDelete work files (Z.WOX
+     DRK1, Z.WORK2, Z.WORK3, Z.WORK4,
+     D        00541316Y                                C  and Z.PROC) BEFORE ruX
+     Dnning procedure (YES/NO)
+     D        00031373Y  Y                  Y   Y       YES
+     D        00051417Y  Y          Y     Y
+     D        00242039Y                                CPress CK24 To Cancel JoX
+     Db
+     SZLOAD
+     D        00150234Y                                CZLOAD PROCEDURE
+     D        00720404Y                                CThis procedure producesX
+     D a reference listing of the files being used by
+     D        00720504Y                                Cthe load modules in a pX
+     Darticular library.  Note that this program uses
+     D        00720604Y                                Cthe work files created X
+     Dby ZXREF.  As such, care should be taken that
+     D        00720704Y                                Cthe library the uses wiX
+     Dshes to reference is the last one which was
+     D        00720804Y                                Ccreated by ZXREF.      X
+     D
+     D        00251437Y                                CPress CK24 to Cancel JoX
+     Db
+     SPRGCMP
+     D        00160232Y                                CPRGCMP PROCEDURE
+     D        00750404Y                                CThis procedure comparesX
+     D two RPG source members to see if they are identical
+     D        00190714Y                                CLIBRARY "A"
+     D        00080736Y  Y            Y     Y   Y
+     D        00190814Y                                CSOURCE MEMBER "A"
+     D        00080836Y  Y            Y     Y   Y
+     D        00191014Y                                CLIBRARY "B"
+     D        00081036Y  Y            Y     Y   Y
+     D        00191114Y                                CSOURCE MEMBER "B"
+     D        00081136Y  Y            Y     Y   Y
+     D        00241637Y                                CPress CK24 to Cancel JoX
+     Db
+     SZXREF
+     D        00150232Y                                CZXREF PROCEDURE
+     D        00750404Y                                CThis procedure will proX
+     Dduce the work files which are used for the following
+     D        00750504Y                                Cprocedures: ZPROC (ProcX
+     D XREF); ZLOAD (Load XREF); ZINQ (File Inquiry); as
+     D        00750604Y                                Cwell as produce the FilX
+     De XREF report.
+     D        00600804Y                                CThe format of the File X
+     DXREF report is as follows:
+     D        00601004Y                                C   File    File   ProgrX
+     Dam  Procedure     OCL Statement
+     D        00601104Y                                C   Label   Name   Name X
+     D    Name
+     D        00271736Y                                C Press CK 24 to Cancel X
+     DJob
+     D        00271836Y                                C       Enter to ContinuX
+     De
+     SMOVELIB
+     D        00170232Y                                CMOVELIB PROCEDURE
+     D        00670405Y                                CThis procedure moves a X
+     Dlibrary member from one library to another.
+     D        00670505Y                                CNote that this screen wX
+     Dill reappear with the parameters you supply
+     D        00670605Y                                Cfor additional moves.  X
+     DIt will generate the following statements:
+     D        00670705Y                                C    LIBRLIBR OLD,NEW,TYX
+     DPE,NAME,,REPLACE
+     D        00670805Y                                C    REMOVE NAME,TYPE,OLX
+     DD
+     D        00541005Y                                CPlease supply the folloX
+     Dwing information:
+     D        00501209Y                                CName of OLD Library ConX
+     Dtaining Member(s).........
+     D        00081262Y  Y            Y     Y   Y
+     D        00501309Y                                CName of NEW Library to X
+     DContain Member(s).........
+     D        00081362Y  Y            Y     Y   Y
+     D        00501509Y                                CMember Name, Partial NaX
+     Dme, or ALL................
+     D        00081562Y  Y            Y     Y   Y
+     D        00501609Y                                C  If Partial Name, EnteX
+     Dr ALL.....................
+     D        00081662Y  Y            Y     Y   Y
+     D        00501809Y                                CMember Type (SOURCE/PROX
+     DC/LOAD/SUBR/LIBRARY)......
+     D        00081862Y  Y            Y     Y   Y
+     D        00502009Y                                CTo Replace an Existing X
+     DMember in New Library
+     D        00502109Y                                C  Without an Error MessX
+     Dage, Enter REPLACE........
+     D        00082162Y  Y            Y     Y   Y
+     D        00252334Y                                CPress CK24 to Cancel   X
+     D
+     SZREPOS
+     D        00160233Y                                CZREPOS PROCEDURE
+     D        00710404Y                                CThe purpose of this proX
+     Dcedure is to create three procedures (ZSAVELIB,
+     D        00710504Y                                CZRESTLIB, & ZRESTFIL) wX
+     Dhich are stored in #LIBRARY.  These procedures
+     D        00710604Y                                Care useful for a disk rX
+     Deorganization.  These procedures will perform
+     D        00710704Y                                Ca SAVELIBR and a BLDLIBX
+     DR for each library on the disk as well as a
+     D        00710804Y                                CRESTORE for each file oX
+     Dn the disk.
+     D        00262033Y                                C Press CK24 to Cancel  X
+     D
+     D        00262133Y                                C       Enter to ContinuX
+     De
+     SREINIT
+     D        00160235Y                                CREINIT PROCEDURE
+     D        00700404Y                                CThis procedure "reinitiX
+     Dalizes" diskettes; that is, it deletes the old
+     D        00700504Y                                Cfiles and renames the dX
+     Diskette. Note that bad sectors are not checked.
+     D        00430708Y                                CEnter the Magazine slotX
+     Ds desired..........
+     D        00040754Y  Y            Y     Y   Y
+     D        00040762Y  Y          Y     Y
+     D        00430808Y                                C  S1        M1         X
+     D
+     D        00430908Y                                C  S2        M2         X
+     D
+     D        00431008Y                                C  S3        M12        X
+     D
+     D        00431108Y                                C  S12                  X
+     D
+     D        00431208Y                                C  S13                  X
+     D
+     D        00431308Y                                C  S123                 X
+     D
+     D        00431408Y                                C  S23                  X
+     D
+     D        00431608Y                                CVolume ID .............X
+     D...................
+     D        00061654Y  Y            Y     Y   Y
+     D        00021664Y  Y          Y     Y
+     D        00431808Y                                COwner ID ..............X
+     D...................
+     D        00081854Y  Y            Y     Y   Y
+     D        00432008Y                                CTest for active files oX
+     Dn diskette (Y/N)...
+     D        00012054Y  Y            Y     Y   Y       N
+     D        00072059Y  Y          Y     Y
+     D        00432108Y                                C    (If N will set up aX
+     Dutoresponse message)
+     D        00252339Y                                CPress CK24 to Cancel JoX
+     Db
+     SINITMAG
+     D        00170235Y                                CINITMAG PROCEDURE
+     D        00700404Y                                CThis procedure initialiX
+     Dzes diskettes with the desired format.  This is
+     D        00700504Y                                Cdone as an evoked job (X
+     Dthe crt will be released to you)
+     D        00430708Y                                CEnter the Magazine slotX
+     Ds desired..........
+     D        00040754Y  Y            Y     Y   Y
+     D        00040762Y  Y          Y     Y
+     D        00430808Y                                C  S1        S13        X
+     DM1
+     D        00430908Y                                C  S2        S123       X
+     DM2
+     D        00431008Y                                C  S3        S23        X
+     DM12
+     D        00431108Y                                C  S12                  X
+     D
+     D        00431308Y                                CVolume ID .............X
+     D...................
+     D        00061354Y  Y            Y     Y   Y
+     D        00021364Y  Y          Y     Y
+     D        00431508Y                                COwner ID ..............X
+     D...................
+     D        00081554Y  Y            Y     Y   Y
+     D        00431708Y                                CFORMAT1 or FORMAT2.....X
+     D...................
+     D        00081754Y  Y            Y     Y   Y       FORMAT2
+     D        00432008Y                                CTest for active files oX
+     Dn diskette (Y/N)...
+     D        00012054Y  Y            Y     Y   Y       N
+     D        00072059Y  Y          Y     Y
+     D        00432108Y                                C    (If N will set up aX
+     Dutoresponse message)
+     D        00252339Y                                CPress CK24 to Cancel JoX
+     Db
+0001  *
+0002  *****************
+0003  * -10/28/80- #2 ******************
+0004  *
+0005  *  FORMAT NAME - CRTFMT ,  PROMPTED IN PROCEDURE - 'CRT'
+0006  *
+0007  **********************************
+0008  *
+0009 SSCN1
+0010  *
+0011  **********************************
+0012  *
+0013  *            SCREEN NAME - SCN1
+0014  *
+0015  *N----  F---L-H-O- IDFE FC-  AP-H-B-N-R-U-C      TC-----------------
+0016  *....   1.. 1.2.2. 2222333.  33.3.4.4.4.4.4      55.................
+0017  *8901234567890123456789012345678901234567890123456789012345678901234
+0018  *
+0019 DTITLE1    22 221Y                                C       "CRT" PROCEDURE
+0020 DTITLE2    29 321Y                                C***********************X
+0021 D******
+0022 DLINE1A     2 513Y                                C1.
+0023 DLINE1B     9 517Y                                CPROCEDURE
+0024 DLINE1C    33 527Y               Y                CNAME...................X
+0025 D..........
+0026 DPRONAME    8 56101 Y                      Y
+0027 DLINE2A     2 713Y                                C2.
+0028 DLINE2B     9 717Y                                Cparameter
+0029 DLINE2C    33 727Y               Y                C#1.....................X
+0030 D..........
+0031 DPARA1      8 76102 Y                      Y
+0032 DLINE3A     2 913Y                                C3.
+0033 DLINE3B     9 917Y                                Cparameter
+0034 DLINE3C    33 927Y               Y                C#2.....................X
+0035 D..........
+0036 DPARA2      8 96103 Y                      Y
+0037 DLINE4A     21113Y                                C4.
+0038 DLINE4B     91117Y                                Cparameter
+0039 DLINE4C    331127Y               Y                C#3.....................X
+0040 D..........
+0041 DPARA3      8116104 Y                      Y
+0042 DLINE5A     21313Y                                C5.
+0043 DLINE5B     91317Y                                Cparameter
+0044 DLINE5C    331327Y               Y                C#4.....................X
+0045 D..........
+0046 DPARA4      8136105 Y                      Y
+0047 DLINE6A     21513Y                                C6.
+0048 DLINE6B     91517Y                                Cparameter
+0049 DLINE6C    331527Y               Y                C#5.....................X
+0050 D..........
+0051 DPARA5      8156106 Y                      Y
+0052 DLINE7A     21713Y                                C7.
+0053 DLINE7B     91717Y                                Cparameter
+0054 DLINE7C    331727Y               Y                C#6.....................X
+0055 D..........
+0056 DPARA6      8176107 Y                      Y
+0057 DLINE8A     21913Y                                C8.
+0058 DLINE8B     91917Y                                Cparameter
+0059 DLINE8C    331927Y               Y                C#7.....................X
+0060 D..........
+0061 DPARA7      8196108 Y                      Y
+0062 DLINE9A     22113Y                                C9.
+0063 DLINE9B     92117Y                                Cparameter
+0064 DLINE9C    332127Y               Y                C#8.....................X
+0065 D..........
+0066 DPARA8      8216109 Y                      Y
+0067 DLINE10A    32312Y                                C10.
+0068 DLINE10B    92317Y                                Cparameter
+0069 DLINE10C   332327Y               Y                C#9.....................X
+0070 D..........
+0071 DPARA9      8236110 Y                      Y
+0072 DFINAL     292424Y                     Y Y        C** PRESS ENTER TO CONTIX
+0073 DNUE **
+0074  *8901234567890123456789012345678901234567890123456789012345678901234
+0075  *N----  F---L-H-O- IDFE FC-  AP-H-B-N-R-U-C      TC-----------------
+0076  *....   1.. 1.2.2. 2222333.  33.3.4.4.4.4.4      55.................
+0077  *8901234567890123456789012345678901234567890123456789012345678901234
+0078  *
+0079  *
+0080 SSCN2
+0081  *
+0082  **********************************
+0083  *
+0084  *            SCREEN NAME - SCN2
+0085  *
+0086  *N----  F---L-H-O- IDFE FC-  AP-H-B-N-R-U-C      TC-----------------
+0087  *....   1.. 1.2.2. 2222333.  33.3.4.4.4.4.4      55.................
+0088  *8901234567890123456789012345678901234567890123456789012345678901234
+0089  *
+0090 DTITLE1    22 221Y                                C       "CRT" PROCEDURE
+0091 DTITLE2    29 321Y                                C***********************X
+0092 D******
+0093 D        00800902Y                       Y        CNAME....  p#1.....  p#2X
+0094 D.....  p#3.....  p#4.....  p#5.....  p#6.....  p#7.....
+0095 DPROCDR  000811 201 Y     Y      Y         Y
+0096 DPAR1    0008111202 Y                      Y
+0097 DPAR2    0008112203 Y                      Y
+0098 DPAR3    0008113204 Y                      Y
+0099 DPAR4    0008114205 Y                      Y
+0100 DPAR5    0008115206 Y                      Y
+0101 DPAR6    0008116207 Y                      Y
+0102 DPAR7    0008117208 Y                      Y
+0103 DPAR8    000815 209 Y                      Y
+0104 DPAR9    0008151210 Y                      Y
+0105 D        00241702Y                       Y        Cp#8.....  p#9.....     X
+0106 D
+0107 DFINAL     292424Y                     Y Y        C** PRESS ENTER TO CONTIX
+0108 DNUE **
+0109  *8901234567890123456789012345678901234567890123456789012345678901234
+0110  *N----  F---L-H-O- IDFE FC-  AP-H-B-N-R-U-C      TC-----------------
+0111  *....   1.. 1.2.2. 2222333.  33.3.4.4.4.4.4      55.................
+0112  *8901234567890123456789012345678901234567890123456789012345678901234
+0113  *
+0001  *****
+0002  *  -2/07/81- #5  FORMAT NAME - MERGEFMT, PROMPTED IN PROCEDURE - MERGE
+0003  *
+0004  **********************************
+0005  *
+0006*SONLY1
+0007  *            SCREEN NAME - ONLY1
+0008  *N----  F---L-H-O- IDFE FC-  AP-H-B-N-R-U-C      TC----------------------X
+0009  *.10....+...20....+...30....+...40....+...50....+...60....+...70....+...80
+0010  *
+0011 D        00050201Y                                Conly1
+0012 D        00500211Y               Y       Y        C                MERGE PX
+0013 DROCEDURE
+0014 D        00140349Y                                C(O) - OPTIONAL
+0015 D        00370401Y                                CP#1.  Input-file NAME #X
+0016 D1.............
+0017 DPARA#1  0008043901 Y  Y  Y            Y
+0018 D        00370601Y                                Cp#2.  Input-file NAME #X
+0019 D2.............
+0020 DPARA#2  0008063902 Y                  Y
+0021 D        00030649Y                                C(O)
+0022 D        00370801Y                                Cp#3.  Input-file NAME #X
+0023 D3.............
+0024 DPARA#3  0008083903 Y                  Y
+0025 D        00030849Y                                C(O)
+0026 D        00371001Y                                Cp#4.  Input-file NAME #X
+0027 D4.............
+0028 DPARA#4  0008103904 Y                  Y
+0029 D        00031049Y                                C(O)
+0030 D        00371201Y                                Cp#5.  Input-file NAME #X
+0031 D5.............
+0032 DPARA#5  0008123905 Y                  Y
+0033 D        00031249Y                                C(O)
+0034 D        00371401Y                                Cp#6.  OUTPUT-file NAME.X
+0035 D..............
+0036 DPARA#6  0008143906 Y  Y               Y
+0037 D        00371501Y                                Cp#7.     "        No. oX
+0038 Df RCDS........
+0039 DPARA#7  0008153907 YN Y Z       Y     Y
+0040 D        00371601Y                                CP#8.     "        LENGTX
+0041 DH.............
+0042 DPARA#8     4164308 YN Y Z             Y
+0043 DPAR#8A  0004167580 Y          Y     Y
+0044 D        00371801Y                                Cp#9.  Maximum SORT-POSIX
+0045 DTIONS.........
+0046 DPARA#9     5184209 YN Y Z             Y
+0047 DPAR#9A  0003187580 Y          Y     Y
+0048 D        00231849Y                                C(+3 bytes for "E"-SORT)
+0049 D        00511901Y                                Cp#10.          "      "X
+0050 D      Starting location.....
+0051 DPAR#10     4195310 YN Y Z       Y     Y
+0052 DPR#10A  0004197580 Y          Y     Y
+0053 D        00512001Y                                Cp#11.          "      "X
+0054 D      Ending location.......
+0055 DPAR#11     4205311 YN Y Z             Y
+0056 DPR#11A  0004207580 Y          Y     Y
+0057 D        00052350Y                                Cpress
+0058 D        00132356Y               Y                CENTER/RCD ADV
+0059 D        00032370Y                                Ckey

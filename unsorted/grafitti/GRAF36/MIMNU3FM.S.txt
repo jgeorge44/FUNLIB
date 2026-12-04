@@ -1,0 +1,41 @@
+     SMIMNU3A   0124      YY                                   G
+     DID      00010402Y  Y          Y     Y            CA
+     DFL0002  00200428Y               Y                CMENU CROSS REFERENCE
+     DFL0003  00550711Y                                CENTER THE TYPE OF CROSSX
+     D REFERENCE YOU WOULD LIKE TO DO.
+     DFL0004  00260926Y                                C1 = DISPLAY ALL MENU NAX
+     DMES
+     DFL0005  00441026Y                                C2 = DISPLAY ALL PROC NAX
+     DMES THAT ARE ON MENUS
+     DFL0006  00371126Y                                C3 = DISPLAY MENU/PROC CX
+     DROSS REFERENCE
+     DFL0007  00371226Y                                C4 = DISPLAY PROC/MENU CX
+     DROSS REFERENCE
+     DTYPE    00011426   YN                     Y
+     DFL0009  00072473Y               Y                CCK7=EOJ
+     SMIMNU3B   1708      YY                                   G
+     DID      00010103Y  Y          Y     Y            CB
+     DFL0002  00050124Y                                CENTER
+     DMENUPROC00040130Y
+     DFL0004  00160135Y                                CYOU WANT TO SEE.
+     DFL0005  00230226Y                                CLEAVE BLANK TO SEE ALL.
+     DNAME    00080433   Y                      Y
+     DFL0007  00070873Y               Y                CCK7=EOJ
+     SMIMNU3D   0124      YY                                   AG
+     DPORM    00040104Y               Y       Y
+     DHEAD    00140135Y               Y       Y
+     DFA0001  00132404Y               Y                CCK1=NEXT TYPE
+     DFL0004  00122428Y                                CLAST REBUILD
+     DDATE    00082441Y
+     DTIME    00052450Y
+     DFL0007  00072472Y               Y                CCK7=EOJ
+     SMIMNU3E   V 01      YY                                   AG
+     DN       00080103Y               Y
+     DN1      00080112Y
+     DN2      00080121Y
+     DN3      00080130Y
+     DN4      00080139Y
+     DN5      00080148Y
+     DN6      00080157Y
+     DN7      00080166Y
+     DID      00010176Y  Y          Y     Y            CE

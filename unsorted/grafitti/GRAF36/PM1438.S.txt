@@ -1,0 +1,38 @@
+0001 H      14                              1                             PM1438
+0002 F* * * * * * * * * * * * * * * * * * * * * * * * * * * *
+0003 F*                                                     *
+0004 F*    PROGRAM NAME - PM1438                            *
+0005 F*    FUNCTION - PRINTS A CONDENSED LIST OF PROCS      *
+0006 F*                                                     *
+0007 F* * * * * * * * * * * * * * * * * * * * * * * * * * * *
+0008 F*
+0009 FPROCS   IP   1200 120            DISK
+0010 FREPORT  O     132 132     OF     PRINTER
+0011 IPROCS   NS  01   1 C/   2 C/   4 CC
+0012 I       AND       6 CP   7 CY   9 CL
+0013 I                                       24  31 PCNAME
+0014 I        NS  02   1 C/   2 C/   4 CC
+0015 I       AND       5 CE   6 CN   7 CD
+0016 I        NS  03
+0017 I                                        1 120 RECORD
+0018 I           UDS
+0019 I                                        1   8 LIB
+0020 OREPORT  H   02   1P
+0021 O       OR        OF
+0022 O                                    9 'PROCEDURE'
+0023 O                                   31 'LIBRARY ='
+0024 O                         LIB       40
+0025 O                         UDATE Y   62
+0026 O                                   87 'PAGE'
+0027 O                         PAGE  Z   92
+0028 O        H 11     1P
+0029 O       OR        OF
+0030 O                                   32 '1.......10........20'
+0031 O                                   52 '........30........40'
+0032 O                                   72 '........50........60'
+0033 O                                   92 '........70........80'
+0034 O        D 10     01
+0035 O       OR        OF
+0036 O                         PCNAME     8
+0037 O        D 01     03
+0038 O                         RECORD   132

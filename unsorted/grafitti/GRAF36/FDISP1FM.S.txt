@@ -1,0 +1,11 @@
+     SSCR1       124 Y    NY                                   I
+     DSCRID      1 1 2Y  Y          Y     Y            C1
+     D          11 135Y                                CFILE UPDATE
+     D          21 425Y                                CENTER FILENAME      -
+     DFNAME      8 447Y  Y     Y  Y             Y
+     D          21 625Y                                CENTER KEY           -
+     DKEY       29 647Y  Y        Y             Y
+     D           2 839Y                                COR
+     D          211025Y                                CENTER RRN           -
+     DRRN        71047Y  YN   B   Y             Y
+     D          132360Y                                CEND JOB - CK9

@@ -1,0 +1,19 @@
+0001 H                                                                    XMSIZE
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 03/20/80     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - READS RECORD COUNT, MULTIPLIER & ADD FACTOR
+0014 F*                        FROM LDA - MULTIPLIES & ADDS & WRITES TO LDA
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0027 F*                      LR   LAST RECORD
+0029 I           UDS
+0030 I                                      201 2080RECS
+0031 I                                      209 2100MULT
+0032 I                                      211 2120ADD
+0033 C           RECS      MULT MULT      RECS
+0034 C           RECS      ADD  ADD       RECS
+0035 C                     SETON                     LR

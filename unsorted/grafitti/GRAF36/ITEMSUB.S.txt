@@ -1,0 +1,9 @@
+0001 FITEMSUB IC  F  64  64R08AI     1 DISK
+0002 IITEMSUB NS  09
+0003 I                                        1   80ITNBR
+0004 I                                        9  160SUB1
+0005 I                                       17  240SUB2
+0006 I                                       25  320SUB3
+0007 I                                       33  400SUB4
+0008 I                                       41  480SUB5
+0009 I                                       49  560SUB6

@@ -1,0 +1,44 @@
+*  YWANNA  -  A fanciful procedure in which the computer propositions you.
+*
+*     USE:     YWANNA
+*     /or/     YWANNA action
+*
+*  where 'action' is a verb or verb phrase that describes your favorite pastime
+* If you don't provide it initially, the procedure will ask you for it.
+*
+//  IF  ?1?/  * 'Name something you like to do:'
+//  IF  ?1?/  IF  ?1R?/    RETURN
+*
+//  TAG  LUP100
+// * 'Ywanna ?1? right now?'
+//  IF  ?R?/Y  GOTO  EIF200
+// * 'CHICKEN!!'
+// * 'Ywanna ?1? right now?'
+//  IF  ?R?/Y  GOTO  EIF200
+// * 'TURKEY!!'
+// * 'Ywanna ?1? right now?'
+//  IF  ?R?/Y  GOTO  EIF200
+// * 'DUCK!!'
+// * 'Ywanna ?1? right now?'
+//  IF  ?R?/Y  GOTO  EIF200
+// * 'PENGUIN!!'
+// * 'Ywanna ?1? right now?'
+//  IF  ?R?/Y  GOTO  EIF200
+// * 'ALBATROSS!!'
+// * 'Ywanna ?1? right now?'
+//  IF  ?R?/Y  GOTO  EIF200
+// * 'DODO!!'
+//     GOTO  LUP100
+*
+//  TAG  EIF200
+// * ' '
+// * 'Why you little devil!  I do too!'
+// * 'Meet me behind the CRT in 145 microseconds. (Take the buss)'
+// * 'Don''t bother to ring, ?USER? - '
+// * 'I''ll be taking a warm byte so I can''t hear the bell.'
+//  PAUSE
+*         Contributed by Kirke E. Johnson
+*                        Portland, Oregon  (503) 297-6173
+*
+*                        (Original idea courtesy of KIAI Systems)
+*                          from their CP/M-based OKARA package)

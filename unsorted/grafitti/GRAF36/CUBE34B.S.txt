@@ -1,0 +1,88 @@
+0001 SCUBE34B   0124       Y                                   G
+0002 DRT         1 1 2Y  Y          Y     Y
+0003 DHDG        7 237Y               Y                CCUBE-34
+0004 DHDG       18 4 6Y                                CAUTHOR OF PROGRAM:
+0005 DHDG        5 446Y                     Y Y        CT O P
+0006 DHDG       12 461Y                       Y        CSTART TIME :
+0007 DHDG       11 5 6Y                                CBILL MCLEAN
+0008 DA1         1 546Y               2121
+0009 DA1         1 548Y               2121
+0010 DA1         1 550Y               2121
+0011 DTIME       8 561Y               Y
+0012 DHDG       12 6 6Y                                CEASLEY, S.C.
+0013 DA1         1 646Y               2121
+0014 DA1         1 648Y               2121
+0015 DA1         1 650Y               2121
+0016 DHDG       12 661Y                       Y        C# OF MOVES =
+0017 DMOVES      3 674Y               Y
+0018 DA1         1 746Y               2121
+0019 DA1         1 748Y               2121
+0020 DA1         1 750Y               2121
+0021 DMSG       15 9 6Y                                CBACK VIEW IS
+0022 DHDG        5 926Y                     Y Y        CBACK
+0023 DHDG        5 936Y                     Y Y        CLEFT
+0024 DHDG        5 946Y                     Y Y        CFRONT
+0025 DHDG        5 956Y                     Y Y        CRIGHT
+0026 DMSG       1510 6Y                                CREVERSED.
+0027 DA2         11026Y               2222
+0028 DA2         11028Y               2222
+0029 DA2         11030Y               2222
+0030 DA3         11036Y               2323
+0031 DA3         11038Y               2323
+0032 DA3         11040Y               2323
+0033 DA4         11046Y               2424
+0034 DA4         11048Y               2424
+0035 DA4         11050Y               2424
+0036 DA5         11056Y               2525
+0037 DA5         11058Y               2525
+0038 DA5         11060Y               2525
+0039 DA2         11126Y               2222
+0040 DA2         11128Y               2222
+0041 DA2         11130Y               2222
+0042 DA3         11136Y               2323
+0043 DA3         11138Y               2323
+0044 DA3         11140Y               2323
+0045 DA4         11146Y               2424
+0046 DA4         11148Y               2424
+0047 DA4         11150Y               2424
+0048 DA5         11156Y               2525
+0049 DA5         11158Y               2525
+0050 DA5         11160Y               2525
+0051 DA2         11226Y               2222
+0052 DA2         11228Y               2222
+0053 DA2         11230Y               2222
+0054 DA3         11236Y               2323
+0055 DA3         11238Y               2323
+0056 DA3         11240Y               2323
+0057 DA4         11246Y               2424
+0058 DA4         11248Y               2424
+0059 DA4         11250Y               2424
+0060 DA5         11256Y               2525
+0061 DA5         11258Y               2525
+0062 DA5         11260Y               2525
+0063 DHDG       1114 6Y                                CLAST MOVE #
+0064 DLAST#      21418Y                     Y
+0065 DHDG        61446Y                     Y Y        CBOTTOM
+0066 DA6         11546Y               2626
+0067 DA6         11548Y               2626
+0068 DA6         11550Y               2626
+0069 DA6         11646Y               2626
+0070 DA6         11648Y               2626
+0071 DA6         11650Y               2626
+0072 DA6         11746Y               2626
+0073 DA6         11748Y               2626
+0074 DA6         11750Y               2626
+0075 DDESC      141465Y                                CO = ORANGE
+0076 DDESC      141565Y                                CR = RED
+0077 DDESC      141665Y                                CB = BLUE
+0078 DDESC      141765Y                                CW = WHITE
+0079 DDESC      141865Y                                CG = GREEN
+0080 DDESC      141965Y                                CY = YELLOW
+0081 DHDG       1918 6Y                                CENTER YOUR MOVE # -
+0082 DMOVE#      21826Y  Y                  20Y
+0083 DERR       151921Y                     20
+0084 DMSG       2821 6Y                                CCOMMAND KEY # 7 TO END X
+0085 DGAME.
+0086 DMSG       402321Y                     Y
+0087 DHDG       12 761Y                       Y        CELAPSE TIME:
+0088 DETIME      8 861Y               Y

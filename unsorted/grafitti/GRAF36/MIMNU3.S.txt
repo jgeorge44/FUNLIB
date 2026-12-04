@@ -1,0 +1,148 @@
+0001 H      64                      B                                     MIMNU3
+0002 F**  MENU CROSS REFERENCE INQUIRY                                    MIMNU3
+0003 F**                                                                  MIMNU3
+0004 F**  WRITTEN 081982 - DOUG KOEHRING                                  MIMNU3
+0005 F**                   PENRECO DIV. PENNZOIL                          MIMNU3
+0006 F**                   106 S. MAIN ST.                                MIMNU3
+0007 F**                   BUTLER, PA.  16001                             MIMNU3
+0008 F**                   (412) 283-5600                                 MIMNU3
+0009 F**                                                                  MIMNU3
+0010 FMENUXRF ID   1700  17L17AI     1 DISK                               MIMNU3
+0011 FWORKSTN CD         64            WORKSTN                            MIMNU3
+0012 F                                              KSLN   VLN            MIMNU3
+0013 E                    N           8  8                                MIMNU3
+0014 IMENUXRF NO  05   1 C0                                               MIMNU3
+0015 I                                        4   90DATE                  MIMNU3
+0016 I                                       14  170TIME                  MIMNU3
+0017 I        NO  01                                                      MIMNU3
+0018 I                                        1   10RC                    MIMNU3
+0019 I                                        2   9 MAJOR                 MIMNU3
+0020 I                                       10  17 MINOR                 MIMNU3
+0021 I                                        1  17 XRFKEY                MIMNU3
+0022 IWORKSTN NO  02   1 CA                                               MIMNU3
+0023 I                                        2   20TYPE                  MIMNU3
+0024 I        NO  03   1 CB                                               MIMNU3
+0025 I                                        2   9 NAME            10    MIMNU3
+0026 I        NO                                                          MIMNU3
+0027 I            DS                                                      MIMNU3
+0028 I                                        1  17 KEY                   MIMNU3
+0029 I                                        1   10KRC                   MIMNU3
+0030 I                                        2   9 KMAJOR                MIMNU3
+0031 I                                       10  17 KMINOR                MIMNU3
+0032 C           TOP       TAG                                            MIMNU3
+0033 C                     SETON                     50                   MIMNU3
+0034 C                     EXCPT                           GET TYPE OF    MIMNU3
+0035 C                     SETOF                     5024   CROSS REF.    MIMNU3
+0036 C                     READ WORKSTN                  99               MIMNU3
+0037 C   KG                SETON                     LR                   MIMNU3
+0038 C   KG                GOTO END                                       MIMNU3
+0039 C           TYPE      COMP 2                    232122               MIMNU3
+0040 C   23      TYPE      COMP 4                      2324               MIMNU3
+0041 C  N23N24             GOTO ALL                                       MIMNU3
+0042 C                     SETON                     51                   MIMNU3
+0043 C                     EXCPT                           GET NAME OF    MIMNU3
+0044 C                     SETOF                     51     PROC OR MENU  MIMNU3
+0045 C                     READ WORKSTN                  99 TO CROSS REF. MIMNU3
+0046 C   KG                SETON                     LR                   MIMNU3
+0047 C   KG                GOTO END                                       MIMNU3
+0048 C           ALL       TAG                                            MIMNU3
+0049 C                     MOVE *BLANKS   KEY                             MIMNU3
+0050 C                     MOVE *BLANKS   LMAJOR                          MIMNU3
+0051 C           KEY       SETLLMENUXRF                                   MIMNU3
+0052 C                     SETOF                     808129               MIMNU3
+0053 C                     READ MENUXRF                  80 GET DATE REC. MIMNU3
+0054 C                     SETON                     52                   MIMNU3
+0055 C                     EXCPT                           DISPLAY        MIMNU3
+0056 C                     SETOF                     52     HEADINGS      MIMNU3
+0057 C                     Z-ADD2         VLN                             MIMNU3
+0058 C                     Z-ADD1         X                               MIMNU3
+0059 C                     MOVE *BLANKS   N                               MIMNU3
+0060 C  N22N24             MOVE 1         KRC                             MIMNU3
+0061 C  N21N23             MOVE 2         KRC                             MIMNU3
+0062 C  N21N22N10          MOVE NAME      KMAJOR                          MIMNU3
+0063 C           KEY       SETLLMENUXRF                                   MIMNU3
+0064 C           NXTXRF    TAG                                            MIMNU3
+0065 C                     SETOF                     808283               MIMNU3
+0066 C                     READ MENUXRF                  80=END-OF-FILE   MIMNU3
+0067 C  N30N21N22          MOVE MAJOR     LMAJOR                          MIMNU3
+0068 C  N30                SETON                     30                   MIMNU3
+0069 C  N80      RC        COMP KRC                  8080  END-OF-REC TYPEMIMNU3
+0070 C  N21N22N10MAJOR     COMP KMAJOR               8080  END            MIMNU3
+0071 C  N21N22 10MAJOR     COMP LMAJOR               8282  LEVEL-BREAK    MIMNU3
+0072 C   80                                                               MIMNU3
+0073 COR 82                SETON                     83                   MIMNU3
+0074 C   83                SETOF                     2530                 MIMNU3
+0075 C   83                GOTO NOMORE                                    MIMNU3
+0076 C           MORE      TAG                                            MIMNU3
+0077 C  N21N22N25          MOVE MAJOR     N,1     8                       MIMNU3
+0078 C                     SETON                     25                   MIMNU3
+0079 C  N23N24   MAJOR     COMP LMAJOR               2828                 MIMNU3
+0080 C  N23N24 28          MOVE MAJOR     LMAJOR  8                       MIMNU3
+0081 C  N21N22                                                            MIMNU3
+0082 CORN23N24 28          ADD  1         X       10                      MIMNU3
+0083 C  N23N24 28          MOVE MAJOR     N,X                             MIMNU3
+0084 C  N21N22             MOVE MINOR     N,X                             MIMNU3
+0085 C           X         COMP 8                        26               MIMNU3
+0086 C  N26                GOTO NXTXRF                                    MIMNU3
+0087 C                     EXSR DISP                                      MIMNU3
+0088 C   81                GOTO NOMORE                                    MIMNU3
+0089 C  N27N81             GOTO NXTXRF                                    MIMNU3
+0090 C           NOMORE    TAG                                            MIMNU3
+0091 C           X         COMP 1                        29               MIMNU3
+0092 C  N29                EXSR DISP                                      MIMNU3
+0093 C   82N27N81          GOTO NXTXRF                                    MIMNU3
+0094 C                     READ WORKSTN                  99               MIMNU3
+0095 C   KG                SETON                     LR                   MIMNU3
+0096 C   KG                GOTO END                                       MIMNU3
+0097 C   KA                GOTO TOP                                       MIMNU3
+0098 C   80 29             GOTO ALL                                       MIMNU3
+0099 C      81             GOTO ALL                                       MIMNU3
+0100 C     N81             SETON                     52                   MIMNU3
+0101 C     N81             EXCPT                                          MIMNU3
+0102 C     N81             SETOF                     52                   MIMNU3
+0103 C     N81             GOTO NXTXRF                                    MIMNU3
+0104 C           END       TAG                                            MIMNU3
+0105 CSR         DISP      BEGSR                                          MIMNU3
+0106 CSR                   SETON                     53                   MIMNU3
+0107 CSR                   EXCPT                                          MIMNU3
+0108 CSR                   SETOF                     53                   MIMNU3
+0109 CSR                   MOVE *BLANKS   N                               MIMNU3
+0110 CSR                   Z-ADD1         X                               MIMNU3
+0111 CSR                   ADD  1         VLN                             MIMNU3
+0112 CSR         VLN       COMP 23                   27                   MIMNU3
+0113 CSR 27                Z-ADD2         VLN                             MIMNU3
+0114 CSRN26                MOVE XRFKEY    HKEY   17                       MIMNU3
+0115 CSR                   SETOF                     81                   MIMNU3
+0116 CSR                   READ MENUXRF                  81               MIMNU3
+0117 CSRN81      RC        COMP KRC                  8181                 MIMNU3
+0118 CSRN81N10N21                                                         MIMNU3
+0119 CANN22      MAJOR     COMP KMAJOR               8181                 MIMNU3
+0120 CSRN26      HKEY      SETLLMENUXRF                                   MIMNU3
+0121 CSR 26      XRFKEY    SETLLMENUXRF                                   MIMNU3
+0122 CSR                   ENDSR                                          MIMNU3
+0123 OWORKSTN E        50                                                 MIMNU3
+0124 O                                   K7 'MIMNU3A'                     MIMNU3
+0125 O        E        51                                                 MIMNU3
+0126 O                                   K7 'MIMNU3B'                     MIMNU3
+0127 O                 23                 4 'MENU'                        MIMNU3
+0128 O                 24                 4 'PROC'                        MIMNU3
+0129 O        E        52                                                 MIMNU3
+0130 O                                   K7 'MIMNU3D'                     MIMNU3
+0131 O                 23                 4 'MENU'                        MIMNU3
+0132 O                 24                 4 'PROC'                        MIMNU3
+0133 O                 21                18 'ALL MENU NAMES'              MIMNU3
+0134 O                 22                18 'ALL PROC NAMES'              MIMNU3
+0135 O                 23                18 'PROC''S USED ON'             MIMNU3
+0136 O                 24                18 'MENU''S USED ON'             MIMNU3
+0137 O                         DATE  Y   26                               MIMNU3
+0138 O                         TIME      31 '  :  '                       MIMNU3
+0139 O        E        53                                                 MIMNU3
+0140 O                                   K7 'MIMNU3E'                     MIMNU3
+0141 O                         N,1        8                               MIMNU3
+0142 O                         N,2       16                               MIMNU3
+0143 O                         N,3       24                               MIMNU3
+0144 O                         N,4       32                               MIMNU3
+0145 O                         N,5       40                               MIMNU3
+0146 O                         N,6       48                               MIMNU3
+0147 O                         N,7       56                               MIMNU3
+0148 O                         N,8       64                               MIMNU3

@@ -1,0 +1,24 @@
+LOG CRT,EJECT
+// IF ?1?/ * 'YOU MUST SUPPLY THE NAME OF THE PICTURE TO BE PRINTED'
+// IF DATAF1-DMG.?1R? GOTO OK
+// * '?1? IS NOT ON DISK, YOU MUST RESTORE IT...'
+// * 'VALID PICTURES ARE:'
+// * ' '
+// * 'SNOOPY.......01-08'
+// * 'PEANUTS......CHA'
+// * 'ROAD RUNNER..RRUN'
+// * 'MICKEY MOUSE.MIC'
+// * 'PLUTO........DOG'
+// * 'J.F.KENNEDY..JFK'
+// * 'M.L.KING.....MLK'
+// * 'MONA LISA....MONA'
+// * '------CHRISTMAS PICTURES---------'
+// * 'FROSTY.......FROS'
+// * 'PEACE........PEA'
+// * 'SANTA CLAUSE.XMAS'
+// PAUSE
+// CANCEL
+// TAG OK
+// LOAD PRINT
+// FILE NAME-WHICH,LABEL-DMG.?1?
+// RUN

@@ -1,0 +1,211 @@
+0001 SROBERT    0124NYY N   Y N N N
+0002 DID         2 1 2Y  Y          Y     Y            C01
+0003 D        01310208Y                                CINDUSTRY AND TRADE ASSOX
+0004 DCIATION STUDIES SHOW THAT AN INVESTMENT IN               A DATA PROCESSINX
+0005 DG SYSTEM WILL ENABLE A BUSINESS TO-
+0006 D        01810510Y                                C. INCREASE SERVICE LEVEX
+0007 DL - NUMBER OF ITEMS FILLED AS A PER CENT                   OF NUMBER OF IX
+0008 DTEMS ORDERED- WITHOUT AN ADDITIONAL INCREASE IN                   OPERATIX
+0009 DNG EXPENSES.
+0010 D        02230910Y                                C. REDUCE INVENTORY DOLLX
+0011 DAR INVESTMENT WHILE MAINTAINING OR EVEN                    INCREASING SALX
+0012 DES VOLUME.  THIS INVENTORY INVESTMENT REDUCTION                   BRINGS X
+0013 DA CORRESPONDING REDUCTION IN INVENTORY CARRYING COSTS.
+0014 D        00631310Y                                C. INCREASE THEIR MARKETX
+0015 D PENETRATION AND THEREBY INCREASE SALES.
+0016 D        02011510Y                                C. REDUCE ACCOUNTS RECEIX
+0017 DVABLE COLECTION PERIOD BY A SUBSTANTIAL                    NUMBER OF DAYSX
+0018 D.  THIS REDUCES OUTSTANDING RECEIVABLES INVESTMENT                AND IN X
+0019 DTURN REDUCES OPERATING EXPENSES.
+0020 D        00592007Y                                CPLEASE ENTER YOUR COMPAX
+0021 DNY NAME AND PRESS ENTER TO CONTINUE.
+0022 DNAME    00302125   Y     Y      Y     Y   Y
+0023 SROBERT1   0100NYY N   Y N N N
+0024 D        00252317Y               Y                CYOUR COLLECTION PERIOD X
+0025 DIS
+0026 DWK1     00062345Y               Y Y
+0027 D           42352Y               Y                CDAYS
+0028 D        00722403Y                                CCORRECT FINANCIAL FIGURX
+0029 DES AND PRESS CMD KEY 1 OR PRESS ENTER TO CONTINUE
+0030 SROBERT2   0124NYY N   Y N N N
+0031 D           2 1 2Y  Y          Y     Y            C04
+0032 DNAME    00300225Y               Y     Y
+0033 D        00250327Y                                CPROFIT AND LOSS STATEMEX
+0034 DNT
+0035 D        00110557Y                                C- PRESENT -
+0036 D        00170655Y                                CAMOUNT    % SALES
+0037 D        00360715Y                                CGROSS SALES ...........X
+0038 D.............
+0039 DSALES   00100752Y               Y
+0040 D        00060766Y               Y                C100.00
+0041 D        00360815Y                                CCOST OF GOODS SOLD ....X
+0042 D.............
+0043 DCOGS    00100852Y               Y       Y
+0044 DPSCOGS  00060866Y               Y       Y
+0045 D        00361015Y                                CGROSS PROFIT ON SALES .X
+0046 D.............
+0047 DGPSAL   00101052Y               Y
+0048 DPGPSAL  00061066Y               Y
+0049 D        00361115Y                                CSELLING AND ADMINISTRATX
+0050 DION EXPENCE .
+0051 DSAEXP   00101152Y               Y       Y
+0052 DPSAEXP  00061166Y               Y       Y
+0053 D        00361315Y                                CNET PROFIT BEFORE TAX .X
+0054 D.............
+0055 DGROSS   00101352Y               Y
+0056 DPGROSS  00061366Y               Y
+0057 D        00331418Y                                CFEDERAL TAX ...........X
+0058 D..........
+0059 DTAX     00101452Y               Y
+0060 DPTAX    00061466Y               Y
+0061 D        00331518Y                                CSTATE AND LOCAL TAX ...X
+0062 D..........
+0063 DSTAX    00101552Y               Y       Y
+0064 DSTAXP   00061566Y               Y       Y
+0065 D        00361715Y                                CNET INCOME ............X
+0066 D.............
+0067 DNET     00101752Y               Y
+0068 DPNET    00061766Y               Y
+0069 D        00422415Y                                CPRESS ENTER WHEN YOU ARX
+0070 DE READY TO CONTINUE
+0071 SDONALSON  0124NYY N   Y N N N
+0072 DID         2 1 2Y  Y          Y     Y            C02
+0073 D        0036 121Y                                CPRESENT FINANCIAL STATEX
+0074 DMENT FIGURES:
+0075 D        0055 409Y                                CA - SALES IN DOLLARS ..X
+0076 D................................
+0077 DSALES   00080465Y  YN   B             Y   Y
+0078 D        0055 609Y                                CB - COST OF GOODS SOLD X
+0079 D................................
+0080 DCOGS    0008 665Y  YN   B             Y   Y
+0081 D        0055 809Y                                CC - SELLING AND ADMINISX
+0082 DTRATION COST ...................
+0083 DSAEXP   0008 865Y  YN   B             Y   Y
+0084 D        00551109Y                                CD - PRESENT INVENTORY IX
+0085 DNVESTMENT ......................
+0086 DPINV    00081165Y  YN   B             Y   Y
+0087 D        00551309Y                                CE - CARRYING COST OF INX
+0088 DVENTORY ........................
+0089 DCCSTP   00021371Y  YN   B             Y   Y
+0090 D        00551509Y                                CF - COST OF BORROWING .X
+0091 D................................
+0092 DCBRWP   00021571Y  YN   B             Y   Y
+0093 D        00551709Y                                CG - PRESENT ESTIMATED SX
+0094 DERVICE LEVEL ...................
+0095 DSLP     00021771Y  YN   B             Y   Y
+0096 D        00551909Y                                CH - PRESENT AVERAGE AMOX
+0097 DUNT OF CAPITOL INVESTED IN A/R .
+0098 DARAVG   00081965Y  YN   B             Y   Y
+0099 D        00552109Y                                CI - STATE AND / OR COUNX
+0100 DTY TAX PER CENT ................
+0101 DSTAXP   00042169Y  YN   B    Y        Y   Y
+0102 D        00422422Y                                CPRESS ENTER WHEN FINISHX
+0103 DED ENTERING FIGURES
+0104 SMCCAW     0124NYY N   Y N N N
+0105 DID         2 1 2Y  Y          Y     Y            C03
+0106 D        00590405Y                                CLETS INVEST IN A SYSTEMX
+0107 D AND PROJECT THE BOTTOM LINE EFFECT.
+0108 D        00380505Y                                CPLEASE ANSWER THE FOLLOX
+0109 DWING QUESTIONS.
+0110 D        00550709Y                                C- SYSTEM YEARLY EXPENSEX
+0111 D ...............................
+0112 DSYSEXP  00080765Y  YN   B             Y   Y
+0113 D        00570907Y                                CTHE USE OF THIS SYSTEM X
+0114 DSHOULD ENABLE YOU TO BETTER MANAGE
+0115 D        00601007Y                                CYOUR TWO LARGEST ASSETSX
+0116 D - INVENTORY AND ACCOUNTS RECEIVABLE.
+0117 D        00601109Y                                C- TO WHAT % WOULD YOU EX
+0118 DXPECT TO INCREASE YOUR SERVICE LEVEL?
+0119 DLPN     00021171Y  YN   B             Y   Y
+0120 D        00321209Y                                C- BY WHAT % WOULD YOU EX
+0121 DXPECT TO:
+0122 D        00571312Y                                CREDUCE INVENTORY DOLLARX
+0123 DS? ...............................
+0124 DNVRP    00021371Y  YN   B             Y   Y
+0125 D        00571412Y                                CINCREASE SALES DOLLARS?X
+0126 D .................................
+0127 DSALNP   00021471Y  YN   B             Y   Y
+0128 D        00541509Y                                C- BY HOW MANY DAYS WOULX
+0129 DD YOU EXPECT TO REDUCE YOUR A/R
+0130 D        00571612Y                                CCOLLECTION PERIOD? ....X
+0131 D..................................
+0132 D        00021671Y  YN   B             Y   Y
+0133 D        00482416Y                                CPRESS ENTER WHEN YOU ARX
+0134 DE FINISHED KEYING FIGURES
+0135 SMCCAW1    0100NYY N   Y N N N
+0136 D        00371911Y                                CNEW INVENTORY INVESTMENX
+0137 DT ............
+0138 DPINV    00101949Y               Y
+0139 D        00372011Y                                CORIGINAL INVENTORY INVEX
+0140 DSTMENT .......
+0141 DNINV    00102049Y               Y
+0142 D        00372111Y                                CINVENTORY INVESTMENT CHX
+0143 DANGE .........
+0144 DINVD    00112149Y               Y
+0145 D        00722405Y                                CPRESS ENTER WHEN YOU ARX
+0146 DE READY TO LOOK AT YOUR PROJECTED PROFIT AND LOSS
+0147 SGLEN      0124NYY N   Y N N N
+0148 DID         2 1 2Y  Y          Y     Y            C05
+0149 DNAME    00300225Y               Y     Y
+0150 D        00250327Y                                CPROFIT AND LOSS STATEMEX
+0151 DNT
+0152 D        00110543Y                                C- PRESENT -
+0153 D        00130565Y                                C- PROJECTED -
+0154 D        00170641Y                       Y        CAMOUNT    % SALES
+0155 D        00160664Y                       Y        CAMOUNT   % SALES
+0156 D        00360701Y                                CGROSS SALES ...........X
+0157 D.............
+0158 DSALES   00100738Y               Y
+0159 D        00060752Y               Y                C100.00
+0160 D        00360801Y                                CCOST OF GOODS SOLD ....X
+0161 D.............
+0162 DCOGS    00100838Y               Y       Y
+0163 DPSCOGS  00060852Y               Y       Y
+0164 D        00361001Y                                CGROSS PROFIT ON SALES .X
+0165 D.............
+0166 DGPSAL   00101038Y               Y
+0167 DPGPSAL  00061052Y               Y
+0168 D        00361101Y                                CSELLING AND ADMINISTRATX
+0169 DION EXPENCE .
+0170 DSAEXP   00101138Y               Y       Y
+0171 DPSAEXP  00061152Y               Y       Y
+0172 D        00361301Y                                CNET PROFIT BEFORE TAX .X
+0173 D.............
+0174 DGROSS   00101338Y               Y
+0175 DPGROSS  00061352Y               Y
+0176 D        00331404Y                                CFEDERAL TAX ...........X
+0177 D..........
+0178 DTAX     00101438Y               Y
+0179 DPTAX    00061452Y               Y
+0180 D        00331504Y                                CSTATE AND LOCAL TAX ...X
+0181 D..........
+0182 DSTAX    00101538Y               Y       Y
+0183 DSTAXP   00061552Y               Y       Y
+0184 D        00361701Y                                CNET INCOME ............X
+0185 D.............
+0186 DNET     00101738Y               Y
+0187 DPNET    00061752Y               Y
+0188 DNSALES    10 761Y               Y
+0189 D           6 774Y               Y                C100.00
+0190 DNCOGS     10 861Y               Y       Y
+0191 DNCOGSP     6 874Y               Y       Y
+0192 DNGPSAL    101061Y               Y
+0193 DNPGPSL     61074Y               Y
+0194 DNSAEXP    101161Y               Y       Y
+0195 DNSAEPP     61174Y               Y       Y
+0196 DNGROSS    101361Y               Y
+0197 DNGROSP     61374Y               Y
+0198 DNTAX      101461Y               Y
+0199 DNTAXP      61474Y               Y
+0200 DNSTAX     101561Y               Y       Y
+0201 DNSTAXP     61574Y               Y       Y
+0202 DNNET      101761Y               Y
+0203 DNNETP      61774Y               Y
+0204 D          362002Y                                CNET INCOME CHANGE .....X
+0205 D.............
+0206 DNETCHG    112061Y               Y
+0207 D        00622202Y                                CPRESS COMMAND KEY:  1 -X
+0208 D TO CHANGE PRESENT FINANCIAL FIGURES.
+0209 D          202322Y                                C7 - GOTO END OF JOB.
+0210 D          332402Y                                CPRESS ENTER TO CHANGE PX
+0211 DROJECTIONS.

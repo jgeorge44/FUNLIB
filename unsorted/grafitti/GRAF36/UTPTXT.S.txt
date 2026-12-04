@@ -1,0 +1,1529 @@
+         OPTIONS XREF                                                     UTPTXT        0001
+         ICTL  1,72                                                       UTPTXT        0002
+*                                                                         UTPTXT        0003
+UTPTXT   TITLE 'TEXT EDITOR PROGRAM'                                      UTPTXT        0004
+         PRINT NODATA,NOGEN                                               UTPTXT        0005
+*                                                                         UTPTXT        0006
+XR1      EQU   1                                                          UTPTXT        0007
+XR2      EQU   2                                                          UTPTXT        0008
+ARR      EQU   8                                                          UTPTXT        0009
+IAR      EQU   16                                                         UTPTXT        0010
+EOL      EQU   C'`'                                   END OF LINE         UTPTXT        0011
+EOD      EQU   X'1F'                                  END OF DATA         UTPTXT        0012
+CML      EQU   C'{'                                   CMD LIST LEFT       UTPTXT        0013
+CMR      EQU   C'}'                                   CMD LIST RIGHT      UTPTXT        0014
+TAB      EQU   C'~'                                   TAB CHARACTER       UTPTXT        0015
+OVR      EQU   C'|'                                   MARGIN OVERRIDE     UTPTXT        0016
+USC      EQU   C'_'                                   UNDERSCORE          UTPTXT        0017
+*                                                                         UTPTXT        0018
+UTPTXT   START                                                            UTPTXT        0019
+         J     PROCESS                                                    UTPTXT        0020
+         DC    CL34'COPYRIGHT 1981 LEE ENTERPRISES INC'                   UTPTXT        0021
+PROCESS  EQU   *                                                          UTPTXT        0022
+         $OPEN DTF-TERMDTF                                                UTPTXT        0023
+         $WSIO DTF-TERMDTF,                                            X  UTPTXT        0024
+               OPC-ACI                                                    UTPTXT        0025
+         SVC   18,0                                   SVC "GETPAGE"       UTPTXT        0026
+         DC    AL2(ATXTLIMT-1)                        END OF REGION       UTPTXT        0027
+         DC    XL1'00'                                                    UTPTXT        0028
+         MVC   TXTDATA+1(2),A0                        INITIALIZE TEXT     UTPTXT        0029
+         MVC   TXTDLEN,A2                             INIT TEXT LENGTH    UTPTXT        0030
+         $INFO PLIST-INFOGETL                         GET LDA             UTPTXT        0031
+         CLI   OLDNAME-7,C' '                         OLD MEMBER?         UTPTXT        0032
+         BNE   GETFILE                                YES, READ IT IN     UTPTXT        0033
+         $ALOC DTF-SYSUT2                                                 UTPTXT        0034
+         $OPEN DTF-SYSUT2                                                 UTPTXT        0035
+         B     GETSAVE                                RECOVERY IF ANY     UTPTXT        0036
+         B     PUTSAVE                                INIT SAVE FILE      UTPTXT        0037
+         MVC   TXTFREE,ATXTLIMT                       CALC TEXT SPACE     UTPTXT        0038
+         SLC   TXTFREE,ATXTDATA                       END - START         UTPTXT        0039
+         SLC   TXTFREE,A2                              - 2                UTPTXT        0040
+         MVC   CVTWORK1,TXTFREE                                           UTPTXT        0041
+         B     CONVERT                                CVT TO DECIMAL      UTPTXT        0042
+         MVC   SCRLIMT,CVTWORK2                       RESULT TO MSG       UTPTXT        0043
+         MVC   SCRNAME,OLDNAME                        NAME TO MESSAGE     UTPTXT        0044
+         CLI   NEWNAME-7,C' '                         NEW NAME?           UTPTXT        0045
+         JE    PROCESS1                               NO, USE OLD ONE     UTPTXT        0046
+         MVC   SCRNAME,NEWNAME                        YES, REPLACE OLD    UTPTXT        0047
+PROCESS1 B     BLDSCRN                                BUILD SCREEN        UTPTXT        0048
+         CLI   SAVEAID,$AIDCM10                       CMD/10?             UTPTXT        0049
+         BE    PROCESS1                               YES, DONT UPDATE    UTPTXT        0050
+         B     MODTEXT                                PROCESS INPUT       UTPTXT        0051
+         LA    VECTORS-3,XR1                          SEARCH TABLE        UTPTXT        0052
+PROCESS2 LA    3(,XR1),XR1                            NEXT ENTRY          UTPTXT        0053
+         CLI   0(,XR1),0                              END OF TABLE?       UTPTXT        0054
+         BE    PROCESS1                               YES, QUIT SEARCH    UTPTXT        0055
+         CLC   SAVEAID,0(1,XR1)                       AID MATCH?          UTPTXT        0056
+         BNE   PROCESS2                               NO, KEEP LOOKING    UTPTXT        0057
+         B     CALLRTN                                YES, XFR TO SUBR    UTPTXT        0058
+         B     PROCESS1                                                   UTPTXT        0059
+PROCESS3 EQU   *                                                          UTPTXT        0060
+         $CLOS DTF-SYSUT2                                                 UTPTXT        0061
+         B     PUTFILE                                WRITE NEW TEXT      UTPTXT        0062
+         $INFO PLIST-INFOPUTL                                             UTPTXT        0063
+         $EOJ                                                             UTPTXT        0064
+*                                                                         UTPTXT        0065
+ERROR1   LA    X'9010',XR1                            SYSUT1 TOO BIG      UTPTXT        0066
+         J     ERROREOJ                                                   UTPTXT        0067
+ERROR2   LA    X'9020',XR1                            INVALID INPUT       UTPTXT        0068
+         J     ERRORDMP                                                   UTPTXT        0069
+ERROR3   LA    X'9030',XR1                            OPERATOR REQUEST    UTPTXT        0070
+         J     ERROREOJ                                                   UTPTXT        0071
+*                                                                         UTPTXT        0072
+ERRORDMP EQU   *                                                          UTPTXT        0073
+         SVC   34,0                                   CALL SYSTEM DUMP    UTPTXT        0074
+         DC    XL2'0000'                              NON-TERMINATE       UTPTXT        0075
+*                                                                         UTPTXT        0076
+ERROREOJ ST    ERRORCD+1,XR1                                              UTPTXT        0077
+         $INFO PLIST-ERRORINF                                             UTPTXT        0078
+         $EOJ                                                             UTPTXT        0079
+*                                                                         UTPTXT        0080
+ERRORINF EQU   *                                                          UTPTXT        0081
+         $INFO PUT-CD,BUFFER-ERRORCD                                      UTPTXT        0082
+*                                                                         UTPTXT        0083
+ERRORCD  EQU   *                                                          UTPTXT        0084
+         DC    AL2(0)                                                     UTPTXT        0085
+*                                                                         UTPTXT        0086
+CALLRTN  L     2(,XR1),IAR                                                UTPTXT        0087
+*                                                                         UTPTXT        0088
+VECTORS  EQU   *                                                          UTPTXT        0089
+         DC    AL1($AIDENTR)                                              UTPTXT        0090
+         DC    AL2(PROCESS1)                                              UTPTXT        0091
+         DC    AL1($AIDCM01)                                              UTPTXT        0092
+         DC    AL2(SCRHOME)                                               UTPTXT        0093
+         DC    AL1($AIDCM02)                                              UTPTXT        0094
+         DC    AL2(SCRPAGE)                                               UTPTXT        0095
+         DC    AL1($AIDCM03)                                              UTPTXT        0096
+         DC    AL2(DISPLAY)                                               UTPTXT        0097
+         DC    AL1($AIDCM04)                                              UTPTXT        0098
+         DC    AL2(TXTMOVE)                                               UTPTXT        0099
+         DC    AL1($AIDCM05)                                              UTPTXT        0100
+         DC    AL2(TXTCOPY)                                               UTPTXT        0101
+         DC    AL1($AIDCM06)                                              UTPTXT        0102
+         DC    AL2(TXTDELT)                                               UTPTXT        0103
+         DC    AL1($AIDCM07)                                              UTPTXT        0104
+         DC    AL2(PROCESS3)                                              UTPTXT        0105
+         DC    AL1($AIDCM08)                                              UTPTXT        0106
+         DC    AL2(SRCHREP)                                               UTPTXT        0107
+         DC    AL1($AIDCM09)                                              UTPTXT        0108
+         DC    AL2(SCRLAST)                                               UTPTXT        0109
+         DC    AL1($AIDCM11)                                              UTPTXT        0110
+         DC    AL2(ERROR3)                                                UTPTXT        0111
+         DC    AL1($AIDRLUP)                                              UTPTXT        0112
+         DC    AL2(SCRRLUP)                                               UTPTXT        0113
+         DC    AL1($AIDRLDN)                                              UTPTXT        0114
+         DC    AL2(SCRRLDN)                                               UTPTXT        0115
+         DC    AL1($AIDPRNT)                                              UTPTXT        0116
+         DC    AL2(PRINT)                                                 UTPTXT        0117
+         DC    AL1($AIDHELP)                                              UTPTXT        0118
+         DC    AL2(HELPKEY)                                               UTPTXT        0119
+         DC    AL1(0)                                                     UTPTXT        0120
+*                                                                         UTPTXT        0121
+         DC    AL2(0)                                                     UTPTXT        0122
+MODTEXT  ST    MODTEXT-1,ARR                                              UTPTXT        0123
+         B     COMPACT                                                    UTPTXT        0124
+         L     TXTSCR3,XR1                                                UTPTXT        0125
+         L     TXTSCR1,XR2                                                UTPTXT        0126
+         A     SCRDLEN,XR2                                                UTPTXT        0127
+         B     MOVETXT                                                    UTPTXT        0128
+         L     ASCRLN00,XR1                                               UTPTXT        0129
+         L     TXTSCR1,XR2                                                UTPTXT        0130
+         MVC   WORK,SCRDLEN                                               UTPTXT        0131
+         B     MVCHARS                                                    UTPTXT        0132
+MODTEXTX L     MODTEXT-1,IAR                                              UTPTXT        0133
+*                                                                         UTPTXT        0134
+         DC    AL2(0)                                                     UTPTXT        0135
+SCRHOME  ST    SCRHOME-1,ARR                                              UTPTXT        0136
+         MVC   TXTSCR1,ATXTSTRT                                           UTPTXT        0137
+SCRHOMEX L     SCRHOME-1,IAR                                              UTPTXT        0138
+*                                                                         UTPTXT        0139
+         DC    AL2(0)                                                     UTPTXT        0140
+SCRPAGE  ST    SCRPAGE-1,ARR                                              UTPTXT        0141
+         MVC   TXTSCR1,TXTSCR3                                            UTPTXT        0142
+SCRPAGEX L     SCRPAGE-1,IAR                                              UTPTXT        0143
+*                                                                         UTPTXT        0144
+         DC    AL2(0)                                                     UTPTXT        0145
+SCRRLUP  ST    SCRRLUP-1,ARR                                              UTPTXT        0146
+         MVC   TXTSCR1,TXTSCR2                                            UTPTXT        0147
+SCRRLUPX L     SCRRLUP-1,IAR                                              UTPTXT        0148
+*                                                                         UTPTXT        0149
+         DC    AL2(0)                                                     UTPTXT        0150
+SCRRLDN  ST    SCRRLDN-1,ARR                                              UTPTXT        0151
+         L     TXTSCR1,XR1                                                UTPTXT        0152
+         A     DEC,XR1                                                    UTPTXT        0153
+         CLI   0(,XR1),0                                                  UTPTXT        0154
+         JE    SCRRLDN2                                                   UTPTXT        0155
+SCRRLDN1 A     DEC,XR1                                                    UTPTXT        0156
+         CLI   0(,XR1),0                                                  UTPTXT        0157
+         JE    SCRRLDN2                                                   UTPTXT        0158
+         CLI   0(,XR1),EOL                                                UTPTXT        0159
+         BNE   SCRRLDN1                                                   UTPTXT        0160
+SCRRLDN2 LA    1(,XR1),XR1                                                UTPTXT        0161
+         ST    TXTSCR1,XR1                                                UTPTXT        0162
+SCRRLDNX L     SCRRLDN-1,IAR                                              UTPTXT        0163
+*                                                                         UTPTXT        0164
+         DC    AL2(0)                                                     UTPTXT        0165
+SCRLAST  ST    SCRLAST-1,ARR                                              UTPTXT        0166
+         MVC   TXTSCR1,ATXTDATA                       TEXT DATA START     UTPTXT        0167
+         ALC   TXTSCR1,TXTDLEN                        + CURRENT LENGTH    UTPTXT        0168
+         SLC   TXTSCR1,A1                             -1 POINTS TO END    UTPTXT        0169
+         L     SCRLAST-1,IAR                                              UTPTXT        0170
+*                                                                         UTPTXT        0171
+         DC    AL2(0)                                                     UTPTXT        0172
+HELPKEY  ST    HELPKEY-1,ARR                                              UTPTXT        0173
+         $WSIO DTF-TERMDTF,FORMAT-UTFTXT00,                            X  UTPTXT        0174
+               OPC-PTG,OPM-ZERO,OUTLEN-0,INLEN-0                          UTPTXT        0175
+         L     HELPKEY-1,IAR                                              UTPTXT        0176
+*                                                                         UTPTXT        0177
+         DC    AL2(0)                                                     UTPTXT        0178
+GETFILE  ST    GETFILE-1,ARR   READ OLD TEXT MEMBER                       UTPTXT        0179
+         $ALOC DTF-SYSUT1                                                 UTPTXT        0180
+         $OPEN DTF-SYSUT1                                                 UTPTXT        0181
+         MVC   WORK,A5                                FIRST 5 RECORDS     UTPTXT        0182
+         LA    MBRDATA,XR1                            INTO MEMBER HDR     UTPTXT        0183
+         B     GETRECS                                                    UTPTXT        0184
+         MVC   OLDNAME,MBRNAME                                            UTPTXT        0185
+         MVC   WORK,ATXTLIMT                          END OF REGION       UTPTXT        0186
+         SLC   WORK,ATXTBUFF                           - START = MAX      UTPTXT        0187
+         CLC   MBRSECT(1),WORK-1                      COMPARE IN SIZE     UTPTXT        0188
+         BH    ERROR1                                 NO ROOM, ABORT      UTPTXT        0189
+         MVC   WORK,MBRSECT                           NUMBER SECTORS      UTPTXT        0190
+         ALC   WORK,WORK                              TIMES 2             UTPTXT        0191
+         ALC   WORK,WORK                              TIMES 4             UTPTXT        0192
+         ALC   WORK,WORK                              TIMES 8             UTPTXT        0193
+         ALC   WORK,WORK                              TIMES 16            UTPTXT        0194
+         ALC   WORK,WORK                              TIMES 32 = RECS     UTPTXT        0195
+         LA    TXTBUFF,XR1                            READ MEMBER         UTPTXT        0196
+         B     GETRECS                                                    UTPTXT        0197
+         $CLOS DTF-SYSUT1                                                 UTPTXT        0198
+         CLI   TXTDATA,0                              CHECK START DLM     UTPTXT        0199
+         BNE   ERROR2                                                     UTPTXT        0200
+         LA    TXTDATA,XR1                            SEARCH END DLM      UTPTXT        0201
+GETFILE1 LA    1(,XR1),XR1                            NEXT TEXT CHAR      UTPTXT        0202
+         ST    WXR1,XR1                                                   UTPTXT        0203
+         CLC   WXR1,ATXTLIMT                          END OF REGION?      UTPTXT        0204
+         BNL   ERROR2                                 YES, ABORT          UTPTXT        0205
+         CLI   0(,XR1),0                              DELIMITER FOUND?    UTPTXT        0206
+         BNE   GETFILE1                               NO, LOOP BACK       UTPTXT        0207
+         LA    1(,XR1),XR1                            INDEX PAST DLM      UTPTXT        0208
+         ST    WORK,XR1                               END OF TEXT         UTPTXT        0209
+         SLC   WORK,ATXTDATA                           - START = LEN      UTPTXT        0210
+         CLC   WORK,TXTDLEN                           VALID TEXT LEN?     UTPTXT        0211
+         BNE   ERROR2                                 NO, ABORT           UTPTXT        0212
+GETFILEX L     GETFILE-1,IAR                                              UTPTXT        0213
+*                                                                         UTPTXT        0214
+         DC    AL2(0)                                                     UTPTXT        0215
+GETRECS  ST    GETRECS-1,ARR                                              UTPTXT        0216
+GETRECS1 EQU   *                                      READ A RECORD       UTPTXT        0217
+         $GETD DTF-SYSUT1                                                 UTPTXT        0218
+         L     $F1WKB(,XR2),XR2                       RECORD LOCATION     UTPTXT        0219
+         MVC   7(8,XR1),7(,XR2)                       MOVE RECORD         UTPTXT        0220
+         LA    8(,XR1),XR1                            NEXT MOVE LOC       UTPTXT        0221
+         SLC   WORK,A1                                DECR COUNTER        UTPTXT        0222
+         BNZ   GETRECS1                               BACK IF MORE        UTPTXT        0223
+GETRECSX L     GETRECS-1,IAR                                              UTPTXT        0224
+*                                                                         UTPTXT        0225
+         DC    AL2(0)                                                     UTPTXT        0226
+PUTFILE  ST    PUTFILE-1,ARR                                              UTPTXT        0227
+         MVC   MBRNAME(7),SCRNAME                     MOVE 7-CHAR NAME    UTPTXT        0228
+         MVI   MBRNAME-7,C'@'                         INSERT PREFIX       UTPTXT        0229
+         MVC   WORK,TXTDLEN                           DATA LENGTH         UTPTXT        0230
+         ALC   WORK,A2                                PLUS LEN FIELD      UTPTXT        0231
+         MVC   MBRSECT(1),WORK-1                      NUMBER OF SECTS     UTPTXT        0232
+         CLI   WORK,0                                 PARTIAL SECTOR?     UTPTXT        0233
+         JE    PUTFILE1                               NO, CONTINUE        UTPTXT        0234
+         ALC   MBRSECT,A1                             YES, 1 MORE SECT    UTPTXT        0235
+PUTFILE1 MVC   MBRRECS,MBRSECT                        SECTOR COUNT        UTPTXT        0236
+         ALC   MBRRECS,MBRRECS                        TIMES 2             UTPTXT        0237
+         MVC   MBRSEC2,MBRRECS                        2 X SECTORS         UTPTXT        0238
+         ALC   MBRRECS,MBRRECS                        TIMES 4 = REC CT    UTPTXT        0239
+         MVI   SYSUT1+$F1AT1,$F1OCONS+$F1MOUTP        CHANGE TO OUTPUT    UTPTXT        0240
+         $ALOC DTF-SYSUT1                                                 UTPTXT        0241
+         $OPEN DTF-SYSUT1                                                 UTPTXT        0242
+         MVC   WORK,A5                                WRITE 5 RECORDS     UTPTXT        0243
+         LA    MBRDATA,XR1                            ...FROM SRC MEMB    UTPTXT        0244
+         B     PUTRECS                                                    UTPTXT        0245
+         MVC   WORK,MBRRECS                           RECORD COUNT        UTPTXT        0246
+         ALC   WORK,WORK                              TIMES 2             UTPTXT        0247
+         ALC   WORK,WORK                              TIMES 4             UTPTXT        0248
+         ALC   WORK,WORK                              TIMES 8 = REC CT    UTPTXT        0249
+         LA    TXTBUFF,XR1                            START OF TXT BUF    UTPTXT        0250
+         B     PUTRECS                                WRITE TXT BUFFER    UTPTXT        0251
+         $CLOS DTF-SYSUT1                                                 UTPTXT        0252
+PUTFILEX L     PUTFILE-1,IAR                                              UTPTXT        0253
+*                                                                         UTPTXT        0254
+         DC    AL2(0)                                                     UTPTXT        0255
+PUTRECS  ST    PUTRECS-1,ARR                                              UTPTXT        0256
+PUTRECS1 LA    SYSUT1,XR2                             DTF ADDRESS         UTPTXT        0257
+         ST    $F1WKB(,XR2),XR1                       RECORD ADDRESS      UTPTXT        0258
+         $PUTD                                                            UTPTXT        0259
+         LA    8(,XR1),XR1                            NEXT RECORD         UTPTXT        0260
+         SLC   WORK,A1                                DECREMENT CTR       UTPTXT        0261
+         BNZ   PUTRECS1                               BACK IF MORE        UTPTXT        0262
+PUTRECSX L     PUTRECS-1,IAR                                              UTPTXT        0263
+*                                                                         UTPTXT        0264
+         DC    AL2(0)                                                     UTPTXT        0265
+GETSAVE  ST    GETSAVE-1,ARR   READ RECOVERY FILE                         UTPTXT        0266
+         LA    TXTBUFF,XR1                            INIT REC ADDR       UTPTXT        0267
+         MVC   SYSRRN,A0                              INIT REL REC NUM    UTPTXT        0268
+GETSAVE1 LA    SYSUT2,XR2                             DTF ADDRESS         UTPTXT        0269
+         $GETD DIRDRF-GETSAVEX                                            UTPTXT        0270
+         ALC   SYSRRN,A1                              NEXT REL REC        UTPTXT        0271
+         ST    WXR1,XR1                                                   UTPTXT        0272
+         CLC   WXR1,ATXTLIMT                          OUT OF SPACE?       UTPTXT        0273
+         BNL   ERROR1                                 YES, ABORT          UTPTXT        0274
+         L     $F1WKB(,XR2),XR2                       RECORD ADDRESS      UTPTXT        0275
+         MVC   255(256,XR1),255(,XR2)                 MOVE TEXT DATA      UTPTXT        0276
+         A     A256,XR1                               NEXT TEXT ADDR      UTPTXT        0277
+         B     GETSAVE1                                                   UTPTXT        0278
+GETSAVEX L     GETSAVE-1,IAR                                              UTPTXT        0279
+*                                                                         UTPTXT        0280
+         DC    AL2(0)                                                     UTPTXT        0281
+PUTSAVE  ST    PUTSAVE-1,ARR   WRITE RECOVERY FILE                        UTPTXT        0282
+         MVC   WORK,ATXTDATA                                              UTPTXT        0283
+         ALC   WORK,TXTDLEN                           END OF TEXT AREA    UTPTXT        0284
+         LA    SYSUT2,XR2                             SAVE FILE DTF       UTPTXT        0285
+         MVC   WXR1,ATXTBUFF                          INIT RECORD ADDR    UTPTXT        0286
+         MVC   SYSRRN,A0                              INIT REL REC NUM    UTPTXT        0287
+PUTSAVE1 EQU   *                                                          UTPTXT        0288
+         $GETD DIRDRF-PUTSAVE2                                            UTPTXT        0289
+         MVC   $F1WKB(2,XR2),WXR1                                         UTPTXT        0290
+         $PUTD UPDATE-YES                                                 UTPTXT        0291
+         J     PUTSAVE3                                                   UTPTXT        0292
+PUTSAVE2 MVC   $F1WKB(2,XR2),WXR1                                         UTPTXT        0293
+         $PUTD                                                            UTPTXT        0294
+PUTSAVE3 ALC   SYSRRN,A1                                                  UTPTXT        0295
+         ALC   WXR1,A256                              NEXT SAVE RECORD    UTPTXT        0296
+         CLC   WXR1,WORK                              END OF TEXT?        UTPTXT        0297
+         BL    PUTSAVE1                               NO, GO BACK         UTPTXT        0298
+         $GETD DIRDRF-PUTSAVE9                                            UTPTXT        0299
+         $PUTD DELETE-Y                                                   UTPTXT        0300
+PUTSAVE9 SBF   FSTATUS,FSMOD                          CLEAR MODIFY BIT    UTPTXT        0301
+PUTSAVEX L     PUTSAVE-1,IAR                                              UTPTXT        0302
+*                                                                         UTPTXT        0303
+         DC    AL2(0)                                                     UTPTXT        0304
+BLDSCRN  ST    BLDSCRN-1,ARR   BUILD & DISPLAY EDIT SCREEN                UTPTXT        0305
+         MVC   TXTSCR2,A0                             ZERO LINE 2 PTR     UTPTXT        0306
+         LA    SCRLINE,XR1                            XR1 -> SCREEN       UTPTXT        0307
+         L     TXTSCR1,XR2                            XR2 -> TEXT         UTPTXT        0308
+BLDSCRN1 ST    WXR1,XR1                                                   UTPTXT        0309
+         CLC   WXR1,ASCRLN16                          SCREEN LINE 16?     UTPTXT        0310
+         JNL   BLDSCRN5                               YES, QUIT           UTPTXT        0311
+         CLI   0(,XR2),0                              END OF TEXT?        UTPTXT        0312
+         JE    BLDSCRN5                               YES, QUIT           UTPTXT        0313
+         MVC   0(1,XR1),0(,XR2)                       MOVE NEXT CHAR      UTPTXT        0314
+         CLC   WXR1,ASCRLN01                          START OF 2ND SCR    UTPTXT        0315
+         JNE   BLDSCRN2                               NO, BYPASS          UTPTXT        0316
+         ST    TXTSCR2,XR2                            SAVE TEXT LOC       UTPTXT        0317
+BLDSCRN2 LA    1(,XR2),XR2                            NEXT TEXT CHAR      UTPTXT        0318
+         CLI   0(,XR1),EOL                            END OF LINE?        UTPTXT        0319
+         JE    BLDSCRN3                               YES, EXECUTE        UTPTXT        0320
+         LA    1(,XR1),XR1                            NEXT SCREEN POS     UTPTXT        0321
+         B     BLDSCRN1                               CONTINUE            UTPTXT        0322
+BLDSCRN3 B     NXTLINE                                SET WORK TO NEXT    UTPTXT        0323
+BLDSCRN4 LA    1(,XR1),XR1                            NEXT SCREEN LOC     UTPTXT        0324
+         ST    WXR1,XR1                                                   UTPTXT        0325
+         CLC   WXR1,WORK                              START NEXT LINE?    UTPTXT        0326
+         BNL   BLDSCRN1                               YES, CONTINUE       UTPTXT        0327
+         MVI   0(,XR1),X'40'                          NO, BLANK REM       UTPTXT        0328
+         B     BLDSCRN4                                                   UTPTXT        0329
+BLDSCRN5 ST    TXTSCR3,XR2                            1ST CHAR NOT DSP    UTPTXT        0330
+         CLC   TXTSCR2,A0                             LINE 2 TEXT PTR     UTPTXT        0331
+         JNE   BLDSCRN6                               .. HAS BEEN SET     UTPTXT        0332
+         MVC   TXTSCR2,TXTSCR3                                            UTPTXT        0333
+BLDSCRN6 MVI   0(,XR1),EOD                            END OF TEXT IND     UTPTXT        0334
+BLDSCRN7 LA    1(,XR1),XR1                            NEXT SCREEN LOC     UTPTXT        0335
+         ST    WXR1,XR1                                                   UTPTXT        0336
+         CLC   WXR1,ASCRLN20                          END OF SCREEN?      UTPTXT        0337
+         JNL   BLDSCRN8                               YES, DISPLAY        UTPTXT        0338
+         MVI   0(,XR1),X'00'                          MOVE NULLS          UTPTXT        0339
+         B     BLDSCRN7                                                   UTPTXT        0340
+BLDSCRN8 MVC   CVTWORK1,TXTDLEN                       CONVERT TEXT LEN    UTPTXT        0341
+         SLC   CVTWORK1,A2                            ...LESS DLM CHAR    UTPTXT        0342
+         B     CONVERT                                ...TO DECIMAL       UTPTXT        0343
+         MVC   SCRTLEN,CVTWORK2                       MOVE TO MESSAGE     UTPTXT        0344
+         SBF   SCRINDA,SCSIZ                          SIZE WARNING OFF    UTPTXT        0345
+         MVC   CVTWORK2,SCRLIMT                       LIMIT SIZE          UTPTXT        0346
+         SZ    CVTWORK2,SCRLIMT-1(4)                  LESS 10%            UTPTXT        0347
+         CLC   SCRTLEN,CVTWORK2                       COMPARE TEXT LEN    UTPTXT        0348
+         JL    BLDSCRN9                               OK, UNDER 90%       UTPTXT        0349
+         SBN   SCRINDA,SCSIZ                          SET SIZE WARNING    UTPTXT        0350
+BLDSCRN9 EQU   *                                                          UTPTXT        0351
+         $WSIO DTF-TERMDTF,FORMAT-UTFTXT01,OPC-PTI,                    X  UTPTXT        0352
+               OPM-ZERO,RCAD-SCRBUFF,OUTLEN-SCRSIZE,                   X  UTPTXT        0353
+               INDA-SCRINDA                                               UTPTXT        0354
+         TBN   FSTATUS,FSMOD                          MODIFIED DATA?      UTPTXT        0355
+         BT    PUTSAVE                                YES, SAVE IT        UTPTXT        0356
+         $WSIO DTF-TERMDTF,OPC-ACI,OPM-ZERO,                           X  UTPTXT        0357
+               RCAD-SCRLINE,INLEN-SCRINLN                                 UTPTXT        0358
+         MVC   SAVEAID,$WSAID(,XR2)                                       UTPTXT        0359
+         MVC   SCRMSGN,CSPACE                                             UTPTXT        0360
+BLDSCRNX L     BLDSCRN-1,IAR                                              UTPTXT        0361
+*                                                                         UTPTXT        0362
+         DC    AL2(0)                                                     UTPTXT        0363
+COMPACT  ST    COMPACT-1,ARR   PROCESS RETURNED SCREEN TEXT               UTPTXT        0364
+         L     ASCRLN20,XR1                           END OF SCREEN       UTPTXT        0365
+COMPACT1 A     DEC,XR1                                DECREMENT PTR       UTPTXT        0366
+         ST    WXR1,XR1                                                   UTPTXT        0367
+         CLC   WXR1,ASCRLN00                          PAST SCR START?     UTPTXT        0368
+         JL    COMPACT2                               YES, END SCAN       UTPTXT        0369
+         CLI   0(,XR1),X'40'                                              UTPTXT        0370
+         BE    COMPACT1                               BYPASS TRL BLANK    UTPTXT        0371
+         CLI   0(,XR1),EOD                            END OF DATA?        UTPTXT        0372
+         JE    COMPACT3                               YES, DONT INSERT    UTPTXT        0373
+COMPACT2 MVI   1(,XR1),EOD                                                UTPTXT        0374
+COMPACT3 L     ASCRLN00,XR1                           START OF SCREEN     UTPTXT        0375
+         L     ASCRLN00,XR2                           MOVE XR1 -> XR2     UTPTXT        0376
+         J     COMPACT5                                                   UTPTXT        0377
+COMPACT4 CLI   0(,XR1),EOD                            END OF DATA?        UTPTXT        0378
+         JE    COMPACT6                               YES, QUIT           UTPTXT        0379
+         MVC   0(1,XR2),0(,XR1)                       MOVE NEXT CHAR      UTPTXT        0380
+         LA    1(,XR2),XR2                            INC DEST INDEX      UTPTXT        0381
+         CLI   0(,XR1),EOL                            WAS IT EOL SYMB?    UTPTXT        0382
+         LA    1(,XR1),XR1                            INC SOURCE INDEX    UTPTXT        0383
+         BNE   COMPACT4                               NOT EOL, CONTIN     UTPTXT        0384
+COMPACT5 CLI   0(,XR1),X'40'                          SKIP ALL BLANKS     UTPTXT        0385
+         BNE   COMPACT4                               THEN CONTINUE MV    UTPTXT        0386
+         LA    1(,XR1),XR1                            CHECK NEXT CHAR     UTPTXT        0387
+         B     COMPACT5                               CONTINUE SCAN       UTPTXT        0388
+COMPACT6 ST    SCRDLEN,XR2                            END COMPACT DATA    UTPTXT        0389
+         SLC   SCRDLEN,ASCRLN00                       LESS SCREEN STRT    UTPTXT        0390
+COMPACTX L     COMPACT-1,IAR                                              UTPTXT        0391
+*                                                                         UTPTXT        0392
+         DC    AL2(0)                                                     UTPTXT        0393
+NXTLINE  ST    NXTLINE-1,ARR   SET WORK TO NEXT LINE PAST XR1             UTPTXT        0394
+         MVC   WORK,ASCRLN00                          WORK=FIRST LINE     UTPTXT        0395
+         ST    WXR1,XR1                               CURRENT XR1         UTPTXT        0396
+NXTLINE1 CLC   WXR1,WORK                              XR1 < WORK?         UTPTXT        0397
+         JL    NXTLINEX                               YES, QUIT           UTPTXT        0398
+         ALC   WORK,A80                               ADD 1 LINE LEN      UTPTXT        0399
+         B     NXTLINE1                                                   UTPTXT        0400
+NXTLINEX L     NXTLINE-1,IAR                                              UTPTXT        0401
+*                                                                         UTPTXT        0402
+         DC    AL2(0)                                                     UTPTXT        0403
+MVCHARS  ST    MVCHARS-1,ARR   MOVE (WORK) CHARS FROM XR1 TO XR2          UTPTXT        0404
+MVCHARS1 CLC   WORK,A256                              ANY BLOCKS REM?     UTPTXT        0405
+         JL    MVCHARS3                               NO, MOVE BYTES      UTPTXT        0406
+         LA    255(,XR1),XR1                          LAST CHAR OF BLK    UTPTXT        0407
+         LA    255(,XR2),XR2                                              UTPTXT        0408
+         CLC   0(256,XR2),0(,XR1)                     ANY CHANGE?         UTPTXT        0409
+         JE    MVCHARS2                               NO, DONT MOVE       UTPTXT        0410
+         SBN   FSTATUS,FSMOD                          SET MOD DATA BIT    UTPTXT        0411
+         MVC   0(256,XR2),0(,XR1)                     MOVE A BLOCK        UTPTXT        0412
+MVCHARS2 LA    1(,XR1),XR1                            SET TO END BLOCK    UTPTXT        0413
+         LA    1(,XR2),XR2                                                UTPTXT        0414
+         SLC   WORK,A256                              DECREASE LEN REM    UTPTXT        0415
+         B     MVCHARS1                               GET NEXT BLOCK      UTPTXT        0416
+MVCHARS3 CLC   WORK,A0                                ANY MORE DATA?      UTPTXT        0417
+         JE    MVCHARSX                               NO, QUIT            UTPTXT        0418
+         CLC   0(1,XR2),0(,XR1)                       BYTE CHANGED?       UTPTXT        0419
+         JE    MVCHARS4                               NO, DONT MOVE       UTPTXT        0420
+         SBN   FSTATUS,FSMOD                          SET MOD DATA BIT    UTPTXT        0421
+         MVC   0(1,XR2),0(,XR1)                       MOVE NEXT BYTE      UTPTXT        0422
+MVCHARS4 LA    1(,XR1),XR1                                                UTPTXT        0423
+         LA    1(,XR2),XR2                                                UTPTXT        0424
+         SLC   WORK,A1                                DECREMENT LENGTH    UTPTXT        0425
+         B     MVCHARS3                               NEXT BYTE           UTPTXT        0426
+MVCHARSX L     MVCHARS-1,IAR                                              UTPTXT        0427
+*                                                                         UTPTXT        0428
+         DC    AL2(0)                                                     UTPTXT        0429
+MOVETXT  ST    MOVETXT-1,ARR   MOVE TEXT BEYOND XR1 TO XR2                UTPTXT        0430
+         ST    WXR1,XR1                                                   UTPTXT        0431
+         ST    WXR2,XR2                                                   UTPTXT        0432
+         CLC   WXR1,WXR2                              SHIFT DIRECTION?    UTPTXT        0433
+         JE    MOVETXTX                               NO CHANGE, EXIT     UTPTXT        0434
+         SBN   FSTATUS,FSMOD                          SET MOD DATA BIT    UTPTXT        0435
+         JL    MOVETXT2                               SHIFT RIGHT         UTPTXT        0436
+MOVETXT1 MVC   0(1,XR2),0(,XR1)                       SHIFT LEFT          UTPTXT        0437
+         CLI   0(,XR2),0                              END OF TEXT?        UTPTXT        0438
+         LA    1(,XR1),XR1                            NEXT FROM CHAR      UTPTXT        0439
+         LA    1(,XR2),XR2                            NEXT TO CHAR        UTPTXT        0440
+         BNE   MOVETXT1                               NOT END, CONTIN     UTPTXT        0441
+         J     MOVETXT4                               GO CALCULATE LEN    UTPTXT        0442
+MOVETXT2 MVC   WORK,ATXTDATA                          START TEXT BUFF     UTPTXT        0443
+         ALC   WORK,TXTDLEN                            + OLD LENGTH       UTPTXT        0444
+         SLC   WORK,WXR1                               - OLD LOC = LEN    UTPTXT        0445
+         ALC   WORK,WXR2                              NEW TEXT END LOC    UTPTXT        0446
+         CLC   WORK,ATXTLIMT                          BEYOND REGION?      UTPTXT        0447
+         BH    MOVETXTE                               YES, ERROR          UTPTXT        0448
+         SLC   WORK,WXR2                              BACK TO MOVE LEN    UTPTXT        0449
+         A     WORK,XR1                               LAST FROM CHAR+1    UTPTXT        0450
+         A     WORK,XR2                               LAST TO CHAR + 1    UTPTXT        0451
+MOVETXT3 A     DEC,XR1                                DEC FROM REG        UTPTXT        0452
+         A     DEC,XR2                                DECREMENT TO REG    UTPTXT        0453
+         MVC   0(1,XR2),0(,XR1)                       MOVE NEXT CHAR      UTPTXT        0454
+         SLC   WORK,A1                                DECREMENT LENGTH    UTPTXT        0455
+         BNZ   MOVETXT3                               CONTINUE IF MORE    UTPTXT        0456
+MOVETXT4 ALC   TXTDLEN,WXR2                           NEW LENGTH          UTPTXT        0457
+         SLC   TXTDLEN,WXR1                                               UTPTXT        0458
+         MVC   TXTFREE,ATXTLIMT                       END OF BUFFER       UTPTXT        0459
+         SLC   TXTFREE,ATXTDATA                        - START            UTPTXT        0460
+         SLC   TXTFREE,A2                              - 2 DLM CHARS      UTPTXT        0461
+         SLC   TXTFREE,TXTDLEN                         - DATA LEN=FREE    UTPTXT        0462
+MOVETXTX L     MOVETXT-1,IAR                                              UTPTXT        0463
+*                                                                         UTPTXT        0464
+MOVETXTE EQU   *  ERROR EXIT - OUT OF SPACE                               UTPTXT        0465
+         LA    8010,XR1                               ERROR MESSAGE ID    UTPTXT        0466
+         B     PUTSMSG                                WARN OPERATOR       UTPTXT        0467
+         B     PROCESS1                               ABORT OPERATION     UTPTXT        0468
+*                                                                         UTPTXT        0469
+         DC    AL2(0)                                                     UTPTXT        0470
+CONVERT  ST    CONVERT-1,ARR                                              UTPTXT        0471
+         ZAZ   CVTWORK2,C00                           ZERO RESULT         UTPTXT        0472
+         LA    CVTTABLE,XR1                           BINARY DECADES      UTPTXT        0473
+         LA    CVTCONST,XR2                           DEC ADD VALUES      UTPTXT        0474
+CONVERT1 CLC   CVTWORK1,A0                            BIN VALUE ZERO?     UTPTXT        0475
+         JE    CONVERTX                               YES, QUIT           UTPTXT        0476
+         CLC   CVTWORK1,0(,XR1)                       LESS THAN TBL VL    UTPTXT        0477
+         JL    CONVERT2                               YES, NEXT VALUE     UTPTXT        0478
+         AZ    CVTWORK2,0(5,XR2)                      ADD DEC VALUE       UTPTXT        0479
+         SLC   CVTWORK1,0(,XR1)                       SUBTRACT BINARY     UTPTXT        0480
+         B     CONVERT1                               LOOP BACK           UTPTXT        0481
+CONVERT2 LA    2(,XR1),XR1                            NEXT BINARY VAL     UTPTXT        0482
+         A     DEC,XR2                                SHIFT DEC ADD VL    UTPTXT        0483
+         B     CONVERT1                               LOOP BACK           UTPTXT        0484
+CONVERTX L     CONVERT-1,IAR                                              UTPTXT        0485
+*                                                                         UTPTXT        0486
+         DC    AL2(0)                                                     UTPTXT        0487
+PUTSMSG  ST    PUTSMSG-1,ARR   PUT SCREEN MESSAGE                         UTPTXT        0488
+         SBF   SCRINDA,SCHIN                          HI INTENSITY OFF    UTPTXT        0489
+         SBN   SCRINDA,SCPRO                          PROTECT SCREEN      UTPTXT        0490
+         SBF   TERMDTF+$WSKMSK,$WSPRINT               DISABL PRINT KEY    UTPTXT        0491
+         ST    CVTWORK1,XR1                           MESSAGE NUMBER      UTPTXT        0492
+         B     CONVERT                                CONVERT TO DEC      UTPTXT        0493
+         MVC   SCRMSGN,CVTWORK2                       MOVE TO SCREEN      UTPTXT        0494
+         B     BLDSCRN                                BUILD & PUT SCRN    UTPTXT        0495
+         SBN   SCRINDA,SCHIN                          HI INTENSITY ON     UTPTXT        0496
+         SBF   SCRINDA,SCPRO                          UNPROTECT SCREEN    UTPTXT        0497
+         SBN   TERMDTF+$WSKMSK,$WSPRINT               ENABLE PRINT KEY    UTPTXT        0498
+PUTSMSGX L     PUTSMSG-1,IAR                                              UTPTXT        0499
+*                                                                         UTPTXT        0500
+         DC    AL2(0)                                                     UTPTXT        0501
+DISPLAY  ST    DISPLAY-1,ARR   DISPLAY FORMATTED TEXT                     UTPTXT        0502
+DISPLAY1 B     INITCTL                                INITIALIZE CTRLS    UTPTXT        0503
+         $WSIO DTF-TERMDTF,OPC-CLR,OPM-ZERO           CLEAR SCREEN        UTPTXT        0504
+DISPLAY2 MVC   DSPWORK,A24                            DISPLAY 24 LINES    UTPTXT        0505
+         MVC   TXTSCR1,FMTTXT1                                            UTPTXT        0506
+         J     DISPLAY4                                                   UTPTXT        0507
+DISPLAY3 MVC   DSPWORK,A1                             DISPLAY 1 LINE      UTPTXT        0508
+DISPLAY4 TBN   FSTATUS,FSRDY                          TEXT LINE READY     UTPTXT        0509
+         BF    FORMAT                                 NO, GET NEXT ONE    UTPTXT        0510
+         TBN   FSTATUS,FSERR                          FORMAT ERROR?       UTPTXT        0511
+         BT    DISPLAYX                               YES, TERMINATE      UTPTXT        0512
+         CLC   FMTLINE,C01                            NEW PAGE?           UTPTXT        0513
+         JNE   DISPLAY5                               NO, CONTINUE        UTPTXT        0514
+         CLC   DSPLIN1,C48                            CURR PAGE DONE?     UTPTXT        0515
+         JE    DISPLAY5                               YES, CONTINUE       UTPTXT        0516
+         AZ    DSPLIN1,C01                            NO, FINISH          UTPTXT        0517
+         J     DISPLAY6                               LOOP BACK           UTPTXT        0518
+DISPLAY5 MVC   DSPDATA+63(64),FMTDATA+63              MOVE TEXT LINE      UTPTXT        0519
+         SBF   FSTATUS,FSRDY                          DATA READY OFF      UTPTXT        0520
+         MVC   DSPPAGE,FMTPAGE                        MOVE PAGE NUMBER    UTPTXT        0521
+         MVC   DSPLIN1,FMTLINE                        MOVE LINE NUMBER    UTPTXT        0522
+DISPLAY6 MVC   DSPLIN2,DSPLIN1                        DUPE LINE NUMBER    UTPTXT        0523
+         CLI   SAVEAID,$AIDCM02                       NEXT PAGE REQ?      UTPTXT        0524
+         JNE   DISPLAY7                               NO, CONTINUE        UTPTXT        0525
+         CLC   DSPLIN1,C01                            START OF PAGE?      UTPTXT        0526
+         JNE   DISPLAY9                               NO, BYPASS          UTPTXT        0527
+         MVI   SAVEAID,$AIDENTR                       CLEAR CMD CODE      UTPTXT        0528
+DISPLAY7 CLC   DSPLIN1,C01                            FIRST LINE?         UTPTXT        0529
+         JNE   DISPLAY8                               NO, CONTINUE        UTPTXT        0530
+         $WSIO DTF-TERMDTF,OPC-CLR,OPM-ZERO                               UTPTXT        0531
+DISPLAY8 EQU   *                                                          UTPTXT        0532
+         $WSIO DTF-TERMDTF,FORMAT-UTFTXT02,OPC-PUT,OPM-ROLL,           X  UTPTXT        0533
+               RCAD-DSPBUFF,OUTLEN-DSPSIZE,                            X  UTPTXT        0534
+               ROLDIR-U,RLCLER-Y,ROLINE-1,STRTLN-1,ENDLN-24               UTPTXT        0535
+         SLC   DSPWORK,A1                             DEC LINE COUNT      UTPTXT        0536
+DISPLAY9 MVI   DSPDATA+63,C' '                        SPACE DISPLAY LN    UTPTXT        0537
+         MVC   DSPDATA+62(63),DSPDATA+63                                  UTPTXT        0538
+         CLI   SAVEAID,$AIDENTR                       ENTER KEY REQ?      UTPTXT        0539
+         JNE   DISPLAYA                               NO, CONTINUE        UTPTXT        0540
+         CLC   DSPLIN1,C48                            END OF PAGE?        UTPTXT        0541
+         JE    DISPLAYB                               YES, STOP           UTPTXT        0542
+DISPLAYA CLC   DSPWORK,A0                             REMAINING LINES     UTPTXT        0543
+         BH    DISPLAY4                               BACK IF MORE        UTPTXT        0544
+DISPLAYB EQU   *                                                          UTPTXT        0545
+         $WSIO DTF-TERMDTF,OPC-RTG,OPM-ZERO           RESET KBD & READ    UTPTXT        0546
+         MVC   SAVEAID,$WSAID(,XR2)                   GET REPLY KEY       UTPTXT        0547
+         CLI   SAVEAID,$AIDCM01                       COMMAND 1?          UTPTXT        0548
+         BE    DISPLAY1                               YES, RESTART        UTPTXT        0549
+         CLI   SAVEAID,$AIDCM02                       COMMAND 2?          UTPTXT        0550
+         BE    DISPLAY2                               YES, NEXT PAGE      UTPTXT        0551
+         CLI   SAVEAID,$AIDCM10                       COMMAND 10?         UTPTXT        0552
+         JE    DISPLAYX                               YES, END DISPLAY    UTPTXT        0553
+         CLI   SAVEAID,$AIDENTR                       ENTER KEY?          UTPTXT        0554
+         BE    DISPLAY2                               YES, NEXT SCREEN    UTPTXT        0555
+         CLI   SAVEAID,$AIDRLUP                       ROLL UP?            UTPTXT        0556
+         BE    DISPLAY3                               YES, NEXT LINE      UTPTXT        0557
+DISPLAYX L     DISPLAY-1,IAR                                              UTPTXT        0558
+*                                                                         UTPTXT        0559
+         DC    AL2(0)                                                     UTPTXT        0560
+PRINT    ST    PRINT-1,ARR     PRINT FORMATTED TEXT                       UTPTXT        0561
+         B     INITCTL                                INITIALIZE CTRLS    UTPTXT        0562
+         MVI   PRTHDRT,C' '                           SPACE OUT HEADER    UTPTXT        0563
+         MVC   PRTHDRT-1(31),PRTHDRT                                      UTPTXT        0564
+         MVC   PRTHDRT-25(7),SCRNAME                  DEFAULT TITLE       UTPTXT        0565
+         $ALOC DTF-SYSPRINT                                               UTPTXT        0566
+         $OPEN DTF-SYSPRINT                                               UTPTXT        0567
+PRINT1   MVI   PRTDATA,C' '                           SPACE PRINTLINE     UTPTXT        0568
+         MVC   PRTDATA-1(63),PRTDATA                                      UTPTXT        0569
+         L     FMTTXT1,XR1                            CURR TXT POINTER    UTPTXT        0570
+         CLI   0(,XR1),0                              END OF TEXT?        UTPTXT        0571
+         JE    PRINT9                                 YES, QUIT           UTPTXT        0572
+         B     FORMAT                                 GET FORMATTED LN    UTPTXT        0573
+         TBN   FSTATUS,FSERR                          FORMAT ERROR?       UTPTXT        0574
+         JT    PRINT9                                 YES, TERMINATE      UTPTXT        0575
+         CLC   FMTLINE,C01                            LINE #1?            UTPTXT        0576
+         JNE   PRINT2                                 NO, GO PRINT        UTPTXT        0577
+         CLC   PRTHDRT,PRTDATA                        IF HEADER BLANK     UTPTXT        0578
+         JE    PRINT1A                                DON'T PRNT TITLE    UTPTXT        0579
+         MVC   PRTDATA-32(32),PRTHDRT                 MVE HEADER TITLE    UTPTXT        0580
+         MVC   PRTDATA-3(4),CPAGE                     MVE PAGE LITERAL    UTPTXT        0581
+         MVC   PRTDATA(2),FMTPAGE                     ..AND NUMBER        UTPTXT        0582
+         ITC   PRTDATA-1(2),CSPACE                    EDIT PAGE NUMBER    UTPTXT        0583
+PRINT1A  EQU   *                                      PRNT HEADER LINE    UTPTXT        0584
+         $PUTP DTF-SYSPRINT,                                           X  UTPTXT        0585
+               SKIPB-5,SKIPA-9,SPACEB-0                                   UTPTXT        0586
+PRINT2   MVC   PRTDATA,FMTDATA+63                     MOVE PRINT LINE     UTPTXT        0587
+         SBF   FSTATUS,FSRDY                          DATA READY OFF      UTPTXT        0588
+         $PUTP DTF-SYSPRINT,                                           X  UTPTXT        0589
+               SKIPB-0,SKIPA-0,SPACEB-1                                   UTPTXT        0590
+         B     PRINT1                                 LOOP BACK           UTPTXT        0591
+PRINT9   EQU   *                                      END OF PRINTOUT     UTPTXT        0592
+         $PUTP DTF-SYSPRINT,                                           X  UTPTXT        0593
+               SKIPB-2,SKIPA-1,SPACEB-0                                   UTPTXT        0594
+         $CLOS DTF-SYSPRINT                                               UTPTXT        0595
+PRINTX   L     PRINT-1,IAR                                                UTPTXT        0596
+*                                                                         UTPTXT        0597
+         DC    AL2(0)                                                     UTPTXT        0598
+INITCTL  ST    INITCTL-1,ARR   INITIALIZE CONTROL FIELDS                  UTPTXT        0599
+         MVC   FMTTXT1,ATXTSTRT                       START OF TXT BUF    UTPTXT        0600
+         MVC   FMTCTLS+LFMTCTLS-1(LFMTCTLS),FMTINIT+LFMTCTLS-1            UTPTXT        0601
+         MVC   FMTPAGE,C00                            PAGE ZERO           UTPTXT        0602
+         MVC   FMTLINE,C48                            FORCE NEW PAGE      UTPTXT        0603
+         MVC   DSPLIN1,C48                            PRESET CURR LINE    UTPTXT        0604
+         MVI   FSTATUS,FSEOL                          INITIALIZE INDIC    UTPTXT        0605
+INITCTLX L     INITCTL-1,IAR                                              UTPTXT        0606
+*                                                                         UTPTXT        0607
+         DC    AL2(0)                                                     UTPTXT        0608
+FORMAT   ST    FORMAT-1,ARR    BUILD A FORMATTED PRINTLINE                UTPTXT        0609
+         SBN   FSTATUS,FSRDY                          TURN ON DATA RDY    UTPTXT        0610
+         MVC   FMTWORD,FMTCMGN                        SET CURRENT STRT    UTPTXT        0611
+         MVC   JFYLMGN,FMTCMGN                        MARGIN FOR JSTFY    UTPTXT        0612
+         L     FMTTXT1,XR1                            XR1 = TEXT POS      UTPTXT        0613
+         TBN   FSTATUS,FSDSP                          DOUBLE SPACE?       UTPTXT        0614
+         JF    FORMAT04                               NO, CONTINUE        UTPTXT        0615
+         CLC   FMTCHRS,A0                             PREV LINE BLANK?    UTPTXT        0616
+         JE    FORMAT04                               YES, SUPPRESS DS    UTPTXT        0617
+         CLC   FMTLINE,C48                            END OF PAGE?        UTPTXT        0618
+         JE    FORMAT04                               YES, SUPPRESS DS    UTPTXT        0619
+         AZ    FMTLINE,C01                            PUT BLANK LINE      UTPTXT        0620
+         MVI   FMTDATA+63,C' '                                            UTPTXT        0621
+         MVC   FMTDATA+62(63),FMTDATA+63                                  UTPTXT        0622
+         MVC   FMTCHRS,A0                             ZERO CHAR COUNT     UTPTXT        0623
+         B     FORMATX                                                    UTPTXT        0624
+FORMAT04 TBN   FSTATUS,FSEOL                          START LOGICAL LN    UTPTXT        0625
+         JF    FORMAT16                               NO, NO COMMANDS     UTPTXT        0626
+         SBF   FSTATUS,FSEOL                                              UTPTXT        0627
+FORMAT10 CLI   0(,XR1),CML                            COMMAND LIST?       UTPTXT        0628
+         JNE   FORMAT12                               NO, CONTINUE        UTPTXT        0629
+         B     EDITCMD                                YES, PROCESS CMD    UTPTXT        0630
+         TBN   FSTATUS,FSERR                          COMMAND ERROR?      UTPTXT        0631
+         BT    FORMATX                                YES, TERMINATE      UTPTXT        0632
+         B     FORMAT10                               CHECK FOR MORE      UTPTXT        0633
+FORMAT12 CLC   FMTLMGN,A0                             FLOATING MARGIN?    UTPTXT        0634
+         JNE   FORMAT13                               NO, CONTINUE        UTPTXT        0635
+         CLI   0(,XR1),TAB                            TAB BEGINS LINE?    UTPTXT        0636
+         JE    FORMAT14                               YES, GO RESET MG    UTPTXT        0637
+FORMAT13 CLI   0(,XR1),OVR                            MARGIN OVERRIDE?    UTPTXT        0638
+         JNE   FORMAT15                               NO, CONTINUE        UTPTXT        0639
+         LA    1(,XR1),XR1                            BYPASS OVR CHAR     UTPTXT        0640
+FORMAT14 MVC   FMTCMGN,AFMTDATA                       RESET CURRENT MG    UTPTXT        0641
+         MVC   FMTWORD,FMTCMGN                        FORCE START LINE    UTPTXT        0642
+FORMAT15 TBN   FSTATUS,FSNPG                          NEW PAGE COMMAND    UTPTXT        0643
+         JF    FORMAT16                               NO, CONTINUE        UTPTXT        0644
+         SBF   FSTATUS,FSNPG                          RESET INDICATOR     UTPTXT        0645
+         MVC   FMTLINE,C48                            YES, FORCE BREAK    UTPTXT        0646
+FORMAT16 CLC   FMTLINE,C48                            LAST LINE?          UTPTXT        0647
+         JL    FORMAT18                               NO, CONTINUE        UTPTXT        0648
+         AZ    FMTPAGE,C01                            YES, NEXT PAGE      UTPTXT        0649
+         ZAZ   FMTLINE,C00                            ZERO LINE           UTPTXT        0650
+         CLI   0(,XR1),EOL                            NULL LINE?          UTPTXT        0651
+         JNE   FORMAT18                               NO, CONTINUE        UTPTXT        0652
+         LA    1(,XR1),XR1                            BYPASS IT           UTPTXT        0653
+         B     FORMAT10                               CHECK FOR CMDS      UTPTXT        0654
+FORMAT18 AZ    FMTLINE,C01                            NEXT LINE           UTPTXT        0655
+         MVI   FMTDATA+63,C' '                        BLANK OUT FMT LN    UTPTXT        0656
+         MVC   FMTDATA+62(63),FMTDATA+63                                  UTPTXT        0657
+         MVC   FMTCHRS,A0                             ZERO CHAR COUNT     UTPTXT        0658
+FORMAT20 CLI   0(,XR1),C' '                           PROCESS FIRST WD    UTPTXT        0659
+         JNE   FORMAT22                                                   UTPTXT        0660
+         LA    1(,XR1),XR1                            BYPASS LEAD BLNK    UTPTXT        0661
+         B     FORMAT20                                                   UTPTXT        0662
+FORMAT22 CLI   0(,XR1),TAB                                                UTPTXT        0663
+         JNE   FORMAT50                                                   UTPTXT        0664
+         B     EDITTAB                                                    UTPTXT        0665
+         B     FORMAT22                               MORE TABS?          UTPTXT        0666
+FORMAT50 L     FMTWORD,XR2                            XR2 = WORD PTR      UTPTXT        0667
+         ST    FMTTXT1,XR1                            START OF TEXT WD    UTPTXT        0668
+FORMAT52 CLI   0(,XR1),C' '                           END OF WORD?        UTPTXT        0669
+         JE    FORMAT60                               YES,COPY TRL BLK    UTPTXT        0670
+         CLI   0(,XR1),TAB                            TAB?                UTPTXT        0671
+         JE    FORMAT60                               YES, END WORD       UTPTXT        0672
+         CLI   0(,XR1),0                              END OF TEXT?        UTPTXT        0673
+         JE    FORMAT53                               YES, END LINE       UTPTXT        0674
+         CLI   0(,XR1),EOL                            END LINE SYMBOL?    UTPTXT        0675
+         JNE   FORMAT54                               NO, GO MOVE CHAR    UTPTXT        0676
+         LA    1(,XR1),XR1                            YES, SKIP IT        UTPTXT        0677
+FORMAT53 SBN   FSTATUS,FSEOL                          SET INDICATOR       UTPTXT        0678
+         J     FORMAT80                               ... AND END LINE    UTPTXT        0679
+FORMAT54 ST    WXR2,XR2                                                   UTPTXT        0680
+         CLC   WXR2,FMTRMGN                           END OF LINE         UTPTXT        0681
+         JL    FORMAT56                               NO, GO MOVE CHAR    UTPTXT        0682
+         CLC   FMTWORD,FMTCMGN                        IF ONLY WORD        UTPTXT        0683
+         JE    FORMAT80                               ...FORCE BREAK      UTPTXT        0684
+         J     FORMAT90                               ...ELSE DROP IT     UTPTXT        0685
+FORMAT56 MVC   0(1,XR2),0(,XR1)                       MOVE NEXT CHAR      UTPTXT        0686
+         LA    1(,XR1),XR1                                                UTPTXT        0687
+         LA    1(,XR2),XR2                                                UTPTXT        0688
+         ALC   FMTCHRS,A1                             INCR CHAR COUNT     UTPTXT        0689
+         B     FORMAT52                               CONTINUE WORD       UTPTXT        0690
+FORMAT60 ST    WXR2,XR2                               END OF WORD PROC    UTPTXT        0691
+         CLC   WXR2,FMTRMGN                           END OF LINE?        UTPTXT        0692
+         JNL   FORMAT80                               YES, QUIT           UTPTXT        0693
+         CLI   0(,XR1),C' '                           COPY ALL BLANKS     UTPTXT        0694
+         JE    FORMAT62                                                   UTPTXT        0695
+         ST    FMTWORD,XR2                            NONBLANK, NEW WD    UTPTXT        0696
+         B     FORMAT22                               GET NEXT WORD       UTPTXT        0697
+FORMAT62 MVC   0(1,XR2),0(,XR1)                       COPY BLANK          UTPTXT        0698
+         LA    1(,XR1),XR1                                                UTPTXT        0699
+         LA    1(,XR2),XR2                                                UTPTXT        0700
+         B     FORMAT60                               CHECK FOR MORE      UTPTXT        0701
+FORMAT80 ST    FMTWORD,XR2                            STORE LINE PTR      UTPTXT        0702
+         ST    FMTTXT1,XR1                            STORE TEXT PTR      UTPTXT        0703
+FORMAT90 L     FMTWORD,XR2                            BLANK OUT REST      UTPTXT        0704
+FORMAT92 ST    WXR2,XR2                                                   UTPTXT        0705
+         CLC   WXR2,FMTRMGN                                               UTPTXT        0706
+         JNL   FORMAT94                                                   UTPTXT        0707
+         MVI   0(,XR2),C' '                                               UTPTXT        0708
+         LA    1(,XR2),XR2                                                UTPTXT        0709
+         B     FORMAT92                                                   UTPTXT        0710
+FORMAT94 TBN   FSTATUS,FSEOL+FSCTR                    IF FORCE EOL&CTR    UTPTXT        0711
+         BT    CENTER                                 ..CALL CENTERING    UTPTXT        0712
+         TBF   FSTATUS,FSEOL                          NOT FORCED END      UTPTXT        0713
+         TBN   FSTATUS,FSJFY                          AND JUSTIFY REQ     UTPTXT        0714
+         BT    JUSTIFY                                ..PERFORM JUSTFY    UTPTXT        0715
+         LA    FMTDATA,XR2                            SCAN FMT LINE       UTPTXT        0716
+         MVC   WORK,A64                               ..FOR PSUEDO-SPC    UTPTXT        0717
+FORMAT98 CLI   0(,XR2),USC                            UNDERSCORE?         UTPTXT        0718
+         BNE   FORMAT99                               NO, CONTINUE        UTPTXT        0719
+         MVI   0(,XR2),C' '                           YES, BLANK OUT      UTPTXT        0720
+FORMAT99 LA    1(,XR2),XR2                            NEXT CHAR           UTPTXT        0721
+         SLC   WORK,A1                                ANY MORE?           UTPTXT        0722
+         BH    FORMAT98                               YES, GO BACK        UTPTXT        0723
+FORMATX  L     FORMAT-1,IAR                                               UTPTXT        0724
+*                                                                         UTPTXT        0725
+         DC    AL2(0)                                                     UTPTXT        0726
+CENTER   ST    CENTER-1,ARR                                               UTPTXT        0727
+         SBF   FSTATUS,FSCTR                          CLEAR CENTER BIT    UTPTXT        0728
+         LA    FMTDATA+63,XR1                         START AT END        UTPTXT        0729
+         MVC   WORK,A0                                COUNT TRLNG BLNK    UTPTXT        0730
+CENTER1  CLI   0(,XR1),C' '                           BLANK?              UTPTXT        0731
+         JNE   CENTER2                                NO, CNTING DONE     UTPTXT        0732
+         ALC   WORK,A1                                YES, ADD TO CNT     UTPTXT        0733
+         ST    WXR1,XR1                                                   UTPTXT        0734
+         CLC   WXR1,AFMTDATA                          IF START OF LINE    UTPTXT        0735
+         JNH   CENTERX                                ..BLANK, EXIT       UTPTXT        0736
+         A     DEC,XR1                                DECREMENT PTR       UTPTXT        0737
+         B     CENTER1                                LOOP BACK           UTPTXT        0738
+CENTER2  LA    FMTDATA-1,XR1                          SCAN FOR PREC BK    UTPTXT        0739
+CENTER3  LA    1(,XR1),XR1                            INC POINTER         UTPTXT        0740
+         CLI   0(,XR1),C' '                           BLANK?              UTPTXT        0741
+         JNE   CENTER4                                NO, GO CENTER       UTPTXT        0742
+         SLC   WORK,A1                                YES, DEC COUNT      UTPTXT        0743
+         JL    CENTERX                                QUIT IF NEGATIVE    UTPTXT        0744
+         B     CENTER3                                LOOP BACK           UTPTXT        0745
+CENTER4  SLC   WORK,A2                                                    UTPTXT        0746
+         JL    CENTERX                                CENTERING DONE?     UTPTXT        0747
+         MVC   FMTDATA+63(63),FMTDATA+62              SHIFT RIGHT         UTPTXT        0748
+         MVI   FMTDATA,C' '                           FILL IN LEFTMOST    UTPTXT        0749
+         B     CENTER4                                LOOP BACK           UTPTXT        0750
+CENTERX  L     CENTER-1,IAR                                               UTPTXT        0751
+*                                                                         UTPTXT        0752
+         DC    AL2(0)                                                     UTPTXT        0753
+JUSTIFY  ST    JUSTIFY-1,ARR   RIGHT-JUSTIFY ROUTINE                      UTPTXT        0754
+         MVC   JFYGAPS,A0                             INTER-WORD GAPS     UTPTXT        0755
+         L     JFYLMGN,XR1                            L MARGIN FOR JFY    UTPTXT        0756
+         A     DEC,XR1                                PRESET INDEX        UTPTXT        0757
+JUSTIFY1 LA    1(,XR1),XR1                            GET NEXT CHAR       UTPTXT        0758
+         ST    WXR1,XR1                               CHECK FOR           UTPTXT        0759
+         CLC   WXR1,FMTRMGN                           ... END OF LINE     UTPTXT        0760
+         JNL   JUSTIFY3                               YES, GO JUSTIFY     UTPTXT        0761
+         CLI   0(,XR1),C' '                           SPACE?              UTPTXT        0762
+         BE    JUSTIFY1                               YES, LOOP BACK      UTPTXT        0763
+JUSTIFY2 LA    1(,XR1),XR1                            GET NEXT CHAR       UTPTXT        0764
+         ST    WXR1,XR1                               CHECK END LINE      UTPTXT        0765
+         CLC   WXR1,FMTRMGN                           IF TRUE, JUSTIFY    UTPTXT        0766
+         JNL   JUSTIFYX                               ...NOT NEEDED       UTPTXT        0767
+         CLI   0(,XR1),C' '                           END OF WORD?        UTPTXT        0768
+         BNE   JUSTIFY2                               NO, LOOP BACK       UTPTXT        0769
+         ST    JFYTRLB,XR1                            YES, ASSUME LAST    UTPTXT        0770
+         ALC   JFYGAPS,A1                             ADD TO GAP COUNT    UTPTXT        0771
+         B     JUSTIFY1                               LOOK FOR NEXT WD    UTPTXT        0772
+JUSTIFY3 SLC   WXR1,JFYTRLB                           CALC TRAILING       UTPTXT        0773
+         MVC   JFYTRLB,WXR1                           ...BLANK COUNT      UTPTXT        0774
+         SLC   JFYGAPS,A1                             LAST GAP ISN'T      UTPTXT        0775
+         JNH   JUSTIFYX                               IF NO GAPS, QUIT    UTPTXT        0776
+         MVC   JFYINSB,A0                             CLEAR INS BLANKS    UTPTXT        0777
+         MVC   JFYREMB,JFYTRLB                        PREPARE FOR DIV     UTPTXT        0778
+JUSTIFY4 CLC   JFYREMB,JFYGAPS                        REMAIN<DIVISOR?     UTPTXT        0779
+         JL    JUSTIFY5                               YES, END DIVIDE     UTPTXT        0780
+         SLC   JFYREMB,JFYGAPS                        SUBTRACT DIVISOR    UTPTXT        0781
+         ALC   JFYINSB,A1                             ADD TO QUOTIENT     UTPTXT        0782
+         B     JUSTIFY4                               LOOP BACK           UTPTXT        0783
+JUSTIFY5 MVC   WORK,FMTRMGN                           RIGHT MARGIN        UTPTXT        0784
+         SLC   WORK,JFYTRLB                           1ST TRAILING BLK    UTPTXT        0785
+         L     WORK,XR1                               SET UP TO SHIFT     UTPTXT        0786
+         L     FMTRMGN,XR2                            LAST WORD TO MGN    UTPTXT        0787
+JUSTIFY6 A     DEC,XR1                                BACK UP ONE CHAR    UTPTXT        0788
+         A     DEC,XR2                                                    UTPTXT        0789
+JUSTIFY7 MVC   0(1,XR2),0(,XR1)                       MOVE NEXT CHAR      UTPTXT        0790
+         CLI   0(,XR2),C' '                           WAS SPACE MOVED?    UTPTXT        0791
+         BNE   JUSTIFY6                               NO, LOOP BACK       UTPTXT        0792
+JUSTIFY8 A     DEC,XR1                                YES, MOVE GAP       UTPTXT        0793
+         A     DEC,XR2                                                    UTPTXT        0794
+         CLI   0(,XR1),C' '                           MORE SPACES?        UTPTXT        0795
+         JNE   JUSTIFY9                               NO, GO INSERT       UTPTXT        0796
+         MVI   0(,XR2),C' '                           YES, MOVE SPACE     UTPTXT        0797
+         B     JUSTIFY8                               LOOP BACK           UTPTXT        0798
+JUSTIFY9 MVC   WORK,JFYINSB                           INSERTS PER GAP     UTPTXT        0799
+JUSTIFYA CLC   WORK,A0                                ANY MORE?           UTPTXT        0800
+         JNH   JUSTIFYB                               NO, TRY EXTRAS      UTPTXT        0801
+         MVI   0(,XR2),C' '                           YES, INSERT ONE     UTPTXT        0802
+         A     DEC,XR2                                DECREMENT INDEX     UTPTXT        0803
+         SLC   JFYTRLB,A1                             ...AND SPACE CNT    UTPTXT        0804
+         JNH   JUSTIFYX                               IF ZERO, DONE       UTPTXT        0805
+         SLC   WORK,A1                                DEC INSERT COUNT    UTPTXT        0806
+         B     JUSTIFYA                               LOOP BACK           UTPTXT        0807
+JUSTIFYB CLC   JFYREMB,A0                             EXTRA INSERTS       UTPTXT        0808
+         BNH   JUSTIFY7                               NONE, DO NEXT WD    UTPTXT        0809
+         MVI   0(,XR2),C' '                           INSERT A SPACE      UTPTXT        0810
+         A     DEC,XR2                                DECREMENT INDEX     UTPTXT        0811
+         SLC   JFYREMB,A1                             ...AND REMAINDER    UTPTXT        0812
+         SLC   JFYTRLB,A1                             DECREMENT BLANKS    UTPTXT        0813
+         BH    JUSTIFY7                               GO BACK IF MORE     UTPTXT        0814
+JUSTIFYX L     JUSTIFY-1,IAR                                              UTPTXT        0815
+*                                                                         UTPTXT        0816
+         DC    AL2(0)                                                     UTPTXT        0817
+EDITTAB  ST    EDITTAB-1,ARR   PROCESS TAB CHARACTER                      UTPTXT        0818
+         LA    1(,XR1),XR1                            BYPASS TAB CHAR     UTPTXT        0819
+         ST    WXR1,XR1                               SAVE TXT POINTER    UTPTXT        0820
+         MVC   TABWORK,FMTWORD                                            UTPTXT        0821
+         MVC   WORK,FMTTABS                                               UTPTXT        0822
+         LA    FMTTABS,XR1                            SET TAB TBL INDX    UTPTXT        0823
+EDITTAB2 SLC   WORK,A1                                DEC COUNTER         UTPTXT        0824
+         JL    EDITTAB9                               EXIT IF NO MORE     UTPTXT        0825
+         LA    2(,XR1),XR1                            NEXT TAB ENTRY      UTPTXT        0826
+         CLC   0(2,XR1),TABWORK                       GREATER TH CURR?    UTPTXT        0827
+         BNH   EDITTAB2                               NO, TRY AGAIN       UTPTXT        0828
+         CLC   0(2,XR1),FMTRMGN                       LESS THAN R MGN     UTPTXT        0829
+         JNL   EDITTAB9                               NO, EXIT            UTPTXT        0830
+         L     TABWORK,XR2                            BLANK OUT TO TAB    UTPTXT        0831
+EDITTAB3 MVI   0(,XR2),C' '                           INSERT SPACE        UTPTXT        0832
+         LA    1(,XR2),XR2                            NEXT LINE POS       UTPTXT        0833
+         ST    WXR2,XR2                                                   UTPTXT        0834
+         CLC   WXR2,0(,XR1)                           LESS THAN TAB?      UTPTXT        0835
+         BL    EDITTAB3                               YES, LOOP BACK      UTPTXT        0836
+         ST    FMTWORD,XR2                                                UTPTXT        0837
+         ST    JFYLMGN,XR2                            SAVE JUSTIFY MGN    UTPTXT        0838
+         CLC   FMTLMGN,A0                             FLOATING MARGIN?    UTPTXT        0839
+         JNE   EDITTAB9                               NO, EXIT            UTPTXT        0840
+         MVC   FMTCMGN,FMTWORD                        YES, SET CURRENT    UTPTXT        0841
+EDITTAB9 L     WXR1,XR1                               RESTORE TEXT PTR    UTPTXT        0842
+EDITTABX L     EDITTAB-1,IAR                                              UTPTXT        0843
+*                                                                         UTPTXT        0844
+         DC    AL2(0)                                                     UTPTXT        0845
+EDITCMD  ST    EDITCMD-1,ARR   PROCESS EDIT COMMAND(S)                    UTPTXT        0846
+         ST    TXTCMD1,XR1                            SAVE COMMAND LST    UTPTXT        0847
+         SBN   FSTATUS,FSERR                          PRESET ERROR        UTPTXT        0848
+EDITCMD1 LA    1(,XR1),XR1                            BYPASS CMD DELIM    UTPTXT        0849
+         CLI   0(,XR1),C'A'                           CMD CODE ALPHA      UTPTXT        0850
+         BL    EDITCMD9                               NO, ERROR           UTPTXT        0851
+         CLI   0(,XR1),C'Z'                                               UTPTXT        0852
+         JH    EDITCMD9                                                   UTPTXT        0853
+         MVC   CMDCODE,0(,XR1)                        GET COMMAND CODE    UTPTXT        0854
+         LA    1(,XR1),XR1                            START OF VALUE      UTPTXT        0855
+         CLI   0(,XR1),C''''                          STRING VALUE?       UTPTXT        0856
+         JE    EDITCMD3                               YES, GO PROCESS     UTPTXT        0857
+         MVI   CMDTYPE,CMDTYPEN                       NO, PROCESS NUM     UTPTXT        0858
+         MVC   CMDNVAL,A0                             INITIALIZE VALUE    UTPTXT        0859
+EDITCMD2 CLI   0(,XR1),C'0'                           CHECK FOR DEC       UTPTXT        0860
+         JL    EDITCMD6                               NO, END OF VALUE    UTPTXT        0861
+         CLI   0(,XR1),C'9'                                               UTPTXT        0862
+         JH    EDITCMD6                                                   UTPTXT        0863
+         ALC   CMDNVAL,CMDNVAL                        MULTIPLY CURRENT    UTPTXT        0864
+         MVC   WORK,CMDNVAL                           ... BY 10           UTPTXT        0865
+         ALC   CMDNVAL,CMDNVAL                                            UTPTXT        0866
+         ALC   CMDNVAL,CMDNVAL                                            UTPTXT        0867
+         ALC   CMDNVAL,WORK                                               UTPTXT        0868
+         MVC   WORK,A0                                                    UTPTXT        0869
+         MNN   WORK,0(,XR1)                           MOVE DECIMAL VAL    UTPTXT        0870
+         ALC   CMDNVAL,WORK                           ADD TO VALUE        UTPTXT        0871
+         LA    1(,XR1),XR1                                                UTPTXT        0872
+         B     EDITCMD2                               GET NEXT DIGIT      UTPTXT        0873
+EDITCMD3 LA    1(,XR1),XR1                            GET STR AFTER QT    UTPTXT        0874
+         MVI   CMDTYPE,CMDTYPES                       INDIC STRING VAL    UTPTXT        0875
+         MVC   CMDNVAL,A0                             ZERO LENGTH FLD     UTPTXT        0876
+         MVI   CMDSVAL+31,C' '                        SPACE FILL STRNG    UTPTXT        0877
+         MVC   CMDSVAL+30(31),CMDSVAL+31                                  UTPTXT        0878
+         LA    CMDSVAL,XR2                            SET STR OUT INDX    UTPTXT        0879
+EDITCMD4 CLI   0(,XR1),C''''                          NEXT CHAR QUOTE?    UTPTXT        0880
+         JNE   EDITCMD5                               NO, CONTINUE        UTPTXT        0881
+         LA    1(,XR1),XR1                            YES, BYPASS         UTPTXT        0882
+         CLI   0(,XR1),C''''                          INNER DOUBLE QT?    UTPTXT        0883
+         JNE   EDITCMD6                               NO, END OF VALUE    UTPTXT        0884
+EDITCMD5 CLC   CMDNVAL,A32                            STRING AREA FULL    UTPTXT        0885
+         JNL   EDITCMD9                               YES, ERROR          UTPTXT        0886
+         ALC   CMDNVAL,A1                             INCREMENT LENGTH    UTPTXT        0887
+         CLI   0(,XR1),0                              END OF TEXT?        UTPTXT        0888
+         JE    EDITCMD9                               YES, ERROR          UTPTXT        0889
+         MVC   0(1,XR2),0(,XR1)                       MOVE NEXT CHAR      UTPTXT        0890
+         LA    1(,XR1),XR1                            INCREMENT IN        UTPTXT        0891
+         LA    1(,XR2),XR2                            ...AND OUT REGS     UTPTXT        0892
+         B     EDITCMD4                               CONTINUE            UTPTXT        0893
+EDITCMD6 LA    EDITCTBL-4,XR2                         INIT CMD TABLE P    UTPTXT        0894
+EDITCMD7 LA    4(,XR2),XR2                            NEXT ENTRY          UTPTXT        0895
+         CLI   0(,XR2),0                              END OF TABLE?       UTPTXT        0896
+         JE    EDITCMD9                               YES, ERROR          UTPTXT        0897
+         CLC   0(1,XR2),CMDCODE                       COMMAND CD MATCH    UTPTXT        0898
+         BNE   EDITCMD7                               NO, CONTINUE        UTPTXT        0899
+         CLC   1(1,XR2),CMDTYPE                       CORRECT TYPE?       UTPTXT        0900
+         JNE   EDITCMD9                               NO, ERROR           UTPTXT        0901
+         ST    TXTCMD2,XR1                            SAVE TEXT PTR       UTPTXT        0902
+         B     EDITCMD0                               CALL CMD ROUTINE    UTPTXT        0903
+         L     TXTCMD2,XR1                            RESTORE POINTER     UTPTXT        0904
+         TBN   FSTATUS,FSERR                          ERROR RETURN?       UTPTXT        0905
+         JT    EDITCMD9                               YES, GO TO ERROR    UTPTXT        0906
+         SBN   FSTATUS,FSERR                          SET ERROR BIT ON    UTPTXT        0907
+         CLI   0(,XR1),C','                           COMMAND SEP?        UTPTXT        0908
+         BE    EDITCMD1                               YES, GET ANOTHER    UTPTXT        0909
+         CLI   0(,XR1),CMR                            END OF LIST?        UTPTXT        0910
+         JNE   EDITCMD9                               NO, ERROR           UTPTXT        0911
+         SBF   FSTATUS,FSERR                          NORMAL EXIT         UTPTXT        0912
+         LA    1(,XR1),XR1                            BYPASS DELIMITER    UTPTXT        0913
+         CLI   0(,XR1),EOL                            EOL SYMBOL?         UTPTXT        0914
+         JNE   EDITCMDX                               NO, EXIT            UTPTXT        0915
+         LA    1(,XR1),XR1                            YES, BYPASS IT      UTPTXT        0916
+         J     EDITCMDX                                                   UTPTXT        0917
+EDITCMD9 MVC   TXTSCR1,TXTCMD1                        DISPLAY CMD LINE    UTPTXT        0918
+         LA    8020,XR1                               CMD ERROR MSG       UTPTXT        0919
+         B     PUTSMSG                                                    UTPTXT        0920
+EDITCMDX L     EDITCMD-1,IAR                                              UTPTXT        0921
+*                                                                         UTPTXT        0922
+EDITCMD0 L     3(,XR2),IAR                            TRANSFER TO CMD     UTPTXT        0923
+*                                                                         UTPTXT        0924
+EDITCTBL EQU   *                                      <CD><TYPE><ADDR>    UTPTXT        0925
+         DC    CL2'CN'                                CENTER TEXT         UTPTXT        0926
+         DC    AL2(EDITCTR)                                               UTPTXT        0927
+         DC    CL2'DN'                                DOUBLE SPACE        UTPTXT        0928
+         DC    AL2(EDITDSP)                                               UTPTXT        0929
+         DC    CL2'HS'                                SET HEADER          UTPTXT        0930
+         DC    AL2(EDITHDR)                                               UTPTXT        0931
+         DC    CL2'JN'                                JUSTIFICATION ON    UTPTXT        0932
+         DC    AL2(EDITJFY)                                               UTPTXT        0933
+         DC    CL2'KN'                                JUSTIFICATN OFF     UTPTXT        0934
+         DC    AL2(EDITJFY)                                               UTPTXT        0935
+         DC    CL2'MN'                                SET LEFT MARGIN     UTPTXT        0936
+         DC    AL2(EDITMGN)                                               UTPTXT        0937
+         DC    CL2'PN'                                FORCE NEW PAGE      UTPTXT        0938
+         DC    AL2(EDITNPG)                                               UTPTXT        0939
+         DC    CL2'SN'                                SINGLE SPACE        UTPTXT        0940
+         DC    AL2(EDITDSP)                                               UTPTXT        0941
+         DC    CL2'TN'                                SET TAB             UTPTXT        0942
+         DC    AL2(EDITSTB)                                               UTPTXT        0943
+         DC    AL1(0)                                                     UTPTXT        0944
+*                                                                         UTPTXT        0945
+         DC    AL2(0)                                                     UTPTXT        0946
+EDITCTR  ST    EDITCTR-1,ARR   CENTER PRINT DATA                          UTPTXT        0947
+         SBN   FSTATUS,FSCTR                                              UTPTXT        0948
+         SBF   FSTATUS,FSERR                                              UTPTXT        0949
+EDITCTRX L     EDITCTR-1,IAR                                              UTPTXT        0950
+*                                                                         UTPTXT        0951
+         DC    AL2(0)                                                     UTPTXT        0952
+EDITDSP  ST    EDITDSP-1,ARR   START / STOP DOUBLE SPACE                  UTPTXT        0953
+         SBF   FSTATUS,FSERR                                              UTPTXT        0954
+         CLI   CMDCODE,C'D'                           START CODE?         UTPTXT        0955
+         JNE   EDITDSP1                               NO, GO STOP         UTPTXT        0956
+         SBN   FSTATUS,FSDSP                          SET DOUBLE SPACE    UTPTXT        0957
+         J     EDITDSPX                                                   UTPTXT        0958
+EDITDSP1 SBF   FSTATUS,FSDSP                          SET SINGLE SPACE    UTPTXT        0959
+EDITDSPX L     EDITDSP-1,IAR                                              UTPTXT        0960
+*                                                                         UTPTXT        0961
+         DC    AL2(0)                                                     UTPTXT        0962
+EDITHDR  ST    EDITHDR-1,ARR   CHANGE HEADER TITLE                        UTPTXT        0963
+         MVC   PRTHDRT,CMDSVAL+31                     MOVE NEW VALUE      UTPTXT        0964
+         SBF   FSTATUS,FSERR                          CLEAR ERROR BIT     UTPTXT        0965
+EDITHDRX L     EDITHDR-1,IAR                                              UTPTXT        0966
+*                                                                         UTPTXT        0967
+         DC    AL2(0)                                                     UTPTXT        0968
+EDITJFY  ST    EDITJFY-1,ARR   START / STOP JUSTIFICATION                 UTPTXT        0969
+         SBF   FSTATUS,FSERR                                              UTPTXT        0970
+         CLI   CMDCODE,C'J'                           START CODE?         UTPTXT        0971
+         JNE   EDITJFY1                               NO, GO STOP         UTPTXT        0972
+         SBN   FSTATUS,FSJFY                          SET JUSTIFY IND     UTPTXT        0973
+         J     EDITJFYX                                                   UTPTXT        0974
+EDITJFY1 SBF   FSTATUS,FSJFY                          CLEAR JUSTFY IND    UTPTXT        0975
+EDITJFYX L     EDITJFY-1,IAR                                              UTPTXT        0976
+*                                                                         UTPTXT        0977
+         DC    AL2(0)                                                     UTPTXT        0978
+EDITMGN  ST    EDITMGN-1,ARR   SET LEFT MARGIN                            UTPTXT        0979
+         CLC   CMDNVAL,A0                             ZERO VALUE SPEC     UTPTXT        0980
+         JNE   EDITMGN1                               NO, CONTINUE        UTPTXT        0981
+         MVC   FMTLMGN,A0                             YES, SET ABS VAL    UTPTXT        0982
+         MVC   FMTCMGN,AFMTDATA                       RESET CURRENT MG    UTPTXT        0983
+         J     EDITMGN9                                                   UTPTXT        0984
+EDITMGN1 ALC   CMDNVAL,AFMTDATA                       ABSOLUTE MARGIN     UTPTXT        0985
+         SLC   CMDNVAL,A1                                                 UTPTXT        0986
+         CLC   CMDNVAL,AFMTDATA                       LESS THAN START     UTPTXT        0987
+         JL    EDITMGNX                               YES, ERROR          UTPTXT        0988
+         CLC   CMDNVAL,FMTRMGN                        LESS THAN RIGHT     UTPTXT        0989
+         JNL   EDITMGNX                               NO, ERROR           UTPTXT        0990
+         MVC   FMTLMGN,CMDNVAL                        SET NEW MARGIN      UTPTXT        0991
+         MVC   FMTCMGN,FMTLMGN                        RESET CURRENT MG    UTPTXT        0992
+EDITMGN9 SBF   FSTATUS,FSERR                          CLEAR ERROR BIT     UTPTXT        0993
+EDITMGNX L     EDITMGN-1,IAR                                              UTPTXT        0994
+*                                                                         UTPTXT        0995
+         DC    AL2(0)                                                     UTPTXT        0996
+EDITNPG  ST    EDITNPG-1,ARR   FORCE NEW PAGE                             UTPTXT        0997
+         SBN   FSTATUS,FSNPG                          SET NEW PAGE BIT    UTPTXT        0998
+         CLC   CMDNVAL,A0                             PAGE NUMBER SPEC    UTPTXT        0999
+         JE    EDITNPG9                               NO, EXIT            UTPTXT        1000
+         MVC   CVTWORK1,CMDNVAL                                           UTPTXT        1001
+         SLC   CVTWORK1,A1                            DECREMENT REQ       UTPTXT        1002
+         B     CONVERT                                CONVERT TO DEC      UTPTXT        1003
+         MVC   FMTPAGE,CVTWORK2                       MOVE TO CURR PG     UTPTXT        1004
+EDITNPG9 SBF   FSTATUS,FSERR                          CLEAR ERROR BIT     UTPTXT        1005
+EDITNPGX L     EDITNPG-1,IAR                                              UTPTXT        1006
+*                                                                         UTPTXT        1007
+         DC    AL2(0)                                                     UTPTXT        1008
+EDITSTB  ST    EDITSTB-1,ARR   SET TAB                                    UTPTXT        1009
+         CLC   CMDNVAL,A0                             TAB ZERO?           UTPTXT        1010
+         JNE   EDITSTB1                               NO, CONTINUE        UTPTXT        1011
+         MVC   FMTTABS,A0                             YES, CLEAR TABS     UTPTXT        1012
+         J     EDITSTB9                                                   UTPTXT        1013
+EDITSTB1 CLC   FMTTABS,A8                                                 UTPTXT        1014
+         JNL   EDITSTBX                               YES, ERROR          UTPTXT        1015
+         LA    FMTTABS,XR1                            START OF TAB TBL    UTPTXT        1016
+         ALC   CMDNVAL,AFMTDATA                       ADJUST TO ABS       UTPTXT        1017
+         SLC   CMDNVAL,A1                                                 UTPTXT        1018
+         CLC   CMDNVAL,AFMTDATA                       LESS THAN START     UTPTXT        1019
+         JL    EDITSTBX                               YES, ERROR          UTPTXT        1020
+         CLC   CMDNVAL,FMTRMGN                        LESS THAN RIGHT     UTPTXT        1021
+         JNL   EDITSTBX                               NO, ERROR           UTPTXT        1022
+         CLC   FMTTABS,A0                             ANY EXISTING TAB    UTPTXT        1023
+         JE    EDITSTB3                               NO, BYPASS SRCH     UTPTXT        1024
+         MVC   WORK,FMTTABS                           TAB COUNT           UTPTXT        1025
+EDITSTB2 LA    2(,XR1),XR1                            FIND LAST ENTRY     UTPTXT        1026
+         SLC   WORK,A1                                DECREMENT COUNT     UTPTXT        1027
+         BH    EDITSTB2                               BACK IF MORE        UTPTXT        1028
+         CLC   0(2,XR1),CMDNVAL                       LAST TAB LT NEW?    UTPTXT        1029
+         JNL   EDITSTBX                               NO, ERROR           UTPTXT        1030
+EDITSTB3 MVC   2(2,XR1),CMDNVAL                       ADD NEW TAB         UTPTXT        1031
+         ALC   FMTTABS,A1                             ADD 1 TO COUNT      UTPTXT        1032
+EDITSTB9 SBF   FSTATUS,FSERR                          CLEAR ERROR BIT     UTPTXT        1033
+EDITSTBX L     EDITSTB-1,IAR                                              UTPTXT        1034
+*                                                                         UTPTXT        1035
+         DC    AL2(0)                                                     UTPTXT        1036
+TXTMOVE  ST    TXTMOVE-1,ARR   TEXT MOVE FUNCTION                         UTPTXT        1037
+         LA    2010,XR1                               MOVE TO MESSAGE     UTPTXT        1038
+         B     TEXTLOC                                GET MOVE TO LOC     UTPTXT        1039
+         CLI   SAVEAID,$AIDCM10                       CANCEL?             UTPTXT        1040
+         JE    TXTMOVEX                               YES, EXIT           UTPTXT        1041
+         MVC   MCDWORK1,TXTSCR1                       SAVE MOVE TO LOC    UTPTXT        1042
+TXTMOVE1 LA    2020,XR1                               START MOVE MSG      UTPTXT        1043
+         B     TEXTLOC                                GET START MV LOC    UTPTXT        1044
+         CLI   SAVEAID,$AIDCM10                                           UTPTXT        1045
+         JE    TXTMOVEX                                                   UTPTXT        1046
+         MVC   MCDWORK2,TXTSCR1                       SAVE START LOC      UTPTXT        1047
+         LA    2030,XR1                               END MOVE MESSAGE    UTPTXT        1048
+         B     TEXTLOC                                GET END MOVE LOC    UTPTXT        1049
+         CLI   SAVEAID,$AIDCM10                                           UTPTXT        1050
+         JE    TXTMOVEX                                                   UTPTXT        1051
+         MVC   MCDWORK3,TXTSCR1                       SAVE END MOVE       UTPTXT        1052
+         MVC   MCDWORK4,MCDWORK3                      CALC MOVE LENGTH    UTPTXT        1053
+         SLC   MCDWORK4,MCDWORK2                                          UTPTXT        1054
+         JH    TXTMOVE2                               OK IF POSITIVE      UTPTXT        1055
+         LA    2040,XR1                               ELSE ERROR MSG      UTPTXT        1056
+         B     PUTSMSG                                                    UTPTXT        1057
+         B     TXTMOVE1                                                   UTPTXT        1058
+TXTMOVE2 CLC   MCDWORK3,MCDWORK1                      END > MOVE TO?      UTPTXT        1059
+         JNH   TXTMOVE4                               NO, GO MOVE TEXT    UTPTXT        1060
+         CLC   MCDWORK2,MCDWORK1                      START < MOVE TO?    UTPTXT        1061
+         JNL   TXTMOVE3                               NO, CONTINUE        UTPTXT        1062
+         LA    2050,XR1                               YES, OVERLAP ERR    UTPTXT        1063
+         B     PUTSMSG                                                    UTPTXT        1064
+         B     TXTMOVE1                                                   UTPTXT        1065
+TXTMOVE3 ALC   MCDWORK2,MCDWORK4                      ADJUST MOVE FROM    UTPTXT        1066
+         ALC   MCDWORK3,MCDWORK4                      ...START & END      UTPTXT        1067
+TXTMOVE4 L     MCDWORK1,XR1                           MAKE ROOM FOR       UTPTXT        1068
+         L     MCDWORK1,XR2                           ...MOVED TEXT       UTPTXT        1069
+         A     MCDWORK4,XR2                                               UTPTXT        1070
+         B     MOVETXT                                                    UTPTXT        1071
+         L     MCDWORK2,XR1                           MOVE TEXT CHARS     UTPTXT        1072
+         L     MCDWORK1,XR2                           ... INTO NEW LOC    UTPTXT        1073
+         MVC   WORK,MCDWORK4                                              UTPTXT        1074
+         B     MVCHARS                                                    UTPTXT        1075
+         L     MCDWORK3,XR1                           MOVE TEXT DOWN      UTPTXT        1076
+         L     MCDWORK2,XR2                           ...TO DELETE OLD    UTPTXT        1077
+         B     MOVETXT                                                    UTPTXT        1078
+         MVC   TXTSCR1,MCDWORK1                       DISPLAY NEW TEXT    UTPTXT        1079
+         CLC   MCDWORK3,MCDWORK1                      BACK MOVE?          UTPTXT        1080
+         JH    TXTMOVE5                               YES, CONTINUE       UTPTXT        1081
+         SLC   TXTSCR1,MCDWORK4                       NO, ADJUST PTR      UTPTXT        1082
+TXTMOVE5 B     SCRRLDN                                                    UTPTXT        1083
+TXTMOVEX L     TXTMOVE-1,IAR                                              UTPTXT        1084
+*                                                                         UTPTXT        1085
+         DC    AL2(0)                                                     UTPTXT        1086
+TXTCOPY  ST    TXTCOPY-1,ARR   TEXT COPY FUNCTION                         UTPTXT        1087
+         LA    2110,XR1                               COPY TO MESSAGE     UTPTXT        1088
+         B     TEXTLOC                                GET COPY TO LOC     UTPTXT        1089
+         CLI   SAVEAID,$AIDCM10                       CANCEL?             UTPTXT        1090
+         JE    TXTCOPYX                               YES, EXIT           UTPTXT        1091
+         MVC   MCDWORK1,TXTSCR1                       SAVE COPY TO LOC    UTPTXT        1092
+TXTCOPY1 LA    2120,XR1                               START COPY MSG      UTPTXT        1093
+         B     TEXTLOC                                GET START CY LOC    UTPTXT        1094
+         CLI   SAVEAID,$AIDCM10                                           UTPTXT        1095
+         JE    TXTCOPYX                                                   UTPTXT        1096
+         MVC   MCDWORK2,TXTSCR1                       SAVE START LOC      UTPTXT        1097
+         LA    2130,XR1                               END COPY MESSAGE    UTPTXT        1098
+         B     TEXTLOC                                GET END COPY LOC    UTPTXT        1099
+         CLI   SAVEAID,$AIDCM10                                           UTPTXT        1100
+         JE    TXTCOPYX                                                   UTPTXT        1101
+         MVC   MCDWORK3,TXTSCR1                       SAVE END COPY       UTPTXT        1102
+         MVC   MCDWORK4,MCDWORK3                      CALC COPY LENGTH    UTPTXT        1103
+         SLC   MCDWORK4,MCDWORK2                                          UTPTXT        1104
+         JH    TXTCOPY2                               OK IF POSITIVE      UTPTXT        1105
+         LA    2140,XR1                               ELSE ERROR MSG      UTPTXT        1106
+         B     PUTSMSG                                                    UTPTXT        1107
+         B     TXTCOPY1                                                   UTPTXT        1108
+TXTCOPY2 CLC   MCDWORK3,MCDWORK1                      END > COPY TO?      UTPTXT        1109
+         JNH   TXTCOPY4                               NO, GO COPY TEXT    UTPTXT        1110
+         CLC   MCDWORK2,MCDWORK1                      START < COPY TO?    UTPTXT        1111
+         JNL   TXTCOPY3                               NO, CONTINUE        UTPTXT        1112
+         LA    2150,XR1                               YES, OVERLAP ERR    UTPTXT        1113
+         B     PUTSMSG                                                    UTPTXT        1114
+         B     TXTCOPY1                                                   UTPTXT        1115
+TXTCOPY3 ALC   MCDWORK2,MCDWORK4                      ADJUST COPY FROM    UTPTXT        1116
+         ALC   MCDWORK3,MCDWORK4                      ...START & END      UTPTXT        1117
+TXTCOPY4 L     MCDWORK1,XR1                           MAKE ROOM FOR       UTPTXT        1118
+         L     MCDWORK1,XR2                           ...COPIED TEXT      UTPTXT        1119
+         A     MCDWORK4,XR2                                               UTPTXT        1120
+         B     MOVETXT                                                    UTPTXT        1121
+         L     MCDWORK2,XR1                           MOVE TEXT CHARS     UTPTXT        1122
+         L     MCDWORK1,XR2                           ... INTO NEW LOC    UTPTXT        1123
+         MVC   WORK,MCDWORK4                                              UTPTXT        1124
+         B     MVCHARS                                                    UTPTXT        1125
+         MVC   TXTSCR1,MCDWORK1                       DISPLAY NEW TEXT    UTPTXT        1126
+         B     SCRRLDN                                                    UTPTXT        1127
+TXTCOPYX L     TXTCOPY-1,IAR                                              UTPTXT        1128
+*                                                                         UTPTXT        1129
+         DC    AL2(0)                                                     UTPTXT        1130
+TXTDELT  ST    TXTDELT-1,ARR                                              UTPTXT        1131
+TXTDELT1 LA    2220,XR1                               START DELETE MSG    UTPTXT        1132
+         B     TEXTLOC                                GET START DL LOC    UTPTXT        1133
+         CLI   SAVEAID,$AIDCM10                                           UTPTXT        1134
+         JE    TXTDELTX                                                   UTPTXT        1135
+         MVC   MCDWORK2,TXTSCR1                       SAVE START LOC      UTPTXT        1136
+         LA    2230,XR1                               END DELT MESSAGE    UTPTXT        1137
+         B     TEXTLOC                                GET END DELT LOC    UTPTXT        1138
+         CLI   SAVEAID,$AIDCM10                                           UTPTXT        1139
+         JE    TXTDELTX                                                   UTPTXT        1140
+         MVC   MCDWORK3,TXTSCR1                       SAVE DELETE END     UTPTXT        1141
+         CLC   MCDWORK3,MCDWORK2                                          UTPTXT        1142
+         JH    TXTDELT2                               OK IF POSITIVE      UTPTXT        1143
+         LA    2240,XR1                               ELSE ERROR MSG      UTPTXT        1144
+         B     PUTSMSG                                                    UTPTXT        1145
+         B     TXTDELT1                                                   UTPTXT        1146
+TXTDELT2 L     MCDWORK3,XR1                           MOVE TEXT DOWN      UTPTXT        1147
+         L     MCDWORK2,XR2                           ...TO DELETE        UTPTXT        1148
+         B     MOVETXT                                                    UTPTXT        1149
+         MVC   TXTSCR1,MCDWORK2                       DISPLAY NEW TEXT    UTPTXT        1150
+         B     SCRRLDN                                                    UTPTXT        1151
+TXTDELTX L     TXTDELT-1,IAR                                              UTPTXT        1152
+*                                                                         UTPTXT        1153
+         DC    AL2(0)                                                     UTPTXT        1154
+TEXTLOC  ST    TEXTLOC-1,ARR   GET TEXT LOCATIONS FOR MOVE/COPY/DELETE    UTPTXT        1155
+         ST    TLOCMSG,XR1                            SAVE MSG ID         UTPTXT        1156
+TEXTLOC1 L     TXTSCR1,XR1                            SCREEN START        UTPTXT        1157
+TEXTLOC2 A     DEC,XR1                                ... LESS 1          UTPTXT        1158
+         CLI   0(,XR1),EOL                            MUST FOLLOW EOL     UTPTXT        1159
+         JE    TEXTLOC3                                                   UTPTXT        1160
+         CLI   0(,XR1),0                              ... OR START BUF    UTPTXT        1161
+         BNE   TEXTLOC2                                                   UTPTXT        1162
+TEXTLOC3 LA    1(,XR1),XR1                                                UTPTXT        1163
+         ST    TXTSCR1,XR1                                                UTPTXT        1164
+         L     TLOCMSG,XR1                            GET MSG ID          UTPTXT        1165
+         B     PUTSMSG                                                    UTPTXT        1166
+         CLI   SAVEAID,$AIDENTR                       ENTER KEY?          UTPTXT        1167
+         JE    TEXTLOCX                               YES, EXIT           UTPTXT        1168
+         CLI   SAVEAID,$AIDCM01                       CMD/1?              UTPTXT        1169
+         JNE   TEXTLOC4                                                   UTPTXT        1170
+         B     SCRHOME                                YES, FIRST PAGE     UTPTXT        1171
+         B     TEXTLOC1                                                   UTPTXT        1172
+TEXTLOC4 CLI   SAVEAID,$AIDCM02                       CMD/2?              UTPTXT        1173
+         JNE   TEXTLOC5                                                   UTPTXT        1174
+         B     SCRPAGE                                YES, NEXT PAGE      UTPTXT        1175
+         B     TEXTLOC1                                                   UTPTXT        1176
+TEXTLOC5 CLI   SAVEAID,$AIDCM09                       CMD/9?              UTPTXT        1177
+         JNE   TEXTLOC6                                                   UTPTXT        1178
+         B     SCRLAST                                YES, END OF TEXT    UTPTXT        1179
+         B     TEXTLOC1                                                   UTPTXT        1180
+TEXTLOC6 CLI   SAVEAID,$AIDRLUP                       ROLL UP?            UTPTXT        1181
+         JNE   TEXTLOC8                                                   UTPTXT        1182
+TEXTLOC7 L     TXTSCR1,XR1                            SCREEN TEXT PTR     UTPTXT        1183
+         CLI   0(,XR1),0                              END BUFFER?         UTPTXT        1184
+         BE    TEXTLOC1                               YES, QUIT           UTPTXT        1185
+         ALC   TXTSCR1,A1                             BUMP TEXT PTR       UTPTXT        1186
+         CLI   0(,XR1),EOL                            END OF LINE?        UTPTXT        1187
+         BE    TEXTLOC1                               YES, GO BACK        UTPTXT        1188
+         B     TEXTLOC7                               NO, TRY AGAIN       UTPTXT        1189
+TEXTLOC8 CLI   SAVEAID,$AIDRLDN                       ROLL DOWN?          UTPTXT        1190
+         JNE   TEXTLOC9                                                   UTPTXT        1191
+         B     SCRRLDN                                                    UTPTXT        1192
+         B     TEXTLOC1                                                   UTPTXT        1193
+TEXTLOC9 CLI   SAVEAID,$AIDCM10                       CMD/10              UTPTXT        1194
+         BNE   TEXTLOC1                               NO, INVALID KEY     UTPTXT        1195
+TEXTLOCX L     TEXTLOC-1,IAR                                              UTPTXT        1196
+*                                                                         UTPTXT        1197
+         DC    AL2(0)                                                     UTPTXT        1198
+SRCHREP  ST    SRCHREP-1,ARR   SEARCH & REPLACE                           UTPTXT        1199
+         MVC   SRINDEX,TXTSCR1                        SEARCH START LOC    UTPTXT        1200
+         B     SCRLAST                                FORCE BLANK SCRN    UTPTXT        1201
+SRCHREP1 MVC   SCRMSGN,C2410                          SEARCH TEXT MSG     UTPTXT        1202
+         B     BLDSCRN                                GET SEARCH TEXT     UTPTXT        1203
+         CLI   SAVEAID,$AIDCM10                       CANCEL?             UTPTXT        1204
+         BE    SRCHREPX                               YES, QUIT           UTPTXT        1205
+         B     COMPACT                                PROCESS REPLY       UTPTXT        1206
+         CLC   SCRDLEN,A1                             CHECK LENGTH        UTPTXT        1207
+         BL    SRCHREPX                               ZERO, QUIT          UTPTXT        1208
+         CLC   SCRDLEN,A32                            TOO LONG?           UTPTXT        1209
+         JNH   SRCHREP2                               NO, CONTINUE        UTPTXT        1210
+         LA    2430,XR1                               LENGTH ERROR MSG    UTPTXT        1211
+         B     PUTSMSG                                                    UTPTXT        1212
+         B     SRCHREP1                               TRY AGAIN           UTPTXT        1213
+SRCHREP2 MVC   SRWORD1L,SCRDLEN                       SAVE SEARCH SIZE    UTPTXT        1214
+         MVC   SRWORD1,SCRLINE+31                     & TEXT              UTPTXT        1215
+SRCHREP3 MVC   SCRMSGN,C2420                          REPLACE TEXT MSG    UTPTXT        1216
+         B     BLDSCRN                                GET REPLACE TEXT    UTPTXT        1217
+         CLI   SAVEAID,$AIDCM10                                           UTPTXT        1218
+         JE    SRCHREPX                               CMD/0, CANCEL       UTPTXT        1219
+         B     COMPACT                                PROCESS REPLY       UTPTXT        1220
+         CLC   SCRDLEN,A32                            TOO LONG?           UTPTXT        1221
+         JNH   SRCHREP4                               NO, CONTINUE        UTPTXT        1222
+         LA    2430,XR1                               ERROR MESSAGE       UTPTXT        1223
+         B     PUTSMSG                                                    UTPTXT        1224
+         B     SRCHREP3                               TRY AGAIN           UTPTXT        1225
+SRCHREP4 MVC   SRWORD2L,SCRDLEN                       SAVE REPL SIZE      UTPTXT        1226
+         MVC   SRWORD2,SCRLINE+31                     & TEXT              UTPTXT        1227
+SRCHREP5 L     SRINDEX,XR1                            CURRENT SRCH IND    UTPTXT        1228
+         A     DEC,XR1                                PRE-DECREMENT       UTPTXT        1229
+         LA    SRWORD1-31,XR2                         SEARCH TEXT STRT    UTPTXT        1230
+SRCHREP6 LA    1(,XR1),XR1                            NEXT TEXT CHAR      UTPTXT        1231
+         CLI   0(,XR1),0                              END OF TEXT?        UTPTXT        1232
+         JE    SRCHREPX                               YES, QUIT           UTPTXT        1233
+         CLC   0(1,XR1),0(,XR2)                       CHAR 1 MATCH?       UTPTXT        1234
+         BNE   SRCHREP6                               NO, CONTINUE        UTPTXT        1235
+         ST    SRINDEX,XR1                            YES, SAVE INDEX     UTPTXT        1236
+         MVC   WORK,SRWORD1L                          SEARCH TEXT LEN     UTPTXT        1237
+SRCHREP7 SLC   WORK,A1                                DECREMENT LENGTH    UTPTXT        1238
+         JNH   SRCHREP8                               NO MORE, MATCH      UTPTXT        1239
+         LA    1(,XR1),XR1                            NEXT TEXT CHAR      UTPTXT        1240
+         LA    1(,XR2),XR2                            NEXT SEARCH CHAR    UTPTXT        1241
+         CLC   0(1,XR1),0(,XR2)                       MATCH?              UTPTXT        1242
+         BE    SRCHREP7                               YES, CHECK NEXT     UTPTXT        1243
+         ALC   SRINDEX,A1                             NO, RESTART SRCH    UTPTXT        1244
+         B     SRCHREP5                                                   UTPTXT        1245
+SRCHREP8 MVC   TXTSCR1,SRINDEX                        DISPLAY MATCH       UTPTXT        1246
+         L     TXTSCR1,XR1                            CHECK LOGICAL LN    UTPTXT        1247
+         A     DEC,XR1                                IF PREV CHAR        UTPTXT        1248
+         CLI   0(,XR1),EOL                            ... NOT END LINE    UTPTXT        1249
+         BNE   SCRRLDN                                ... LINE IT UP      UTPTXT        1250
+         CLC   SRWORD2L,A0                            REPLACE REQUEST?    UTPTXT        1251
+         JE    SRCHREP9                               NO, BYPASS          UTPTXT        1252
+         LA    2440,XR1                               REPLACE MESSAGE     UTPTXT        1253
+         B     PUTSMSG                                                    UTPTXT        1254
+         CLI   SAVEAID,$AIDENTR                       REPLACE OK'D?       UTPTXT        1255
+         JNE   SRCHREP9                               NO, BYPASS          UTPTXT        1256
+         L     SRINDEX,XR1                            OLD DATA LOC        UTPTXT        1257
+         A     SRWORD1L,XR1                           + OLD SIZE          UTPTXT        1258
+         L     SRINDEX,XR2                            REPLACE LOC         UTPTXT        1259
+         A     SRWORD2L,XR2                           + REPLACE SIZE      UTPTXT        1260
+         B     MOVETXT                                MOVE TEXT AFTER     UTPTXT        1261
+         MVC   WORK,SRWORD2L                          REPLACE LENGTH      UTPTXT        1262
+         LA    SRWORD2-31,XR1                         REPLACE DATA LOC    UTPTXT        1263
+         L     SRINDEX,XR2                            REPLACE TARGET      UTPTXT        1264
+         B     MVCHARS                                MOVE REPL TEXT      UTPTXT        1265
+         ALC   SRINDEX,SRWORD2L                       BUMP INDEX          UTPTXT        1266
+         SLC   SRINDEX,SRWORD1L                       BY (NEW-OLD)        UTPTXT        1267
+SRCHREP9 ALC   SRINDEX,SRWORD1L                       BUMP PAST MATCH     UTPTXT        1268
+         LA    2450,XR1                               TEXT FOUND MSG      UTPTXT        1269
+         B     PUTSMSG                                                    UTPTXT        1270
+         CLI   SAVEAID,$AIDENTR                       CONTINUE SEARCH?    UTPTXT        1271
+         BE    SRCHREP5                               YES, GO BACK        UTPTXT        1272
+SRCHREPX L     SRCHREP-1,IAR                                              UTPTXT        1273
+*                                                                         UTPTXT        1274
+*              ADDRESS CONSTANTS                                          UTPTXT        1275
+*                                                                         UTPTXT        1276
+         ORG   *,2                                                        UTPTXT        1277
+ASCRLN00 DC    AL2(SCRLINE)                           START OF SCREEN     UTPTXT        1278
+ASCRLN01 DC    AL2(80+SCRLINE)                        SECOND SCREEN LN    UTPTXT        1279
+ASCRLN16 DC    AL2(16*80+SCRLINE)                     17TH SCREEN LINE    UTPTXT        1280
+ASCRLN20 DC    AL2(20*80+SCRLINE)                     END OF SCREEN       UTPTXT        1281
+ATXTBUFF DC    AL2(TXTBUFF)                                               UTPTXT        1282
+ATXTDATA DC    AL2(TXTDATA)                                               UTPTXT        1283
+ATXTLIMT DC    AL2(0)                                 END OF TEXT BUFF    UTPTXT        1284
+ATXTSTRT DC    AL2(TXTDATA+1)                         FIRST TEXT CHAR     UTPTXT        1285
+APRTSTRT DC    AL2(PRTSTRT)                           START OF PRT LIN    UTPTXT        1286
+AFMTDATA DC    AL2(FMTDATA)                                               UTPTXT        1287
+A0       DC    AL2(0)                                                     UTPTXT        1288
+A1       DC    AL2(1)                                                     UTPTXT        1289
+A2       DC    AL2(2)                                                     UTPTXT        1290
+A5       DC    AL2(5)                                                     UTPTXT        1291
+A8       DC    AL2(8)                                                     UTPTXT        1292
+A24      DC    AL2(24)                                                    UTPTXT        1293
+A32      DC    AL2(32)                                                    UTPTXT        1294
+A64      DC    AL2(64)                                                    UTPTXT        1295
+A80      DC    AL2(80)                                                    UTPTXT        1296
+A256     DC    AL2(256)                                                   UTPTXT        1297
+DEC      DC    AL2(-1)                                                    UTPTXT        1298
+*                                                                         UTPTXT        1299
+*              POINTERS / COUNTERS                                        UTPTXT        1300
+*                                                                         UTPTXT        1301
+SCRDLEN  DC    AL2(0)                                 LEN COMPACT DATA    UTPTXT        1302
+TXTFREE  DC    AL2(0)                                 TEXT BUFFER REM     UTPTXT        1303
+TXTSCR1  DC    AL2(TXTDATA+1)                         FIRST DSP TEXT      UTPTXT        1304
+TXTSCR2  DC    AL2(0)                                 FIRST CHAR LIN 2    UTPTXT        1305
+TXTSCR3  DC    AL2(0)                                 LAST CHAR DISPL     UTPTXT        1306
+TXTCMD1  DC    AL2(0)                                 START OF CMD LST    UTPTXT        1307
+TXTCMD2  DC    AL2(0)                                 CURRENT CMD LST     UTPTXT        1308
+FMTTXT1  DC    AL2(0)                                 FORMAT TEXT PTR     UTPTXT        1309
+FMTTXT2  DC    AL2(0)                                 FORMAT CURR WORD    UTPTXT        1310
+FMTWORD  DC    AL2(0)                                 FORMAT LINE WORD    UTPTXT        1311
+FMTCHRS  DC    AL2(0)                                 FORMAT LINE CHRS    UTPTXT        1312
+JFYTRLB  DC    AL2(0)                                 JUSTIFY TRL BLKS    UTPTXT        1313
+JFYGAPS  DC    AL2(0)                                 INTER WORD GAPS     UTPTXT        1314
+JFYLMGN  DC    AL2(0)                                 LEFT MARGIN         UTPTXT        1315
+JFYINSB  DC    AL2(0)                                 BLANKS TO INSERT    UTPTXT        1316
+JFYREMB  DC    AL2(0)                                 REMAINDER BLANKS    UTPTXT        1317
+MCDWORK1 DC    AL2(0)                                 MOVE/COPY TO PTR    UTPTXT        1318
+MCDWORK2 DC    AL2(0)                                 MV/CPY/DEL START    UTPTXT        1319
+MCDWORK3 DC    AL2(0)                                 MV/CPY/DEL END      UTPTXT        1320
+MCDWORK4 DC    AL2(0)                                 MV/CPY/DEL LEN      UTPTXT        1321
+SRWORD1L DC    AL2(0)                                 SEARCH WORD LEN     UTPTXT        1322
+SRWORD2L DC    AL2(0)                                 REPLACE WORD LEN    UTPTXT        1323
+SRINDEX  DC    AL2(0)                                 SRCH/REPL INDEX     UTPTXT        1324
+TABWORK  DC    AL2(0)                                 POINTER FOR TAB     UTPTXT        1325
+DSPWORK  DC    AL2(0)                                 DISPLAY LINE CTR    UTPTXT        1326
+WORK     DC    AL2(0)                                 GENERAL PURPOSE     UTPTXT        1327
+WXR1     DC    AL2(0)                                 STORE XR1           UTPTXT        1328
+WXR2     DC    AL2(0)                                 STORE XR2           UTPTXT        1329
+*                                                                         UTPTXT        1330
+*              CHARACTER CONSTANTS                                        UTPTXT        1331
+*                                                                         UTPTXT        1332
+C00      DC    CL2'00'                                                    UTPTXT        1333
+C01      DC    CL2'01'                                                    UTPTXT        1334
+C48      DC    CL2'48'                                                    UTPTXT        1335
+C2410    DC    CL4'2410'                                                  UTPTXT        1336
+C2420    DC    CL4'2420'                                                  UTPTXT        1337
+CPAGE    DC    XL4'D7818785'                                              UTPTXT        1338
+CSPACE   DC    CL8'        '                                              UTPTXT        1339
+*                                                                         UTPTXT        1340
+SAVEAID  DC    XL1'00'                                SAVE AID BYTE       UTPTXT        1341
+TLOCMSG  DC    AL2(0)                                 TEXT LOC MSG ID     UTPTXT        1342
+*                                                                         UTPTXT        1343
+CVTWORK1 DC    AL2(0)                                 BINARY VALUE        UTPTXT        1344
+CVTWORK2 DC    CL5'00000'                             DECIMAL VALUE       UTPTXT        1345
+CVTCONST DC    CL9'000010000'                         VALUES 1 - 10000    UTPTXT        1346
+CVTTABLE DC    AL2(10000)                             BINARY DECADES      UTPTXT        1347
+         DC    AL2(1000)                                                  UTPTXT        1348
+         DC    AL2(100)                                                   UTPTXT        1349
+         DC    AL2(10)                                                    UTPTXT        1350
+         DC    AL2(1)                                                     UTPTXT        1351
+*                                                                         UTPTXT        1352
+FMTDATA  EQU   *                                      FORMATTED TXT LN    UTPTXT        1353
+         DC    CL64' '                                                    UTPTXT        1354
+         ORG   FMTDATA                                                    UTPTXT        1355
+SRWORD1  DS    CL32                                   SEARCH TEXT         UTPTXT        1356
+SRWORD2  DS    CL32                                   REPLACE TEXT        UTPTXT        1357
+*                                                                         UTPTXT        1358
+FSTATUS  DC    XL1'00'                                FORMAT STAT IND     UTPTXT        1359
+FSERR    EQU   X'80'                                  ERROR CONDITION     UTPTXT        1360
+FSRDY    EQU   X'40'                                  FORMAT DATA RDY     UTPTXT        1361
+FSMOD    EQU   X'20'                                  MODIFIED DATA       UTPTXT        1362
+FSJFY    EQU   X'10'                                  RIGHT JUSTIFY ON    UTPTXT        1363
+FSNPG    EQU   X'08'                                  NEW PAGE COMMAND    UTPTXT        1364
+FSCTR    EQU   X'04'                                  CENTER LINE CMD     UTPTXT        1365
+FSDSP    EQU   X'02'                                  DOUBLE SPACE        UTPTXT        1366
+FSEOL    EQU   X'01'                                  PREV LINE FORCED    UTPTXT        1367
+*                                                                         UTPTXT        1368
+FMTPAGE  DC    CL2'00'                                                    UTPTXT        1369
+FMTLINE  DC    CL2'00'                                                    UTPTXT        1370
+*                                                                         UTPTXT        1371
+FMTCTLS  EQU   *                                      FORMAT CONTROLS     UTPTXT        1372
+FMTLMGN  DC    AL2(0)                                 LEFT MARGIN         UTPTXT        1373
+FMTRMGN  DC    AL2(0)                                 RIGHT MARGIN        UTPTXT        1374
+FMTCMGN  DC    AL2(0)                                 FORMAT CURR MGN     UTPTXT        1375
+FMTTABS  DC    AL2(0)                                 TAB COUNT           UTPTXT        1376
+FMTTAB1  DC    AL2(0)                                 TAB VALUES          UTPTXT        1377
+FMTTAB2  DC    AL2(0)                                                     UTPTXT        1378
+FMTTAB3  DC    AL2(0)                                                     UTPTXT        1379
+FMTTAB4  DC    AL2(0)                                                     UTPTXT        1380
+FMTTAB5  DC    AL2(0)                                                     UTPTXT        1381
+FMTTAB6  DC    AL2(0)                                                     UTPTXT        1382
+FMTTAB7  DC    AL2(0)                                                     UTPTXT        1383
+FMTTAB8  DC    AL2(0)                                                     UTPTXT        1384
+LFMTCTLS EQU   *-FMTCTLS                              CONTROLS LENGTH     UTPTXT        1385
+*                                                                         UTPTXT        1386
+FMTINIT  EQU   *                                      FORMAT CTL INIT     UTPTXT        1387
+         DC    AL2(FMTDATA)                           LEFT MARGIN         UTPTXT        1388
+         DC    AL2(FMTDATA+64)                        RIGHT MARGIN        UTPTXT        1389
+         DC    AL2(FMTDATA)                           CURRENT LEFT MGN    UTPTXT        1390
+         DC    AL2(8)                                 INITIAL TAB CNT     UTPTXT        1391
+         DC    AL2(FMTDATA+05)                        INITIAL TAB VAL     UTPTXT        1392
+         DC    AL2(FMTDATA+10)                                            UTPTXT        1393
+         DC    AL2(FMTDATA+15)                                            UTPTXT        1394
+         DC    AL2(FMTDATA+20)                                            UTPTXT        1395
+         DC    AL2(FMTDATA+25)                                            UTPTXT        1396
+         DC    AL2(FMTDATA+30)                                            UTPTXT        1397
+         DC    AL2(FMTDATA+35)                                            UTPTXT        1398
+         DC    AL2(FMTDATA+40)                                            UTPTXT        1399
+*                                                                         UTPTXT        1400
+CMDCODE  DC    CL1' '                                 EDIT COMMAND CD     UTPTXT        1401
+CMDTYPE  DC    CL1' '                                 TYPE OF VALUE       UTPTXT        1402
+CMDTYPEN EQU   C'N'                                   NUMERIC VALUE       UTPTXT        1403
+CMDTYPES EQU   C'S'                                   STRING VALUE        UTPTXT        1404
+CMDNVAL  DC    AL2(0)                                 NUM VALUE/STR LN    UTPTXT        1405
+CMDSVAL  EQU   *                                                          UTPTXT        1406
+         DC    CL32' '                                STRNG CHARACTERS    UTPTXT        1407
+*                                                                         UTPTXT        1408
+MBRDATA  EQU   *                                                          UTPTXT        1409
+MBRTYPE  DC    CL1'S'                                                     UTPTXT        1410
+MBRNAME  DC    CL8'        '                                              UTPTXT        1411
+         DC    XL1'00'                                                    UTPTXT        1412
+MBRSEC2  DC    AL2(0)                                 2 X SECTOR COUNT    UTPTXT        1413
+         DC    XL1'40'                                RECORD LENGTH 64    UTPTXT        1414
+MBRRECS  DC    AL2(0)                                 RECORD COUNT        UTPTXT        1415
+         DC    XL8'0000000000000000'                                      UTPTXT        1416
+MBRLEVL  DC    XL1'00'                                LEVEL               UTPTXT        1417
+MBRSECT  DC    AL2(0)                                                     UTPTXT        1418
+         DC    XL14'00'                                                   UTPTXT        1419
+*                                                                         UTPTXT        1420
+LOCDATA  EQU   *                                      LOCAL DATA AREA     UTPTXT        1421
+OLDNAME  DC    CL8' '                                                     UTPTXT        1422
+NEWNAME  DC    CL8' '                                                     UTPTXT        1423
+*                                                                         UTPTXT        1424
+PRTHDRT  DC    CL32' '                                PRINT HDR TITLE     UTPTXT        1425
+*                                                                         UTPTXT        1426
+FORMATS  EQU   *                                                          UTPTXT        1427
+         DC    3CL16'FORMATXX'                                            UTPTXT        1428
+*                                                                         UTPTXT        1429
+SCRINDA  DC    AL1(SCHIN)                             INDICATOR AREA      UTPTXT        1430
+SCHIN    EQU   X'02'                                  IND/1 HI INTENS     UTPTXT        1431
+SCPRO    EQU   X'04'                                  IND/2 PROTECT       UTPTXT        1432
+SCSIZ    EQU   X'08'                                  IND/3 SIZE WARN     UTPTXT        1433
+*                                                                         UTPTXT        1434
+DSPBUFF  EQU   *                                      DSPLY/PRT AREA      UTPTXT        1435
+DSPPAGE  DC    CL2'00'                                PAGE NUMBER         UTPTXT        1436
+DSPLIN1  DC    CL2'00'                                LINE NUMBER         UTPTXT        1437
+DSPDATA  EQU   *                                                          UTPTXT        1438
+         DC    CL64' '                                                    UTPTXT        1439
+DSPLIN2  DC    CL2'00'                                                    UTPTXT        1440
+DSPSIZE  EQU   *-DSPBUFF                                                  UTPTXT        1441
+*                                                                         UTPTXT        1442
+PRTBUFF  EQU   *                                      PRINT BUFFER        UTPTXT        1443
+         DC    CL8' '                                                     UTPTXT        1444
+PRTSTRT  EQU   *                                      START OF PRT LN     UTPTXT        1445
+PRTDATA  DC    CL64' '                                PRINT LINE          UTPTXT        1446
+PRTSIZE  EQU   *-PRTBUFF                                                  UTPTXT        1447
+*                                                                         UTPTXT        1448
+TERMDTF  EQU   *                                                          UTPTXT        1449
+         $DTFW DEV-WSTN,                                               X  UTPTXT        1450
+               ROLL-Y,PRNT-Y,HELP-Y,FKDATA-Y,                          X  UTPTXT        1451
+               INDEXA-FORMATS,                                         X  UTPTXT        1452
+               MEMBER-UTFTXT                                              UTPTXT        1453
+*                                                                         UTPTXT        1454
+         $WSEQ                                                            UTPTXT        1455
+*                                                                         UTPTXT        1456
+SYSPRINT EQU   *                                      PRINTER DTF         UTPTXT        1457
+         $DTFP NAME-SYSPRINT,                                          X  UTPTXT        1458
+               RECL-PRTSIZE,                                           X  UTPTXT        1459
+               RCAD-PRTBUFF,                                           X  UTPTXT        1460
+               IOAREA-SYSIOP                                              UTPTXT        1461
+*                                                                         UTPTXT        1462
+SYSUT1   EQU   *                                      TEXT IN DTF         UTPTXT        1463
+         $DTFD NAME-SYSUT1,                                            X  UTPTXT        1464
+               ACCESS-CG,                                              X  UTPTXT        1465
+               RECL-8,                                                 X  UTPTXT        1466
+               BLKL-256,                                               X  UTPTXT        1467
+               IOAREA-SYSIOA                                              UTPTXT        1468
+*                                                                         UTPTXT        1469
+SYSUT2   EQU   *                                      TEXT SAVE DTF       UTPTXT        1470
+         $DTFD NAME-SYSUT2,                                            X  UTPTXT        1471
+               ACCESS-DUA,                                             X  UTPTXT        1472
+               KEYADD-SYSKEY,                                          X  UTPTXT        1473
+               RECL-256,                                               X  UTPTXT        1474
+               BLKL-256,                                               X  UTPTXT        1475
+               RCAD-0,                                                 X  UTPTXT        1476
+               IOAREA-SYSIOA                                              UTPTXT        1477
+*                                                                         UTPTXT        1478
+SYSKEY   EQU   *                                      SYSUT1 REL KEY      UTPTXT        1479
+         DC    XL1'00'                                HIGH BYTE           UTPTXT        1480
+SYSRRN   DC    XL2'0000'                              RELATIVE RECORD     UTPTXT        1481
+*                                                                         UTPTXT        1482
+         $DTFO WS-Y,DISK-Y,PRT-Y,FIELD-Y              GENERATE OFFSETS    UTPTXT        1483
+*                                                                         UTPTXT        1484
+INFOGETL EQU   *                                      LIST TO GET LDA     UTPTXT        1485
+         $INFO GET-LOCAL,                                              X  UTPTXT        1486
+               LEN-16,                                                 X  UTPTXT        1487
+               BUFFER-LOCDATA                                             UTPTXT        1488
+*                                                                         UTPTXT        1489
+INFOPUTL EQU   *                                      LIST TO PUT LDA     UTPTXT        1490
+         $INFO PUT-LOCAL,                                              X  UTPTXT        1491
+               LEN-16,                                                 X  UTPTXT        1492
+               BUFFER-LOCDATA                                             UTPTXT        1493
+*                                                                         UTPTXT        1494
+         $INFO                                                            UTPTXT        1495
+*                                                                         UTPTXT        1496
+         ORG   *,8                                                        UTPTXT        1497
+SYSIOP   EQU   *                                      PRINT I/O AREA      UTPTXT        1498
+         DC    XL19'00'                                                   UTPTXT        1499
+         DC    XL72'00'                                                   UTPTXT        1500
+*                                                                         UTPTXT        1501
+         ORG   *,8                                                        UTPTXT        1502
+SYSIOA   EQU   *                                      TEXT I/O AREA       UTPTXT        1503
+         DC    XL39'00'                               IOB                 UTPTXT        1504
+         DC    XL256'00'                              BUFFER              UTPTXT        1505
+*                                                                         UTPTXT        1506
+         ORG   *,8,7  (SCRLINE MUST BE ON 8-BOUNDARY FOR INPUT)           UTPTXT        1507
+SCRBUFF  EQU   *                                      SCREEN BUFFER       UTPTXT        1508
+         DC    CL7'MEMBER '                                               UTPTXT        1509
+SCRNAME  DC    CL7'XXXXXXX'                                               UTPTXT        1510
+         DC    CL7'   SIZE'                                               UTPTXT        1511
+SCRTLEN  DC    CL5'00000'                                                 UTPTXT        1512
+         DC    CL8'  LIMIT '                                              UTPTXT        1513
+SCRLIMT  DC    CL5'00000'                                                 UTPTXT        1514
+         DC    CL4'    '                                                  UTPTXT        1515
+SCRMSGN  DC    CL4'    '                              MESSAGE NUMBER      UTPTXT        1516
+         DC    CL2'  '                                                    UTPTXT        1517
+SCRLINE  EQU   *                                                          UTPTXT        1518
+         DC    20XL80'00'                                                 UTPTXT        1519
+SCRSIZE  EQU   *-SCRBUFF                              OUTPUT DATA SIZE    UTPTXT        1520
+SCRINLN  EQU   *-SCRLINE                              INPUT DATA SIZE     UTPTXT        1521
+         DC    XL1'00'                                FOR EOD SYMBOL      UTPTXT        1522
+*                                                                         UTPTXT        1523
+         ORG   *,256                                                      UTPTXT        1524
+TXTBUFF  EQU   *                                      TO END REGION       UTPTXT        1525
+TXTDLEN  DC    AL2(0)                                 TEXT DATA LENGTH    UTPTXT        1526
+TXTDATA  EQU   *                                      00<DATA>00          UTPTXT        1527
+*                                                                         UTPTXT        1528
+         END   UTPTXT                                                     UTPTXT        1529

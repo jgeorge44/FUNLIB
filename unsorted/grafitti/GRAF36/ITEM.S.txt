@@ -1,0 +1,45 @@
+0001 FITEMMST UC  F     249R 8AI     4 DISK
+0002 IITEMMST NS  10   1 CM   2 CB
+0003 I                                        1   2 RCD
+0004 I                                        3   3 ACREC
+0005 I                                        4   5 VNDNR
+0006 I                                        6  110ITNBR
+0007 I                                       21  240RDATE
+0008 I                                    P  25  270ITCLC
+0009 I                                       32  58 ITDSC
+0010 I                                       64  67 UNMSR
+0011 I                                       69  73 WHSLC
+0012 I                                       74  74 ACTIV
+0013 I                                    P  77  802LSTPC
+0014 I                                    P  81  833CL1PP
+0015 I                                    P  84  863CL2PP
+0016 I                                    P  87  893CL3PP
+0017 I                                       99  99 TAXC1
+0018 I                                      100 100 TAXC2
+0019 I                                      101 101 TAXC3
+0020 I                                    P 102 1053CSTPC
+0021 I                                    P 106 1080MAXBAL
+0022 I                                    P 109 1110QTYOH
+0023 I                                    P 112 1130QTYRES
+0024 I                                    P 114 1160QTYOO
+0025 I                                    P 117 1190QTYBO
+0026 I                                      120 1250DTREC
+0027 I                                    P 135 1372USEMO
+0028 I                                    P 138 1402USEYR
+0029 I                                    P 146 1480RECMO
+0030 I                                    P 149 1510RECYR
+0031 I                                    P 152 1550SAQMO
+0032 I                                    P 156 1590SAQYR
+0033 I                                    P 163 1650ADJMO
+0034 I                                    P 166 1680ADJYR
+0035 I                                    P 169 1722SALMO
+0036 I                                    P 173 1762SALYR
+0037 I                                    P 177 1802SACMO
+0038 I                                    P 181 1842SACYR
+0039 I                                    P 189 1922UPRYD
+0040 I                                    P 193 1940UPPYD
+0041 I                                    P 195 1960NOSTK
+0042 I                                    P 201 2040TMEBL
+0043 I                                    P 205 2083CSTAM
+0044 I                                    P 209 2110EOQ
+0045 I                                    P 212 2140ORDPT

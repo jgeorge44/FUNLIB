@@ -1,0 +1,100 @@
+     SSCRN01    0124 YY     Y
+     DFL0001  00320224Y               Y                CTHE GAME OF SIX COLOR MX
+     DASTERMIND
+     DFL0002  00160411Y                                CRULES:    SELECT
+     DFL0003  00010428Y               Y                C4
+     DFL0004  00370430Y                                CCOLORS AND KEY COLOR COX
+     DDES. EX.(ROYG)
+     DFL0005  00170621Y                                CPROGRAM DISPLAYS:
+     DFL0006  00380726Y                                CBLACK PEGS = RIGHT COLOX
+     DR AND POSITION.
+     DFL0007  00410826Y                                CWHITE PEGS = RIGHT COLOX
+     DR, WRONG POSITION.
+     DFL0008  00081021Y                                CYOU HAVE
+     DFL0009  00121030Y               Y                C10 'GUESSES'
+     DFL0010  00251043Y                                CTO FIND THE 4 COLORS THX
+     DAT
+     DFL0011  00351121Y                                CTHE COMPUTER HAS RANDOMX
+     DLY SELECTED.
+     DFL0012  00051321Y                                CNOTE:
+     DFL0013  00361327Y               Y                C(COLORS MAY BE DUPLICATX
+     DED.  EX.RRYY)
+     DFL0014  00311521Y                                CYOU HAVE THE FOLLOWING X
+     DOPTIONS:
+     DFL0015  00301625Y                                CRULES - REDISPLAYS THISX
+     D SCREEN
+     DFL0016  00311725Y                                CQUIT  - DISPLAYS CORRECX
+     DT ANSWER
+     DFL0017  00301825Y                                CEND   - TERMINATES THE X
+     DPROGRAM
+     DFL0018  00482103Y                                CPRESS ENTER TO BEGIN THX
+     DE GAME, OR KEY AN OPTION:
+     DFL0019  00052152Y               Y                C---->
+     DFL0020  00052158   YA    Y      Y     Y   Y
+     SSCRN02    0124 YY     Y
+     DFL0001  00320224Y               Y                CTHE GAME OF SIX COLOR MX
+     DASTERMIND
+     DFL0002  00480411Y                                CCOLOR CODES:  R = RED  X
+     D  O = ORANGE   Y = YELLOW
+     DFL0003  00340525Y                                CG = GREEN  B = BLUE    X
+     D P = PURPLE
+     DFL0004  00080711Y               Y   13  Y        CGUESSES:
+     DFL0005  00100725Y               Y   13  Y        CBLACK PEGS
+     DFL0006  00100740Y               Y   13  Y        CWHITE PEGS
+     DFL0007  00040765Y               Y   11  Y        CWON
+     DFL0008  00040772Y               Y   11  Y        CLOST
+     DFL0009  00040865Y               Y   11
+     DFL0010  00040872Y               Y   11
+     DFL0011  00020911Y                   01           C1.
+     DFL0012  00040916Y               Y   01
+     DFL0013  00010929Y                   01
+     DFL0014  00010944Y                   01
+     DFL0015  00021011Y                   02           C2.
+     DFL0016  00041016Y               Y   02
+     DFL0017  00011029Y                   02
+     DFL0018  00011044Y                   02
+     DFL0019  00021111Y                   03           C3.
+     DFL0020  00041116Y               Y   03
+     DFL0021  00011129Y                   03
+     DFL0022  00011144Y                   03
+     DFL0023  00021211Y                   04           C4.
+     DFL0024  00041216Y               Y   04
+     DFL0025  00011229Y                   04
+     DFL0026  00011244Y                   04
+     DFL0027  00021311Y                   05           C5.
+     DFL0028  00041316Y               Y   05
+     DFL0029  00011329Y                   05
+     DFL0030  00011344Y                   05
+     DFL0031  00021411Y                   06           C6.
+     DFL0032  00041416Y               Y   06
+     DFL0033  00011429Y                   06
+     DFL0034  00011444Y                   06
+     DFL0035  00021511Y                   07           C7.
+     DFL0036  00041516Y               Y   07
+     DFL0037  00011529Y                   07
+     DFL0038  00011544Y                   07
+     DFL0039  00111565Y               Y Y 11           CTHE CORRECT
+     DFL0040  00021611Y                   08           C8.
+     DFL0041  00041616Y               Y   08
+     DFL0042  00011629Y                   08
+     DFL0043  00011644Y                   08
+     DFL0044  00111665Y               Y Y 11           CANSWER IS :
+     DFL0045  00021711Y                   09           C9.
+     DFL0046  00041716Y               Y   09
+     DFL0047  00011729Y                   09
+     DFL0048  00011744Y                   09
+     DFL0049  00031811Y                   10           C10.
+     DFL0050  00041816Y               Y   10
+     DFL0051  00011829Y                   10
+     DFL0052  00011844Y                   10
+     DFL0053  00041869Y               Y   11Y
+     DFL0054  00182011Y               Y   15           CENTER YOUR GUESS #
+     DFL0054A 00022030Y               Y   15
+     DFL0054B 00062033Y                 Y 15           C----->
+     DFL0055  00042040   YA    14   15Y   15Y   Y
+     DFL0056  00192048Y                   15           COR AN OPTION ----->
+     DFL0057  00052069   YA         15Y   15Y   Y
+     DFL0058  00402111Y                   11           CWOULD YOU LIKE TO PLAY X
+     DAGAIN ?  (Y OR N)
+     DFL0059  00012153   YA    Y    11Y   11Y
+     DFL0060  00792302Y               Y   11

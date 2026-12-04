@@ -1,0 +1,14 @@
+* PROC - PM0201              SEU AND RPG COMBINATION WITH HOLD OPTION
+*                  LAST CHANGE G DUNCAN 11/24/81
+*
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0201
+*
+//       IF   ?CD?/2007      CANCEL
+*
+// IFF ?CD?/2001             SEU ?1?,R
+// IF LOAD-'?1?,?SLIB?'      REMOVE ?1?,LOAD,?SLIB?
+//                 LOCAL OFFSET-1,DATA-'00'
+// IF ?6?/Y        LOCAL OFFSET-1,DATA-'1'
+// IF ?7?/Y        LOCAL OFFSET-2,DATA-'1'
+// IF ?2?/Y    PM0201X ?1?,?3?,?SLIB?,?4?,NO,?5?,?L'1,2'?
+// ELSE           RPG ?1?,?3?,?3?,NOSTOP,?SLIB?,?SLIB?,?4?,NO,?5?,?L'1,2'?

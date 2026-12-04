@@ -1,0 +1,45 @@
+* PROC - PM0207              MOVE / LIST MEMBERS
+*   LAST CHANGE G DUNCAN 06/24/82 TO HOLD PRINT (PARM 9) PER PROMPT
+*
+*   LAST CHANGE G DUNCAN 07/26/82 TO ALLOW 'ALL' IN MEMBER NAME
+*   LAST CHANGE G DUNCAN 08/11/82 TO CANCEL IS FROM LIBRARY IS BLANK
+*
+*
+*
+// IFF ?4F'O'?/O   CANCEL
+// IFF ?7F'O'?/O   CANCEL
+// IFF DATAF1-?1F'?SLIB?'?   CANCEL
+*
+//             TAG BEGIN
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0207
+//  IF ?1?/   RETURN
+*
+//       IF   ?CD?/2007      CANCEL
+// IF ?3?/         CANCEL
+// IFF ?2?/        GOTO MOVEIT
+// IF ?2F'PRINT'?/PRINT      GOTO MOVEIT
+*
+//             TAG MOVEIT
+*
+//                 LOAD $MAINT
+// IF  ?2?/PRINT  IF ?9?/Y     PRINTER NAME-$SYSLIST,PRIORITY-0
+//                 RUN
+//                 COPY FROM-?1?,TO-?2?,
+// IF ?5?/Y  IFF ?3?/ALL      NAME-?3?.ALL,
+// ELSE            NAME-?3?,
+// IFF ?2?/PRINT   RETAIN-R,
+// IF ?4?/A        LIBRARY-ALL
+// ELSE            LIBRARY-?4?
+//                 END
+// IF ?6?/         GOTO BEGIN
+//                 LOAD $MAINT
+// IF  ?2?/PRINT  IF ?9?/Y     PRINTER NAME-$SYSLIST,PRIORITY-0
+//                 RUN
+//                 COPY FROM-?1?,TO-?2?,
+// IF ?8?/Y  IFF ?6?/ALL      NAME-?6?.ALL,
+// ELSE            NAME-?6?,
+// IFF ?2?/PRINT   RETAIN-R,
+// IF ?7?/A        LIBRARY-ALL
+// ELSE            LIBRARY-?7?
+//                 END
+//                 GOTO BEGIN

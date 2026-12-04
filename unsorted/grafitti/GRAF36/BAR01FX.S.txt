@@ -1,0 +1,101 @@
+0001 SSTART     01   N     YY                                  G
+0002 DID      00020103Y  Y          Y     Y            CS1
+0003 DFA0001  00280127Y               Y                CBar Graph Record MainteX
+0004 Dnance
+0005 DFA0008  00430302Y                                CEnter the ID of the graX
+0006 Dph to be maintained.
+0007 DKEY     00020346Y  YB        Y51          Y
+0008 DFA0004  00550502Y                                CEnter the UPPER and LOWX
+0009 DER limits for the graph's scale.
+0010 D        00060561Y                                CUPPER:
+0011 DUPPER   0007056851 YS Y B51               Y
+0012 DFA0005  00060661Y                                CLOWER:
+0013 DLOWER   0007066851 YS Y B                 Y
+0014 DFA0007  00320702Y                                CEnter a 79 character tiX
+0015 Dtle line.
+0016 DTITLE   0079080251 YB                     Y
+0017 D        00520915Y                                CEnter up to 24 two charX
+0018 Dacter column names.
+0019 D        00011014Y                                C/
+0020 DF1      0002110751 Y                  Y
+0021 DF2      0002111051 Y                  Y
+0022 DF3      0002111351 Y                  Y
+0023 DF4      0002111651 Y                  Y
+0024 DF5      0002111951 Y                  Y
+0025 DF6      0002112251 Y                  Y
+0026 DF7      0002112551 Y                  Y
+0027 DF8      0002112851 Y                  Y
+0028 DF9      0002113151 Y                  Y
+0029 DF10     0002113451 Y                  Y
+0030 DF11     0002113751 Y                  Y
+0031 DF12     0002114051 Y                  Y
+0032 DF13     0002114351 Y                  Y
+0033 DF14     0002114651 Y                  Y
+0034 DF15     0002114951 Y                  Y
+0035 DF16     0002115251 Y                  Y
+0036 DF17     0002115551 Y                  Y
+0037 DF18     0002115851 Y                  Y
+0038 DF19     0002116151 Y                  Y
+0039 DF20     0002116451 Y                  Y
+0040 DF21     0002116751 Y                  Y
+0041 DF22     0002117051 Y                  Y
+0042 DF23     0002117351 Y                  Y
+0043 DF24     0002117651 Y                  Y
+0044 DDESCR   0071120751 Y                      Y
+0045 DFL0014  00011314Y                                C\
+0046 DFA0006  00571415Y                                CEnter a 72 character deX
+0047 Dscription to go under the columns.
+0048 D        00361502Y                                CEnter a graphic charactX
+0049 Der if desired
+0050 DCHAR    0001154051 YB                     Y
+0051 DFA0002  00581702Y                                CEnter up to 24 column vX
+0052 Daluse to be shown on the bar graph.
+0053 DFA0003  00021823Y                                C1)
+0054 DB1      0007182651 YS Y B
+0055 DFL0021  00031834Y                                C 2)
+0056 DB2      0007183851 YS   B
+0057 DFL0023  00031846Y                                C 3)
+0058 DB3      0007185051 YS   B
+0059 DFL0025  00031858Y                                C 4)
+0060 DB4      0007186251 YS   B
+0061 DFL0027  00021923Y                                C5)
+0062 DB5      0007192651 YS   B
+0063 DFL0029  00031934Y                                C 6)
+0064 DB6      0007193851 YS   B
+0065 DFL0031  00031946Y                                C 7)
+0066 DB7      0007195051 YS   B
+0067 DFL0033  00031958Y                                C 8)
+0068 DB8      0007196251 YS   B
+0069 DFL0035  00022023Y                                C9)
+0070 DB9      0007202651 YS   B
+0071 DFL0037  00032034Y                                C10)
+0072 DB10     0007203851 YS   B
+0073 DFL0039  00032046Y                                C11)
+0074 DB11     0007205051 YS   B
+0075 DFL0041  00032058Y                                C12)
+0076 DB12     0007206251 YS   B
+0077 DFL0043  00032122Y                                C13)
+0078 DB13     0007212651 YS   B
+0079 DFL0045  00032134Y                                C14)
+0080 DB14     0007213851 YS   B
+0081 DFL0047  00032146Y                                C15)
+0082 DB15     0007215051 YS   B
+0083 DFL0049  00032158Y                                C16)
+0084 DB16     0007216251 YS   B
+0085 DFL0051  00032222Y                                C17)
+0086 DB17     0007222651 YS   B
+0087 DFL0053  00032234Y                                C18)
+0088 DB18     0007223851 YS   B
+0089 DFL0055  00032246Y                                C19)
+0090 DB19     0007225051 YS   B
+0091 DFL0057  00032258Y                                C20)
+0092 DB20     0007226251 YS   B
+0093 DFA0001  00092303Y               Y                CCK7 = EOJ
+0094 DFL0059  00032322Y                                C21)
+0095 DB21     0007232651 YS   B
+0096 DFL0061  00032334Y                                C22)
+0097 DB22     0007233851 YS   B
+0098 DFL0063  00032346Y                                C23)
+0099 DB23     0007235051 YS   B
+0100 DFL0065  00032358Y                                C24)
+0101 DB24     0007236251 YS   B

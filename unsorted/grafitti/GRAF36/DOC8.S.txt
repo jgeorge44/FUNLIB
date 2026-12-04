@@ -1,0 +1,27 @@
+00010H     018                              1                             DOC8
+00020FOCL     IPE   960  96    2       DISK                               DOC8
+00030FOCLIT   O    1080 108    2       DISK                               DOC8
+     F* WRITTEN BY MIKE OSTER/BROADCAST ELECTRONICS INC./QUINCY,ILL.62301
+     F* PHONE 217-224-9600(WORK)
+     F* THIS PROGRAM GETS RID OF UNNECESSARY RECORDS IN THE FILE AND SERIALIZES
+     F* THE RECORDS TO BE INCLUDED IN THE CATALOG OF OCLS
+00040IOCL     MO  01                                                      DOC8
+0005 I                                        1   7 CEND                  DOC8
+00060I                                        2   9 COPY                  DOC8
+00070I                                        1  96 RECORD                DOC8
+00080I                                       24  31 NAME                  DOC8
+00090C           START     TAG                                            DOC8
+00100C                     SETOF                     101112               DOC8
+0011 C           HOLD      COMP '// CEND'                11               DOC8
+0012 C  N99                                                               DOC8
+00130COR 11      COPY      COMP '/ COPY L'               10               DOC8
+0014 C   10                Z-ADD0         FIELD                           DOC8
+0015 C           CEND      COMP '// CEND'                12               DOC8
+0016 C  N99                SETON                     99                   DOC8
+0017 C                     MOVE CEND      HOLD    7                       DOC8
+00180C  N10N12   FIELD     ADD  1         FIELD   40                      DOC8
+00190C   10                MOVE NAME      NAMEIT  8                       DOC8
+00200OOCLIT   D        01N10N12                                           DOC8
+00210O                         RECORD    96                               DOC8
+00220O                         FIELD    100                               DOC8
+00230O                         NAMEIT   108                               DOC8

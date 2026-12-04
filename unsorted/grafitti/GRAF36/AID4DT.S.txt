@@ -1,0 +1,10 @@
+AID4DT,1
+0004    LDA (Local Data Area) / U1 to U8 External Switch Settings
+0005      1. Display LDA
+0006      2. Display LDA - HEX FORMAT
+0007      3. Display U1 TO U8 Switch Settings
+0008      4. Clear LDA and Switch Settings
+0009      5. Update LDA
+0010      6. Save / Restore LDA and Switch Settings
+0017    23. ALTERNATE MENU SELECTION
+0019    24. SIGN OFF

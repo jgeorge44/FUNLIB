@@ -1,0 +1,23 @@
+        *LIST   *SUMMARY*DETAIL
+        *KEY    *PRINT  PLAYER
+3,2     *TITLE  GOLF HANDICAP
+01      *RECORD
+        *       DATE1   DATE
+        *       SCORE1  SCORE
+        *       DATE2   DATE
+        *       SCORE2  SCORE
+        *       DATE3   DATE
+        *       SCORE3  SCORE
+        *       DATE4   DATE
+        *       SCORE4  SCORE
+4.0     *       +AVER   AVERAGE
+ADD             SCORE1
+ADD             SCORE2
+ADD             SCORE3
+ADD             SCORE4
+DIV             4
+3.0     *       *RESULT HANDICAP
+ADD             (AVER
+SUB             36)
+MULT            .8
+        *SORTA  PLAYER

@@ -1,0 +1,78 @@
+0001 SSCRN1     0124
+0002 D        00070102Y                                CCOMMAND
+0003 DFL0002  00020179Y  Y
+0004 DFL0003  00302003Y                                CENTER COMMAND OR OCL STX
+0005 DATEMENT
+0006 DFL0004  00082268Y                                C<- READY
+0007 D        00302204   Y     Y
+0008 SSCRN2
+0002 D        00070102Y                                CCOMMAND
+0003 DFL0002  00020179Y  Y
+0004 DFL0003  00302003Y                                CENTER COMMAND OR OCL STX
+0005 DATEMENT
+0006 DFL0004  00082268Y                                C<- READY
+0007 D        00302204   Y     Y
+0009 D        00021239Y               Y Y              CNO
+     SAPRIL
+     D        00070102Y                                CCOMMAND
+     D        00020179Y  Y          Y
+     D        00060305Y  Y          Y     Y
+     D        00302102Y                                CENTER COMMAND OR OCL STX
+     DATEMENT
+     D        00572302   Y
+     D        00082364Y                                C<- READY
+     SFOOL              Y
+     D        00320619Y                 Y              CA       PPPPP   RRRRR  X
+     D III    L
+     D        00330718Y                 Y              CA A      P   P   R   R X
+     D   I     L
+     D        00340817Y                 Y              CAAAAA     PPPPP   RRRRRX
+     D    I     L
+     D        00350916Y                 Y              CA     A    P       R   X
+     DR    I     L
+     D        00421015Y                 Y              CA       A   P       R  X
+     D R   III    LLLLLLL
+     D        00281520Y                 Y              CFFFFFF   OOOOOO   OOOOOX
+     DO   L                             Y
+     D        00281620Y                 Y              CF        O    O   O    X
+     DO   L
+     D        00281720Y                 Y              CFFFFFF   O    O   O    X
+     DO   L
+     D        00281820Y                 Y              CF        O    O   O    X
+     DO   L
+     D        00341920Y                 Y              CF        OOOOOO   OOOOOX
+     DO   LLLLLLL
+     SSCREEN1
+     DFL0001  00070103Y               Y                CSIGN ON
+0003 DFL0002  00020179Y  Y
+     D           6 302Y  Y          Y     Y
+     DFL0003  00200411Y               Y                CUSER ID.............
+     DFL0004    080432Y  Y     Y
+     DFL0005  00200711Y               Y                CMENU (OPTIONAL).....
+     DFL0004    080732Y  Y
+     DFL0006    200811Y               Y                CLIBRARY.............
+     DFL0004    080832Y  Y
+     SSCREEN2           Y
+     DFL0001  00070103Y               Y                CSIGN ON
+0003 DFL0002  00020179Y  Y
+     D           6 302Y  Y          Y     Y
+     DFL0003  00200411Y               Y                CUSER ID.............
+     DFL0004  00080432Y  Y     Y
+     DFL0005  00200711Y               Y                CMENU (OPTIONAL).....
+     DFL0004    080732Y  Y
+     DFL0006  00200811Y               Y                CLIBRARY.............
+     DFL0004    080832Y  Y
+     D        00392402Y                                C SYS-2451 SYSTEM REDUNDX
+     DANCY CHECK
+     SSCREEN3   01      Y
+     DFL0001  00070103Y               Y                CSIGN ON
+0003 DFL0002  00020179Y  Y
+     D           6 302Y  Y          Y     Y
+     DFL0003  00200411Y               Y                CUSER ID.............
+     DFL0004  00080432Y  Y     Y
+     DFL0005  00200711Y               Y                CMENU (OPTIONAL).....
+     DFL0004    080732Y  Y
+     DFL0006  00200811Y               Y                CLIBRARY.............
+     DFL0004    080832Y  Y
+     D        00392402Y                                C SYS-2452 PLEASE INSERTX
+     D A QUARTER

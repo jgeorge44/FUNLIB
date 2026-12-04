@@ -1,0 +1,19 @@
+XRMENUDT,1
+0003                               OCL CROSS REFERENCE
+0004
+0005                        1 = BUILD OCL CROSS REFERENCE FILE
+0006                        2 = OCL CROSS REFERENCE - INQUIRY
+0007                        3 = OCL CROSS REFERENCE - LIST
+0008
+0009                               MENU CROSS REFERENCE
+0010
+0011                        4 = BUILD MENU CROSS REFERENCE FILE
+0012                        5 = MENU CROSS REFERENCE - INQUIRY
+0013                        6 = PROCEDURES NOT ON MENUS - LIST
+0014
+0015                        PASSWORD SECURITY CROSS REFERENCE
+0016
+0017                  7 = BUILD PASSWORD SECURITY CROSS REFERENCE FILE
+0018                  8 = PASSWORD SECURITY CROSS REFERENCE - INQUIRY
+0019
+0020                   24 = IMPLEMENTATION / JOB DESCRIPTIONS / HELP

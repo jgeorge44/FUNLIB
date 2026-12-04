@@ -1,0 +1,7 @@
+*        UNIVERSAL CANCEL PROCEDURE
+*
+// * ' '
+// IF    ?1?/       * '**********   ?L'151,8'? PROCEDURE CANCELED   **********'
+// ELSE             * '**********   ?1? PROCEDURE CANCELED   **********'
+// PAUSE
+// CANCEL

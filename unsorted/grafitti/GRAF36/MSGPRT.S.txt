@@ -1,0 +1,93 @@
+0001 H                                      1                             MSGPRT            0001
+0002 F*                          *****   ****   ***   ****   ****   *****                   0002
+0003 F*                          * * *  *      *      *   *  *   *    *                     0003
+0004 F*                          * * *  *      *      *   *  *   *    *                     0004
+0005 F*                          * * *   ***   *  **  ****   ****     *                     0005
+0006 F*                          *   *      *  *   *  *      * *      *                     0006
+0007 F*                          *   *      *  *   *  *      *  *     *                     0007
+0008 F*                          *   *  ****    ***   *      *   *    *                     0008
+0009 F*                                                                                     0009
+0010 F*                                                                                     0010
+0011 F*  AUTHOR:  DIANN HANSON       DATE: 06/27/79      VERSION: 1.00                      0011
+0012 F*                                                                                     0012
+0013 F*  PROGRAM DESCRIPTION:  PRINTS A LISTING OF MESSAGE MEMBERS IN BOTH                  0013
+0014 F*                        NUMERIC AND ALPHABETIC SEQUENCE                              0014
+0015 F*                                                                                     0015
+0016 F*  REVISION:                                                                          0018
+0017 F*  DATE     BY   VERS   CHANGES                                                       0019
+0018 F*                                                                                     0020
+0019 F*                                                                                     0021
+0020 F*  MESSAGE MEMBERS USED:                                                              0038
+0021 F*                                                                                     0039
+0022 F*                                                                                     0040
+0023 F*  ********************** INDICATOR SUMMARY **********************                    0050
+0024 F* ID F  C  H  L    FUNCTION OF INDICATORS                                             0051
+0025 F*            OF OVERFLOW                                                              0052
+0026 F* 01            MSG RECORD TYPE                                                       0053
+0027 F* 02            MSGS RECORD TYPE                                                      0054
+0028 F*    16         BLANK - TEXT 55 CHAR OR LESS - MSG FILE                               0055
+0029 F*    17         BLANK - TEXT 55 CHAR OR LESS - MSGS FILE                              0056
+0030 F*    18         BLANK RECORD - MSG FILE                                               0057
+0031 F*    19         BLANK RECORD - MSGS FILE                                              0058
+0032 F*                                                                                     0059
+0033 F*                                                                                     0060
+0034 F*                                                                                     0099
+0035 F*                                                                                     0105
+0036 F/EJECT                                                                                0106
+0037 FMSG     IPE    80  80            DISK                                                 0107
+0038 FMSGS    ID     80  80            DISK                                                 0108
+0039 FPRINT   O                 OF     PRINTER                                              0109
+0040 IMSG     NS  01                                                                        0110
+0041 I                                        1   40MSG#                                    0111
+0042 I                                        6  60 TEXT1                                   0112
+0043 I                                       61  80 TEXT2           16                      0113
+0044 I                                        1  80 RECORD          18                      0114
+0045 IMSGS    NS  02                                                                        0115
+0046 I                                        1   40MSGNO                                   0116
+0047 I                                        6  60 STEXT1                                  0117
+0048 I                                       61  80 STEXT2          17                      0118
+0049 I                                        1  80 RECORD          19                      0119
+0050 I           UDS
+0051 I                                        1   8 LIBR
+0052 I                                        9  16 MBRNAM
+0053 C   01                READ MSGS                                                        0120
+0054 OPRINT   H  101   1P                                                                   0121
+0055 O       OR        OF                                                                   0122
+0056 O                                  111 'TODAY''S DATE -'                               0126
+0057 O                         UDATE Y  119                                                 0127
+0058 O                                  127 'PAGE -'                                        0128
+0059 O                         PAGE  Z  132                                                 0129
+0060 O        H  2     1P                                                                   0130
+0061 O       OR        OF                                                                   0131
+0062 O                                    9 'LIBRARY -'
+0063 O                         LIBR      18
+0064 O                                   33 'MEMBER NAME -'
+0065 O                         MBRNAM    42
+0066 O                                   76 'MESSAGE MEMBER INDEX'                          0132
+0067 O        H  1     1P                                                                   0133
+0068 O       OR        OF                                                                   0134
+0069 O                                   41 'NUMERIC SEQUENCE'                              0135
+0070 O                                  110 'ALPHABETIC SEQUENCE'                           0136
+0071 O        H  1     1P                                                                   0137
+0072 O       OR        OF                                                                   0138
+0073 O                                   24 '------------------------'                      0139
+0074 O                                   48 '------------------------'                      0140
+0075 O                                   64 '----------------'                              0141
+0076 O                                   90 '------------------------'                      0142
+0077 O                                  114 '------------------------'                      0143
+0078 O                                  132 '------------------'                            0144
+0079 O        H  2     1P                                                                   0145
+0080 O       OR        OF                                                                   0146
+0081 O                                    4 'MSG#'                                          0147
+0082 O                                   35 'TEXT'                                          0148
+0083 O                                   64 'CONT.'                                         0149
+0084 O                                   70 'MSG#'                                          0150
+0085 O                                  101 'TEXT'                                          0151
+0086 O                                  132 'CONT.'                                         0152
+0087 O        D  1     01                                                                   0153
+0088 O                 01N18   MSG#  X    4                                                 0154
+0089 O                 01N18   TEXT1     61                                                 0155
+0090 O                 01N16N18          64 'X'                                             0156
+0091 O                 02N19   MSGNO X   70                                                 0157
+0092 O                 02N19   STEXT1   127                                                 0158
+0093 O                 02N17N19         130 'X'                                             0159

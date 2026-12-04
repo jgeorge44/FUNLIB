@@ -1,0 +1,6 @@
+0001 H     008                                                            CLEAR
+0002 F*CLEAR LDA                                                          CLEAR
+0003 I           UDS                                                      CLEAR
+0004 I                                        1 256 LDA                   CLEAR
+0005 C                     MOVE *BLANK    LDA                             CLEAR
+0006 C                     SETON                     LR                   CLEAR

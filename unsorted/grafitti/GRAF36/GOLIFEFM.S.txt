@@ -1,0 +1,105 @@
+0001 SS1        0124Y     YY
+0002 DFL0001  00260329Y               Y                CRULES FOR THE GAME OF LX
+0003 DIFE
+0004 DFL0002  00420521Y                                C    The game of Life deX
+0005 Dals with patterns
+0006 DFL0003  00420621Y                                Cthat change according tX
+0007 Do certain rules.
+0008 DFL0004  00420721Y                                CThe changes proceed in X
+0009 Ddiscrete steps
+0010 DFL0005  00420821Y                                Ccalled generations.  ThX
+0011 De patterns are
+0012 DFL0006  00420921Y                                Cconfigurations of cellsX
+0013 D which may have
+0014 DFL0007  00421021Y                                Ctwo states: live and deX
+0015 Dad.  Each cell
+0016 DFL0008  00421121Y                                Chas eight neighbors: thX
+0017 Dose cells adjacent
+0018 DFL0009  00421221Y                                Cto it on all sides as wX
+0019 Dell as diagonally.
+0020 DFL0010  00421321Y                                CIf a live cell has two X
+0021 Dor three live
+0022 DFL0011  00421421Y                                Cneighbors, it lives in X
+0023 Dthe next gener-
+0024 DFL0012  00421521Y                                Cation: otherwise it dieX
+0025 Ds.  If an empty
+0026 DFL0013  00421621Y                                Ccell is surrounded by eX
+0027 Dxactly three living
+0028 DFL0014  00421721Y                                Ccells, a new one is borX
+0029 Dn there in the
+0030 DFL0015  00421821Y                                Cnext generation.  Dead X
+0031 Dcells not meeting
+0032 DFL0016  00421921Y                                Cthis requirement remainX
+0033 D empty.
+0034 DFL0017  00422121Y                                C    The next screen is X
+0035 Dused to input the
+0036 DFL0018  00422221Y                                C'seed' generation.  A sX
+0037 Dample seed is will
+0038 DFL0019  00422321Y                                Cbe displayed. Press 'REX
+0039 DC ADV' to continue.
+0040 SS2        0124      YYY
+0041 DFL0001  00320227Y               Y                CTHE GAME OF LIFE SEED GX
+0042 DENERATION
+0043 DFL0002  00580512Y  Y                      Y      C#                      X
+0044 D                                  #
+0045 DFL0003  00580612Y  Y                      Y      C                       X
+0046 D
+0047 DFL0004  00580712Y  Y                      Y      C                       X
+0048 D
+0049 DFL0005  00580812Y  Y                      Y      C                       X
+0050 D
+0051 DFL0006  00580912Y  Y                      Y      C         1             X
+0052 D
+0053 DFL0007  00581012Y  Y                      Y      C         2             X
+0054 D    @@@@@
+0055 DFL0008  00581112Y  Y                      Y      C         3             X
+0056 D    @@@@@
+0057 DFL0009  00581212Y  Y                      Y      C         4             X
+0058 D    @@@@@          7777777
+0059 DFL0010  00581312Y  Y                      Y      C         5             X
+0060 D    @@@@@
+0061 DFL0011  00581412Y  Y                      Y      C         6             X
+0062 D    @@@@@
+0063 DFL0012  00581512Y  Y                      Y      C         7             X
+0064 D
+0065 DFL0013  00581612Y  Y                      Y      C                       X
+0066 D
+0067 DFL0014  00581712Y  Y                      Y      C                       X
+0068 D
+0069 DFL0015  00581812Y  Y                      Y      C                       X
+0070 D
+0071 DFL0016  00581912Y  Y                      Y      C                       X
+0072 D
+0073 DFL0017  00582012Y  Y                      Y      C                       X
+0074 D
+0075 DFL0018  00582112Y  Y                      Y      C                       X
+0076 D
+0077 DFL0019  00582212Y  Y                      Y      C#                      X
+0078 D                                  #
+0079 DFL0020  00282427Y                                CPress 'REC ADV' to contX
+0080 Dinue.
+0081 SS3        0100      YY
+0082 DFL0001  00530216Y                                CTo end this display preX
+0083 Dss 'ATTN', '3', and 'REC ADV'.
+0084 DFL0002  00600411Y               Y
+0085 DFL0003  00600511Y               Y
+0086 DFL0004  00600611Y               Y
+0087 DFL0005  00600711Y               Y
+0088 DFL0006  00600811Y               Y
+0089 DFL0007  00600911Y               Y
+0090 DFL0008  00601011Y               Y
+0091 DFL0009  00601111Y               Y
+0092 DFL0010  00601211Y               Y
+0093 DFL0011  00601311Y               Y
+0094 DFL0012  00601411Y               Y
+0095 DFL0013  00601511Y               Y
+0096 DFL0014  00601611Y               Y
+0097 DFL0015  00601711Y               Y
+0098 DFL0016  00601811Y               Y
+0099 DFL0017  00601911Y               Y
+0100 DFL0018  00602011Y               Y
+0101 DFL0019  00602111Y               Y
+0102 DFL0020  00602211Y               Y
+0103 DFL0021  00602311Y               Y
+0104 DBLANKS  00282427Y                                C
+0105 D        00012480Y  Y          Y     Y            Cx

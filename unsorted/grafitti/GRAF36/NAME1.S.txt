@@ -1,0 +1,33 @@
+0001 H      10                              1      02                     NAME1
+0002 FCRT     CD  F     300            WORKSTN                            NAME1
+0003 FDEMOMSG UP    960  96            DISK                               NAME1
+0004 E                    NAM        40  1                                NAME1
+0005 E                    AR1        40  1                                NAME1
+0006 ICRT     NS  20   1 C0   2 C1                                        NAME1
+0007 I                                        3  42 NAM                   NAME1
+0008 I        NS  03                                                      NAME1
+0009 IDEMOMSG NS  02                                                      NAME1
+0010 I                                        1   4 MSGNBR                NAME1
+0011 I                                        6  45 NAME                  NAME1
+0012 C           MSGNBR    COMP '0600'                   01               NAME1
+0013 C  N01                GOTO END                                       NAME1
+0014 C                     READ CRT                                       NAME1
+0015 C                     EXCPT                                          NAME1
+0016 C                     READ CRT                                       NAME1
+0017 C                     Z-ADD40        I                               NAME1
+0018 C           TAGA      TAG                                            NAME1
+0019 C   20      NAM,I     COMP ' '                      03               NAME1
+0020 C   20 03   I         SUB  1         I       20 03                   NAME1
+0021 C   20 03             GOTO TAGA                                      NAME1
+0022 C   20      40        SUB  I         I          03                   NAME1
+0023 C   20 03   I         DIV  2         I                               NAME1
+0024 C   20      I         ADD  1         I                               NAME1
+0025 C   20                MOVEANAM,1     AR1,I                           NAME1
+0026 C   20                MOVEAAR1       NAME   40                       NAME1
+0027 C                     SETON                     LR                   NAME1
+0028 C           END       TAG                                            NAME1
+0029 OCRT     E        02                                                 NAME1
+0030 O                                   K4 'NAME'                        NAME1
+0031 O                         NAME      40                               NAME1
+0032 ODEMOMSG D        LR                                                 NAME1
+0033 O                         NAME      45                               NAME1

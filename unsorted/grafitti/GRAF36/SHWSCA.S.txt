@@ -1,0 +1,17 @@
+0001 H     014                                                            SHWSCA
+0002 F*******************************************************************
+0003 F*    READ THE SYSTEM COMMUNICATION AREA
+0004 F*      SYS COMM. AREA LAYOUT IS DESCRIBED IN THE IBM 'SYSTEM DATA *
+0005 F*      AREAS & DIAGNOSTIC AIDS MANUAL' LY21-0049.                 *
+0006 F*******************************************************************
+0007 FSUBRSC  IP  F 256 256            SPECIAL       SUBRSC
+0008 FSCA     O   F 256 256            DISK
+0009 ISUBRSC  NS  01
+0010 I                                        1 256 SCA
+0011 I*                                     135 139 DSKSLT
+0012 I           UDS
+0013 I                                        1 256 LDA
+0014 C                     SETON                     LR
+0015 C                     MOVE SCA       LDA
+0016 OSCA     T        LR
+0017 O                         SCA      256

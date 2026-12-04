@@ -1,0 +1,49 @@
+     S* FREE  FORM MENU
+     SGAMES5              YY        Y                          56C
+     DWSID       2 178Y
+     DINPUT    12022 3   YO      Y
+     DCOMMAND    7 1 2Y                                CCOMMAND
+     DINQUIRY    7 169Y                   05Y          CINQUIRY
+     DMNUTITL   40 120Y               Y                C              MENU: GAMX
+     DES5
+     DPRMPT1    3821 2Y                                CReady for option numberX
+     D or command
+     DPRMPT2    372142Y                   05Y          CCmd1-Resume job        X
+     D
+     DFM0001     9 226Y                                CG A M E S
+     DFM0002     3 238Y                                CI N
+     DFM0003     9 244Y                                CB A S I C
+     DFM0004    18 4 3Y                                C1. Hunt the WUMPUS
+     DFM0005    17 443Y                                C16. Guessing game
+     DFM0006    28 5 3Y                                C2. Chess - The King of X
+     Dgames
+     DFM0007    17 543Y                                C17. S/34 Insanity
+     DFM0008    32 6 3Y                                C3. Football - The S/34 X
+     DBowl game
+     DFM0009    15 643Y                                C18. BASIC Humor
+     DFM0010    28 7 3Y                                C4. Quest - an adventureX
+     D game
+     DFM0011    29 8 3Y                                C5. Kingdom - A chance tX
+     Do rule
+     DFM0012    31 9 3Y                                C6. Dictator - You are tX
+     Dhe ruler
+     DFM0013    3410 3Y                                C7. Maze - Escape the kiX
+     Dller robots
+     DFM0014    3711 3Y                                C8. Star Trek - Command X
+     Dthe Enterprise
+     DFM0015    2612 3Y                                C9. Mastermind - Six colX
+     Dors
+     DFM0016    3113 2Y                                C10. Mastermind - By theX
+     D numbers
+     DFM0017    3414 2Y                                C11. Craps - Place your X
+     Dbet please!
+     DFM0018    3815 2Y                                C12. Red Dog - AKA AceduX
+     Dcy & In-Between
+     DFM0019    2916 2Y                                C13. Reverse - Logic & nX
+     Dumbers
+     DFM0020    3217 2Y                                C14. Roadrace - You're tX
+     Dhe driver
+     DFM0021    3418 2Y                                C15. Lunar lander - PiloX
+     Dt the Eagle
+     DFM0022     31943Y                                C24.
+     DFM0023    191948Y                                CReturn to MAIN MENU

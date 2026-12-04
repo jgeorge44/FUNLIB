@@ -1,0 +1,49 @@
+ OPTIONS NOXREF
+*    C*    SUBRXL - ALLOWS TRANSLATION OF DATA FROM ASCII TO EBCDIC OR
+*    C*             VICE-VERSA
+*    C*
+*    C                     EXIT SUBRXL
+*    C                     RLABL          FROM  256        ANY SIZE FIELD
+*    C                     RLABL          TO    256        MUST BE SAME SIZE AS FROM FIELD
+*    C                     RLABL          A#OR#E  1        A = ASCII TO EBCDIC
+*    C*                                                    E = EBCDIC TO ASCII
+*    C                     RLABL          RTCODE  1        RETURN CODE HEX 00 = SUCCESS
+*    C*
+SUBRXL   START 0                                      CONVERT CHARACTER TO HEX STRINGS
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE RETURN @
+         L     RTN+3,XR1
+         CLC   0(,XR1),3(,XR1)                        ARE THE FIELDS EQUAL IN LENGTH ?
+         JNE   RETURN                                 IF NOT, NO XLATE
+         MVC   TRL+$MTFRM(2),2(,XR1)                  SET UP FROM FIELD
+         MVC   TRL+$MTTO(2),5(,XR1)                   SET UP TO FIELD
+         MVC   TRL+$MTLEN(2),0(,XR1)                  SET UP FIELD LENGTH
+         SLC   TRL+$MTFRM(2),TRL+$MTLEN               POINT AT LEFT SIZE OF FROM FIELD
+         SLC   TRL+$MTTO(2),TRL+$MTLEN                POINT AT LEFT SIZE OF TO FIELD
+         ALC   TRL+$MTLEN(2),ONE
+         L     8(,XR1),XR1                            TEST FOR ASCII OR EBCDIC
+         CLI   0(,XR1),C'A'                           IF NOT ASCII ...
+         JNE   TAG#E                                                   ASSUME EBCDIC
+         LA    ASCII,XR2                              ELSE LOAD ASCII TABLE
+         J     XLATE                                  THEN GO AND STORE IT
+TAG#E    LA    EBCDIC,XR2                             LOAD EBCDIC TABLE
+XLATE    ST    TRL+$MTTAB,XR2
+         $TRAN TRL-TRL
+         L     RTN+3,XR1
+         L     11(,XR1),XR1
+         MVC   0(1,XR1),TRL+$MTCMP                    PASS BACK RETURN CODE
+RETURN   ALC   RTN+3(2),TWELVE                        INCREMENT ADDRESS RECALL REGISTER
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+TWELVE   DC    XL2'000C'
+ONE      DC    XL2'0001'
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+TRL      $TRL  FROM-#,TO-#,LEN-#,TRT-ASCII
+ASCII    $TRTB CODE-A
+EBCDIC   $TRTB CODE-E
+         END

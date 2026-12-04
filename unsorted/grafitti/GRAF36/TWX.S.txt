@@ -1,0 +1,172 @@
+0001 H                                             05                     TWX
+0002 F* PROGRAM TO ENTER AND/OR UPDATE A MESSAGE SWITCHING MODULE
+0003 F*
+0004 FCRT     CP  F    1420            WORKSTN
+0005 F                                              KNUM       01
+0006 F                                              KID    WSID
+0007 E                    MSG         8  1
+0008 ICRT     NS  01   1 C1
+0009 I*
+0010 I                                        1   1 CODE
+0011 I                                        2   2 OPTION
+0012 I        NS  02   1 C2
+0013 I                                        1   1 CODE
+0014 I                                        2   90MSGIN
+0015 I                                       10  34 FROM
+0016 I                                       35  37 PLTTO
+0017 I                                       38  59 PLTAN
+0018 I                                       60  84 TO
+0019 I                                       85  87 PLTTOB
+0020 I                                       88 109 PLTONA
+0021 I                                      110 134 COP1
+0022 I                                      135 137 COP1L
+0023 I                                      138 159 FL0017
+0024 I                                      160 184 COP2
+0025 I                                      185 187 COP2L
+0026 I                                      188 209 FL0020
+0027 I                                      210 234 COP3
+0028 I                                      235 237 COP3L
+0029 I                                      238 259 FL0023
+0030 I                                      260 284 COP4
+0031 I                                      285 287 COP4L
+0032 I                                      288 309 FL0026
+0033 I                                      310 334 COP5
+0034 I                                      335 337 COP5L
+0035 I                                      338 359 FL0029
+0036 I                                      360 384 COP6
+0037 I                                      385 387 COP6L
+0038 I                                      388 409 FL0032
+0039 I                                      410 434 COP7
+0040 I                                      435 437 COP7L
+0041 I                                      438 459 FL0035
+0042 I                                      460 484 COP9
+0043 I                                      485 487 COP9L
+0044 I                                      488 509 FL0038
+0045 I                                      510 534 COP10
+0046 I                                      535 537 COP10L
+0047 I                                      538 559 FL0041
+0048 I                                      560 584 COP11
+0049 I                                      585 587 COP11L
+0050 I                                      588 609 FL0044
+0051 I                                      610 634 COP12
+0052 I                                      635 637 COP12L
+0053 I                                      638 659 FL0047
+0054 I        NS  03   1 C3
+0055 I                                        1   1 CODE
+0056 I                                        2  72 FL0099
+0057 I                                       73 328 M1
+0058 I                                      329 584 M2
+0059 I                                      585 840 M3
+0060 I                                      8411096 M4
+0061 I                                     10971351 M5
+0062 I                                     13511351 M6
+0063 I        NS  04   1 C4
+0064 I                                        1   1 CODE
+0065 I                                        2   9 MSG
+0066 I        NS  05   1 C5
+0067 I                                        1   1 CODE
+0068 I                                        2   9 MSG
+0069 I        NS  99
+0070 C                     SETOF                     515254
+0071 C   02                SETON                     51
+0072 C   02                EXCPT
+0073 C   03NKA             SETON                     51
+0074 C   03NKA             EXCPT
+0075 C   99                TIME           FL0005  60
+0076 C   99                MOVE FL0005    TIME    6
+0077 C   99
+0078 COR    KA             EXCPT
+0079 C   01      OPTION    COMP '1'                      10
+0080 C   01      OPTION    COMP '2'                      20
+0081 C   01      OPTION    COMP '3'                      30
+0082 C   01      OPTION    COMP '4'                      40
+0083 C   KG                SETON                     LR
+0084 C   KG                GOTO END
+0085 C   01N20N30
+0086 CANN40                GOTO END
+0087 C           END       TAG
+0088 C   01                EXSR SCRN01
+0089 C           SCRN01    BEGSR
+0090 C                     MOVEATIME      MSG,1
+0091 C                     MOVE UDATE     DATE    6
+0092 C                     MOVEADATE      MSG,5
+0093 C                     SETON                     50
+0094 C                     EXCPT
+0095 C                     SETOF                     50
+0096 C                     ENDSR
+0097 OCRT     E        99
+0098 O       OR        KA
+0099 O                                   K8 'SCRN01  '
+0100 O                         UDATE Y    8
+0101 O                         FL0005    16 '  .  .  '
+0102 O        E        50
+0103 O                                   K8 'SCRN02  '
+0104 O                         UDATE Y    8
+0105 O                         FL0005    16 '  .  .  '
+0106 O                 10                34 'MESSAGE CREATE'
+0107 O                 20                34 'MESSAGE UPDATE'
+0108 O                         MSG       42
+0109 O                         FROM      67
+0110 O                         PLTTO     70
+0111 O                         PLTAN     92
+0112 O                         TO       117
+0113 O                         PLTTOB   120
+0114 O                         PLTONA   142
+0115 O                         COP1     167
+0116 O                         COP1L    170
+0117 O                         FL0017   192
+0118 O                         COP2     217
+0119 O                         COP2L    220
+0120 O                         FL0020   242
+0121 O                         COP3     267
+0122 O                         COP3L    270
+0123 O                         FL0023   292
+0124 O                         COP4     317
+0125 O                         COP4L    320
+0126 O                         FL0026   342
+0127 O                         COP5     367
+0128 O                         COP5L    370
+0129 O                         FL0029   392
+0130 O                         COP6     417
+0131 O                         COP6L    420
+0132 O                         FL0032   442
+0133 O                         COP7     467
+0134 O                         COP7L    470
+0135 O                         FL0035   492
+0136 O                         COP9     517
+0137 O                         COP9L    520
+0138 O                         FL0038   542
+0139 O                         COP10    567
+0140 O                         COP10L   570
+0141 O                         FL0041   592
+0142 O                         COP11    617
+0143 O                         COP11L   620
+0144 O                         FL0044   642
+0145 O                         COP12    667
+0146 O                         COP12L   670
+0147 O                         FL0047   692
+0148 O        E        51
+0149 O                                   K8 'SCRN03  '
+0150 O                         UDATE Y    8
+0151 O                         FL0005    16 '  .  .  '
+0152 O                 10                34 'MESSAGE CREATE'
+0153 O                 20                34 'MESSAGE UPDATE'
+0154 O                         MSG       42
+0155 O                         TO        44
+0156 O                         PLTTO     46
+0157 O                         FL0005    70
+0158 O                         PLTTOB   141
+0159 O                         M1       397
+0160 O                         M2       652
+0161 O                         M3       907
+0162 O                         M4      1162
+0163 O                         M5      1417
+0164 O                         M6      1420
+0165 O        E        52
+0166 O                                   K8 'SCRN04  '
+0167 O                         UDATE Y    8
+0168 O                         FL0005    16
+0169 O        E        54
+0170 O                                   K8 'SCRN05  '
+0171 O                         UDATE Y    8
+0172 O                         FL0005    16

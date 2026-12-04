@@ -1,0 +1,676 @@
+0001 SCOPY      0124 Y    YY                                   DG
+0002 D        00270427Y               Y       Y        CC O P Y   P R O C E D UX
+0003 D R E
+0004 D        00550614Y                                CThis procedure creates X
+0005 Da duplicate copy of a disk file.
+0006 D        00500812Y                                CInput file name........X
+0007 D...........................
+0008 DPRAM1   0008086301 YB                 Y   Y
+0009 D        00500912Y                                COutput file name.......X
+0010 D...........................
+0011 DPRAM2   0008096302 YB                 Y   Y
+0012 D        00501012Y                                CDelete input file......X
+0013 D...........................
+0014 DPRAM03  0008106303 YA                 Y   Y
+0015 D        00471114Y                                CIf "DELETE" is entered X
+0016 Dthen the file is renamed
+0017 D        00461214Y                                Cand the following paramX
+0018 Deters will not be used.
+0019 D        00501312Y                                CFile retention code (P,X
+0020 DT).........................
+0021 DPARM04  0001136304 YA                 Y   Y
+0022 DPRAM04X 0007136551 Y          Y     Y
+0023 D        00501412Y                                CFile date (input & outpX
+0024 Dut)........................
+0025 DPRAM05  0006146305 YN   Z             Y   Y
+0026 DPRAM05X 0002147051 Y          Y     Y
+0027 D        00501512Y                                CShare input file (SHR).X
+0028 D...........................
+0029 DPRAM06  0003156306 YA                 Y   Y
+0030 DPRAM06X 0005156751 Y          Y     Y
+0031 D        00501612Y                                COutput file location (AX
+0032 D1,A2,nnnnnn)...............
+0033 DPRAM07  0008166307 YB                 Y   Y
+0034 D        00172364Y                                CCK4 Place on JOBQ
+0035 D        00102464Y                                CCK7 Cancel
+0036 SDISPKEY   0124 Y    YY                                   DG
+0037 D        00180232Y               Y       Y        CDISPKEY PROCEDURE
+0038 D        00420420Y                                CDisplay records by key X
+0039 Dfrom an index file.
+0040 D        00440707Y                                CFile name..............X
+0041 D.....................
+0042 DPRAM1   0008075201 YB                     Y
+0043 D        00010861Y                     Y   Y      C1
+0044 D        00010871Y                     Y   Y      C1
+0045 D        00240952Y                     Y   Y      C12345678901234567890123X
+0046 D4
+0047 D        00441007Y                                CStarting key...........X
+0048 D.....................
+0049 DPRAM234 00241052Y  Y                      Y
+0050 D        00441107Y                                CEnding key.............X
+0051 D.....................
+0052 DPRAM567 00241152Y  Y                      Y
+0053 D        00441510Y                                CNOTE: Key should be lefX
+0054 Dt adjusted
+0055 D        00361616Y                                CMaximum key length is 2X
+0056 D4 characters.
+0057 D        00211716Y                                CKey cannot be packed.
+0058 D        00172458Y                                CCK7 Cancel job
+0059 SCOPYIT
+0060 D        00080234Y                                CCOPYDISK
+0061 D        00450402Y                                CFUNCTION - 1. INITIALIZX
+0062 DE DISKETTES
+0063 D        00450502Y                                C           2. COPY THE X
+0064 DCONTENTS OF A DISKETTE
+0065 D        00210702Y                                CVOLUME ID DISKETTE 1
+0066 D        00080729Y  Y                  Y   Y
+0067 D        00210802Y                                CVOLUME ID DISKETTE 2
+0068 D        00080829Y  Y                  Y   Y
+0069 D        00210902Y                                CVOLUME ID DISKETTE 3
+0070 D        00080929Y  Y                  Y   Y
+0071 D        00211002Y                                CVOLUME ID DISKETTE 4
+0072 D        00081029Y  Y                  Y   Y
+0073 D        00211102Y                                CVOLUME ID DISKETTE 5
+0074 D        00081129Y  Y                  Y   Y
+0075 D        00211202Y                                CVOLUME ID DISKETTE 6
+0076 D        00081229Y  Y                  Y   Y
+0077 D        00211302Y                                CVOLUME ID DISKETTE 7
+0078 D        00081329Y  Y                  Y   Y
+0079 D        00211402Y                                CVOLUME ID DISKETTE 8
+0080 D        00081429Y  Y                  Y   Y
+0081 D        00211502Y                                CVOLUME ID DISKETTE 9
+0082 D        00081529Y  Y                  Y   Y
+0083 D        00211602Y                                CVOLUME ID DISKETTE 10
+0084 D        00081629Y  Y                  Y   Y
+0085 D        00341902Y                                CSINGLE (S) OR MAGAZINE X
+0086 D(M) SUPPORT
+0087 D        00011940Y  Y                  Y   Y       M
+0088 D        00071945Y  Y          Y     Y
+0089 D        00202133Y                                CPRESS CK24 TO CANCEL
+0090 SSETUP
+0091 D        00150229Y                                CSETUP PROCEDURE
+0092 D        00690403Y                                CTHIS PROCEDURE BUILDS AX
+0093 D FILE WITH THE CORRECT SPECIFICATIONS AND NAME
+0094 D        00690503Y                                CFOR DFU TO TEST THE EXIX
+0095 DSTANCE OF IT.  DFU DOES NOT HAVE THE PROVISION
+0096 D        00400603Y                                CFOR LABELS TO BE USED DX
+0097 DURING SETUP TIME.
+0098 D        00230811Y                                CENTER FILE NAME ------>
+0099 D        00080841Y  Y            Y     Y   Y
+0100 D        00301003Y                                CLIMIT CHOICE TO THE FOLX
+0101 DLOWING:
+0102 D        00701203Y                     Y          CSYSTEM > COIL     MAPICX
+0103 DS   TOOLING
+0104 D        00701303Y                                C         COILFL   CUSMAX
+0105 DS   TTOOLDI
+0106 D        00701403Y                                C         NEWCOIL  EMPDEX
+0107 DD   TEMPLOY
+0108 D        00701503Y                                C                  EMPMAX
+0109 DS   TDETAIL
+0110 D        00701603Y                                C                  EMPSCX
+0111 DL   TBATCHS
+0112 D        00701703Y                                C                  GELMAX
+0113 DS   TTRAN
+0114 D        00701803Y                                C                  ITEMAX
+0115 DS
+0116 D        00701903Y                                C                  ITEMBX
+0117 DL
+0118 D        00702003Y                                C                  SHPMAX
+0119 DS
+0120 D        00702103Y                                C                  VENNAX
+0121 DM
+0122 D        00202336Y                                CPRESS CK24 TO CANCEL
+0123 SCLEAR
+0124 D        00380222Y                                CCLEAR LDA AND EXTERNAL X
+0125 DSWITCH SETTINGS
+0126 D        00280506Y                                CSELECT OPTION DESIRED  X
+0127 D(Y/N)
+0128 D        00440608Y                                CClear LDA (Local Data AX
+0129 Drea).................
+0130 D        00010656Y  Y                  Y   Y       Y
+0131 D        00070660Y  Y          Y     Y
+0132 D        00440708Y                                CClear External Switch SX
+0133 Dettings (U1 to U8)...
+0134 D        00010756Y  Y                  Y   Y       Y
+0135 D        00070760Y  Y          Y     Y
+0136 D        00201934Y                                CPress CK24 to Cancel
+0137 SISAM
+0138 D        00140330Y                                CISAM PROCEDURE
+0139 D        00600505Y                                CTHIS PROCEDURE BUILDS AX
+0140 DN INDEXED FILE FROM A SEQUENTIAL FILE
+0141 D          500706Y                                CFILE LABEL             X
+0142 D
+0143 D        00330809Y                                CINPUT FILE LABEL ......X
+0144 D..........
+0145 D        00080845Y  Y                  Y   Y
+0146 D        00330909Y                                COUTPUT FILE LABEL .....X
+0147 D..........
+0148 D        00080945Y  Y                  Y   Y
+0149 D          501106Y                                CKEY INFORMATION        X
+0150 D
+0151 D        00331209Y                                CKEY LENGTH ............X
+0152 D..........
+0153 D        00021245Y  YN                 Y   Y
+0154 D        00061250Y  Y          Y     Y
+0155 D        00331309Y                                CKEY POSITION ..........X
+0156 D..........
+0157 D        00041345Y  YN                 Y   Y
+0158 D        00041352Y  Y          Y     Y
+0159 D        00361506Y                                CNUMBER OF RECORDS TO ALX
+0160 DLOCATE ......
+0161 D        00081545Y  YN                 Y   Y
+0162 D        00611608Y                                C(DEFAULTS TO SAME NUMBEX
+0163 DR OF RECORDS AS INPUT FILE ALLOCATION)
+0164 D        00201929Y                                CPRESS CK24 TO CANCEL
+0165 SDISPMSG
+0166 D        00180328Y                                CDISPMSG PROCEDURE
+0167 D        00650503Y                                CTHIS PROCEDURE DISPLAYSX
+0168 D THE MESSAGE STATEMENT ASSOCIATED WITH A
+0169 D        00140603Y                                CMESSAGE NUMBER
+0170 D        00230809Y                                CMESSAGE MEMBER.........
+0171 D        00080835Y  Y                  Y   Y
+0172 D        00230909Y                                CLIBRARY NAME ..........
+0173 D        00080935Y  Y                  Y   Y
+0174 D        00231009Y                                CMESSAGE MEMBER NUMBER..
+0175 D        00041035Y  YN   Z             Y   Y
+0176 D        00041042Y  Y          Y     Y
+0177 D        00201932Y                                CPRESS CK24 TO CANCEL
+0178 SDISPMENU
+0179 D        00180328Y                                CDISPMENU PROCEDURE
+0180 D        00650503Y                                CTHIS PROCEDURE DISPLAYSX
+0181 D THE PROCEDURE STATEMENT ASSOCIATED WITH A
+0182 D        00760603Y                                CMENU OPTION, AND  ---OPX
+0183 DTIONALLY--- EXECUTES THE STATEMENT
+0184 D        00230809Y                                CMENU NAME .............
+0185 D        00060835Y  Y                  Y   Y
+0186 D        00020844Y  Y          Y     Y
+0187 D        00230909Y                                CLIBRARY NAME ..........
+0188 D        00080935Y  Y                  Y   Y
+0189 D        00231009Y                                CMENU OPTION NUMBER ....
+0190 D        00041035Y  YN   Z             Y   Y
+0191 D        00041042Y  Y          Y     Y
+0192 D        00201932Y                                CPRESS CK24 TO CANCEL
+0193 SSAVLDA
+0194 D        00340225Y                                CSAVE/RESTORE LDA (LOCALX
+0195 D DATA AREA)
+0196 D        00740403Y                                CThis procedure saves orX
+0197 D restores the LDA.  The LDA is saved as a disk file
+0198 D        00740503Y                                Cwith a label (LDA.XXX wX
+0199 Dhere XXX is supplied by the user).  This is useful
+0200 D        00740603Y                                Cfor testing purposes, rX
+0201 Destarting procedures, and transfering control
+0202 D        00740703Y                                Cbetween systems. To vieX
+0203 Dw or change the disk file use FDISP.
+0204 D        00480913Y                                CIDENTIFICATION NUMBER  X
+0205 DLDA.XXX or ANY VALID     )
+0206 D        00040965Y  Y            Y     Y   Y       LDA.
+0207 D        00040971Y  Y     Y      Y     Y   Y
+0208 D        00461015Y                                CFILE NAME (up to eight X
+0209 Ddigit alpha numberic)
+0210 D        00461115Y                                CNOTE:  "ALL" can be useX
+0211 Dd only if you want to
+0212 D        00461215Y                                C       CLEAR all the LDX
+0213 DA group files on disk
+0214 D        00501413Y                                CACTION DESIRED         X
+0215 D
+0216 D        00461515Y                                CCLEAR   - Removes the LX
+0217 DDA group files
+0218 D        00081565Y  Y            Y     Y   Y
+0219 D        00461615Y                                C          specified froX
+0220 Dm disk
+0221 D        00461715Y                                CSAVE    - Saves the curX
+0222 Drent version of LDA
+0223 D        00461815Y                                CRESTORE - Restores the X
+0224 Dspecified copy of LDA,
+0225 D        00461915Y                                C          leaving the fX
+0226 Dile on disk
+0227 D        00462015Y                                CRESTCLR - Restores the X
+0228 Dspecified copy of LDA,
+0229 D        00462115Y                                C          and removes tX
+0230 Dhe file from disk
+0231 D        00512215Y                                C                      CX
+0232 DK 23 File layout of LDA.XXX
+0233 D        00512415Y                                C                      CX
+0234 DK 24 Cancel Job
+0235 SLDAFILE
+0236 D        00340224Y                                CSAVE/RESTORE LDA (LOCALX
+0237 D DATA AREA)
+0238 D        00340324Y                                C     FILE LAYOUT OF LDAX
+0239 D.XXX
+0240 D        00310606Y                                CFILE ORGANIZATION - SEQX
+0241 DUENTIAL
+0242 D        00310706Y                                CFILE LENGTH - 300      X
+0243 D
+0244 D        00490910Y                                CDESCRIPTION OF FIELD COX
+0245 DNTENTS           POSITIONS
+0246 D        00491010Y                                CLDA contents           X
+0247 D                 001   256
+0248 D        00491110Y                                CEXTERNAL SWITCH SETTINGX
+0249 DS (U1 - U8)      257   262
+0250 D        00491210Y                                C   (stored as 0 or 1 inX
+0251 D each of eight
+0252 D        00491310Y                                C   one-position fields)X
+0253 D
+0254 D        00491410Y                                CSYSTEM DATE/TIME (formaX
+0255 Dt of date        263   274
+0256 D        00491510Y                                C   depends on configuraX
+0257 Dtion of system)
+0258 D        00491610Y                                CUnused                 X
+0259 D                 275   300
+0260 D        00462131Y                                CPress  ENTER/Rec Adv toX
+0261 D return to entry screen
+0262 D        00462231Y                                C       CK 24 to Cancel X
+0263 DJob
+0264 SDISPDIR
+0265 D        00170230Y                                CDISPDIR PROCEDURE
+0266 D        00700404Y                                CThis procedure displaysX
+     D (or prints as evoked job) the directory of the
+0266 D        00170504Y                                Clibrary specified
+0268 D        00400714Y                                CTYPE OF MEMBER DESIRED X
+0269 Dor SYSTEM  ......
+0270 D        00080758Y  Y          Y Y     Y   Y
+0271 D        00400814Y                                C(SOURCE/PROC/LOAD/SUBR/X
+0272 DLIBRARY)
+0273 D        00401014Y                                CLIBRARY NAME ..........X
+0274 D.................
+0275 D        00081058Y  Y            Y     Y   Y
+0266 D        00401214Y                                COUTPUT (CRT/PRINTER) ..X
+     D.................
+0266 D        00081258Y  Y            Y     Y   Y       CRT
+0276 D        00141933Y                                C CK 24 CANCEL
+0277 SRTNCODE
+0278 D        00120234Y                                CRETURN CODES
+0279 D        00160304Y                                CCODE     MEANING
+0280 D        00720404Y                                C0000     The previous jX
+0281 Dob step terminated normally or this step is the
+0282 D        00720504Y                                C             first stepX
+0283 D in the job
+0284 D        00720604Y                                C1002     Warning errorsX
+0285 D were encountered in COBOL compile
+0286 D        00720704Y                                C1004     Conditional erX
+0287 Drors were encountered in COBOL compile
+0288 D        00720804Y                                C1008     Terminal errorX
+0289 Ds were encountered in the previous job step
+0290 D        00720904Y                                C             (ASM,FORMAX
+0291 DT,FORTRAN,OLE,RPG,or WSU)
+0292 D        00721004Y                                C1312     The previous jX
+0293 Dob step was a MRT program that terminated without
+0294 D        00721104Y                                C             releasing X
+0295 Dthe display station
+0296 D        00721204Y                                C1990     The $HELP utilX
+0297 Dity was requested to run a MRT procedure
+0298 D        00721304Y                                C1991     Operator canceX
+0299 Dled $HELP using CK 07
+0300 D        00721404Y                                C2001-                  X
+0301 D
+0302 D        00721504Y                                C 2024    Command keys 1X
+0303 D through 24 returned from the PROMPT screen
+0304 D        00721604Y                                C2090     Roll up key   X
+0305 D
+0306 D        00721704Y                                C2091     Roll down key X
+0307 D
+0308 D        00721804Y                                C2092     Help key      X
+0309 D
+0310 D        00721904Y                                C2093     Record BackspaX
+0311 Dce key
+0312 D        00722004Y                                C3721     The operator cX
+0313 Danceled the previous job step by selecting the 2
+0314 D        00722104Y                                C            option in rX
+0315 Desponse to a message, or the previous step was a
+0316 D        00722204Y                                C            MRT programX
+0317 D and the operator released the display station by
+0318 D        00722304Y                                C            interruptinX
+0319 Dg the MRT program (by pressing ATTN key)
+0320 D        00722404Y                                C8158     The SSP-ICF seX
+0321 Dssion abnormally ended.
+0322 STESTSYS
+0323 D        00170233Y                                CTESTSYS PROCEDURE
+0324 D        00660405Y                                CThis procedure tests foX
+0325 Dr the existance of a specified member as a
+0326 D        00660505Y                                Csource, load, procedureX
+0327 D, and subroutine on a specified library.
+0328 D        00200815Y                                CMEMBER NAME ........
+0329 DFL0005  00080838Y  Y            Y     Y   Y
+0330 D        00200915Y                                CLIBRARY NAME .......
+0331 D        00080938Y  Y            Y     Y   Y
+0332 D        00241930Y                                CPress CK24 to Cancel JoX
+0333 Db
+0334 SRENAMEL
+0335 D        00170231Y                                CRENAMEL PROCEDURE
+0336 D        00630406Y                                CThis procedure renames X
+0337 Da library member in a specified library.
+0338 D        00430617Y                                CType of library member X
+0339 D
+0340 D        00430717Y                                C  (SOURCE/PROC/SUBR/LOAX
+0341 DD) .................
+0342 D        00080764Y  Y            Y     Y   Y
+0343 D        00430817Y                                COld member name .......X
+0344 D....................
+0345 D        00080864Y  Y     Y      Y     Y   Y
+0346 D        00430917Y                                CNew member name .......X
+0347 D....................
+0348 D        00080964Y  Y            Y     Y   Y
+0349 D        00431017Y                                CLibrary name ..........X
+0350 D....................
+0351 D        00081064Y  Y            Y     Y   Y       #LIBRARY
+0352 D        00431117Y                                CTo replace an existing X
+0353 Dlibrary member
+0354 D        00431217Y                                C  (enter REPLACE)......X
+0355 D....................
+0356 D        00081264Y  Y            Y     Y   Y
+0357 D        00242238Y                                CPress CK24 to Cancel JoX
+0358 Db
+0359 SRPGEVOKE
+0360 D        00180232Y               Y       Y        CRPGEVOKE PROCEDURE
+0361 D        00730405Y                                CThis procedure evokes tX
+0362 Dhe RPG II compiler, therefore does not tie up JOBQ
+0363 D        00630605Y                                CName Of Source Program X
+0364 DTo Be Compiled..........................
+0365 D        00080670Y  Y            Y
+0366 D        00630805Y                                CNumber Of Blocks For $SX
+0367 DOURCE File (1-999)......................
+0368 D        00030870Y  Y            Y                 20
+0369 D        00050875Y  Y          Y     Y
+0370 D        00631005Y                                CNumber Of Blocks For $WX
+0371 DORK File (1-999)........................
+0372 D        00031070Y  Y            Y                 20
+0373 D        00051075Y  Y          Y     Y
+0374 D        00631205Y                                CInformational Messages X
+0375 D(HALT/NOHALT/REPLACE/NOSTOP)............
+0376 D        00081270Y  Y            Y                 HALT
+0377 D        00631405Y                                CInput Library Name For X
+0378 DSource Member...........................
+0379 D        00081470Y  Y            Y                 #LIBRARY
+0380 D        00631605Y                                COutput Library Name ForX
+0381 D RPG II Load Member.....................
+0382 D        00081670Y  Y            Y                 #LIBRARY
+0383 D        00631805Y                                CMRTMAX Value (0-99)....X
+0384 D........................................
+0385 D        00021870Y  Y            Y                 0
+0386 D        00061874Y  Y          Y     Y
+0387 D        00632005Y                                CNEP (YES/NO)...........X
+0388 D........................................
+0389 D        00032070Y  Y            Y                 NO
+0390 D        00052075Y  Y          Y     Y
+0391 D        00632205Y                                CGeneral Console Screen X
+0392 DFormats (GEN/NOGEN/GEN960)..............
+0393 D        00062270Y  Y            Y                 NOGEN
+0394 D        00022278Y  Y          Y     Y
+0395 D        00242405Y                                CXREF (YES-1 / NO-0) ...X
+0396 D.
+0397 D        00012431Y  Y            Y                 0
+0398 D        00072434Y  Y          Y     Y
+0399 D        00242445Y                                CPress CK07 To Cancel JoX
+0400 Db
+0401 STRUNCS
+0402 D        00160233Y                                CTRUNCS PROCEDURE
+0403 D        00670406Y                                CThis procedure will blaX
+0404 Dnk out positions 81 to 96 of source members.
+0405 D        00670506Y                                CThis will get rid of anX
+0406 Dy audit trail material from the System/34
+0407 D        00670606Y                                Clibrary maintenance andX
+0408 D save library space.
+0409 D        00250913Y                                CSource Member Name ....X
+0410 D.
+0411 D           8 940Y  Y            Y     Y   Y
+0412 D        00251013Y                                CLibrary Name ..........X
+0413 D.
+0414 D           81040Y  Y            Y     Y   Y
+0415 D        00251841Y                                C Press CK24 To Cancel JX
+0416 Dob
+0417 SWSUEVOKE
+0418 D        00180230Y               Y       Y        CWSUEVOKE PROCEDURE
+0419 D        00620409Y                                CThis procedure EVOKES tX
+0420 Dhe WORK STATION UTILITY Compiler.  WSU
+0421 D        00620509Y                                Callows creation and opeX
+0422 Dration of interactive data entry, data
+0423 D        00620609Y                                Cedit, and data creationX
+0424 D programs. WSUEVOKE frees up the JOBQ.
+0425 D        00530809Y                                CSource Program Name ...X
+0426 D..............................
+0427 D        00080865Y  Y            Y
+0428 D        00531009Y                                CLibrary Name ..........X
+0429 D..............................
+0430 D        00081065Y  Y            Y                 #LIBRARY
+0431 D        00531209Y                                CStop Option ...........X
+0432 D..............................
+0433 D        00071265Y  Y            Y                 HALT
+0434 D        00011275Y  Y          Y     Y
+0435 D        00531409Y                                CPrint WSU Source (LIST/X
+0436 DNOLIST/NOLISTW/NOLISTS) ......
+0437 D        00071465Y  Y            Y                 LIST
+0438 D        00011475Y  Y          Y     Y
+0439 D        00531609Y                                CNumber Of Blocks For WoX
+0440 Drk File (1-999) ..............
+0441 D        00031665Y  Y            Y                 50
+0442 D        00051670Y  Y          Y     Y
+0443 D        00531809Y                                CGeneration Option (PROCX
+0444 D/NOPROC/PGM) .................
+0445 D        00061865Y  Y            Y                 PROC
+0446 D        00021873Y  Y          Y     Y
+0447 D        00532009Y                                CCross Reference Level (X
+0448 D0/1/2) .......................
+0449 D        00012065Y  Y            Y                 1
+0450 D        00072068Y  Y          Y     Y
+0451 D          202440Y                                CPRESS CK07 TO CANCEL
+0452 SIORG
+0453 D        00140232Y                                CIORG PROCEDURE
+0454 D        00680409Y                                CThis procedure reorganiX
+0455 Dzes an indexed file.  This is not the same
+0456 D        00680509Y                                Cas a keysort.  The fileX
+0457 D will be re-created so that the data records
+0458 D        00680609Y                                Cwill be in the same ordX
+0459 Der as the keys, improving performance when
+0460 D        00680709Y                                Cfile is accessed sequenX
+0461 Dtially by key.  A keysort will be performed
+0462 D        00680809Y                                Cbefore and after runninX
+0463 Dg this procedure.
+0464 D        00171118Y                                C File Name ......
+0465 D        00081139Y  Y            Y     Y   Y
+0466 D        00242041Y                                CPress CK24 To Cancel JoX
+0467 Db
+0468 SMEVOKE
+0469 D        00180328Y                                CMEVOKE PROCEDURE
+0470 D        00650503Y                                CTHIS PROCEDURE DISPLAYSX
+0471 D THE PROCEDURE STATEMENT ASSOCIATED WITH A
+0472 D        00760603Y                                CMENU OPTION, AND  ---OPX
+0473 DTIONALLY--- EVOKES THE STATEMENT
+0474 D        00230809Y                                CMENU NAME .............
+0475 D        00060835Y  Y                  Y   Y
+0476 D        00020844Y  Y          Y     Y
+0477 D        00230909Y                                CLIBRARY NAME ..........
+0478 D        00080935Y  Y                  Y   Y
+0479 D        00231009Y                                CMENU OPTION NUMBER ....
+0480 D        00041035Y  YN   Z             Y   Y
+0481 D        00041042Y  Y          Y     Y
+0482 D        00201932Y                                CPRESS CK24 TO CANCEL
+0483 SMJOBQ
+0484 D        00180328Y                                C MJOBQ PROCEDURE
+0485 D        00650503Y                                CTHIS PROCEDURE DISPLAYSX
+0486 D THE PROCEDURE STATEMENT ASSOCIATED WITH A
+0487 D        00760603Y                                CMENU OPTION, AND  ---OPX
+0488 DTIONALLY--- SUBMITS IT TO THE JOBQ
+0489 D        00230809Y                                CMENU NAME .............
+0490 D        00060835Y  Y                  Y   Y
+0491 D        00020844Y  Y          Y     Y
+0492 D        00230909Y                                CLIBRARY NAME ..........
+0493 D        00080935Y  Y                  Y   Y
+0494 D        00231009Y                                CMENU OPTION NUMBER ....
+0495 D        00041035Y  YN   Z             Y   Y
+0496 D        00041042Y  Y          Y     Y
+0497 D        00201932Y                                CPRESS CK24 TO CANCEL
+0498 SPRINTLST
+0499 D        00180231Y                                CPRINTLST PROCEDURE
+0500 D        00470504Y                                CThis procedure prints tX
+0501 Dhe last record of a file
+0502 D        00100810Y                                CFILE LABEL
+0503 D        00080824Y  Y            Y     Y   Y
+0504 D        00202039Y                                CPress CK24 to Cancel
+0505 SCMENU
+0506 D        00210231Y                                CBUILD CUSTOMIZED MENU
+0507 D        00050257Y                                CCMENU
+0508 D        00640503Y                                CSOURCE MEMBER TO CONTAIX
+0509 DN THE MENU OPTION COMMANDS (XXXXXX##)
+0510 D        00580609Y                                CAND DISPLAY TEXT (XXXXXX
+0511 DX).................................
+0512 D        00060669Y  Y            Y     Y   Y
+0513 D        00020677Y  Y          Y     Y
+0514 D        00640903Y                                CLIBRARY NAME...........X
+0515 D.........................................
+0516 D        00080969Y  Y            Y     Y   Y
+0517 D        00201938Y                                CPRESS CK07 TO CANCEL
+0518 SDELTFORM
+0519 D        00180232Y                                CDELTFORM PROCEDURE
+0520 D        00690504Y                                CTHIS PROCEDURE WILL DELX
+0521 DETE ALL SPOOL ENTRIES WITH A SPECIFIED FORMSNO
+0522 D        00070815Y                                CFORMSNO
+0523 D        00040826Y  Y            Y     Y   Y
+0524 D        00040833Y  Y          Y     Y
+0525 D        00241936Y                                CPRESS CK24 TO CANCEL JOX
+0526 DB
+0527 SCATMAG
+0528 D        00160236Y                                CCATMAG PROCEDURE
+0529 D        00670404Y                                CThis procedure displaysX
+0530 D or prints the VTOC (Catalog) of the
+0529 D        00280504Y                                Cmagazine locations enteX
+     Dred.
+0531 D        00320608Y                                CEnter the magazine slotX
+0532 Ds desired
+0533 D        00040645Y  Y            Y     Y   Y
+0534 D        00040652Y  Y          Y     Y
+0535 D        00160713Y                                CS1         M1
+0536 D        00160813Y                                CS2         M2
+0537 D        00160913Y                                CS3         M12
+0538 D        00161013Y                                CS12
+0539 D        00161113Y                                CS13
+0540 D        00161213Y                                CS123
+0541 D        00161313Y                                CS23
+0529 D        00231608Y                                COutput (CRT or PRINTER)
+0529 D        00081636Y  Y            Y     Y   Y       CRT
+0542 D        00242040Y                                CPress CK24 To Cancel JoX
+0543 Db
+0544 SRECMOD
+0545 D        00160235Y                                CRECMOD PROCEDURE
+0546 D        00720407Y                                CCOPIES A SOURCE PROGRAMX
+0547 D INTO FILE FORMAT (WILL HAVE SAME NAME AS SOURCE)
+0548 D        00120615Y                                CSOURCE NAME
+0549 D           8 630Y  Y            Y     Y   Y
+0550 D        00120715Y                                CLIBRARY NAME
+0551 D           8 730Y  Y            Y     Y   Y
+0552 D        00201832Y                                CPRESS CK24 TO CANCEL
+0553 SOMIT
+0554 D        00140233Y                                COMIT PROCEDURE
+0555 D        00730404Y                                CThis procedure does an X
+0556 Dorganize with a delete and returns the file to it.
+0557 D        00410710Y                                CFile Label.............X
+0558 D..................
+0559 D        00080754Y  Y                  Y   Y
+0560 D        00410810Y                                CDelete Position .......X
+0561 D..................
+0562 D        00040854Y  YN   Z             Y   Y       0001
+0563 D        00040861Y  Y          Y     Y
+0564 D        00410910Y                                CDelete Code ...........X
+0565 D..................
+0566 D        00010954Y  Y                  Y   Y       X
+0567 D        00070958Y  Y          Y     Y
+0568 D        00411010Y                                CRetain Code  (T,P).....X
+0569 D..................
+0570 D        00011054Y  Y                  Y   Y       T
+0571 D        00071058Y  Y          Y     Y
+0572 D        00411110Y                                CWork File Name (DefaultX
+0573 Ds to WS.OMIT).....
+0574 D        00081154Y  Y                  Y   Y
+0575 D        00251736Y                                CPress CK 24 To Cancel JX
+0576 Dob
+0577 SUTLTXT
+0578 D        00160230Y                                CUTLTXT PROCEDURE
+0579 D        00300324Y                                CUTILITY TEXT EDITING PRX
+0580 DOCESSOR
+0581 D        00540604Y                                CEnter original documentX
+0582 D name .........................
+0583 D        00080661Y  Y                  Y   Y
+0584 D        00540704Y                                CEnter new document nameX
+0585 D ..............................
+0586 D        00080761Y  Y                  Y   Y
+0587 D        00540804Y                                CLibrary name for the doX
+0588 Dcument to be stored ...........
+0589 D        00080861Y  Y                  Y   Y
+0590 D        00540904Y                                CRegion Size (24 to 64) X
+0591 D...............................
+0592 D        0002 961Y  Y                  Y   Y       24
+0593 D        0006 966Y  Y          Y     Y
+0594 D        00541004Y                                CPrinter ...............X
+0595 D...............................
+0596 D        00021061Y  Y                  Y   Y       P1
+0597 D        00061066Y  Y          Y     Y
+0598 D        00241538Y                                CPress CK24 to Cancel JoX
+0599 Db
+0600 D        00731804Y                                CNotes:  1) A 25 block lX
+0601 Dibrary will be built if the library does not
+0602 D        00731904Y                                C           exist on theX
+0603 D system.
+0604 D        00732004Y                                C        2) The system iX
+0605 Ds supported by the help key.
+0606 D        00732104Y                                C        3) In order to X
+0607 Dobtain a copy of the document press the print key.
+0608 D        00732204Y                                C        4) The documentX
+0609 D name EXAMPLE contains a set of run instructions
+0610 D        00732304Y                                C           for the systX
+0611 Dem.
+0608 D        00732404Y                                C        5) The documentX
+0607 D is stored as a source member (@xxxxxx).
+     SREPEAT
+     D        00160232Y               Y                CREPEAT PROCEDURE
+     D        00710405Y               Y                CThis procedure will calX
+     Dl the procedure you input and will redisplay the
+     D        00360505Y               Y                Cscreen with the parametX
+     Ders you input
+     D        00150715Y               Y                CPROCEDURE .....
+     D        00080734Y  Y            Y     Y   Y
+     D        00150815Y               Y                CParameter 1 ...
+     D        00080834Y  Y            Y     Y   Y
+     D        00150915Y               Y                CParameter 2 ...
+     D        00080934Y  Y            Y     Y   Y
+     D        00151015Y               Y                CParameter 3 ...
+     D        00081034Y  Y            Y     Y   Y
+     D        00151115Y               Y                CParameter 4 ...
+     D        00081134Y  Y            Y     Y   Y
+     D        00151215Y               Y                CParameter 5 ...
+     D        00081234Y  Y            Y     Y   Y
+     D        00151315Y               Y                CParameter 6 ...
+     D        00081334Y  Y            Y     Y   Y
+     D        00151415Y               Y                CParameter 7 ...
+     D        00081434Y  Y            Y     Y   Y
+     D        00151515Y               Y                CParameter 8 ...
+     D        00081534Y  Y            Y     Y   Y
+     D        00151615Y               Y                CParameter 9 ...
+     D        00081634Y  Y            Y     Y   Y
+     D        00151715Y               Y                CParameter 10 ..
+     D        00081734Y  Y            Y     Y   Y
+     D        00621909Y                     Y          C                   COMMX
+     DAND KEY USAGE
+     D        00622009Y               Y       Y        CCALL    EVOKE    JOBQ  X
+     D    LIBRARY
+     D        00622109Y               Y                CEnter   CK01     CK02  X
+     D    GRAF
+     D        00622209Y               Y                CCK03    CK04     CK05  X
+     D    AMALIB       CK24 - Cancel
+     SZTITLE
+     D        00160233Y                                CZTITLE PROCEDURE
+     D        00790405Y                                CThe function of this prX
+     Docedure is to produce a skeleton source member
+     D        00790505Y                                Cwith the title of the pX
+     Drogram in enlarged letters at the top, and several
+     D          790605Y                                Clines of heading for caX
+     Dtegories such as revisions, and indicator usage
+     D        00170916Y                                CTITLE OF PROGRAM
+     D        00060936Y  Y                  Y   Y
+     D        00020944Y  Y          Y     Y
+     D        00541016Y                                C  (Note that the sourceX
+     D member will be stored with the
+     D        00541116Y                                C   name LISTxx, where xX
+     Dx is your WS ID)
+     D        00421316Y                                CLIBRARY NAME WHERE YOU X
+     DWANT SOURCE MEMBER
+     D        00081361Y  Y                  Y   Y       #LIBRARY
+     D        00201740Y                                CPress CK24 to Cancel

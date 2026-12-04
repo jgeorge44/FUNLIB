@@ -1,0 +1,72 @@
+0001 SPRTMENU1  0124      YY                                   5GU
+0002 DFL0001  00070103Y                                CPRTMENU
+0003 DFL0002  00080173Y                                CPRTMENU1
+0004 DFA0005  00120369Y                                COPTIONAL-(O)
+0005 DFL0003  00150433Y               Y                CP R T M E N U
+0006 DFL0004  00570610Y                                CThis procedure will copX
+0007 Dy a fixed or free format MENU from
+0008 DFL0005  00570710Y                                Ca library and print it X
+0009 Das it appears on the display.
+0010 DFL0006  00641002Y                                CMenu Name..............X
+0011 D.........................................
+0012 DMENU    00061067Y  Y            Y
+0013 DFL0008  00021074Y  Y          Y
+0014 DFL0009  00641202Y                                CLibrary containing MenuX
+0015 D Source Member...........................
+0016 DLIBRARY 00081267Y  Y            Y
+0017 DFL0011  00641402Y                                CConvert lower to UPPER X
+0018 Dcase letters (Y/N).......................
+0019 DLOWWERUP00011467Y  Y            Y
+0020 DFA0002  00071469Y  Y          Y     Y
+0021 DFA0001  00031478Y                                C(O)
+0022 DFA0004  00641602Y                                CIs Menu Free format or X
+0023 DFixed format (FREE/FIXED)................
+0024 DFIXFREE 00051667Y  Y            Y
+0025 DFA0006  00031673Y  Y          Y     Y
+0026 DFA0002  00031678Y                                C(O)
+0027 DFA0001  00641802Y                                CPrint the Procedures "BX
+0028 Dehind" the Menu numbers (Y/N)............
+0029 DNUMBERS 00011867Y  Y            Y
+0030 DFA0003  00071869Y  Y          Y     Y
+0031 DFA0003  00031878Y                                C(O)
+0032 DFA0001  00642002Y                                CSkip to Channel 01 befoX
+0033 Dre printing the Procedures (Y/N).........
+0034 DCARRAGE 00012067Y  Y            Y
+0035 DFA0003  00072069Y  Y          Y     Y
+0036 DFA0004  00032078Y                                C(O)
+0037 SPRTMENU2  0124Y     YY                                   5G
+0038 DFL0001  00070103Y                                CPRTMENU
+0039 DFL0002  00080173Y                                CPRTMENU2
+0040 DFA0005  00120369Y                                COPTIONAL-(O)
+0041 DFL0003  00150433Y               Y                CP R T M E N U
+0042 DFL0004  00570610Y                                CThis procedure will copX
+0043 Dy a fixed or free format MENU from
+0044 DFL0005  00570710Y                                Ca library and print it X
+0045 Das it appears on the display.
+0046 DFL0006  00641002Y                                CMenu Name..............X
+0047 D.........................................
+0048 DMENU    00061067Y  Y            Y
+0049 DFL0008  00021074Y  Y          Y
+0050 DFL0009  00641202Y                                CLibrary containing MenuX
+0051 D Source Member...........................
+0052 DLIBRARY 00081267Y  Y            Y
+0053 DFL0011  00641402Y                                CConvert lower to UPPER X
+0054 Dcase letters (Y/N).......................
+0055 DLOWWERUP00011467Y  Y            Y
+0056 DFA0002  00071469Y  Y          Y     Y
+0057 DFA0001  00031478Y                                C(O)
+0058 DFA0004  00641602Y                                CIs Menu Free format or X
+0059 DFixed format (FREE/FIXED)................
+0060 DFIXFREE 00051667Y  Y            Y
+0061 DFA0006  00031673Y  Y          Y     Y
+0062 DFA0002  00031678Y                                C(O)
+0063 DFA0001  00641802Y                                CPrint the Procedures "BX
+0064 Dehind" the Menu numbers (Y/N)............
+0065 DNUMBERS 00011867Y  Y            Y
+0066 DFA0003  00071869Y  Y          Y     Y
+0067 DFA0003  00031878Y                                C(O)
+0068 DFA0001  00642002Y                                CSkip to Channel 01 befoX
+0069 Dre printing the Procedures (Y/N).........
+0070 DCARRAGE 00012067Y  Y            Y
+0071 DFA0003  00072069Y  Y          Y     Y
+0072 DFA0004  00032078Y                                C(O)

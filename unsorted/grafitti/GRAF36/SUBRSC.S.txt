@@ -1,0 +1,31 @@
+* THIS SUBROUTINE COPIES THE SYSTEM COMMUNICATIONS AREA INTO A DATA STRUCTURE.
+*
+*   RLABL  #1  DATA STRUCTURE (MAX 768 BYTES)
+*
+SUBRSC   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD1(4),6(,2)
+         LA    7(,2),2
+         ST    @RTN(,1),2
+         L     @000800,X'A1'
+         L     @FLD1,2
+         MVI   $002+3,X'FF'
+$001     CLI   @FLD1-3,0
+         JNE   $001A
+         MVC   $002+3(1),@FLD1-2
+$001A    MVC   $002+2(2),$002+3
+$002     MVC   0(0,2),0(,1)
+         SLI   @FLD1-3,1
+         JL    $003
+         A     @0100,1
+         A     @0100,2
+         J     $001
+$003     L     @800000,X'A1'
+         L     @RTN(,1),X'10'
+@FLD1    DC    XL4'00'
+@0100    DC    XL2'0100'
+@000800  DC    XL2'0800'  *NOTE* SHARES LAST BYTE OF @0100
+@800000  DC    XL3'800000'
+@RTN     EQU   X'FF'
+         END

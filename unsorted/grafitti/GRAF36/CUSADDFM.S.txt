@@ -1,0 +1,82 @@
+0001 SCA1       0124
+0002 DCD         10102Y  Y          Y     Y             1
+0003 D          220110Y                       Y         CUSTOMER  ADDITION ---
+0004 D          110302Y                                 Cust No ---
+0005 DCUSNO      6 316Y  YN   ZY                Y       999999
+0006 D          110502Y                                 Name ------
+0007 DNAME      250516   Y                      Y
+0008 D          110702Y                                 Address ---
+0009 DCADD1     250716   Y                      Y
+0010 D          110902Y                                 Address ---
+0011 DCADD2     250916   Y                      Y
+0012 D          111102Y                                 Address ---
+0013 DCADD3     251116   Y                      Y
+0014 D          111302Y                                 Zip Code --
+0015 DZIP        51316Y  YNY                    Y       99999
+0016 D          221502Y                                 Salesman/Territory ---
+0017 DSLSNR      31525Y  YN                     Y       999
+0018 D          151702Y                                 Tax Codes -----
+0019 DTX1        11719   Y                      Y
+0020 DTX2        11724   Y                      Y
+0021 DTX3        11729   Y                      Y
+0022 D          151802Y                                 Tax Percents --
+0023 DTP1        31819   YN                     Y
+0024 DTP2        31824   YN                     Y
+0025 DTP3        31829   YN                     Y
+0026 D          152202Y                                 COMMAND KEYS --
+0027 D          562220Y                                 1- ADD THIS RECORD   2-X
+0028 D END JOB   3- ADD SHIP-TO RECORDS
+0029 D          222302Y                                 PRESS ENTER TO RESTART
+0030 SCA2       0100    Y
+0031 DCD         10102Y  Y          Y     Y             3
+0032 D          110302Y                                 Cust No ---
+0033 DCUSNO      6 316Y  YN   ZY                Y
+0034 D          110502Y                                 Name ------
+0035 DNAME      250516Y  Y                      Y
+0036 D           51911Y               Y     Y           ERROR
+0037 D           51920Y               Y     Y           ERROR
+0038 D           51929Y               Y     Y           ERROR
+0039 D           51938Y               Y     Y           ERROR
+0040 D          752005Y               Y                 ***** THIS CUSTOMER NUMX
+0041 DBER ALREADY EXISTS, NUMBER IS ZERO, OR NAME IS BLANK
+0042 D          402105Y               Y                 ***** RE-KEY CUSTOMER NX
+0043 DUMBER AND/OR NAME
+0044 SCA3       0124
+0045 DCD         10102Y  Y          Y     Y             2
+0046 D          200110Y                       Y         SHIP-TO ADDITION ---
+0047 D          130302Y                                 Cust No -----
+0048 DCUSNO      6 316Y  YN   ZY                Y       999999
+0049 D           5 328Y                                 ID --
+0050 DCID        2 334Y  YN   Z                 Y       99
+0051 D          130502Y                                 Ship Name ---
+0052 DSNAM      250516   Y                      Y
+0053 D          130702Y                                 Ship Addr ---
+0054 DSAD1      250716   Y                      Y
+0055 D          130902Y                                 Ship Addr ---
+0056 DSAD2      250916   Y                      Y
+0057 D          131102Y                                 Ship Addr ---
+0058 DSAD3      251116   Y                      Y
+0059 D          131302Y                                 Ship Zip ----
+0060 DSZIP       51316Y  YNY                    Y       99999
+0061 D          152102Y                                 COMMAND KEYS --
+0062 D          652202Y                                 1- ADD THIS RECORD   2-X
+0063 D END JOB   3- RETURN TO CUSTOMER ADDITIONS
+0064 D          222302Y                                 PRESS ENTER TO RESTART
+0065 SCA4       0100    Y
+0066 DCD         10102Y  Y          Y     Y             4
+0067 D          130302Y                                 Cust No -----
+0068 DCUSNO      6 316Y  YN   ZY                Y
+0069 D           5 328Y                                 ID --
+0070 DCID        2 334Y  YN   Z                 Y
+0071 D          130502Y                                 Ship Name ---
+0072 DSNAM      250516Y  Y                      Y
+0073 D           51511Y               Y     Y           ERROR
+0074 D           51520Y               Y     Y           ERROR
+0075 D           51529Y               Y     Y           ERROR
+0076 D           51538Y               Y     Y           ERROR
+0077 D          741605Y               Y                 ***** RECORD ALREADY EXX
+0078 DISTS FOR THIS CUSTOMER NO. AND ID, THEY ARE ZERO,
+0079 D          6017 5Y               Y                 ***** SHIP NAME IS BLANX
+0080 DK, OR NO CUSTOMER EXISTS FOR THIS NO.
+0081 D          431805Y               Y                 ***** RE-KEY CUSTOMER NX
+0082 DO., ID, AND/OR NAME

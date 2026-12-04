@@ -1,0 +1,65 @@
+* PROC - PM0212              RESIZE A FILE
+*
+*  LAST CHANGE G DUNCAN 08/12/82 TO ALLOW BLOCK NUMBERS IN THE FILE
+*        PREFERENCE PROMPT.  THIS CHANGE REQUIRES SSP PTF 48888
+*
+*
+*   PARM 1  FILE NAME
+*   PARM 2  NEW BLOCK SIZE
+*   PARM 3  PREFERRED LOCATION
+*   PARM 4  DFILE ?
+*   PARM 5  IFILE ?
+*   PARM 6  RECORDS/BLOCK INDICATOR
+*
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0212
+//       IF   ?CD?/2007      CANCEL
+//       IF   ?1?/           CANCEL
+// * 'File ?1? is being reallocated'
+//                 LOAD $COPY
+//                 FILE NAME-COPYIN,LABEL-?1?,DISP-OLD
+//                 FILE NAME-COPYO,LABEL-?WS?XNEW,
+// IF ?2?/         RECORDS-?F'A,?1?'?,
+// IFF ?2?/  IF ?6?/  RECORDS-?F'A,?1?'?,
+// IFF ?2?/  IF ?6?/R  RECORDS-?2?,
+// IFF ?2?/  IF ?6?/B  BLOCKS-?2?,
+*
+// IF ?4?/Y        DFILE-YES,
+// IF ?5?/Y        IFILE-YES,
+*
+//  IF   ?3?/      GOTO      TAG2
+*
+*
+//  IF   ?3?/A1    GOTO      TAG1
+//  IF   ?3?/A2    GOTO      TAG1
+*
+//  IF   ?3?>75608      RETAIN-T
+//  IF   ?3?>75608      GOTO TAG99
+*
+//       TAG       TAG1
+*
+//                 LOCATION-?3?,
+*
+//       TAG       TAG2
+*
+//                 RETAIN-T
+//                 RUN
+//                 COPYFILE OUTPUT-DISK
+//                 END
+*
+//                 LOAD $DELET
+//                 RUN
+//                 SCRATCH LABEL-?1?,UNIT-F1
+//                 END
+*
+//                 LOAD $RENAM
+//                 RUN
+//                 RENAME LABEL-?WS?XNEW,NEWLABEL-?1?
+//                 END
+// PAUSE 'file ?1? has been reallocated'
+//  RETURN
+*
+//       TAG       TAG99
+*
+// * '***  E R R O R     ?3? is an invalid block number'
+//  PAUSE
+// CANCEL

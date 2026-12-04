@@ -1,0 +1,56 @@
+0001 H                              B       1                             ZVTOC
+0002 F*                       *****  *   *  *****   ***     **
+0003 F*                           *  *   *    *    *   *   *  *
+0004 F*                          *   *   *    *    *   *  *
+0005 F*                         *    *   *    *    *   *  *
+0006 F*                        *     *   *    *    *   *  *
+0007 F*                       *       * *     *    *   *   *  *
+0008 F*                       *****    *      *     ***     **
+0009 F*
+0010 F*
+0011 F*  AUTHOR -  G V FIELD         DATE - 06/18/81     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION -  CREATE A 'VTOC' TYPE INDEXED FILE
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0033 F*  ********************** INDICATOR SUMMARY **********************
+0034 F*
+0035 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0048 FZLOC    IP  F1500 150            DISK
+0050 FZVTOC   O   F 400  40  8AI     1 DISK
+0051 IZLOC    NS  01  81 CR
+0052 I                                       11  18 LABEL
+     I                                       33  33 RETAIN
+0053 I                                       39  39 FLTYP
+0054 I                                       42  490TYPE        20        *BYPASS
+0055 I                                       65  700LOC
+     I                                       74  790ALLOC
+     I                                       91  92 PREF
+0056 I                                       98 101 RLEN
+0057 I                                      105 1100RUSED
+0058 I                                      114 1190RAVAIL
+0059 I                                      123 125 KYPOS
+0060 I                                      129 130 KYLEN
+0061 I********
+0062 I        NS  99
+0063 C                     SETOF                     313233
+0064 C           LOC       COMP 25070                  3030* L/EQ
+0065 C  N30      LOC       COMP 50140                  3131
+0066 C  N30N31   LOC       COMP 75210                  3232
+0067 C  N30N31N32LOC       COMP 100280                 3333
+0068 OZVTOC   D        01N20
+0069 O                         LABEL      8
+0070 O                 30                10 'A1'
+0071 O                 31                10 'A2'
+0072 O                 32                10 'A3'
+0073 O                 33                10 'A4'
+0074 O                         RLEN      14
+0075 O                         RUSED     20
+0076 O                         RAVAIL    26
+0077 O                         FLTYP     27
+0078 O                         KYPOS     30
+0079 O                         KYLEN     32
+     O                         ALLOC     37
+     O                         RETAIN    38
+     O                         PREF      40

@@ -1,0 +1,107 @@
+0001 H                                                                    SCM005
+0002 FKEYBOARDIP         40            KEYBORD
+0003 FREPORT  O         132            PRINTER
+0004 FSCM005  O          50            DISK
+0005 E                    PRT     1  64 66
+0006 E                    DSP     1   6 40
+0007 C           KEY       ADD  1         KEY     20
+0008 C           DSP,1     SET
+0009 C           DSP,2     KEY01          CA      90 0101LR
+0010 C   01      DSP,3     KEY01          CL      90
+0011 C   01      DSP,4     KEY01          TA      90
+0012 C   01      DSP,5     KEY01          TL      90
+0013 C   01      DSP,6     KEY01          NI      90
+0014 CLR                   SETON                     99
+0015 CLR                   Z-ADD-1        X       20
+0016 CLR                   Z-ADD0         Y       20
+0017 CLR         START     TAG
+0018 CLR         X         ADD  2         X
+0019 CLR         Y         ADD  2         Y
+0020 CLR         X         COMP 63                   63
+0021 CLR 63                GOTO END
+0022 CLR                   EXCPT
+0023 CLR                   GOTO START
+0024 CLR         END       TAG
+0025 OREPORT  H  101   1P
+0026 O        E        99
+0027 O                         PRT,X     66
+0028 O                         PRT,Y    132
+0029 OSCM005  D        01
+0030 O                         KEY        2
+0031 O                         CA        11
+0032 O                         CL        20
+0033 O                         TA        29
+0034 O                         TL        38
+0035 O                         NI        47
+**
+
+
+
+
+RATIO                         COMPUTATION
+    SIGNIFICANCE
+
+
+CURRENT RATIO                 CURRENT ASSETS /
+    MEASURES LIQUIDITY IN THE NORMAL COURSE OF BUSINESS.
+                              CURRENT LIABILITIES
+    STANDARD - 2.00 TO 1.00
+
+
+DEBT RATIO                    TOTAL LIABILITIES /
+    SHOWS PERCENTAGE OF ASSETS FINANCED THROUGH BORROWING.
+                              TOTAL ASSETS
+
+
+
+EQUITY RATIO                  TOTAL STOCKHOLDERS EQUITY /
+    SHOWS PERCENTAGE OF ASSETS FINANCED THROUGH EQUITY.
+                              TOTAL ASSETS
+    REVEALS THE MARGIN OF SAFETY TO CREDITORS.
+
+
+CURRENT DEBT TO EQUITY        CURRENT DEBT /
+    INDICATES RELATIONSHIP OF CURRENT DEBT TO EQUITY.
+RATIO                         STOCKHOLDERS EQUITY
+    STANDARD - ABOVE 80% MAY BE DANGER SIGNAL.
+
+
+DEBT TO EQUITY RATIO          TOTAL DEBT /
+
+                              STOCKHOLDERS EQUITY
+    INDICATES RELATIONSHIP OF BORROWED CAPITAL TO INVESTED CAPITAL
+
+
+LONG TERM DEBT TO NET         LONG TERM DEBT /
+    DETERMINES WHETHER OR NOT LONG TERM DEBTS ARE IN PROPORTION.
+WORKING CAPITAL RATIO         NET WORKING CAPITAL
+    STANDARD - ABOVE 100% MAY BE DANGER SIGNAL.
+
+
+RETURN ON INVESTMENT          NET INCOME /
+    SHOWS EARNING POWER OF STOCKHOLDERS EQUITY.
+                              STOCKHOLDERS EQUITY
+    STANDARD - BELOW 10% MAY BE DANGER SIGNAL.
+
+
+
+
+
+*** NOTE ***
+
+
+
+THESE RATIOS WERE CHOSEN AMONG THE MANY AVAILABLE SINCE THE
+
+DATA NEEDED IS COMMONLY AVAILABLE ON ANNUAL REPORTS.
+
+
+
+THE STANDARDS WILL VARY GREATLY DEPENDING ON THE INDUSTRY.
+**
+HIT ENTER TO END JOB
+CURRENT ASSETS
+CURRENT LIABILITIES
+TOTAL ASSETS
+TOTAL LIABILITIES
+NET INCOME

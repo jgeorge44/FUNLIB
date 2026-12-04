@@ -1,0 +1,204 @@
+0001 H      14                                     02                     INQITM
+0002 FTERM    CD  F     178            WORKSTN                            INQITM
+0003 F*                                             KNUM        3         INQITM
+0004 F                                              KID    WSID           INQITM
+0005 F*                                             KIND       60         INQITM
+00061FITEMMST UC  F     249R 8AI     4 DISK                               INQITM
+0007 IITEMMST NS  10   1 CM   2 CB                                        INQITM
+0008 I                                        1   2 RCD                   INQITM
+0009 I                                        3   3 ACREC                 INQITM
+0010 I                                        4   5 VNDNR                 INQITM
+0011 I                                        6  110ITNBR                 INQITM
+0012 I                                       21  240RDATE                 INQITM
+0013 I                                    P  25  270ITCLC                 INQITM
+0014 I                                       32  58 ITDSC                 INQITM
+0015 I                                       64  67 UNMSR                 INQITM
+0016 I                                       69  73 WHSLC                 INQITM
+0017 I                                       74  74 ACTIV                 INQITM
+0018 I                                    P  77  802LSTPC                 INQITM
+0019 I                                    P  81  833CL1PP                 INQITM
+0020 I                                    P  84  863CL2PP                 INQITM
+0021 I                                    P  87  893CL3PP                 INQITM
+0022 I                                       99  99 TAXC1                 INQITM
+0023 I                                      100 100 TAXC2                 INQITM
+0024 I                                      101 101 TAXC3                 INQITM
+0025 I                                    P 102 1053CSTPC                 INQITM
+0026 I                                    P 106 1080MAXBAL                INQITM
+0027 I                                    P 109 1110QTYOH                 INQITM
+0028 I                                    P 112 1130QTYRES                INQITM
+0029 I                                    P 114 1160QTYOO                 INQITM
+0030 I                                    P 117 1190QTYBO                 INQITM
+0031 I                                      120 1250DTREC                 INQITM
+0032 I                                    P 135 1372USEMO                 INQITM
+0033 I                                    P 138 1402USEYR                 INQITM
+0034 I                                    P 146 1480RECMO                 INQITM
+0035 I                                    P 149 1510RECYR                 INQITM
+0036 I                                    P 152 1552SAQMO                 INQITM
+0037 I                                    P 156 1592SAQYR                 INQITM
+0038 I                                    P 163 1650ADJMO                 INQITM
+0039 I                                    P 166 1680ADJYR                 INQITM
+0040 I                                    P 169 1722SALMO                 INQITM
+0041 I                                    P 173 1762SALYR                 INQITM
+0042 I                                    P 177 1802SACMO                 INQITM
+0043 I                                    P 181 1842SACYR                 INQITM
+0044 I                                    P 189 1922UPRYD                 INQITM
+0045 I                                    P 193 1940UPPYD                 INQITM
+0046 I                                    P 195 1960NOSTK                 INQITM
+0047 I                                    P 201 2040TMEBL                 INQITM
+0048 I                                    P 205 2083CSTAM                 INQITM
+0049 I                                    P 209 2110EOQ                   INQITM
+0050 I                                    P 212 2140ORDPT                 INQITM
+0051 ITERM    NS  01   1 C1                                               INQITM
+0052 I                                        1   1 CD                    INQITM
+0053 I                                        2   90NMBR                  INQITM
+0054 ITERM    NS  02   1 C2                                               INQITM
+0055 I                                        1   1 CD                    INQITM
+0056 I                                        2   70ITNBR                 INQITM
+0057 I                                        8  120ITCLC                 INQITM
+0058 I                                       13  39 ITDSC                 INQITM
+0059 I                                       40  40 ACREC                 INQITM
+0060 I                                       41  472SAQMO                 INQITM
+0061 I                                       48  542SAQYR                 INQITM
+0062 I                                       55  58 UNMSR                 INQITM
+0063 I                                       59  652SALMO                 INQITM
+0064 I                                       66  722SALYR                 INQITM
+0065 I                                       73  74 VNDNR                 INQITM
+0066 I                                       75  812SACMO                 INQITM
+0067 I                                       82  882SACYR                 INQITM
+0068 I                                       89  940DTREC                 INQITM
+0069 I                                       95  992USEMO                 INQITM
+0070 I                                      100 1042USEYR                 INQITM
+0071 I                                      105 105 ACTIV                 INQITM
+0072 I                                      106 1100RECMO                 INQITM
+0073 I                                      111 1150RECYR                 INQITM
+0074 I                                      116 120 WHSLC                 INQITM
+0075 I                                      121 1272LSTPC                 INQITM
+0076 I                                      128 1320QTYOH                 INQITM
+0077 I                                      133 1393CSTPC                 INQITM
+0078 I                                      140 1440QTYOO                 INQITM
+0079 I                                      145 145 TAXC1                 INQITM
+0080 I                                      146 146 TAXC2                 INQITM
+0081 I                                      147 147 TAXC3                 INQITM
+0082 I                                      148 1520QTYBO                 INQITM
+0083 I                                      153 1570ORDPT                 INQITM
+0084 I                                      158 1623CL1PP                 INQITM
+0085 I                                      163 1670EOQ                   INQITM
+0086 I                                      168 1723CL2PP                 INQITM
+0087 I                                      173 1773CL3PP                 INQITM
+0088 ITERM    NS  03   1 C                                                INQITM
+0089 C* STATEMENTS 89 ( COMMENT ) AND 109 ( SETON 13 ) ARE DELETED        INQITM
+0090 C           READ      TAG                                            INQITM
+0091 C                     SETOF                     0102                 INQITM
+0092 C                     READ TERM                     21               INQITM
+0093 C                     SETOF                     0506                 INQITM
+0094 C   21                SETON                     LR                   INQITM
+0095 C   LR                GOTO END                                       INQITM
+0096 C   KA      WSID      REL  TERM                                      INQITM
+0097 C*  KA      #TCNT     SUB  1         #TCNT          LRON IF ZERO     INQITM
+0098 C   KA                GOTO END                                       INQITM
+0099 C   02                GOTO UPDAT                                     INQITM
+0100 C   01                GOTO SEEK1                                     INQITM
+0101 C*                    SETON                     20                   INQITM
+0102 C*          #TCNT     ADD  1         #TCNT   10       COUNT OF ACTIVEINQITM
+0103 C                     SETON                     040809               INQITM
+0104 C           SEEK      TAG                                            INQITM
+0105 C   10                SETOF                     04                   INQITM
+0106 C                     SETON                     05                   INQITM
+0107 C                     EXCPT                                          INQITM
+0108 C                     SETOF                     05                   INQITM
+0109 C                     GOTO READ                                      INQITM
+0110 C           SEEK1     TAG                                            INQITM
+0111 C           NMBR      COMP 0                      1111               INQITM
+0112 C   11                SETON                     10                   INQITM
+0113 C   11                SETOF                     08                   INQITM
+0114 C  N11                SETON                     0408                 INQITM
+0115 C   11                GOTO SEEK                                      INQITM
+0116 C           NMBR      CHAINITEMMST              12                   INQITM
+0117 C   12                SETON                     10                   INQITM
+0118 C   12                SETOF                     09                   INQITM
+0119 C  N12                SETON                     0409                 INQITM
+0120 C   12                GOTO SEEK                                      INQITM
+0121 C* PUT OUT ITEM DISPLAY & UPDATE MASTER IF CMD KEY 7 WAS USED        INQITM
+0122 C                     SETON                     06                   INQITM
+0123 C                     EXCPT                                          INQITM
+0124 C                     SETOF                     0610                 INQITM
+0125 C                     GOTO READ                                      INQITM
+0126 C                     SETOF                     KA                   INQITM
+0127 C           UPDAT     TAG                                            INQITM
+0128 C   KG                SETON                     07                   INQITM
+0129 C                     SETON                     13    RELEASE RECORD INQITM111977
+0130 C   KG                SETOF                     13    DONT RELEASE DIINQITM032277
+0131 C                     EXCPT                                          INQITM
+0132 C                     SETOF                     07KG13               INQITM111977
+0133 C                     GOTO SEEK                                      INQITM
+0134 C           END       TAG                                            INQITM
+0135 OTERM    E        05                                                 INQITM
+0136 O                                   K5 'IINQ1'                       INQITM
+0137 OTERM    E        06                                                 INQITM
+0138 O                                   K5 'IINQ2'                       INQITM
+0139 O                         ITNBR      6                               INQITM
+0140 O                         ITCLC     11                               INQITM
+0141 O                         ITDSC     38                               INQITM
+0142 O                         ACREC     39                               INQITM
+0143 O                         SAQMO     46                               INQITM
+0144 O                         SAQYR     53                               INQITM
+0145 O                         UNMSR     57                               INQITM
+0146 O                         SALMO     64                               INQITM
+0147 O                         SALYR     71                               INQITM
+0148 O                         VNDNR     73                               INQITM
+0149 O                         SACMO     80                               INQITM
+0150 O                         SACYR     87                               INQITM
+0151 O                         DTREC     93                               INQITM
+0152 O                         USEMO     98                               INQITM
+0153 O                         USEYR    103                               INQITM
+0154 O                         ACTIV    104                               INQITM
+0155 O                         RECMO    109                               INQITM
+0156 O                         RECYR    114                               INQITM
+0157 O                         WHSLC    119                               INQITM
+0158 O                         LSTPC    126                               INQITM
+0159 O                         QTYOH    131                               INQITM
+0160 O                         CSTPC    138                               INQITM
+0161 O                         QTYOO    143                               INQITM
+0162 O                         TAXC1    144                               INQITM
+0163 O                         TAXC2    145                               INQITM
+0164 O                         TAXC3    146                               INQITM
+0165 O                         QTYBO    151                               INQITM
+0166 O                         ORDPT    156                               INQITM
+0167 O                         CL1PP    161                               INQITM
+0168 O                         EOQ      166                               INQITM
+0169 O                         CL2PP    171                               INQITM
+0170 O                         CL3PP    176                               INQITM
+0171 OITEMMST E        07                                                 INQITM
+0172 O                         ACREC      3                               INQITM
+0173 O                         VNDNR      5                               INQITM
+0174 O                         ITCLC     27P                              INQITM
+0175 O                         ITDSC     58                               INQITM
+0176 O                         UNMSR     67                               INQITM
+0177 O                         WHSLC     73                               INQITM
+0178 O                         ACTIV     74                               INQITM
+0179 O                         LSTPC     80P                              INQITM
+0180 O                         CL1PP     83P                              INQITM
+0181 O                         CL2PP     86P                              INQITM
+0182 O                         CL3PP     89P                              INQITM
+0183 O                         TAXC1     99                               INQITM
+0184 O                         TAXC2    100                               INQITM
+0185 O                         TAXC3    101                               INQITM
+0186 O                         CSTPC    105P                              INQITM
+0187 O                         QTYOH    111P                              INQITM
+0188 O                         QTYOO    116P                              INQITM
+0189 O                         QTYBO    119P                              INQITM
+0190 O                         DTREC    125                               INQITM
+0191 O                         USEMO    137P                              INQITM
+0192 O                         USEYR    140P                              INQITM
+0193 O                         RECMO    148P                              INQITM
+0194 O                         RECYR    151P                              INQITM
+0195 O                         SAQMO    155P                              INQITM
+0196 O                         SAQYR    159P                              INQITM
+0197 O                         SALMO    172P                              INQITM
+0198 O                         SALYR    176P                              INQITM
+0199 O                         SACMO    180P                              INQITM
+0200 O                         SACYR    184P                              INQITM
+0201 O                         EOQ      211P                              INQITM
+0202 O                         ORDPT    214P                              INQITM
+0203 OITEMMST E       N07 13                                              INQITM111977
+0204 O                                    2 'MB'                          INQITM032377

@@ -1,0 +1,74 @@
+0001 H      64                                                            MIMNU1
+0002 F**  GENERATE OCL TO COPY MENU SOURCE FROM LIBRARIES TO FILE         MIMNU1
+0003 F**                                                                  MIMNU1
+0004 F**  WRITTEN 081682 - DOUG KOEHRING                                  MIMNU1
+0005 F**                   PENRECO DIV. PENNZOIL                          MIMNU1
+0006 F**                   106 S. MAIN ST.                                MIMNU1
+0007 F**                   BUTLER, PA.  16001                             MIMNU1
+0008 F**                   (412) 283-5600                                 MIMNU1
+0009 F**                                                                  MIMNU1
+0010 FMENUXR  IP    150 150            DISK                               MIMNU1
+0011 FMENUCPY O     120 120            DISK                               MIMNU1
+0012 E                    NAM         8  1                                MIMNU1
+0013 E                    LIB         8  1                                MIMNU1
+0014 E                    LIB2        9  1                                MIMNU1
+0015 IMENUXR  NO  02  12 CS  13 C   14 C                                  MIMNU1
+0016 I                                       15  22 NAM                   MIMNU1
+0017 I        NO  01  22 CD  23 CI  24 CR                                 MIMNU1
+0018 I                                       13  20 LIB                   MIMNU1
+0019 I        NO  03                                                      MIMNU1
+0020 C   03                GOTO END                                       MIMNU1
+0021 C   02                GOTO TAG02                                     MIMNU1
+0022 C                     MOVE *BLANKS   LIB2                            MIMNU1
+0023 C                     MOVEALIB       LIB2                            MIMNU1
+0024 C                     Z-ADD10        X       20                      MIMNU1
+0025 C           NEXTX     TAG                                            MIMNU1
+0026 C                     SUB  1         X                               MIMNU1
+0027 C           LIB2,X    COMP ' '                      10               MIMNU1
+0028 C   10                GOTO NEXTX                                     MIMNU1
+0029 C                     ADD  1         X                               MIMNU1
+0030 C                     MOVE ','       LIB2,X                          MIMNU1
+0031 C                     GOTO END                                       MIMNU1
+0032 C           TAG02     TAG                                            MIMNU1
+0033 C                     Z-ADD9         X                               MIMNU1
+0034 C           NEXTX2    TAG                                            MIMNU1
+0035 C                     SUB  1         X                               MIMNU1
+0036 C           NAM,X     COMP ' '                      10               MIMNU1
+0037 C   10                GOTO NEXTX2                                    MIMNU1
+0038 C           NAM,X     COMP '#'                      10               MIMNU1
+0039 C  N10                GOTO END                                       MIMNU1
+0040 C                     SUB  1         X                               MIMNU1
+0041 C           NAM,X     COMP '#'                      10               MIMNU1
+0042 C  N10                GOTO END                                       MIMNU1
+0043 C                     SETON                     50                   MIMNU1
+0044 C                     EXCPT                                          MIMNU1
+0045 C                     SETOF                     50                   MIMNU1
+0046 C                     SETON                     51                   MIMNU1
+0047 C           END       TAG                                            MIMNU1
+0048 OMENUCPY E        50N51                                              MIMNU1
+0049 O                                   23 '// COPY LIBRARY-P,NAME-'     MIMNU1
+0050 O                                   31 'MIMENUCY'                    MIMNU1
+0051 O        E        50N51                                              MIMNU1
+0052 O                                   14 '// LOAD $MAINT'              MIMNU1
+0053 O        E        50N51                                              MIMNU1
+0054 O                                   24 '// FILE NAME-MENUSRC,REC'    MIMNU1
+0055 O                                   45 'ORDS-4000,EXTEND-1000'       MIMNU1
+0056 O        E        50N51                                              MIMNU1
+0057 O                                    6 '// RUN'                      MIMNU1
+0058 O        E        50                                                 MIMNU1
+0059 O                                   13 '// COPY FROM-'               MIMNU1
+0060 O                         LIB2                                       MIMNU1
+0061 O        E        50                                                 MIMNU1
+0062 O                                   24 '// TO-DISK,FILE-MENUSRC,'    MIMNU1
+0063 O                                   34 'LIBRARY-S,'                  MIMNU1
+0064 O        E        50N51                                              MIMNU1
+0065 O                                   12 '// RECL-120,'                MIMNU1
+0066 O        E        50 51                                              MIMNU1
+0067 O                                   11 '// ADD-YES,'                 MIMNU1
+0068 O        E        50                                                 MIMNU1
+0069 O                                    8 '// NAME-'                    MIMNU1
+0070 O                         NAM       16                               MIMNU1
+0071 O        T        LR                                                 MIMNU1
+0072 O                                    6 '// END'                      MIMNU1
+0073 O        T        LR                                                 MIMNU1
+0074 O                                    7 '// CEND'                     MIMNU1

@@ -1,0 +1,9 @@
+0001 SNUMBERS   0124
+0002 D          110921Y                                CENTER MONTH
+0003 D          111021Y                                CENTER DAY
+0004 D          111121Y                                CENTER YEAR
+0005 D          1124 6Y                                CCMD 7 - EOJ
+0006 DDAY       101649Y  N
+0007 DIMO        20935Y  YN    Y                Y
+0008 DIDYMO      21035Y  YN                     Y
+0009 DIYR        41133Y  YN        Y            Y

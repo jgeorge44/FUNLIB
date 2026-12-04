@@ -1,0 +1,31 @@
+     H                                                                    FDISP1           0001
+     FWORKSTN CP  F      50            WORKSTN                            FDISP1           0002
+     FFDISP2  O   F  32  32            DISK                           U2  FDISP1           0003
+     IWORKSTN NS  01   1 C1                                               FDISP1           0004
+     I                                        2   9 FNAME           61    FDISP1           0005
+     I                                       10  38 KEY             67    FDISP1           0006
+     I                                       39  450RRNDEC      64        FDISP1           0007
+     I                                       39  45 RRN                   FDISP1           0008
+     I        NS  99                                                      FDISP1           0009
+     I           UDS                                                      FDISP1           0010
+     I                                        1   8 FNMSAV                FDISP1           0011
+     I                                        9  37 KEYSAV                FDISP1           0012
+     I                                       38  44 RRNSAV                FDISP1           0013
+     C                     SETOF                     U165                 FDISP1           0014
+     C   01 KI                                                            FDISP1           0015
+     COR 99                GOTO END                                       FDISP1           0016
+     C   01 67N64                                                         FDISP1           0017
+     COR 01 61             SETON                     65    INCOMPLETE     FDISP1           0018
+     C   65                GOTO END                                       FDISP1           0019
+     C   01                MOVE KEY       KEYSAV                          FDISP1           0020
+     C   01                MOVE FNAME     FNMSAV                          FDISP1           0021
+     C   01                MOVE RRN       RRNSAV                          FDISP1           0022
+     C           END       TAG                                            FDISP1           0023
+     C   01 KI             SETON                     U1LR                 FDISP1           0024
+     C   01N65             SETON                     LR                   FDISP1           0025
+     OWORKSTN D        99NLR                                              FDISP1           0026
+     O       OR        65NLR                                              FDISP1           0027
+     O                                   K4 'SCR1'                        FDISP1           0028
+     O        DR       LR                                                 FDISP1           0029
+     OFDISP2  T        LR U2                                              FDISP1           0030
+     O                                    1 ' '                           FDISP1           0031

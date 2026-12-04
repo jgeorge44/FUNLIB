@@ -1,0 +1,5 @@
+// * 'AMORT1'
+*
+// LOAD AMORT1
+// SWITCH 00000000
+// RUN

@@ -1,0 +1,77 @@
+* THIS SUBROUTINE TRANSLATES TWO INPUT CHARACTER FIELDS INTO AN OUTPUT HEX FIELD:
+*   ONE CONTAINS THE 'ZONES' AND THE OTHER CONTAINS THE 'DIGITS'.
+*   E.G., INPUT#1 = X'C3F5', INPUT#2 = X'F2C6', OUTPUT = X'C25F'.
+*
+* IF THE CORRESPONDING 'ZONE' AND 'DIGIT' ARE BOTH X'40', NO HEX BYTE IS GENERATED.
+*   ANY UNFILLED SPACE AT THE END OF THE OUTPUT HEX FIELD IS PADDED WITH X'40'.
+*   THIS ALLOWS FOR 'DELETION' OF UNWANTED BYTES BY BLANKING OUT THE ZONES AND DIGITS.
+*
+* IF ANY INPUT CHARACTERS OTHER THAN 0-9 OR A-F ARE FOUND, AN RPG INDICATOR IS SET ON.
+*
+* PARM1 = INPUT ZONES
+* PARM2 = INPUT DIGITS
+* PARM3 = OUTPUT HEX
+* PARM4 = RPG INDICATOR FOR ERRORS (SET OFF IF NO ERRORS FOUND)
+SUBRH2   START
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD2(6,1),5(,2)
+         MVI   @FLD3-3(,1),0
+         MVC   @FLD3(3,1),8(,2)
+         MVC   @WRK1(2,1),8(,2)
+         MVI   9(,2),X'7B'
+         MVC   $005+2(3),X'0B'(,2)
+         SLC   @FLD1(2,1),@FLD3-2(,1)
+         SLC   @FLD2(2,1),@FLD3-2(,1)
+         SLC   @FLD3(2,1),@FLD3-2(,1)
+         LA    X'0C'(,2),2
+         ST    @RTN(,1),2
+$001     L     @FLD1(,1),2
+         MVC   @WRK2(1,1),0(,2)
+         L     @FLD2(,1),2
+         MVC   @WRK3(,1),0(,2)
+         L     @FLD3(,1),2
+         CLC   @WRK2(2,1),@4040
+         JE    $002
+         B     $SR1
+         MNN   0(,2),@WRK3(,1)
+         MVC   @WRK3(1,1),@WRK2(,1)
+         B     $SR1
+         MZN   0(,2),@WRK3(,1)
+         ALC   @FLD3(2,1),@0001(,1)
+$002     SLI   @FLD3-2(,1),1
+         JL    $003
+         ALC   @FLD1(2,1),@0001(,1)
+         ALC   @FLD2(2,1),@0001(,1)
+         J     $001
+$003     L     @WRK1(,1),2
+         SLC   @WRK1(2,1),@FLD3(,1)
+         JL    $005
+         MVI   0(,2),X'40'
+         JE    $005
+         S     @0001(,1),2
+         SLC   @WRK1(1,1),@0001(,1)
+         MVC   $004+1(1),@WRK1(,1)
+$004     MVC   0(0,2),1(,2)
+$005     SBF   0(,1),0
+         L     @RTN(,1),X'10'
+$SR1     ST    @RTN2(,1),8
+         TBN   @WRK3(,1),X'F0'
+         CLI   @WRK3(,1),X'FA'
+         JC    $SR1X,X'15'
+         SLI   @WRK3(,1),X'C7'
+         CLI   @WRK3(,1),X'F9'
+         JH    $SR1X
+         MVI   $005,X'7A'
+$SR1X    L     @RTN2(,1),X'10'
+@4040    DC    XL2'4040'
+@RTN     EQU   X'FF'
+@FLD3    EQU   X'FD'
+@FLD2    EQU   X'F9'
+@FLD1    EQU   X'F6'
+@WRK1    EQU   X'F3'
+@WRK2    EQU   X'F1'
+@WRK3    EQU   X'F0'
+@RTN2    EQU   X'EF'
+@0001    EQU   X'95'
+         END

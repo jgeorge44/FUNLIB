@@ -1,0 +1,11 @@
+DCA#MSG,1
+*******************************************************************************
+****  DATA CONVERSION AID                                                  ****
+****  MESSAGE MEMBER                                                       ****
+*******************************************************************************
+0010 CHECK THE CONTROL SHEET JUST PRINTED, IF OK, ENTER "C"
+0020 DPLIB    NOTE: THIS IS THE DEFAULT LIBRARY. CHANGE AS NEEDED.
+0030 005000   NOTE: THIS IS THE NO. OF RECS IN WORK FILES. CHANGE AS NEEDED.
+0040 VOL1     NOTE: THIS IS THE VOL ID OF YOUR DISKETTES. CHANGE AS NEEDED.
+0050 LIBRARY ENTRY MISSING... ENTER "0" TO RE-ENTER
+0060 DELETING OLD VERSION OF ?1? FILE "?2?" AS REQUESTED

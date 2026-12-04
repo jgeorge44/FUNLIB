@@ -1,0 +1,101 @@
+0001 H                                                                    INBALF
+0002 FWRK6905AIP      8   8            DISK
+0003 FFV94    O      64  64 07AI    58 DISK
+0004 E                    RRN        19  3
+0005 E*                                                    ARRAY OF RECORD NUMBERS.
+0006 I*
+0007 I*
+0008 I********************************************************************
+0009 I*
+0010 I*  WRK6905A -
+0011 I*
+0012 I********************************************************************
+0013 I*
+0014 I*
+0015 IWRK6905AAA  01
+0016 I*
+0017 I                                        1   3 RECNO
+0018 I*  PACKED RECORD NUMBER.
+0019 I                                        4   8 KEY   L1
+0020 I*  ALPHA KEY.
+0021 I*
+0022 I*
+0023 I********************************************************************
+0024 I*
+0025 I*  DATA STRUCTURES
+0026 I*
+0027 I********************************************************************
+0028 I*
+0029 I            DS
+0030 I*
+0031 I                                        1   3 PZERO
+0032 I                                        1   1 BYTE1
+0033 I                                        2   2 BYTE2
+0034 I                                        3   3 BYTE3
+0035 C   90                GOTO START
+0036 C*                                                    90-BYPASS 1ST CYCLE PROCESSING.
+0037 C                     BITOF'01234567'BYTE1
+0038 C                     BITOF'01234567'BYTE2
+0039 C                     BITOF'0123'    BYTE3
+0040 C                     BITON'4567'    BYTE3
+0041 C*                                                    1ST CYCLE PROCESSING-INITIALIZES
+0042 C*                                                    PZERO WITH PACKED DECIMAL ZERO.
+0043 C                     SETON                     90
+0044 C           START     TAG
+0045 C   L1                MOVE PZERO     RRN
+0046 C*                                                    INITIALIZES THE ARRAY.
+0047 C   L1                Z-ADD1         I       20
+0048 C*                                                    SETS THE INDEX TO 1.
+0049 C*                                                    THIS OCCURS AT THE TIME OF A CONTROL
+0050 C*                                                    BREAK.
+0051 C   L1                Z-ADD1         SEQ     30
+0052 C*                                                    INITIALIZES    SEQUENCE FOR KEY.
+0053 C           KEY       COMP ' '                      47
+0054 C   47                GOTO END
+0055 C*                                                    IF THE KEY FIELD IS BLANK BYPASS
+0056 C*                                                    PROCESSING.
+0057 C                     MOVE RECNO     RRN,I
+0058 C*                                                    MOVE RECORD NUMBER TO THE ARRAY.
+0059 C           I         ADD  1         I
+0060 C*                                                    INCREMENT INDEX.
+0061 C           I         COMP 20                       51
+0062 C  N51                GOTO END
+0063 C*                                                    CHECK FOR FULL ARRAY, IF NOT BYPASS
+0064 C*                                                    WRITE.
+0065 C                     SETON                     21
+0066 C                     EXCPT
+0067 C                     SETOF                     21
+0068 C*                                                    WRITE RECORD TO DISK.
+0069 C                     MOVE PZERO     RRN
+0070 C*                                                    INITIALIZE ARRAY.
+0071 C                     Z-ADD1         I
+0072 C*                                                    SET INDEX TO 1.
+0073 C           SEQ       ADD  1         SEQ
+0074 C*                                                    INCREMENTS SEQUENCE FOR SUCESSIVE
+0075 C*                                                    RECORDS USING THE SAME KEY.
+0076 C           END       TAG
+0077 CL1         I         COMP 1                        47
+0078 CL1 47                GOTO NOPUT
+0079 C*                                                    WHEN CONTROL BREAK OCCURS, IF THE
+0080 C*                                                    INDEX EQUALS 1 BYPASS WRITING A ZERO
+0081 C*                                                    RECORD.
+0082 CL1                   SETON                     21
+0083 CL1                   EXCPT
+0084 CL1                   SETOF                     21
+0085 C*                                                    WHEN A CONTROL BREAK OCCURS, WRITE
+0086 C*                                                    RECORD TO DISK.
+0087 CL1         NOPUT     TAG
+0088 O*
+0089 O*
+0090 O********************************************************************
+0091 O*
+0092 O*  PRINTS FV94 DISK.
+0093 O*
+0094 O********************************************************************
+0095 O*
+0096 O*
+0097 OFV94    E        21
+0098 O*
+0099 O                         RRN       57
+0100 O                         KEY       62
+0101 O                         SEQ       64P

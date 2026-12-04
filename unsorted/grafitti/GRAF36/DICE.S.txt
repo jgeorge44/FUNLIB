@@ -1,0 +1,107 @@
+0001 H      14                                                            DICE
+0002 FKEY     IP  F  10  10            KEYBORD
+0003 FDISPLAY O   F  79  79            CRT
+0004 FPRINT   O   F  40  40            PRINTER
+0005 E                    TABA   11  11  2 0 TABB    2 0
+0006 C           START     TAG
+0007 C                     MOVEL'ENTER BE'MSG    15
+0008 C                     MOVE 'T N 5.2' MSG
+0009 C           MSG       KEY            BET     52 01LR03
+0010 C   LR                GOTO END
+0011 C   03                Z-ADD0         TOTAL   72
+0012 C   03                GOTO START
+0013 C                     SETON                     09
+0014 C                     EXCPT
+0015 C                     SETOF                     09
+0016 C                     EXSR ROLL
+0017 C           ROLL      COMP 3                      0404
+0018 C  N04      ROLL      COMP 12                       04
+0019 C           ROLL      COMP 7                        05
+0020 C  N05      ROLL      COMP 11                       05
+0021 C   04                GOTO WINLOS
+0022 C   05                GOTO WINLOS
+0023 C                     Z-ADDROLL      POINT   20
+0024 C                     SETON                     06
+0025 C                     EXCPT
+0026 C                     SETOF                     06
+0027 C           NEXT      TAG
+0028 C                     EXSR ROLL
+0029 C           ROLL      COMP 7                        04
+0030 C           ROLL      COMP POINT                    05
+0031 C   04                GOTO WINLOS
+0032 C   05                GOTO WINLOS
+0033 C                     SETON                     07
+0034 C                     EXCPT
+0035 C                     SETOF                     07
+0036 C                     GOTO NEXT
+0037 C           WINLOS    TAG
+0038 C   05      TOTAL     ADD  BET       TOTAL   72
+0039 C   04      TOTAL     SUB  BET       TOTAL
+0040 C   05      WIN       ADD  1         WIN     40
+0041 C   04      LOSS      ADD  1         LOSS    40
+0042 C                     SETON                     08
+0043 C                     EXCPT
+0044 C                     SETOF                     08
+0045 C                     GOTO START
+0046 C           END       TAG
+0047 CSR         ROLL      BEGSR
+0048 C           LIMIT     TAG
+0049 C                     EXSR R#
+0050 C                     MOVELR#        TEST    20
+0051 C           TEST      COMP 36                     20
+0052 C  N20                GOTO LIMIT
+0053 C           TEST      LOKUPTABA      TABB       21  21
+0054 C                     Z-ADDTABB      ROLL    20
+0055 CSR                   ENDSR
+0056 C*************************************
+0057 C* RANDOM NUMBER GENERATOR SUBROUTINE *
+0058 C*                                    *
+0059 C*   THIS SUBROUTINE RETURNS A RANDOM *
+0060 C*   15 DIGET NUMBER IN THE FIELD R#  *
+0061 C*************************************
+0062 C*
+0063 CSR         R#        BEGSR
+0064 CSR         R#        COMP 0                        88
+0065 CSR 88                TIME           WN120  120
+0066 CSR 88      WN120     MULT UDATE     R#     150
+0067 CSR         R#        MULT 91735867  R#
+0068 CSR                   ENDSR
+0069 ODISPLAY E 11     06
+0070 O                         POINT Z    2
+0071 O                                   15 'IS THE POINT'
+0072 O        E  1     07
+0073 O                         ROLL  Z    4
+0074 O        E  2     08
+0075 O                         ROLL  Z    4
+0076 O                       05          20 '**WINNER**'
+0077 O                       04          19 '**LOSER**'
+0078 O                                   30 'TOTAL'
+0079 O                         TOTAL L   40
+0080 O        T 12     LR
+0081 O                         WIN   Z    4
+0082 O                                    9 'WINS'
+0083 O                         LOSS  Z   18
+0084 O                                   25 'LOSSES'
+0085 O        T  1     LR
+0086 O                                   31 'THANK YOU FOR PLAYING'
+0087 OPRINT   E 11     06 U1
+0088 O                         POINT Z    2
+0089 O                                   15 'IS THE POINT'
+0090 O        E  1     07 U1
+0091 O                         ROLL  Z    4
+0092 O        E  1     08 U1
+0093 O                         ROLL  Z    4
+0094 O                       05          20 '**WINNER**'
+0095 O                       04          19 '**LOSER**'
+0096 O                                   30 'TOTAL'
+0097 O                         TOTAL L   40
+0098 O        E  1     09 U1
+0099 O                                    6 'BET IS'
+0100 O                         BET   3   13
+0101 O        T 3   01 LR U1
+0102 O                         WIN   Z    4
+0103 O                                    9 'WINS'
+0104 O                         LOSS  Z   18
+0105 O                                   25 'LOSSES'
+**
+00020203050409051406200725082909321034113512

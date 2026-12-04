@@ -1,0 +1,59 @@
+* THIS SUBROUTINE TESTS AN ALPHANUMERIC FIELD FOR VALID NUMERIC CONTENTS.
+*   THE ALPHANUMERIC FIELD MUST BE RIGHT-ADJUSTED, AND MAY CONTAIN ONLY
+*   THE DIGITS 0-9 AND LEADING BLANKS.  A 1-BYTE FIELD IS SET TO REFLECT THE
+*   CONTENTS OF THE ALPHANUMERIC FIELD BEING TESTED:  '0' = ERROR;  '4' = ALL NUMERIC;
+*   '1' = MIXED (LEADING BLANKS PLUS AT LEAST ONE NUMERIC); '2' = ALL BLANKS.
+*
+*   IF THE RIGHTMOST BYTE HAS A NEGATIVE ZONE (HEX 'D'), THE 1-BYTE "RESULT" FIELD
+*   IS ALSO NEGATIVE ('M' OR 'J').
+*
+*   RLABL  #1   (ALPHA FIELD)
+*   RLABL  #2   ("RESULT" FIELD)
+*
+SUBRTN   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         SLC   @FLD1-3(6,1),@FLD1-3(,1)
+         MVI   @WRK2(,1),X'F0'
+         MVC   @FLD2(6,1),5(,2)
+         LA    6(,2),2
+         ST    @RTN(,1),2
+         L     @FLD1(,1),2
+         S     @FLD1-2(,1),2
+$001     CLI   0(,2),X'40'
+         JNE   $002
+         TBF   @STS(,1),X'05'
+         JF    $END2
+         MVI   @STS(,1),X'02'
+         J     $006
+$002     TBF   @STS(,1),X'03'
+         MVI   @STS(,1),X'04'
+         JT    $003
+         MVI   @STS(,1),X'01'
+$003     CLI   @FLD1-2(,1),0
+         TBF   0(,2),X'20'
+         TBN   0(,2),X'D0'
+         JC    $004,X'96'
+         CLI   0(,2),X'D9'
+         JH    $END2
+         SBF   @WRK2(,1),X'20'
+         J     $006
+$004     TBN   0(,2),X'F0'
+         CLI   0(,2),X'F9'
+$005     JC    $END2,X'94'
+$006     LA    1(,2),2
+         SLC   @FLD1-2(2,1),@0001(,1)
+         JNL   $001
+         MNN   @WRK2(,1),@STS(,1)
+$END2    L     @FLD2(,1),2
+         MVC   0(1,2),@WRK2(,1)
+$END     L     @RTN(,1),X'10'
+@RTN     EQU   X'FF'
+@FLD2    EQU   X'FD'
+@FLD1    EQU   X'FA'
+@STS     EQU   X'F6'
+@WRK     EQU   X'F5'
+@RTN2    EQU   X'F3'
+@WRK2    EQU   X'F1'
+@0001    EQU   X'95'
+         END

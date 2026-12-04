@@ -1,0 +1,56 @@
+ OPTIONS NOXREF
+*     SUBROUTINE TO PACK A NUMERIC FIELD INTO AN ALPHA FIELD
+*
+*  RPG CALLING SEQUENCE
+*
+*    C                     EXIT SUBRPK
+*    C                     RLABL          NUMBER
+*    C                     RLABL          ALPHA
+*
+SUBRPK   START 0                       RPG PACK ROUTINE
+         ST    RXR1+3,XR1              SAVE XR1
+         ST    RXR2+3,XR2              SAVE XR2
+         ST    RTN+3,ARR               SAVE PARM LIST @
+         L     RTN+3,XR2               LOAD PARM @ IN XR2
+         MVC   IN+1(1),0(,XR2)
+         MVC   OUT+1(1),3(,XR2)
+         L     2(,XR2),XR2
+IN       MVC   UNPACKED(16),0(,XR2)
+         LA    FIELD1,XR1
+         LA    FIELD2,XR2
+         MNZ   7(,XR2),15(,XR1)
+         MZN   7(,XR2),15(,XR1)
+         MVC   MOVE1+3(2),X0710
+         MVC   MOVE2+3(2),X070F
+SUBTRACT EQU   *
+         SLC   MOVE1+2(1),ONE
+         SLC   MOVE2+2(1),ONE
+         SLC   MOVE1+3(1),TWO
+         SLC   MOVE2+3(1),TWO
+MOVE1    MNN   7(,XR2),16(,XR1)
+MOVE2    MZN   7(,XR2),15(,XR1)
+         CLI   MOVE2+3,X'01'
+         BNE   SUBTRACT
+         MNN   0(,XR2),0(,XR1)
+         L     RTN+3,XR2
+         L     5(,XR2),XR2
+OUT      MVC   0(8,XR2),PACKED
+         ALC   RTN+3(2),SIX            INCREMENT TO RETURN @
+RXR1     LA    #,XR1                   RESTORE XR1
+RXR2     LA    #,XR2                   RESTORE XR2
+RTN      B     #                       RETURN TO CALLER
+         SPACE 2
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+SIX      DC    XL2'0006'
+ONE      DC    XL1'01'
+TWO      DC    XL1'02'
+X0710    DC    XL2'0710'
+X070F    DC    XL2'070F'
+FIELD1   EQU   *
+UNPACKED DC    16CL1'0'
+FIELD2   EQU   *
+PACKED   DC    8XL1'00'
+         END

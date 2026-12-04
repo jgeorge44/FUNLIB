@@ -1,0 +1,373 @@
+0001 SPM0201    0124        Y
+0002 D          37 121Y                       Y        C
+0003 D          37 221Y                     Y Y          R P G   E D I T   &   X
+0004 DC O M P I L E
+0005 D          44 514Y                                 Source Name............X
+0006 D.....................
+0007 D           8 559Y  Y                      Y      C
+0008 D          44 714Y                                 Hold Print ?  (Y/N)....X
+0009 D.....................
+0010 D           1 759Y  Y                      Y       Y
+0011 D           7 761Y  Y          Y     Y            C
+0012 D          44 914Y                                 Work File Size.........X
+0013 D.....................
+0014 D           3 959Y  Y                      Y       400
+0015 D           5 963Y  Y          Y     Y            C
+0016 D          441114Y                                 MRTMAX Value...........X
+0017 D.....................
+0018 D           21159Y  YN   Z                 Y      C00
+0019 D           61163Y  Y          Y     Y            C
+0020 D          441314Y                                 GEN/NOGEN..............X
+0021 D.....................
+0022 D           51359Y  YA                     Y       NOGEN
+0023 D           31366Y  Y          Y     Y            C
+0024 D          161514Y                                 JOBQ ? (Y/N)....
+0025 D           11532Y  YA                     Y       Y
+0026 D           71534Y  Y          Y     Y            C
+0027 D          161542Y                                 XREF ? (Y/N)....
+0028 D           11559Y  YA                     Y       N
+0029 D           71561Y  Y          Y     Y            C
+0030 D          402120Y                                 CMD 1 - SKIP SEU     CMX
+0031 DD 7 - CANCEL
+0032 SPM0202    0124        Y
+0033 D          43 118Y                       Y        C
+0034 D          43 218Y                     Y Y          F O R M A T   E D I T X
+0035 D  &   C O M P I L E
+0036 D          44 514Y                                 Screen Format Source NaX
+0037 Dme...................
+0038 D           8 559Y  Y                      Y      C
+0039 D          44 714Y                                 Hold Print (Y/N).......X
+0040 D.....................
+0041 D           1 759Y  YA                     Y       Y
+0042 D           7 761Y  Y          Y     Y            C
+0043 D          44 914Y                                 Listing (All, Partial, X
+0044 DNone)................
+0045 D           1 959Y  YA                     Y       A
+0046 D           7 961Y  Y          Y     Y            C
+0047 D          441114Y                                 JOBQ (Y/N).............X
+0048 D.....................
+0049 D           11159Y  YA                     Y       Y
+0050 D           71161Y  Y          Y     Y            C
+0051 D          402120Y                                 CMD 1 - SKIP SEU     CMX
+0052 DD 7 - CANCEL
+0053 SPM0204    0124        Y
+0054 D           6 1 2Y                                 PM0204
+0055 D          47 116Y                       Y        C
+0056 D          47 216Y                     Y Y          D I S P L A Y   A N D X
+0057 D  P R I N T   S P O O L
+0058 D          44 516Y                                 Cancel / Hold  (C/H)...X
+0059 D.....................
+0060 D           1 561Y  YA                     Y       C
+0061 D           7 563Y  Y          Y     Y            C
+0062 D          44 716Y                                 Send to Xerox Printer.?X
+0063 D (Y/N)...............
+0064 D           1 761Y  YA                     Y       N
+0065 D           7 763Y  Y          Y     Y            C
+0066 D          44 916Y                                 Skip COPYPRT display ? X
+0067 D (Y/N)...............
+0068 D           1 961Y  YA                     Y       N
+0069 D           7 963Y  Y          Y     Y            C
+0070 D          142133Y                                 Cmd 7 - Cancel
+0071 SPM0205    0124        Y
+0072 D          41 119Y                       Y        C
+0073 D          41 219Y                     Y Y          S E N D   L I B R A R X
+0074 DY   M E M B E R S
+0075 D          44 514Y                                 Member Name, Partial NaX
+0076 Dme or ALL............
+0077 D           8 55901 Y                      Y
+0078 D          44 714Y                                   If partial name enterX
+0079 D ALL.................
+0080 D           3 75902 YA                     Y
+0081 D           5 763Y  Y          Y     Y
+0082 D          44 914Y                                 Library Type (O,P,R,S,AX
+0083 D-All)................
+0084 D           1 95903 YA                     Y       S
+0085 D           7 961Y  Y          Y     Y
+0086 D          441114Y                                 Library................X
+0087 D.....................
+0088 D           8115904 Y                      Y
+0089 D          501414Y                                 When Member Name is blaX
+0090 Dnk, Transmission will begin
+0091 D          142133Y                                 CMD 7 - CANCEL
+0092 SPM0206    0124        Y
+0093 D          41 119Y                       Y        C
+0094 D          41 219Y                     Y Y          S A V E   L I B R A R X
+0095 DY   M E M B E R S
+0096 D          11 511Y                                 Member Name
+0097 D           8 52401 Y                      Y
+0098 D           4 536Y                                 Type
+0099 D           1 54102 Y                      Y
+0100 D           7 543Y  Y          Y     Y
+0101 D           3 551Y                                 All
+0102 D           1 55603 Y                      Y       Y
+0103 D           3 560Y                                 Y/N
+0104 D           7 565Y  Y          Y     Y
+0105 D          11 711Y                                 Member Name
+0106 D           8 72404 Y                      Y
+0107 D           4 736Y                                 Type
+0108 D           1 74105 Y                      Y
+0109 D           7 743Y  Y          Y     Y
+0110 D           3 751Y                                 All
+0111 D           1 75606 Y                      Y       Y
+0112 D           3 760Y                                 Y/N
+0113 D           7 765Y  Y          Y     Y
+0114 D          37 911Y                                 Library Name...........X
+0115 D..............
+0116 D           8 94907 Y                      Y
+0117 D          371111Y                                 Diskette File Name.....X
+0118 D..............
+0119 D           8114908 Y                      Y       S34LIB
+0120 D          371311Y                                 Add to existing file (YX
+0121 D/N)...........
+0122 D           1134909 Y                      Y
+0123 D           71351Y  Y          Y     Y
+0124 D          131455Y                                 Type: A - All
+0125 D           81561Y                                 O - Load
+0126 D          141661Y                                 R - Subroutine
+0127 D          131761Y                                 P - Procedure
+0128 D          101861Y                                 S - Source
+0129 D          142133Y                                 CMD 7 - CANCEL
+0130 SPM0207    0124        Y
+0131 D          39 121Y                       Y        C
+0132 D          39 221Y                     Y Y          M O V E   /   L I S T X
+0133 D  M E M B E R S
+0134 D          12 511Y                                 FROM LIBRARY
+0135 D           8 52501 Y                      Y
+0136 D          10 538Y                                 TO LIBRARY
+0137 D           8 55002 Y                      Y
+0138 D          11 711Y                                 Member Name
+0139 D           8 72503 Y                      Y
+0140 D           4 738Y                                 Type
+0141 D           1 74404 Y                      Y
+0142 D           7 746Y  Y          Y     Y
+0143 D           3 754Y                                 All
+0144 D           1 75905 Y                      Y       Y
+0145 D           3 763Y                                 Y/N
+0146 D           7 767Y  Y          Y     Y
+0147 D          11 911Y                                 Member Name
+0148 D           8 92506 Y                      Y
+0149 D           4 938Y                                 Type
+0150 D           1 94407 Y                      Y
+0151 D           7 946Y  Y          Y     Y
+0152 D           3 954Y                                 All
+0153 D           1 95908 Y                      Y       Y
+0154 D           3 963Y                                 Y/N
+0155 D           7 967Y  Y          Y     Y
+0156 D          371111Y                                 Hold Print? (Y/N)......X
+0157 D..............
+0158 D           1114909 Y                      Y       N
+0159 D           71151Y  Y          Y     Y
+0160 D          381311Y                                 Listing produced when TX
+0161 DO LIBRARY blank
+0162 D          131455Y                                 Type: A - All
+0163 D           81561Y                                 O - Load
+0164 D          141661Y                                 R - Subroutine
+0165 D          131761Y                                 P - Procedure
+0166 D          101861Y                                 S - Source
+0167 D          142133Y                                 CMD 7 - CANCEL
+0168 SPM0208    0124        Y
+0169 D          41 119Y                       Y        C
+0170 D          41 219Y                     Y Y          S P E C I A L   P R O X
+0171 DC   L I S T I N G
+0172 D          44 514Y                                 Proc Name or ALL.......X
+0173 D.....................
+0174 D           8 55901 Y                      Y       ALL
+0175 D          42 716Y                                 If Partial name enter AX
+0176 DLL.................
+0177 D           3 75902 YA                     Y
+0178 D           5 763Y  Y          Y     Y
+0179 D          44 914Y                                 Library................X
+0180 D.....................
+0181 D           8 95903 Y                      Y
+0182 D          441114Y                                 Hold Print ? (Y/N).....X
+0183 D.....................
+0184 D           1115904 YA                     Y       Y
+0185 D           71161Y  Y          Y     Y
+0186 D          142133Y                                 CMD 7 - CANCEL
+0187 SPM0209    0124        Y
+0188 D          29 125Y                       Y        C
+0189 D           6 170Y                                 PM0209
+0190 D          29 225Y                     Y Y          L I S T   D I R E C T X
+0191 DO R Y
+0192 D          44 514Y                                 LOAD,PROC,SUBR,SOURCE,AX
+0193 DLL,SYSTEM............
+0194 D           6 55901 YA                     Y       ALL
+0195 D           2 566Y  Y          Y     Y
+0196 D          44 714Y                                 Library................X
+0197 D.....................
+0198 D           8 75902 Y                      Y
+0199 D          44 914Y                                 Hold print ? (Y/N) ....X
+0200 D.....................
+0201 D           1 95903 Y                      Y
+0202 D           7 961Y  Y          Y     Y
+0203 D          441114Y                                 Route directory to CRT X
+0204 D? (Y/N) .............
+0205 D           1115903 Y                      Y       N
+0206 D           71161Y  Y          Y     Y
+0207 D          142133Y                                 Cmd 7 - Cancel
+0208 SPM0210    0124        Y
+0209 D          43 119Y                       Y        C
+0210 D           6 172Y                                 PM0210
+0211 D          43 219Y                     Y Y          C A T A L O G   D I S X
+0212 DP L A Y  /  L I S T
+0213 D          44 514Y                                 File name for single fiX
+0214 Dle display only......
+0215 D           8 559Y  Y                      Y      C
+0216 D          44 714Y                                 Blank or 1-4 Char File X
+0217 DGroup (all files)....
+0218 D           4 759Y  Y                      Y      C
+0219 D           4 765Y  Y          Y     Y            C
+0220 D          44 914Y                                 List ? (Y/N)...........X
+0221 D.....................
+0222 D           1 959Y  YA                     Y       N
+0223 D           7 965Y  Y          Y     Y            C
+0224 D          142133Y                                 Cmd 7 - Cancel
+0225 SPM0212    0124        Y
+0226 D          49 115Y                       Y        C
+0227 D           6 170Y                                 PM0212
+0228 D          49 215Y                     Y Y          R E A L L O C A T E   X
+0229 D/   M O D I F Y   F I L E
+0230 D          44 414Y                                 Name of File...........X
+0231 D.....................
+0232 D           8 459Y  Y                      Y      C
+0233 D          44 614Y                                 Size of new file ......X
+0234 D.....................
+0235 D           6 659Y  YN                     Y      C
+0236 D           2 7 2Y  Y          Y     Y            C
+0237 D           5 716Y               Y       Y         NOTE:
+0238 D          54 722Y                                 If file size not specifX
+0239 Died, min. size in records used.
+0240 D          44 914Y                                 Preferred location (optX
+0241 Dional)...............
+0242 D           6 959Y  Y                      Y      C
+0243 D           2 967Y  Y          Y     Y            C
+0244 D          521017Y                                 Valid entries:  A1     X
+0245 D logical drive 1  (spindle 1)
+0246 D          461133Y                                 A2      logical drive 2X
+0247 D  (spindles 2, 3, or 4)
+0248 D          371233Y                                 xxxxxx  physical block X
+0249 Dnumber, where:
+0250 D          261343Y                                 00001 -  25202   spindlX
+0251 De 1
+0252 D          261443Y                                 25203 -  50405   spindlX
+0253 De 2
+0254 D          261543Y                                 50406 -  75608   spindlX
+0255 De 3
+0256 D          261643Y                                 75609 - 100811   spindlX
+0257 De 4
+0258 D          441814Y                                 Delete Capable File (Y/X
+0259 DN)...................
+0260 D           11859Y  YA                     Y       N
+0261 D           71869Y  Y          Y     Y            C
+0262 D           21863Y               Y                 **
+0263 D          442014Y                                 Immediate Access File (X
+0264 DY/N).................
+0265 D           12059Y  YA                     Y       N
+0266 D           72069Y  Y          Y     Y            C
+0267 D           22063Y               Y                 **
+0268 D           22216Y               Y                 **
+0269 D          352220Y                                 Option valid for indexeX
+0270 Dd files ONLY
+0271 D          142433Y                                 Cmd 7 - Cancel
+0272 D           3 667Y                                 R/B
+0273 D           1 671Y  YA                     Y
+0274 D           7 673Y  Y          Y     Y
+0275 SPM0214    0124        Y
+0276 D          45 118Y                       Y        C
+0277 D          45 218Y                     Y Y          R E M O V E   L I B R X
+0278 DA R Y   M E M B E R S
+0279 D          11 511Y                                 Member Name
+0280 D           8 52401 Y                      Y
+0281 D           4 536Y                                 Type
+0282 D           1 54102 Y                      Y       O
+0283 D           7 543Y  Y          Y     Y
+0284 D           3 551Y                                 All
+0285 D           1 55603 Y                      Y       Y
+0286 D           3 560Y                                 Y/N
+0287 D           7 565Y  Y          Y     Y
+0288 D          11 711Y                                 Member Name
+0289 D           8 72404 Y                      Y
+0290 D           4 736Y                                 Type
+0291 D           1 74105 Y                      Y       O
+0292 D           7 743Y  Y          Y     Y
+0293 D           3 751Y                                 All
+0294 D           1 75606 Y                      Y       Y
+0295 D           3 760Y                                 Y/N
+0296 D           7 765Y  Y          Y     Y
+0297 D          11 911Y                                 Member Name
+0298 D           8 92407 Y                      Y
+0299 D           4 936Y                                 Type
+0300 D           1 94108 Y                      Y       O
+0301 D           7 943Y  Y          Y     Y
+0302 D           3 951Y                                 All
+0303 D           1 95609 Y                      Y       Y
+0304 D           3 960Y                                 Y/N
+0305 D           7 965Y  Y          Y     Y
+0306 D          371111Y                                 Library................X
+0307 D..............
+0308 D           8114910 Y                      Y
+0309 D          131455Y                                 Type: A - All
+0310 D           81561Y                                 O - Load
+0311 D          141661Y                                 R - Subroutine
+0312 D          131761Y                                 P - Procedure
+0313 D          101861Y                                 S - Source
+0314 D          142133Y                                 CMD 7 - CANCEL
+0315 SPM0215    0124        Y
+0316 D          61 110Y                       Y        C
+0317 D          61 210Y                     Y Y          C H A N G E   P R O C X
+0318 DE D U R E   L O G   I N D I C A T O R
+0319 D          44 514Y                                 Proc Name or ALL.......X
+0320 D.....................
+0321 D           8 55901 Y                      Y       ALL
+0322 D          42 716Y                                 If Partial name enter AX
+0323 DLL.................
+0324 D           3 75902 YA                     Y
+0325 D           5 763Y  Y          Y     Y
+0326 D          44 914Y                                 Library................X
+0327 D.....................
+0328 D           8 95903 Y                      Y
+0329 D          441114Y                                 Log procedures to histoX
+0330 Dry ? (LOG/NOLOG).....
+0331 D           5115904 YA                     Y       NOLOG
+0332 D           31166Y  Y          Y     Y
+0333 D          441314Y                                 JOBQ ? (Y/N)...........X
+0334 D.....................
+0335 D           1135905 YA                     Y       Y
+0336 D           71361Y  Y          Y     Y            C
+0337 D          142133Y                                 CMD 7 - CANCEL
+0338 SPM0216    0124       YY                                  G
+0339 D          57 213Y                       Y        C
+0340 D           6 172Y                                 PM0216
+0341 D          57 313Y                     Y Y          M U L T I P L E   F I X
+0342 DL E / L I B R A R Y   D E L E T E
+0343 D          34 613Y                                 File name .............X
+0344 D...........
+0345 DP1         8 648Y  Y                      Y
+0346 D           9 658Y                                 Library ?
+0347 DP2         1 66902 YA                     Y       N
+0348 DP2F        7 672Y  Y          Y     Y
+0349 D          34 813Y                                 File name .............X
+0350 D...........
+0351 DP3         8 848Y  Y                      Y
+0352 D           9 858Y                                 Library ?
+0353 DP4         1 86904 YA                     Y       N
+0354 DP4F        7 872Y  Y          Y     Y
+0355 D          341013Y                                 File name .............X
+0356 D...........
+0357 DP5         81048Y  Y                      Y
+0358 D           91058Y                                 Library ?
+0359 DP6         1106906 YA                     Y       N
+0360 DP6F        71072Y  Y          Y     Y
+0361 D          341213Y                                 File name .............X
+0362 D...........
+0363 DP7         81248Y  Y                      Y
+0364 D           91258Y                                 Library ?
+0365 DP8         1126908 YA                     Y       N
+0366 DP8F        71272Y  Y          Y     Y
+0367 D          341413Y                                 File name .............X
+0368 D...........
+0369 DP9         81448Y  Y                      Y
+0370 D           91458Y                                 Library ?
+0371 DP10        1146910 YA                     Y       N
+0372 DP10F       71472Y  Y          Y     Y
+0373 D          152120Y                                 Cmd 7 - Cancel

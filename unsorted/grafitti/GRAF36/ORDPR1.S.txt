@@ -1,0 +1,32 @@
+0001 H                                                                    ORDPR1
+0002 FORDERS  UC  F     154R           DISK
+0003 FORDPRINTO   F1540 154            DISK
+0004 IORDERS  ES  01   1 CB   2 CL  44NC*
+0005 I                                       46  460WSID
+0006 I                                        1 154 RECORD
+0007 I        ES  77   1 C    2 C    3 C
+0008 I        ES  02  44NC*
+0009 I                                        1 154 RECORD
+0010 I        ES  03
+0011 ILOCAL      UDS
+0012 I                                        2   20ID
+0013 I                                        1 100 TEST
+0014 C                     Z-ADD900       RECNUM  40                      5/2/77 RSH
+0015 C           A         TAG
+0016 C           RECNUM    ADD  1         RECNUM
+0017 C           RECNUM    CHAINORDERS               99
+0018 C   77                SETON                     LR
+0019 C   99                SETON                     LR
+0020 C   LR                GOTO ENDE
+0021 C   U1                SETON                     10
+0022 C   01NU1   WSID      COMP ID                       10
+0023 C   10                EXCPT
+0024 C                     SETOF                     0102
+0025 C                     GOTO A
+0026 C           ENDE      TAG
+0027 OORDERS  E        10 01
+0028 O       OR        10 02
+0029 O                                   44 '*'
+0030 OORDPRINTE        10 01
+0031 O       OR        10 02
+0032 O                         RECORD   154

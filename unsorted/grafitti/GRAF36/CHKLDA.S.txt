@@ -1,0 +1,176 @@
+0001 H    P064                      B                                     CHKLDA
+0002 F*
+0003 F*  CHKLDA - DISPLAY AND/OR MODIFY LDA & U1-U8
+0004 F*
+0005 FWORKSTN CD  F     544            WORKSTN
+0006 F*
+0007 IWORKSTN NS  01   1 C1
+0008 I        NS  02   1 C2
+0009 I                                        2 257 LDAIN
+0010 I                                      258 259 SWU1
+0011 I                                      260 261 SWU2
+0012 I                                      262 263 SWU3
+0013 I                                      264 265 SWU4
+0014 I                                      266 267 SWU5
+0015 I                                      268 269 SWU6
+0016 I                                      270 271 SWU7
+0017 I                                      272 273 SWU8
+0018 I        NS  03   1 C3
+0019 I                                        1   1 THREE
+0020 I        NS  09
+0021 I                                        1   1 QUEST
+0022 ILDA        UDS
+0023 I                                        1 256 LDAOUT
+0024 C*
+0025 C   30                GOTO $END
+0026 C         99          GOTO $START
+0027 C                     SETON                     99
+0028 C                     MOVE LDAOUT    HLDA  256
+0029 C                     MOVE LDAOUT    OLDA  256
+0030 C         U1          SETON                     31
+0031 C         U2          SETON                     32
+0032 C         U3          SETON                     33
+0033 C         U4          SETON                     34
+0034 C         U5          SETON                     35
+0035 C         U6          SETON                     36
+0036 C         U7          SETON                     37
+0037 C         U8          SETON                     38
+0038 C         U1          SETON                     41
+0039 C         U2          SETON                     42
+0040 C         U3          SETON                     43
+0041 C         U4          SETON                     44
+0042 C         U5          SETON                     45
+0043 C         U6          SETON                     46
+0044 C         U7          SETON                     47
+0045 C         U8          SETON                     48
+0046 C*
+0047 C                     READ WORKSTN                  LR
+0048 C*
+0049 C           $START    TAG
+0050 C                     MOVE HLDA      LDAOUT256
+0051 C                     SETOF                     U1U2U3
+0052 C                     SETOF                     U4U5U6
+0053 C                     SETOF                     U7U8
+0054 C         31          SETON                     U1
+0055 C         32          SETON                     U2
+0056 C         33          SETON                     U3
+0057 C         34          SETON                     U4
+0058 C         35          SETON                     U5
+0059 C         36          SETON                     U6
+0060 C         37          SETON                     U7
+0061 C         38          SETON                     U8
+0062 C                     SETON                     20
+0063 C                     EXCPT
+0064 C                     SETOF                     20
+0065 C                     READ WORKSTN                  LR
+0066 C   KG                SETON                     LR
+0067 C   LR                GOTO $END
+0068 C   KA                GOTO $START
+0069 C   KC                GOTO $UPDAT
+0070 C   KE                GOTO $REVIW
+0071 C                     GOTO $START
+0072 C           $UPDAT    TAG
+0073 C                     SETON                     22
+0074 C                     EXCPT
+0075 C                     SETOF                     22
+0076 C                     READ WORKSTN                  LR
+0077 C   KG                SETON                     LR
+0078 C   LR                GOTO $END
+0079 C   KA                GOTO $START
+0080 C   KC                GOTO $UPDAT
+0081 C   KE                GOTO $REVIW
+0082 C                     MOVE LDAIN     LDAOUT256
+0083 C                     MOVE LDAIN     OLDA  256
+0084 C           SWU1      COMP 'U1'                     61
+0085 C         61          SETON                     U141
+0086 C        N61          SETOF                     U141
+0087 C           SWU2      COMP 'U2'                     61
+0088 C         61          SETON                     U242
+0089 C        N61          SETOF                     U242
+0090 C           SWU3      COMP 'U3'                     61
+0091 C         61          SETON                     U343
+0092 C        N61          SETOF                     U343
+0093 C           SWU4      COMP 'U4'                     61
+0094 C         61          SETON                     U444
+0095 C        N61          SETOF                     U444
+0096 C           SWU5      COMP 'U5'                     61
+0097 C         61          SETON                     U545
+0098 C        N61          SETOF                     U545
+0099 C           SWU6      COMP 'U6'                     61
+0100 C         61          SETON                     U646
+0101 C        N61          SETOF                     U646
+0102 C           SWU7      COMP 'U7'                     61
+0103 C         61          SETON                     U747
+0104 C        N61          SETOF                     U747
+0105 C           SWU8      COMP 'U8'                     61
+0106 C         61          SETON                     U848
+0107 C        N61          SETOF                     U848
+0108 C           $REVIW    TAG
+0109 C                     SETON                     21
+0110 C                     EXCPT
+0111 C                     SETOF                     21
+0112 C                     READ WORKSTN                  LR
+0113 C   KG                SETON                     LR
+0114 C   LR                GOTO $END
+0115 C   KA                GOTO $START
+0116 C   KC                GOTO $UPDAT
+0117 C                     GOTO $REVIW
+0118 C           $END      TAG
+0119 C                     SETON                     LR30
+0120 C*
+0121 OWORKSTN E        20
+0122 O                                   K8 'CHKLDA01'
+0123 O                         LDAOUT   256
+0124 O                                  272 '                '
+0125 O                       31         258 'U1'
+0126 O                       32         260 'U2'
+0127 O                       33         262 'U3'
+0128 O                       34         264 'U4'
+0129 O                       35         266 'U5'
+0130 O                       36         268 'U6'
+0131 O                       37         270 'U7'
+0132 O                       38         272 'U8'
+0133 O        E        21
+0134 O                                   K8 'CHKLDA03'
+0135 O                         HLDA     256
+0136 O                         OLDA     512
+0137 O                                  528 '                '
+0138 O                       41         514 'U1'
+0139 O                       42         516 'U2'
+0140 O                       43         518 'U3'
+0141 O                       44         520 'U4'
+0142 O                       45         522 'U5'
+0143 O                       46         524 'U6'
+0144 O                       47         526 'U7'
+0145 O                       48         528 'U8'
+0146 O                                  544 '                '
+0147 O                       31         530 'U1'
+0148 O                       32         532 'U2'
+0149 O                       33         534 'U3'
+0150 O                       34         536 'U4'
+0151 O                       35         538 'U5'
+0152 O                       36         540 'U6'
+0153 O                       37         542 'U7'
+0154 O                       38         544 'U8'
+0155 O        E        22
+0156 O                                   K8 'CHKLDA02'
+0157 O                         HLDA     256
+0158 O                         OLDA     512
+0159 O                                  528 '                '
+0160 O                       41         514 'U1'
+0161 O                       42         516 'U2'
+0162 O                       43         518 'U3'
+0163 O                       44         520 'U4'
+0164 O                       45         522 'U5'
+0165 O                       46         524 'U6'
+0166 O                       47         526 'U7'
+0167 O                       48         528 'U8'
+0168 O                                  544 '                '
+0169 O                       31         530 'U1'
+0170 O                       32         532 'U2'
+0171 O                       33         534 'U3'
+0172 O                       34         536 'U4'
+0173 O                       35         538 'U5'
+0174 O                       36         540 'U6'
+0175 O                       37         542 'U7'
+0176 O                       38         544 'U8'

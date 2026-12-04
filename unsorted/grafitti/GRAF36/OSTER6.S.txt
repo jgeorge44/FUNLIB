@@ -1,0 +1,23 @@
+00010H     018                      B       1                             OSTER6
+00020FOCL     IPE  1080 108    2       DISK                               OSTER6
+00030FREPORT  O         132    2OF    LPRINTER                            OSTER6
+     F* WRITTEN BY MIKE OSTER/BROADCAST ELECTRONICS INC./QUINCY,ILL.62301
+     F* PHONE 217-224-9600(WORK)
+     F* THIS PROGRAM SIMPLY LISTS YOUR SORTED FILE WITH LEVEL BREAKS
+     F* SPACES 3 AFTER EVERY PROGRAM
+     F* SKIPS TO NEW PAGE AFTER LEVEL BREAK OCCURS
+     F* IN FIRST 2 POSITIONS OF PROGRAM NAME
+     F* YOU MAY WANT TO MODIFY THE LATTER (SKIP AFTER BREAK IN FIRST
+     F* POSITION,2ND POSITION,THIRD POS.,4TH POS.,ETC
+00040LREPORT  066FL058OL                                                  OSTER6
+00050IOCL     MO  01                                                      OSTER6
+00060I                                        1   7 COPY                  OSTER6
+00070I                                        1  96 RECORD                OSTER6
+00080I                                      101 102 NAME  L2              OSTER6
+00090I                                      101 108 NAME1 L1              OSTER6
+00100OREPORT  D  203   L2                                                 OSTER6
+00110O       OR        OF                                                 OSTER6
+00120O        D 31     L1                                                 OSTER6
+00130O                         NAME1      9                               OSTER6
+00140O        D  1     01                                                 OSTER6
+00150O                         RECORD    96                               OSTER6

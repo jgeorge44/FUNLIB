@@ -1,0 +1,9 @@
+0001 FINVADJ  UC  F  48  48R           DISK
+0002 IINVADJ  NS  11   1 C1
+0003 I       OR   17   1 C2
+0004 I                                        1   1 RCDT
+0005 I                                        2   70DATE
+0006 I                                        8  150ITNBR8
+0007 I                                    P  19  210TRAMT
+0008 I                                       23  25 OPID
+0009 I                                       26  35 REFER

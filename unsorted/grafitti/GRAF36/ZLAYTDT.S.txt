@@ -1,0 +1,11 @@
+ZLAYTDT,1
+0003                     FILE & FIELD DICTIONARY PROCESSING
+0005                        MAINTAIN:
+0006                            1. FIELD DICTIONARY
+0007                            2. FILE DICTIONARY
+0008                            3. RECORD DICTIONARY
+0009                            4. RPG INPUT SPECS
+0011                        LIST:
+0012                            5. RECORD LAYOUTS
+0013                            6. FIELD DICTIONARY/USAGE
+0018                           24. RETURN TO XMAIN

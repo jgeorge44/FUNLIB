@@ -1,0 +1,17 @@
+* CLEAR LDA AND EXTERNAL SWITCH SETTINGS
+// IFF ?1?/ GOTO NOPRMPT
+// PROMPT MEMBER-PROMPT,FORMAT-CLEAR
+// TAG NOPRMPT
+// IFF ?1?/Y GOTO CLEARU
+// LOAD CLEAR
+// RUN
+// GOTO CLEARU
+* THE FOLLOWING IS AN ALTERNATE WAY TO CLEAR THE LDA
+*
+// LOCAL OFFSET-001,DATA-'                                                                '
+// LOCAL OFFSET-065,DATA-'                                                                '
+// LOCAL OFFSET-129,DATA-'                                                                '
+// LOCAL OFFSET-193,DATA-'                                                                '
+// TAG CLEARU
+// IFF ?2?/Y RETURN
+// SWITCH 00000000

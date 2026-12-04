@@ -1,0 +1,7 @@
+0001 H      14                                                            DRAW02
+0002 FINPUT   IPE F2560 128    2       DISK
+0003 FOUTPUT  O   F2560  80    2       DISK
+0004 IINPUT   NS  02
+0005 I                                        1  79 DATA
+0006 OOUTPUT  D        02
+0007 O                         DATA      80

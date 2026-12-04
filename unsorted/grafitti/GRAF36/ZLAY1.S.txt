@@ -1,0 +1,142 @@
+0001 H                              B       1                             ZLAY1
+0002 F*                       *****  *        *    *   *    *
+0003 F*                           *  *       * *   *   *   **
+0004 F*                          *   *      *   *   ***     *
+0005 F*                         *    *      *****    *      *
+0006 F*                        *     *      *   *    *      *
+0007 F*                       *      *      *   *    *      *
+0008 F*                       *****  *****  *   *    *    *****
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 01/19/81     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - PRINT RECORD LAYOUTS FROM RPG INPUT SPECS
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FSOURCE  IP    960  96            DISK
+0029 FFILDICT IC         64R 8AI     1 DISK
+0030 FRECDICT IC         64R11AI     1 DISK
+0031 FFLDDICT IC        128R 6AI     1 DISK
+0032 FPRINTER O         132     OF     PRINTER
+0033 E                    RIC         3  1
+0034 ISOURCE  NS  01   7 C*
+0035 I                                        9  43 DESC
+0036 I        NS  02   6 CF
+0037 I                                        7  14 FILNAM
+0038 I                                       24  270RECLEN
+0039 I                                       29  300KEYLEN
+0040 I                                       32  32 FILORG
+0041 I                                       35  380KEYLOC
+0042 I        NS  03   6 CI  15NC   16NC
+0043 I                                       27  27 RIC,1
+0044 I                                       34  34 RIC,2
+0045 I                                       41  41 RIC,3
+0046 I        NS  04   6 CI
+0047 I                                       43  43 PACKED
+0048 I                                       44  470FROM
+0049 I                                       48  510TO
+0050 I                                       52  52 DECPOS          11
+0051 I                                       53  58 FLDNAM
+0052 I        NS  09
+0053 IFILDICT NS  91
+0054 I                                        9  43 FILDES
+0055 IRECDICT NS  92
+0056 I                                       12  46 RECDES
+0057 IFLDDICT NS  93
+0058 I                                        7  36 FLDDS1
+0059 I                                       37  66 FLDDS2          12
+0060 I                                       67  96 FLDDS3          13
+0061 I                                       97 126 FLDDS4          14
+0062 C   02      FILNAM    CHAINFILDICT              66
+0063 C   02      FILORG    COMP 'I'                      15
+0064 C   02 15   KEYLOC    ADD  KEYLEN    KEYEND  40
+0065 C   02 15   KEYEND    SUB  1         KEYEND
+0066 C*
+0067 C   03                MOVEARIC       RCDCD   3
+0068 C   03      RCDCD     COMP '   '                    20
+0069 C   03N20             MOVELFILNAM    RECKEY 11
+0070 C   03N20             MOVE RCDCD     RECKEY
+0071 C   03N20   RECKEY    CHAINRECDICT              67
+0072 C*
+0073 C   04      FLDNAM    CHAINFLDDICT              68
+0074 C   04      TO        SUB  FROM      FLDLEN  40   H1
+0075 C   04      FLDLEN    ADD  1         FLDLEN
+0076 C   04      PACKED    COMP 'P'                      25
+0077 C   04 25   FLDLEN    ADD  FLDLEN    FLDLEN
+0078 C   04 25   FLDLEN    SUB  1         FLDLEN
+0079 OPRINTER D  104   03
+0080 O       OR        OFN03
+0081 O                                   43 'D I S K   F I L E   R'
+0082 O                                   67 'E C O R D   L A Y O U T'
+0083 O        D  2     03
+0084 O       OR        OFN03
+0085 O                                   44 '----------------------'
+0086 O                                   67 '-----------------------'
+0087 O        D  1     03
+0088 O       OR        OFN03
+0089 O                                   17 'FILE'
+0090 O                                   34 'FILE'
+0091 O        D  2     03
+0092 O       OR        OFN03
+0093 O                                   18 'NAME-'
+0094 O                         FILNAM    28
+0095 O                                   42 'DESCRIPTION-'
+0096 O                N66      FILDES    79
+0097 O        D  2     OFN03
+0098 O                                   53 'C O N T I N U E D'
+0099 O        D  1     03
+0100 O                                   19 'RECORD'
+0101 O                 15                56 '-------K E Y------'
+0102 O        D  1     03
+0103 O                                   34 'LENGTH   ORGANIZATION'
+0104 O                 15                56 'LENGTH  FROM    TO'
+0105 O        D  2     03
+0106 O                         RECLEN3   18
+0107 O                N15                33 'SEQUENTIAL'
+0108 O                 15                31 'INDEXED'
+0109 O                 15      KEYLEN3   42
+0110 O                 15      KEYLOC3   50
+0111 O                 15      KEYEND3   56
+0112 O        D  1     03N20
+0113 O                                   33 'RECORD        RECORD'
+0114 O        D  2     03N20
+0115 O                                   20 'CODE-'
+0116 O                         RCDCD     24
+0117 O                                   34 'NAME-'
+0118 O                N67      RECDES    70
+0119 O        D  1     03
+0120 O       OR        OFN03
+0121 O                                   78 'LOCATION  DEC  FIELD'
+0122 O        D  2     03
+0123 O       OR        OFN03
+0124 O                                   27 'FIELD DESCRIPTION'
+0125 O                                   55 'LENGTH  FORMAT'
+0126 O                                   77 'FROM   TO  POS  NAME'
+0127 O        D  1     04
+0128 O                N68      FLDDS1    40
+0129 O                         FLDLEN3   45
+0130 O                 11N25             53 'A'
+0131 O                N11N25             53 'N'
+0132 O                N11 25             53 'P'
+0133 O                         FROM  3   61
+0134 O                         TO    3   66
+0135 O                         DECPOS    70
+0136 O                         FLDNAM    79
+0137 O        D  1     04N68N12
+0138 O                         FLDDS2    40
+0139 O        D  1     04N68N13
+0140 O                         FLDDS3    40
+0141 O        D  1     04N68N14
+0142 O                         FLDDS4    40

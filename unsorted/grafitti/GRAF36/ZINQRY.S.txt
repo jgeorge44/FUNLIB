@@ -1,0 +1,982 @@
+0001 H                              B              05                     ZINQRY
+0002 F******************************************************************* ZINQRY
+0003 F* PROGRAM NAME - AVA30                                            * ZINQRY
+0004 F*                                                                 * ZINQRY
+0005 F* DESCRIPTIVE NAME -  WORK STATION SEARCH PROGRAM                 * ZINQRY
+0006 F*                                                                 * ZINQRY
+0007 F* 5726-XR1 COPYRIGHT IBM CORP 1978                                * ZINQRY
+0008 F* LICENSED MATERIAL - PROGRAM PROPERTY OF IBM                     * ZINQRY
+0009 F* REFER TO COPYRIGHT INSTRUCTIONS FORM NUMBER G120-2083.          * ZINQRY
+0010 F*                                                                 * ZINQRY
+0011 F* VERSION 01/MODIFICATION 00      PTF NONE                        * ZINQRY
+0012 F* DATE 07/11/78                                                   * ZINQRY
+0013 F* APARS APPLIED - NONE                                            * ZINQRY
+0014 F*                                                                 * ZINQRY
+0015 F*                                                                 * ZINQRY
+0016 F* PROGRAM PURPOSE                                                 * ZINQRY
+0017 F* THIS WORK STATION PROGRAM SEARCHES A MASTER FILE FOR SPECIFIED  * ZINQRY
+0018 F* FIELD VALUES.                                                   * ZINQRY
+0019 F*                                                                 * ZINQRY
+0020 F******************************************************************* ZINQRY
+0021 F*                                                                 * ZINQRY
+0022 F*     TAILORING RESPONSES THAT GENERATED THIS PROGRAM             * ZINQRY
+0023 F*                                                                 * ZINQRY
+0024 F**IPROG**IPROC*  *SPROG**SPROC*  *LIBNM*  *SECCD*SCHAR*MODSC*SAVSC* ZINQRY
+0025 F* ZINDEX ZINDEX   ZINQRY ZINQRY   #LIBRARY        NO    NO    YES * ZINQRY
+0026 F*                                                                 * ZINQRY
+0027 F**FLENM*  *RECLN**NRECD**DELCD*DCPOS*                             * ZINQRY
+0028 F* Z.COSTG   0122  000100        0000                              * ZINQRY
+0029 F*                                                                 * ZINQRY
+0030 F**ANSKY*  *FNAME**STRPS**ENDPS*DECPL*FORMT*INDID*DSPFD*DELFD*ECODE* ZINQRY
+0031 F* FLD001   FLLBL   0025   0032         A          YES   NO        * ZINQRY
+0032 F* FLD002   FILNM   0017   0024         A    Z1    YES   NO        * ZINQRY
+0033 F* FLD003   PROGNM  0001   0008         A          YES   NO        * ZINQRY
+0034 F* FLD004   PROCNM  0009   0016         A          YES   NO        * ZINQRY
+0035 F* FLD005   STMNT   0033   0070         A          YES   NO        * ZINQRY
+0036 F*                                                                 * ZINQRY
+0037 F******************************************************************* ZINQRY
+0038 F*                                                                 * ZINQRY
+0039 F* ID F  C  H  L    FUNCTION OF INDICATORS                         * ZINQRY
+0040 F*                                                                 * ZINQRY
+0041 F* 01            MASTER FILE RECORD INPUT                          * ZINQRY
+0042 F* 02            PAGE OPTION INPUT                                 * ZINQRY
+0043 F* 03            REQUEST SCREEN INPUT                              * ZINQRY
+0044 F* 04            UNDEFINED SCREEN INPUT                            * ZINQRY
+0045 F*       20      ONE OR MORE FIELDS ARE IN ERROR                   * ZINQRY
+0046 F*       37      SUSPCT FOUND A SUSPECT                            * ZINQRY
+0047 F*       38      HIT FOUND A HIT                                   * ZINQRY
+0048 F*       39      NO SUSPECT FOUND                                  * ZINQRY
+0049 F*       40      HIT LIST IS FULL                                  * ZINQRY
+0050 F*       41      ICOMP, AND THUS SEARCH, FOUND A SUSPECT           * ZINQRY
+0051 F*       42      NO RECORD FOUND BY INDEX FILE CHAIN               * ZINQRY
+0052 F*       43      ALL POSSIBLE SUSPECTS IN INDEX HAVE BEEN PASSED   * ZINQRY
+0053 F*       44      NO RECORD FOUND BY MASTER FILE CHAIN              * ZINQRY
+0054 F*       47      DATA FORMAT - ALPHABETEC OR ZONED DEC. LEFT JUST. * ZINQRY
+0055 F*       57      ANCHK FOUND CHARACTER TO BE VALID                 * ZINQRY
+0056 F*       59      SCREEN IS FULL OR NO MORE HITS IN LIST ARL        * ZINQRY
+0057 F*       60      PAGING OPTION WAS TO CANCEL THIS REQUEST          * ZINQRY
+0058 F*       61      INDEXZ1 FILE PROCESSING                           * ZINQRY
+0059 F*       77      USED IN DISPLY/GETPAG SUBROUTINE                  * ZINQRY
+0060 F*       78      FIRST AND/OR IS AN OR                             * ZINQRY
+0061 F*       79      SECOND AND/OR IS AN OR                            * ZINQRY
+0062 F*       80      OUTPUT SCREEN AVA305-MSG AND CMD KEY FOR 1920     * ZINQRY
+0063 F*       81      OUTPUT SCREEN AVA304-DETAIL RECORDS 1920/960      * ZINQRY
+0064 F*       82      OUTPUT SCREEN AVA301-ENTER SEARCH REQUEST-1920    * ZINQRY
+0065 F*       83      OUTPUT SCREEN AVA303-HEADING DISPLAY-1920/960     * ZINQRY
+0066 F*       84      OUTPUT SCREEN AVA307-DETAIL RECORDS-1920/960      * ZINQRY
+0067 F*       85      FIELD HAS PASSED AN INDIVIDUAL EDIT               * ZINQRY
+0068 F*       88-90   GENERAL PURPOSE INDICATORS                        * ZINQRY
+0069 F*       91      N-ACTION CODE BUT 100 HITS HAVE NOT BEEN MADE     * ZINQRY
+0070 F*       92      END OF SEARCH                                     * ZINQRY
+0071 F*       93      N-ACTION CODE                                     * ZINQRY
+0072 F*       97      RELATIVE RECORD NUMBER GREATER IN INDEX FILE READ * ZINQRY
+0073 F*       98      NUMBER FIELD GREATER THAN 1-FORWARD SUBROUTINE    * ZINQRY
+0074 F*       99      FIRST TIME ROUTINE                                * ZINQRY
+0075 F*       KY      END OF JOB                                        * ZINQRY
+0076 F*         Y     INCREMENTS ARC/ARD                                * ZINQRY
+0077 F*         I     QUERY CONDITION POINTER                           * ZINQRY
+0078 F*         I1    TOTAL NUMBER OF HITS DISPLAYED                    * ZINQRY
+0079 F*         I3    NUMBER OF HIT BEING DISPLAYED                     * ZINQRY
+0080 F*         I4    HIT IS DISPLAYED ON THIS SCREEN LINE              * ZINQRY
+0081 F******************************************************************* ZINQRY
+0082 FINPUT   IC  F2440 122R           DISK                               ZINQRY
+0083 FINDEXZ1 IC  F 480  12R           DISK                               ZINQRY
+0084 FWORKSTN CD  F     300            WORKSTN                            ZINQRY
+0085 F                                              KSLN   SLNO           ZINQRY
+0086 F                                              KID    WKSID          ZINQRY
+0087 E                    ARC     1   5  6   ARD    12                    ZINQRY
+0088 E                    ARF       122  1  D            MASTER FILE REC. ZINQRY
+0089 E                    ARG         8  1               SEARCH WORK AREA ZINQRY
+0090 E                    ARL       100  7 0             HIT LIST         ZINQRY
+0091 E                    ARH         8  1               SEARCH WORK AREA ZINQRY
+0092 E                    FLD         3  6               FIELD NAMES      ZINQRY
+0093 E                    VLU         3  8               SEARCH VALUES    ZINQRY
+0094 E                    AO          2  3               AND/OR           ZINQRY
+0095 E                    SFLD        3  6               SAVE ARRAYS      ZINQRY
+0096 E                    SVLU        3  8                                ZINQRY
+0097 E                    SAO         2  3
+0098 E                    IDX         3  3 0             ARC/ARD INDEX    ZINQRY
+0099 E                    ID          3  2               INDEX DESIGNATOR ZINQRY
+0100 E                    REC         3  7 0             CURR INDEX PTR   ZINQRY
+0101 E                    ERR     1   5 40                                ZINQRY
+0102 E                    MSG     1   4 40                                ZINQRY
+0103 E                    ARW         8  1                                ZINQRY
+0104 IINPUT   NS  01                                                      ZINQRY
+0105 I                                        1 122 ARF                   ZINQRY
+0106 I                                       25  32 FLD001                ZINQRY
+0107 I                                       17  24 FLD002                ZINQRY
+0108 I                                        1   8 FLD003                ZINQRY
+0109 I                                        9  16 FLD004                ZINQRY
+0110 I                                       33  70 FLD005                ZINQRY
+0111 I********************************************************************ZINQRY
+0112 I********************************************************************ZINQRY
+0113 IINDEXZ1 NS  01                                                      ZINQRY
+0114 I                                        1   8 KEYFD                 ZINQRY
+0115 I                                    P   9  120POITR                 ZINQRY
+0116 IWORKSTN NS  03   1 C1                                               ZINQRY
+0117 I                                        1   1 RCDID                 ZINQRY
+0118 I                                        2   7 FLD,1                 ZINQRY
+0119 I                                       10  17 VLU,1                 ZINQRY
+0120 I                                       18  20 AO,1                  ZINQRY
+0121 I                                       21  26 FLD,2                 ZINQRY
+0122 I                                       29  36 VLU,2                 ZINQRY
+0123 I                                       37  39 AO,2                  ZINQRY
+0124 I                                       40  45 FLD,3                 ZINQRY
+0125 I                                       48  55 VLU,3                 ZINQRY
+0126 I                                       56  59 SCODE                 ZINQRY
+0127 I        NS  02   1 C5                                               ZINQRY
+0128 I                                        1   1 RCDID                 ZINQRY
+0129 I                                        2   2 ACTCD                 ZINQRY
+0130 I                                        3   50NUMBR                 ZINQRY
+0131 I        NS  04                                                      ZINQRY
+0132 I                                        1   1 RCDID                 ZINQRY
+0133 I/SPACE 3
+0134 I**************
+0135 I           UDS
+0136 I                                      201 201 LDATYP
+0137 I                                      202 209 LDAMEM
+0138 C        N99          EXSR FIRST                                     ZINQRY
+0139 C           DET000    TAG                                            ZINQRY
+0140 C                     EXSR INIT                                      ZINQRY
+0141 C           DET010    TAG                                            ZINQRY
+0142 C*  PRESENT THE INITIAL SCREEN AND READ THE REQUEST                  ZINQRY
+0143 C                     SETON                     82                   ZINQRY
+0144 C                     EXSR PUT                                       ZINQRY
+0145 C                     EXSR GET                                       ZINQRY
+0146 C         KY          GOTO DETEND                                    ZINQRY
+0147 C*     REMOVE LAST ERROR MESSAGE FROM ENTER REQUEST SCREEN           ZINQRY
+0148 C   20                EXSR INIT                                      ZINQRY
+0149 C   20                SETON                     82                   ZINQRY
+0150 C                     SETOF                     20                   ZINQRY
+0151 C   82                EXSR PUT                                       ZINQRY
+0152 C*   EDIT THE REQUEST FOR CORRECTNESS.                               ZINQRY
+0153 C                     EXSR EDIT                                      ZINQRY
+0154 C         20          GOTO DET010                                    ZINQRY
+0155 C*   IF AN "OR" IS USED, BREAK REQUEST INTO TWO PARTS                ZINQRY
+0156 C         78                                                         ZINQRY
+0157 COR       79          EXSR BREAK                                     ZINQRY
+0158 C                     EXSR PREP                                      ZINQRY
+0159 C*   GET THE NEXT HIT AND ADD TO LIST.                               ZINQRY
+0160 C           DET020    TAG                                            ZINQRY
+0161 C                     EXSR GETHIT                                    ZINQRY
+0162 C*  IF HITS ARE EXHAUSTED                                            ZINQRY
+0163 C         38          GOTO DET030                                    ZINQRY
+0164 C     N78N79          GOTO DET040                                    ZINQRY
+0165 C*    PROCESS THE "OR"                                               ZINQRY
+0166 C                     EXSR MORE                                      ZINQRY
+0167 C                     GOTO DET020                                    ZINQRY
+0168 C*   PUT THE NEW HIT ON THE SCREEN                                   ZINQRY
+0169 C           DET030    TAG                                            ZINQRY
+0170 C                     EXSR PUTHIT                                    ZINQRY
+0171 C         59          GOTO DET040                                    ZINQRY
+0172 C*  IS THERE A HIT NOT YET ON THE SCREEN                             ZINQRY
+0173 C           I3        COMP I1                       89               ZINQRY
+0174 C        N89          GOTO DET030                                    ZINQRY
+0175 C*   IS THE HIT LIST FULL                                            ZINQRY
+0176 C        N40          GOTO DET020                                    ZINQRY
+0177 C*   THE SCREEN IS FULL, SHOW THE BOTTOM LINE                        ZINQRY
+0178 C           DET040    TAG                                            ZINQRY
+0179 C                     EXSR GETPAG                                    ZINQRY
+0180 C         KY          GOTO DETEND                                    ZINQRY
+0181 C         60          GOTO DET000                                    ZINQRY
+0182 C         59          GOTO DET040                                    ZINQRY
+0183 C           I3        COMP I1                       89               ZINQRY
+0184 C        N89          GOTO DET030                                    ZINQRY
+0185 C         38          GOTO DET020                                    ZINQRY
+0186 C                     GOTO DET040                                    ZINQRY
+0187 C           DETEND    TAG                                            ZINQRY
+0188 C********************************************************************ZINQRY
+0189 C*                                                                   ZINQRY
+0190 C*   ADDSR - ADD THE HIT TO THE HIT LIST                             ZINQRY
+0191 C*                                                                   ZINQRY
+0192 C********************************************************************ZINQRY
+0193 CSR         ADDSR     BEGSR                                          ZINQRY
+0194 CSR         I1        ADD  1         I1                              ZINQRY
+0195 CSR                   MOVE RECNO     ARL,I1                          ZINQRY
+0196 CSR         I1        COMP MXHIT                40  40               ZINQRY
+0197 CSR                   ENDSR                                          ZINQRY
+0198 C********************************************************************ZINQRY
+0199 C*                                                                   ZINQRY
+0200 C*    ANCHK - RETURNS WITH INDICATOR ON IF CHARACTER IS ALPHABETIC   ZINQRY
+0201 C*            OR NUMERIC                                             ZINQRY
+0202 C*                                                                   ZINQRY
+0203 C********************************************************************ZINQRY
+0204 CSR         ANCHK     BEGSR                                          ZINQRY
+0205 CSR         CHAR      COMP 'A'                  57  57               ZINQRY
+0206 CSR 57      CHAR      COMP 'I'                    5757               ZINQRY
+0207 CSR 57                GOTO ALPH99                                    ZINQRY
+0208 CSR         CHAR      COMP 'J'                  57  57               ZINQRY
+0209 CSR 57      CHAR      COMP 'R'                    5757               ZINQRY
+0210 CSR 57                GOTO ALPH99                                    ZINQRY
+0211 CSR         CHAR      COMP 'S'                  57  57               ZINQRY
+0212 CSR 57      CHAR      COMP 'Z'                    5757               ZINQRY
+0213 CSR 57                GOTO ALPH99                                    ZINQRY
+0214 CSR         CHAR      COMP '0'                  57  57               ZINQRY
+0215 CSR 57      CHAR      COMP '9'                    5757               ZINQRY
+0216 CSR         ALPH99    ENDSR                                          ZINQRY
+0217 C********************************************************************ZINQRY
+0218 C*                                                                   ZINQRY
+0219 C*   BACK - PAGE BACKWARD                                            ZINQRY
+0220 C*                                                                   ZINQRY
+0221 C********************************************************************ZINQRY
+0222 CSR         BACK      BEGSR                                          ZINQRY
+0223 CSR                   SETOF                     405992               ZINQRY
+0224 CSR                   Z-ADD0         I4                              ZINQRY
+0225 CSR         I3        SUB  NUMBR     I3           88                 ZINQRY
+0226 CSRN88      I3        SUB  0001      I3           88                 ZINQRY
+0227 CSR 88                Z-ADD0         I3                              ZINQRY
+0228 CSR                   ENDSR                                          ZINQRY
+0229 C********************************************************************ZINQRY
+0230 C*                                                                   ZINQRY
+0231 C*   BLANK - BLANKS THE END OF A FIELD BEING CONSIDERED FOR A MATCH. ZINQRY
+0232 C*           EVERYTHING AFTER THE FIRST BLANK AND ANY SPECIAL        ZINQRY
+0233 C*           CHARACTERS IMMEDIATELY PRECEEDING THE FIRST BLANK       ZINQRY
+0234 C*           ARE BLANKED OUT                                         ZINQRY
+0235 C*                                                                   ZINQRY
+0236 C********************************************************************ZINQRY
+0237 CSR         BLANK     BEGSR                                          ZINQRY
+0238 CSR                   Z-ADD1         K                               ZINQRY
+0239 CSR         ' '       LOKUPARW,K                    90               ZINQRY
+0240 CSRN90                Z-ADD9         K                               ZINQRY
+0241 CSR         BLANKA    TAG                                            ZINQRY
+0242 CSR         K         SUB  1         K              90               ZINQRY
+0243 CSR 90                GOTO BLANKB                                    ZINQRY
+0244 CSR                   MOVE ARW,K     CHAR                            ZINQRY
+0245 CSR                   EXSR ANCHK                                     ZINQRY
+0246 CSRN57                GOTO BLANKA                                    ZINQRY
+0247 CSR         BLANKB    TAG                                            ZINQRY
+0248 CSR         K         ADD  1         K                               ZINQRY
+0249 CSR         K         COMP 9                      90                 ZINQRY
+0250 CSR 90                MOVEA'        'ARW,K                           ZINQRY
+0251 CSR                   ENDSR                                          ZINQRY
+0252 C********************************************************************ZINQRY
+0253 C*                                                                   ZINQRY
+0254 C*   BREAK - CHECKS FOR A BOOLEAN OPERATOR OF 'OR' IN THE REQUEST    ZINQRY
+0255 C*           IF AN 'OR' IS PRESENT, THE REQUEST IS BROKEN INTO TWO   ZINQRY
+0256 C*           PARTS TO BE PROCESSED SEPARATELY. FOR EXAMPLE,          ZINQRY
+0257 C*           X  AND  Y  OR  Z  IS TREATED AS TWO REQUESTS            ZINQRY
+0258 C*               X  AND  Y                                           ZINQRY
+0259 C*               X  AND  Z                                           ZINQRY
+0260 C*                                                                   ZINQRY
+0261 C*           X  OR  Y  AND  Z  IS TREATED AS TWO REQUESTS            ZINQRY
+0262 C*               X  AND  Z                                           ZINQRY
+0263 C*               Y  AND  Z                                           ZINQRY
+0264 C*                                                                   ZINQRY
+0265 C********************************************************************ZINQRY
+0266 CSR         BREAK     BEGSR                                          ZINQRY
+0267 CSR 78                Z-ADD2         X                               ZINQRY
+0268 CSR 79                Z-ADD3         X                               ZINQRY
+0269 CSR                   MOVE FLD,X     HOLDF   6                       ZINQRY
+0270 CSR                   MOVE VLU,X     HOLDV   8                       ZINQRY
+0271 CSR                   MOVE '      '  FLD,X                           ZINQRY
+0272 CSR                   MOVE '        'VLU,X                           ZINQRY
+0273 CSR                   ENDSR                                          ZINQRY
+0274 C********************************************************************ZINQRY
+0275 C*                                                                   ZINQRY
+0276 C*   CHAINS - CHAINS TO THE CURRENT INDEX FILE USING THE             ZINQRY
+0277 C*            RELATIVE RECORD NUMBER                                 ZINQRY
+0278 C*                                                                   ZINQRY
+0279 C********************************************************************ZINQRY
+0280 CSR         CHAINS    BEGSR                                          ZINQRY
+0281 CSR                   SETOF                     42                   ZINQRY
+0282 C*     INSERT A CHAIN OPERATION FOR EACH INDEX FILE USED             ZINQRY
+0283 C*                                                                   ZINQRY
+0284 C*R NN      IREC      CHAININDXAA               42                   ZINQRY
+0285 C*                                                                   ZINQRY
+0286 CSR 61      IREC      CHAININDEXZ1              42                   ZINQRY
+0287 CSR                   ENDSR                                          ZINQRY
+0288 C********************************************************************ZINQRY
+0289 C********************************************************************ZINQRY
+0290 C*                                                                   ZINQRY
+0291 C*   CHKVL - WILL CHECK THE COMPARE VALUE OF A REQUEST. COMPARE      ZINQRY
+0292 C*           VALUES CANNOT START WITH SPECIAL CHARACTERS,AND         ZINQRY
+0293 C*           CANNOT CONTAIN EMBEDDED BLANKS                          ZINQRY
+0294 C*                                                                   ZINQRY
+0295 C********************************************************************ZINQRY
+0296 CSR         CHKVL     BEGSR                                          ZINQRY
+0297 CSR                   SETOF                     85                   ZINQRY
+0298 CSR                   MOVEAVALUE     ARG                             ZINQRY
+0299 CSR                   MOVE ARG,1     CHAR                            ZINQRY
+0300 CSR                   EXSR ANCHK                                     ZINQRY
+0301 CSR 57                SETON                     85                   ZINQRY
+0302 CSR 85                EXSR BLANK                                     ZINQRY
+0303 CSR 85                MOVEAARG       WK08                            ZINQRY
+0304 CSR 85      VALUE     COMP WK08                     85               ZINQRY
+0305 CSR                   ENDSR                                          ZINQRY
+0306 C********************************************************************ZINQRY
+0307 C*                                                                   ZINQRY
+0308 C*   DISPLY - DISPLAYS THE FIRST 256 CHARACTERS OF A MASTER FILE     ZINQRY
+0309 C*            RECORD. THE RECORD IS IDENTIFIED BY LINE NUMBER        ZINQRY
+0310 C*                                                                   ZINQRY
+0311 C********************************************************************ZINQRY
+0312 CSR         DISPLY    BEGSR                                          ZINQRY
+0313 CSR         NUMBRS    COMP NUMBR                    89               ZINQRY
+0314 CSRN89                MOVE NUMBR     NUMBRS  40                      ZINQRY
+0315 CSR 89      NUMBRS    ADD  1         NUMBRS                          ZINQRY
+0316 CSR 89                MOVE NUMBRS    NUMBR                           ZINQRY
+0317 CSR                   MOVE ' '       ARF                             ZINQRY
+0318 CSR         NUMBR     COMP I1                   77                   ZINQRY
+0319 CSRN77      ARL,NUMBR CHAININPUT                77                   ZINQRY
+0320 C*****
+0321 C   95                MOVELFLD003    LDAMEM
+0322 C   95                MOVEL'S'       LDATYP
+0323 C   96                MOVELFLD004    LDAMEM
+0324 C   96                MOVEL'P'       LDATYP
+0325 C   95
+0326 COR 96                SETON                     LR
+0327 C   95
+0328 COR 96                GOTO DISEND
+0329 C*****
+0330 CSR 77                GOTO DISP20                                    ZINQRY
+0331 CSR                   Z-ADD0122      X                               ZINQRY
+0332 CSR         DISP10    TAG                                            ZINQRY
+0333 CSR         ' '       COMP ARF,X                88                   ZINQRY
+0334 CSR       88          MOVE ' '       ARF,X                           ZINQRY
+0335 CSR         X         SUB  1         X            8888               ZINQRY
+0336 CSR      N88          GOTO DISP10                                    ZINQRY
+0337 CSR         DISP20    TAG                                            ZINQRY
+0338 CSR                   MOVEAARF       DUMP  256                       ZINQRY
+0339 CSR                   SETON                     8384                 ZINQRY
+0340 CSR                   EXSR PUT                                       ZINQRY
+0341 CSR                   SETOF                     88                   ZINQRY
+0342 CSR                   MOVE 'D'       ACTCD                           ZINQRY
+0343 CSR 77                Z-ADD1         NUMBR                           ZINQRY
+0344 CSR 77                MOVE 'F'       ACTCD                           ZINQRY
+0345 CSR                   SETON                     80                   ZINQRY
+0346 CSR                   EXSR PUT                                       ZINQRY
+0347 CSR         DISEND    ENDSR                                          ZINQRY
+0348 C********************************************************************ZINQRY
+0349 C*                                                                   ZINQRY
+0350 C*   EDIT - PERFORMS AN EDIT ON THE REQUEST.  INDICATOR 22 INDICATES ZINQRY
+0351 C*          AN ERROR WHEN IT RETURNS. OTHER ERROR INDICATORS ARE     ZINQRY
+0352 C*          ALSO SET ON TO INDICATE FIELDS IN ERROR                  ZINQRY
+0353 C*                                                                   ZINQRY
+0354 C********************************************************************ZINQRY
+0355 CSR         EDIT      BEGSR                                          ZINQRY
+0356 CSR                   Z-ADD1         Y       30                      ZINQRY
+0357 C*     VALIDATE FIELD NAME, OPERATOR, AND COMPARE VALUE              ZINQRY
+0358 CSR         FLD,1     LOKUPARC,Y                    85               ZINQRY
+0359 CSRN85                SETON                     20                   ZINQRY
+0360 CSR                   MOVE VLU,1     VALUE                           ZINQRY
+0361 CSR                   EXSR CHKVL                                     ZINQRY
+0362 CSRN85                SETON                     20                   ZINQRY
+0363 CSR         AO,1      COMP OR                       78               ZINQRY
+0364 CSR         AO,2      COMP OR                       79               ZINQRY
+0365 C*   BYPASS TESTS IF REMAINING FIELDS BLANK                          ZINQRY
+0366 CSR         AO,1      COMP '   '                    88               ZINQRY
+0367 CSR    88   AO,2      COMP '   '                    88               ZINQRY
+0368 CSR    88   FLD,2     COMP '      '                 88               ZINQRY
+0369 CSR    88   FLD,3     COMP '      '                 88               ZINQRY
+0370 CSR    88   VLU,2     COMP '        '               88               ZINQRY
+0371 CSR    88   VLU,3     COMP '        '               88               ZINQRY
+0372 CSR    88             GOTO EDIT90                                    ZINQRY
+0373 CSR         AO,1      COMP AND                      85               ZINQRY
+0374 CSRN85      AO,1      COMP OR                       85               ZINQRY
+0375 CSRN85                SETON                     20                   ZINQRY
+0376 CSR                   Z-ADD1         Y                               ZINQRY
+0377 C*     VALIDATE SECOND FIELD, OPERATOR, AND VALUE                    ZINQRY
+0378 CSR         FLD,2     LOKUPARC,Y                    85               ZINQRY
+0379 CSRN85                SETON                     20                   ZINQRY
+0380 CSR                   MOVE VLU,2     VALUE                           ZINQRY
+0381 CSR                   EXSR CHKVL                                     ZINQRY
+0382 CSRN85                SETON                     20                   ZINQRY
+0383 C*  IF REMAINING FIELDS BLANK, BYPASS TESTS                          ZINQRY
+0384 CSR         AO,2      COMP '   '                    88               ZINQRY
+0385 CSR    88   FLD,3     COMP '      '                 88               ZINQRY
+0386 CSR    88   VLU,3     COMP '        '               88               ZINQRY
+0387 CSR    88             GOTO EDIT90                                    ZINQRY
+0388 CSR         AO,2      COMP AND                      85               ZINQRY
+0389 CSRN85      AO,2      COMP OR                       85               ZINQRY
+0390 CSRN85                SETON                     20                   ZINQRY
+0391 CSR                   Z-ADD1         Y                               ZINQRY
+0392 CSR         FLD,3     LOKUPARC,Y                    85               ZINQRY
+0393 CSRN85                SETON                     20                   ZINQRY
+0394 CSR                   MOVE VLU,3     VALUE                           ZINQRY
+0395 CSR                   EXSR CHKVL                                     ZINQRY
+0396 CSRN85                SETON                     20                   ZINQRY
+0397 C*     CHECK FOR 2 OR OPERANDS                                       ZINQRY
+0398 CSR 78 79             SETON                     20                   ZINQRY
+0399 CSR         EDIT90    TAG                                            ZINQRY
+0400 CSR       20          GOTO EDIT99                                    ZINQRY
+0401 C*  SAVE THE CURRENT REQUEST                                         ZINQRY
+0402 CSR                   MOVEAFLD       SFLD                            ZINQRY
+0403 CSR                   MOVEAVLU       SVLU                            ZINQRY
+0404 CSR                   MOVEAAO        SAO                             ZINQRY
+0405 CSR                   SETOF                     57                   ZINQRY
+0406 CSR         EDIT99    ENDSR                                          ZINQRY
+0407 C********************************************************************ZINQRY
+0408 C*                                                                   ZINQRY
+0409 C*   FIRST - ONLY USED ONCE AT BEGINNING OF A SESSION                ZINQRY
+0410 C*                                                                   ZINQRY
+0411 C********************************************************************ZINQRY
+0412 CSR         FIRST     BEGSR                                          ZINQRY
+0413 C*     INSERT LINES OF CODE TO PROVIDE DELETE CODE AND DELETE        ZINQRY
+0414 C*     POSITION.  FOR EXAMPLE-                                       ZINQRY
+0415 C*R                   MOVE 'D'       DELCD   1                       ZINQRY
+0416 C*R                   Z-ADD3         DP      40                      ZINQRY
+0417 C*                                                                   ZINQRY
+0418 C*    INSERT LINES OF CODE TO PROVIDE SECURITY CODE AND SEARCH       ZINQRY
+0419 C*    PROCEDURE NAME.                                                ZINQRY
+0420 C*R                   MOVE 'SEARCH'  SPROG   8                       ZINQRY
+0421 C*                                                                   ZINQRY
+0422 CSR                   MOVE ' '       DELCD   1                       ZINQRY
+0423 CSR                   Z-ADD0000      DP      40                      ZINQRY
+0424 CSR                   MOVE 'ZINQRY  'SPROC   8                       ZINQRY
+0425 CSR                   Z-ADD100       MXHIT   30                      ZINQRY
+0426 CSR      NU2          Z-ADD20        MXLNS   20                      ZINQRY
+0427 CSR       U2          Z-ADD8         MXLNS                           ZINQRY
+0428 CSR                   MOVE 'AND'     AND     3                       ZINQRY
+0429 CSR                   MOVE 'OR'      OR      2                       ZINQRY
+0430 CSR                   MOVE RCDID     RCDID                           ZINQRY
+0431 CSR                   EXSR GET                                       ZINQRY
+0432 CSR                   ENDSR                                          ZINQRY
+0433 C********************************************************************ZINQRY
+0434 C********************************************************************ZINQRY
+0435 C*                                                                   ZINQRY
+0436 C*   FORWRD - PAGE FORWARD                                           ZINQRY
+0437 C*                                                                   ZINQRY
+0438 C********************************************************************ZINQRY
+0439 CSR         FORWRD    BEGSR                                          ZINQRY
+0440 CSR                   SETOF                     59                   ZINQRY
+0441 CSR                   Z-ADD00        I4                              ZINQRY
+0442 CSR         NUMBR     COMP 001                      98               ZINQRY
+0443 CSR 98                GOTO FOREND                                    ZINQRY
+0444 CSR         I3        ADD  NUMBR     I3                              ZINQRY
+0445 CSR         I3        COMP I1                   77                   ZINQRY
+0446 CSR 77      I3        SUB  NUMBR     I3                              ZINQRY
+0447 CSR         FOREND    TAG                                            ZINQRY
+0448 CSR 98      I1        COMP MXHIT                    77               ZINQRY
+0449 CSR                   SETOF                     98                   ZINQRY
+0450 CSR                   ENDSR                                          ZINQRY
+0451 C********************************************************************ZINQRY
+0452 C*                                                                   ZINQRY
+0453 C*   GET - READS THE USERS RESPONSE FROM THE DISPLAY                 ZINQRY
+0454 C*                                                                   ZINQRY
+0455 C********************************************************************ZINQRY
+0456 CSR         GET       BEGSR                                          ZINQRY
+0457 CSR                   SETOF                         88               ZINQRY
+0458 CSR                   READ WORKSTN                  88               ZINQRY
+0459 CSR                   SETOF                     020304               ZINQRY
+0460 CSR       KY          SETON                     LR                   ZINQRY
+0461 CSR                   ENDSR                                          ZINQRY
+0462 C********************************************************************ZINQRY
+0463 C*                                                                   ZINQRY
+0464 C*   GETHIT - FINDS THE NEXT HIT AND ADDS IT TO THE LIST             ZINQRY
+0465 C*                                                                   ZINQRY
+0466 C********************************************************************ZINQRY
+0467 CSR         GETHIT    BEGSR                                          ZINQRY
+0468 CSR                   SETOF                     3738                 ZINQRY
+0469 CSR         GETH10    TAG                                            ZINQRY
+0470 CSR                   EXSR SUSPCT                                    ZINQRY
+0471 CSR      N37          GOTO GETH99                                    ZINQRY
+0472 CSR                   EXSR HITSR                                     ZINQRY
+0473 C*  END OF MASTER FILE                                               ZINQRY
+0474 CSR       44          GOTO GETH99                                    ZINQRY
+0475 CSR      N38          GOTO GETH10                                    ZINQRY
+0476 CSR                   EXSR ADDSR                                     ZINQRY
+0477 CSR         GETH99    ENDSR                                          ZINQRY
+0478 C********************************************************************ZINQRY
+0479 C*                                                                   ZINQRY
+0480 C*   GETPAG - TESTS THE USERS PAGING RESPONSES                       ZINQRY
+0481 C*                                                                   ZINQRY
+0482 C********************************************************************ZINQRY
+0483 CSR         GETPAG    BEGSR                                          ZINQRY
+0484 CSRN40N59             SETON                     92                   ZINQRY
+0485 CSR         GETP00    TAG                                            ZINQRY
+0486 CSR                   SETON                     80                   ZINQRY
+0487 CSR                   EXSR PUT                                       ZINQRY
+0488 CSR                   SETOF                     77                   ZINQRY
+0489 C*****                                                               ZINQRY
+0490 CSR                   EXSR GET                                       ZINQRY
+0491 CSR       KY          GOTO GETP99                                    ZINQRY
+0492 CSR         'C'       COMP ACTCD                    90               ZINQRY
+0493 CSR       90          SETON                     60                   ZINQRY
+0494 CSR       60          GOTO GETP99                                    ZINQRY
+0495 CSR         'F'       COMP ACTCD                    90               ZINQRY
+0496 CSR       90          EXSR FORWRD                                    ZINQRY
+0497 CSRN77    90          GOTO GETP99                                    ZINQRY
+0498 CSR         'B'       COMP ACTCD                    90               ZINQRY
+0499 CSR       90          EXSR BACK                                      ZINQRY
+0500 CSR         'N'       COMP ACTCD                    93               ZINQRY
+0501 CSR       93          EXSR NEW100                                    ZINQRY
+0502 CSRN91    93          SETON                     8183                 ZINQRY
+0503 CSRN91    93          EXSR PUT                                       ZINQRY
+0504 CSRN91    93          Z-ADD00        I4                              ZINQRY
+0505 CSR         'D'       COMP ACTCD                    90               ZINQRY
+0506 C           'S'       COMP ACTCD                    95* SEU SOURCE
+0507 C           'P'       COMP ACTCD                    96* SEU PROCEDURE
+0508 C   95
+0509 COR 96
+0510 COR       90          EXSR DISPLY                                    ZINQRY
+0511 C   95
+0512 COR 96                GOTO GETP99
+0513 CSR       90          GOTO GETP00                                    ZINQRY
+0514 CSR                   SETOF                     919398               ZINQRY
+0515 CSR                   MOVE 'F'       ACTCD                           ZINQRY
+0516 CSR                   Z-ADD1         NUMBR                           ZINQRY
+0517 CSR 77                GOTO GETP00                                    ZINQRY
+0518 CSR         GETP99    ENDSR                                          ZINQRY
+0519 C********************************************************************ZINQRY
+0520 C*                                                                   ZINQRY
+0521 C*   HITSR - RETRIEVES THE MASTER FILE RECORD DESIGNATED AS A        ZINQRY
+0522 C*           SUSPECT BY THE INDEXES, THEN ACCEPTS IT AS A HIT OR     ZINQRY
+0523 C*           REJECTS IT                                              ZINQRY
+0524 C*                                                                   ZINQRY
+0525 C********************************************************************ZINQRY
+0526 CSR         HITSR     BEGSR                                          ZINQRY
+0527 CSR                   Z-ADD0         I                               ZINQRY
+0528 CSR         RECNO     CHAININPUT                44                   ZINQRY
+0529 CSR       44          GOTO HIT99                                     ZINQRY
+0530 CSR         DELCD     COMP ' '                      89               ZINQRY
+0531 CSR 89                GOTO HIT10                                     ZINQRY
+0532 C*    MATCH ON DELETE CODE-DO NOT PROCESS                            ZINQRY
+0533 CSR         DELCD     COMP ARF,DP                   88               ZINQRY
+0534 CSR       88          GOTO HIT99                                     ZINQRY
+0535 CSR         HIT10     TAG                                            ZINQRY
+0536 CSR         I         ADD  1         I                               ZINQRY
+0537 CSR         I         COMP 3                    38                   ZINQRY
+0538 CSR                   SETOF                     89                   ZINQRY
+0539 CSR       38          GOTO HIT99                                     ZINQRY
+0540 CSR         FLD,I     COMP '      '                 88               ZINQRY
+0541 CSR       88          GOTO HIT10                                     ZINQRY
+0542 CSR                   SETON                     47    * ALWAYS ALPHA
+0543 CSR                   EXSR MCOMP                                     ZINQRY
+0544 CSR       38          GOTO HIT10                                     ZINQRY
+0545 CSR         HIT99     ENDSR                                          ZINQRY
+0546 C********************************************************************ZINQRY
+0547 C*                                                                   ZINQRY
+0548 C*   ICOMP - RETRIVES THE INDEX FILE RECORD AND TESTS PER THE PRESET ZINQRY
+0549 C*           INDICATORS                                              ZINQRY
+0550 C*                                                                   ZINQRY
+0551 C********************************************************************ZINQRY
+0552 CSR         ICOMP     BEGSR                                          ZINQRY
+0553 CSR                   EXSR SETIND                                    ZINQRY
+0554 CSR                   EXSR CHAINS                                    ZINQRY
+0555 CSR       42          SETON                     43                   ZINQRY
+0556 CSR       42          GOTO ICOM99                                    ZINQRY
+0557 CSR                   MOVELKEYFD     FDATA   8                       ZINQRY
+0558 CSR                   SETOF                     4143                 ZINQRY
+0559 CSR                   MOVEAFDATA     ARH                             ZINQRY
+0560 CSR                   MOVEAVALUE     ARG                             ZINQRY
+0561 CSR                   Z-ADD1         X       70                      ZINQRY
+0562 CSR         '_'       LOKUPARG,X                    88               ZINQRY
+0563 CSRN88                GOTO ICOM02                                    ZINQRY
+0564 CSR         ICOM01    TAG                                            ZINQRY
+0565 CSR                   MOVEA'_'       ARH,X                           ZINQRY
+0566 CSR         X         ADD  1         X                               ZINQRY
+0567 CSR         X         COMP 9                      88                 ZINQRY
+0568 CSR 88                GOTO ICOM01                                    ZINQRY
+0569 CSR         ICOM02    TAG                                            ZINQRY
+0570 C*********            MOVEA'    '    ARH,5                           ZINQRY
+0571 C********             MOVEA'    '    ARG,5                           ZINQRY
+0572 CSR                   MOVEAARH       WK08                            ZINQRY
+0573 CSR                   MOVEAARG       WL08    8                       ZINQRY
+0574 CSR         WK08      COMP WL08                 43  41               ZINQRY
+0575 CSR         ICOM99    ENDSR                                          ZINQRY
+0576 C********************************************************************ZINQRY
+0577 C*                                                                   ZINQRY
+0578 C*   INEXT - FINDS THE RELATIVE RECORD NUMBER OF A SUSPECT FROM      ZINQRY
+0579 C*           ONE INDEX FILE. FOR THE FIRST SUSPECT, IT CALLS SEARCH  ZINQRY
+0580 C*           WHICH PERFORMS A BINARY SEARCH TO FIND THE STARTING     ZINQRY
+0581 C*           POINT. THEREAFTER IT MOVES SEQUENTIALLY THROUGH         ZINQRY
+0582 C*           THE INDEX FILE                                          ZINQRY
+0583 C*                                                                   ZINQRY
+0584 C********************************************************************ZINQRY
+0585 CSR         INEXT     BEGSR                                          ZINQRY
+0586 CSR                   MOVE VLU,I     VALUE   8                       ZINQRY
+0587 CSR                   MOVE ID,I      WA02    2                       ZINQRY
+0588 C********             MOVE '    '    VALUE                           ZINQRY
+0589 CSR         REC,I     COMP 0                        88               ZINQRY
+0590 CSR       88          GOTO INEX20                                    ZINQRY
+0591 CSR         INEX10    TAG                                            ZINQRY
+0592 CSR         REC,I     ADD  1         REC,I                           ZINQRY
+0593 CSR                   MOVE REC,I     IREC    70                      ZINQRY
+0594 CSR                   EXSR ICOMP                                     ZINQRY
+0595 CSR       42          GOTO INEX30                                    ZINQRY
+0596 CSR       41          GOTO INEX40                                    ZINQRY
+0597 CSR      N43          GOTO INEX10                                    ZINQRY
+0598 CSR                   GOTO INEX30                                    ZINQRY
+0599 C*   TO FIND THE FIRST RECORD SATISFYING                             ZINQRY
+0600 CSR         INEX20    TAG                                            ZINQRY
+0601 CSR                   SETOF                     39                   ZINQRY
+0602 CSR                   EXSR SEARCH                                    ZINQRY
+0603 CSR       41          GOTO INEX40                                    ZINQRY
+0604 CSR         INEX30    TAG                                            ZINQRY
+0605 CSR                   SETON                     39                   ZINQRY
+0606 CSR                   GOTO INEX99                                    ZINQRY
+0607 CSR         INEX40    TAG                                            ZINQRY
+0608 CSR                   MOVE IREC      REC,I                           ZINQRY
+0609 CSR         INEX99    ENDSR                                          ZINQRY
+0610 C********************************************************************ZINQRY
+0611 C*                                                                   ZINQRY
+0612 C*   INIT - RESETS FIELDS AND INDICATORS FOR THE NEXT REQUEST        ZINQRY
+0613 C*                                                                   ZINQRY
+0614 C********************************************************************ZINQRY
+0615 CSR         INIT      BEGSR                                          ZINQRY
+0616 CSR                   SETOF                     010203               ZINQRY
+0617 CSR                   SETOF                     04                   ZINQRY
+0618 CSR                   SETOF                     373839               ZINQRY
+0619 CSR                   SETOF                     404142               ZINQRY
+0620 CSR                   SETOF                     434447               ZINQRY
+0621 CSR                   SETOF                     575960               ZINQRY
+0622 CSR                   SETOF                     617778               ZINQRY
+0623 CSR                   SETOF                     798081               ZINQRY
+0624 CSR                   SETOF                     828384               ZINQRY
+0625 CSR                   SETOF                     8592                 ZINQRY
+0626 CSR 20                GOTO INIEND                                    ZINQRY
+0627 CSR                   Z-ADD0         IDX                             ZINQRY
+0628 CSR                   MOVE '  '      ID                              ZINQRY
+0629 CSR                   Z-ADD0         REC                             ZINQRY
+0630 CSR                   Z-ADD0         I1      40                      ZINQRY
+0631 CSR                   Z-ADD0         I3      40                      ZINQRY
+0632 CSR                   Z-ADD0         I4      20                      ZINQRY
+0633 CSR                   Z-ADD0         RECNO   70                      ZINQRY
+0634 CSR                   Z-ADD1         NUMBR                           ZINQRY
+0635 CSR                   MOVE 'F'       ACTCD                           ZINQRY
+0636 CSR                   MOVEASFLD      FLD                             ZINQRY
+0637 CSR                   MOVEASVLU      VLU                             ZINQRY
+0638 CSR                   MOVEASAO       AO                              ZINQRY
+0639 CSR                   SETON                     99                   ZINQRY
+0640 CSR         INIEND    ENDSR                                          ZINQRY
+0641 C********************************************************************ZINQRY
+0642 C********************************************************************ZINQRY
+0643 C*                                                                   ZINQRY
+0644 C*   MCOMP - PERFORMS THE COMPARISON OF AN ARGUMENT TO THE MASTER    ZINQRY
+0645 C*           RECORD                                                  ZINQRY
+0646 C*                                                                   ZINQRY
+0647 C********************************************************************ZINQRY
+0648 CSR         MCOMP     BEGSR                                          ZINQRY
+0649 CSR                   MOVEAVLU,I     ARG                             ZINQRY
+0650 CSR                   MOVE IDX,I     Y                               ZINQRY
+0651 CSR                   MOVELARD,Y     WK08    8                       ZINQRY
+0652 CSR                   MOVELWK08      START   40                      ZINQRY
+0653 CSR                   MOVE WK08      END     40                      ZINQRY
+0654 CSR         MCOM10    TAG                                            ZINQRY
+0655 CSR    47   ARF,END   COMP ' '                      88               ZINQRY
+0656 CSR    47 88END       SUB  1         END                             ZINQRY
+0657 CSR    47 88          GOTO MCOM10                                    ZINQRY
+0658 CSR         END       SUB  START     X                               ZINQRY
+0659 CSR         END       COMP START                  88                 ZINQRY
+0660 CSR       88          Z-ADDSTART     END                             ZINQRY
+0661 CSR                   Z-ADDSTART     M       40                      ZINQRY
+0662 CSR      N47          GOTO MCOM30                                    ZINQRY
+0663 CSR         MCOM20    TAG                                            ZINQRY
+0664 CSR                   MOVE ARF,M     CHAR    1                       ZINQRY
+0665 CSR                   EXSR ANCHK                                     ZINQRY
+0666 CSR      N57          GOTO MCOM60                                    ZINQRY
+0667 C*  MOVE RECORD TO ARW                                               ZINQRY
+0668 CSR         MCOM30    TAG                                            ZINQRY
+0669 CSR                   MOVEAARF,M     ARW                             ZINQRY
+0670 CSR         END       SUB  M         K       40                      ZINQRY
+0671 CSR         K         ADD  2         K                               ZINQRY
+0672 C*   IF FIELD LNG LT 9, BLANK TAIL END OF ARW                        ZINQRY
+0673 CSR         K         COMP 9                      88                 ZINQRY
+0674 CSR       88          MOVEA'        'ARW,K                           ZINQRY
+0675 CSR                   MOVEAARW       WK08                            ZINQRY
+0676 CSR                   MOVEAWK08      ARW                             ZINQRY
+0677 CSR                   MOVEAARG       WK08                            ZINQRY
+0678 CSR                   MOVEAWK08      ARG                             ZINQRY
+0679 CSR                   EXSR BLANK                                     ZINQRY
+0680 C*  PUT UNDERSCORE IN ARW, IF IN ARGUMENT ARG                        ZINQRY
+0681 CSR                   Z-ADD1         K                               ZINQRY
+0682 CSR         MCOM40    TAG                                            ZINQRY
+0683 CSR         '_'       LOKUPARG,K                    88               ZINQRY
+0684 CSRN88                GOTO MCOM50                                    ZINQRY
+0685 CSR                   MOVEA'_'       ARW,K                           ZINQRY
+0686 CSR         K         ADD  1         K                               ZINQRY
+0687 CSR         K         COMP 9                      88                 ZINQRY
+0688 CSR 88                GOTO MCOM40                                    ZINQRY
+0689 CSR         MCOM50    TAG                                            ZINQRY
+0690 CSR                   MOVEAARG       VALUE                           ZINQRY
+0691 CSR                   MOVEAARW       WK08                            ZINQRY
+0692 CSR         WK08      COMP VALUE                    38               ZINQRY
+0693 CSR       38                                                         ZINQRY
+0694 COR      N47          GOTO MCOM99                                    ZINQRY
+0695 C*   SEARCH FOR NEXT WORD, FIRST SCAN FOR CHAR LT A.                 ZINQRY
+0696 CSR         MCOM60    TAG                                            ZINQRY
+0697 CSR         ARF,M     COMP 'A'                    88                 ZINQRY
+0698 CSR       88          GOTO MCOM65                                    ZINQRY
+0699 CSR         M         ADD  1         M                               ZINQRY
+0700 CSR         M         COMP END                  88  88               ZINQRY
+0701 CSR       88          GOTO MCOM99                                    ZINQRY
+0702 CSR                   GOTO MCOM60                                    ZINQRY
+0703 C*  NEXT SCAN FOR AN ALPHAMERIC CHARACTER                            ZINQRY
+0704 CSR         MCOM65    TAG                                            ZINQRY
+0705 CSR         M         ADD  1         M                               ZINQRY
+0706 CSR         M         COMP END                  88                   ZINQRY
+0707 CSR       88          GOTO MCOM99                                    ZINQRY
+0708 CSR         ARF,M     COMP 'A'                  88  88               ZINQRY
+0709 CSR      N88          GOTO MCOM65                                    ZINQRY
+0710 CSR                   GOTO MCOM20                                    ZINQRY
+0711 CSR         MCOM99    ENDSR                                          ZINQRY
+0712 C********************************************************************ZINQRY
+0713 C*                                                                   ZINQRY
+0714 C*   MORE - RESETS THE SEARCH ARGUMENTS IF THE ORIGINAL REQUEST      ZINQRY
+0715 C*          CONTAINED AN 'OR' AND RESETS POINTERS FOR THE REST       ZINQRY
+0716 C*          OF THE SEARCH                                            ZINQRY
+0717 C*                                                                   ZINQRY
+0718 C********************************************************************ZINQRY
+0719 CSR         MORE      BEGSR                                          ZINQRY
+0720 CSR       78          Z-ADD1         X                               ZINQRY
+0721 CSR       79          Z-ADD2         X                               ZINQRY
+0722 CSR                   MOVE HOLDF     FLD,X                           ZINQRY
+0723 CSR                   MOVE HOLDV     VLU,X                           ZINQRY
+0724 CSR                   Z-ADD0         REC                             ZINQRY
+0725 CSR                   Z-ADD0         RECNO                           ZINQRY
+0726 CSR                   SETOF                     7879                 ZINQRY
+0727 CSR                   EXSR PREP                                      ZINQRY
+0728 CSR                   ENDSR                                          ZINQRY
+0729 C********************************************************************ZINQRY
+0730 C*                                                                   ZINQRY
+0731 C*   NEW100 - RESETS POINTERS TO REFILL THE LIST                     ZINQRY
+0732 C*                                                                   ZINQRY
+0733 C********************************************************************ZINQRY
+0734 CSR         NEW100    BEGSR                                          ZINQRY
+0735 CSR         I1        COMP MXHIT                  91                 ZINQRY
+0736 CSR 91                GOTO NEW199                                    ZINQRY
+0737 CSR                   SETOF                     4059                 ZINQRY
+0738 CSR                   Z-ADD0         I1                              ZINQRY
+0739 CSR                   Z-ADD0         I3                              ZINQRY
+0740 CSR                   Z-ADD02        I4                              ZINQRY
+0741 CSR         NEW199    ENDSR                                          ZINQRY
+0742 C********************************************************************ZINQRY
+0743 C********************************************************************ZINQRY
+0744 C*                                                                   ZINQRY
+0745 C*   PREP - SETUP FOR SEARCH                                         ZINQRY
+0746 C*                                                                   ZINQRY
+0747 C********************************************************************ZINQRY
+0748 CSR         PREP      BEGSR                                          ZINQRY
+0749 CSR                   Z-ADD1         X                               ZINQRY
+0750 CSR         PREP10    TAG                                            ZINQRY
+0751 CSR                   Z-ADD1         Y                               ZINQRY
+0752 CSR         FLD,X     LOKUPARC,Y                    88               ZINQRY
+0753 CSR       88          MOVE ARD,Y     WA02    2                       ZINQRY
+0754 CSR      N88          MOVE '  '      WA02                            ZINQRY
+0755 CSR                   MOVE WA02      ID,X                            ZINQRY
+0756 CSR                   MOVE Y         IDX,X                           ZINQRY
+0757 CSR         X         COMP 3                        88               ZINQRY
+0758 CSR      N88X         ADD  1         X                               ZINQRY
+0759 CSR      N88          GOTO PREP10                                    ZINQRY
+0760 CSR                   ENDSR                                          ZINQRY
+0761 C********************************************************************ZINQRY
+0762 C*                                                                   ZINQRY
+0763 C*   PUT - PUTS ANY LINE ON THE DISPLAY                              ZINQRY
+0764 C*                                                                   ZINQRY
+0765 C********************************************************************ZINQRY
+0766 CSR         PUT       BEGSR                                          ZINQRY
+0767 CSR         I4        ADD  2         SLNO                            ZINQRY
+0768 CSR                   EXCPT                                          ZINQRY
+0769 CSR                   SETOF                     808182               ZINQRY
+0770 CSR                   SETOF                     8384                 ZINQRY
+0771 CSR                   ENDSR                                          ZINQRY
+0772 C********************************************************************ZINQRY
+0773 C*                                                                   ZINQRY
+0774 C*   PUTHIT - PUTS THE NEXT HIT ON THE DISPLAY                       ZINQRY
+0775 C*                                                                   ZINQRY
+0776 C********************************************************************ZINQRY
+0777 CSR         PUTHIT    BEGSR                                          ZINQRY
+0778 CSR         I3        COMP I1                   59  59               ZINQRY
+0779 CSR       59          GOTO PUTH99                                    ZINQRY
+0780 CSR         I3        ADD  1         I3                              ZINQRY
+0781 CSR                   MOVE ARL,I3    WA07N   70                      ZINQRY
+0782 CSR         I4        ADD  1         I4                              ZINQRY
+0783 C*    CHAIN USING THE RELATIVE RECORD NUMBER.                        ZINQRY
+0784 CSR         WA07N     CHAININPUT                88                   ZINQRY
+0785 C*    EQUAL COMPARE-OUTPUT HEADING SCREEN                            ZINQRY
+0786 CSR         I4        COMP 1                        83               ZINQRY
+0787 CSR                   SETON                     81                   ZINQRY
+0788 CSR                   MOVE I3        L3      30                      ZINQRY
+0789 CSR                   EXSR PUT                                       ZINQRY
+0790 CSR         I4        COMP MXLNS                    59               ZINQRY
+0791 CSR         PUTH99    ENDSR                                          ZINQRY
+0792 C********************************************************************ZINQRY
+0793 C*                                                                   ZINQRY
+0794 C*   SEARCH - FINDS THE BEGINNING POINT IN AN INDEX FILE USING       ZINQRY
+0795 C*            BINARY SEARCH                                          ZINQRY
+0796 C*                                                                   ZINQRY
+0797 C********************************************************************ZINQRY
+0798 CSR         SEARCH    BEGSR                                          ZINQRY
+0799 CSR                   EXSR SETIND                                    ZINQRY
+0800 CSR                   Z-ADD1         IREC                            ZINQRY
+0801 CSR                   Z-ADD0         FIRST   70                      ZINQRY
+0802 CSR                   EXSR CHAINS                                    ZINQRY
+0803 CSR       42          GOTO SEAR50                                    ZINQRY
+0804 CSR                   Z-ADD2         LOWER   70                      ZINQRY
+0805 CSR                   Z-ADDPOITR     UPPER   70                      ZINQRY
+0806 CSR         SEAR10    TAG                                            ZINQRY
+0807 CSR         LOWER     ADD  UPPER     W07N    70                      ZINQRY
+0808 CSR         W07N      MULT .5        MIDDLE  70                      ZINQRY
+0809 CSR                   Z-ADDMIDDLE    IREC                            ZINQRY
+0810 CSR                   EXSR ICOMP                                     ZINQRY
+0811 CSR       41          GOTO SEAR20                                    ZINQRY
+0812 CSR   N43   MIDDLE    ADD  1         LOWER                           ZINQRY
+0813 CSR    43   MIDDLE    SUB  1         UPPER                           ZINQRY
+0814 CSR         UPPER     COMP LOWER                  88                 ZINQRY
+0815 CSR       88          GOTO SEAR99                                    ZINQRY
+0816 CSR                   GOTO SEAR10                                    ZINQRY
+0817 CSR         SEAR20    TAG                                            ZINQRY
+0818 CSR         MIDDLE    SUB  1         UPPER                           ZINQRY
+0819 CSR                   Z-ADDMIDDLE    FIRST                           ZINQRY
+0820 CSR         SEAR30    TAG                                            ZINQRY
+0821 CSR         UPPER     COMP LOWER                  88                 ZINQRY
+0822 CSR       88          GOTO SEAR40                                    ZINQRY
+0823 CSR         LOWER     ADD  UPPER     W07N                            ZINQRY
+0824 CSR         W07N      MULT .5        MIDDLE                          ZINQRY
+0825 CSR                   Z-ADDMIDDLE    IREC                            ZINQRY
+0826 CSR                   EXSR ICOMP                                     ZINQRY
+0827 CSR       41          GOTO SEAR20                                    ZINQRY
+0828 CSR         MIDDLE    ADD  1         LOWER                           ZINQRY
+0829 CSR                   GOTO SEAR30                                    ZINQRY
+0830 CSR         SEAR40    TAG                                            ZINQRY
+0831 CSR                   Z-ADDFIRST     IREC                            ZINQRY
+0832 CSR                   EXSR CHAINS                                    ZINQRY
+0833 CSR         SEAR50    TAG                                            ZINQRY
+0834 CSR                   SETON                     41                   ZINQRY
+0835 CSR         SEAR99    ENDSR                                          ZINQRY
+0836 C********************************************************************ZINQRY
+0837 C*                                                                   ZINQRY
+0838 C*   SETIND - SETS ONE OF 13 INDICATORS FOR THE INDEX FILE IN USE    ZINQRY
+0839 C*                                                                   ZINQRY
+0840 C********************************************************************ZINQRY
+0841 CSR         SETIND    BEGSR                                          ZINQRY
+0842 C*     INSERT A COMPARE FOR EACH INDEX SIMILAR TO THE COMMMENT BELOW ZINQRY
+0843 C*                                                                   ZINQRY
+0844 C*R         WA02      COMP 'AA'                     NN               ZINQRY
+0845 C*                                                                   ZINQRY
+0846 CSR         WA02      COMP 'Z1'                     61               ZINQRY
+0847 CSR                   ENDSR                                          ZINQRY
+0848 C********************************************************************ZINQRY
+0849 C*                                                                   ZINQRY
+0850 C*   SUSPCT - RETURNS THE RELATIVE RECORD NUMBER OF A MASTER FILE    ZINQRY
+0851 C*            RECORD WHICH APPEARS TO SATISFY THE REQUEST. THIS IS   ZINQRY
+0852 C*            BASED UPON THE INDEX                                   ZINQRY
+0853 C*                                                                   ZINQRY
+0854 C********************************************************************ZINQRY
+0855 CSR         SUSPCT    BEGSR                                          ZINQRY
+0856 CSR                   Z-ADD1         I       40                      ZINQRY
+0857 CSR                   SETOF                     378990               ZINQRY
+0858 CSR         ID,I      COMP '  '                     88               ZINQRY
+0859 CSR      N88          GOTO SUSP20                                    ZINQRY
+0860 CSR         RECNO     ADD  1         RECNO                           ZINQRY
+0861 CSR                   SETON                     37                   ZINQRY
+0862 C*    GO TO END-NOT PROCESSING AN INDEX FILE                         ZINQRY
+0863 CSR                   GOTO SUSP99                                    ZINQRY
+0864 CSR         SUSP15    TAG                                            ZINQRY
+0865 CSR                   SETOF                     37                   ZINQRY
+0866 CSR                   GOTO SUSP99                                    ZINQRY
+0867 CSR         SUSP20    TAG                                            ZINQRY
+0868 CSR                   EXSR INEXT                                     ZINQRY
+0869 CSR                   Z-ADDPOITR     RECNO                           ZINQRY
+0870 CSR       39          GOTO SUSP15                                    ZINQRY
+0871 CSR         SUSP30    TAG                                            ZINQRY
+0872 CSR                   SETOF                     89  97               ZINQRY
+0873 CSR         I         ADD  1         I                               ZINQRY
+0874 CSR         I         COMP 3                    88                   ZINQRY
+0875 CSR       88          SETON                     37                   ZINQRY
+0876 CSR       88          GOTO SUSP99                                    ZINQRY
+0877 CSR         FLD,I     COMP '      '                 88               ZINQRY
+0878 CSR       88          GOTO SUSP30                                    ZINQRY
+0879 CSR         ID,I      COMP '  '                     88               ZINQRY
+0880 CSR       88          GOTO SUSP30                                    ZINQRY
+0881 CSR         SUSP40    TAG                                            ZINQRY
+0882 CSR                   EXSR INEXT                                     ZINQRY
+0883 CSR       39          GOTO SUSP15                                    ZINQRY
+0884 CSR         POITR     COMP RECNO                97  88               ZINQRY
+0885 CSR    97             MOVE POITR     RECNO                           ZINQRY
+0886 CSR    97                                                            ZINQRY
+0887 COR       88          GOTO SUSP30                                    ZINQRY
+0888 CSR                   GOTO SUSP40                                    ZINQRY
+0889 CSR         SUSP99    ENDSR                                          ZINQRY
+0890 C********************************************************************ZINQRY
+0891 O********************************************************************ZINQRY
+0892 O*                                                                   ZINQRY
+0893 O* ENTER SEARCH REQUEST DISPLAY                                      ZINQRY
+0894 O* PUT INITIAL SCREEN - 1920 CHARACTER SCREEN                        ZINQRY
+0895 O*                                                                   ZINQRY
+0896 O********************************************************************ZINQRY
+0897 OWORKSTN E        82NU2                                              ZINQRY
+0898 O                                   K8 'AVA301  '                    ZINQRY
+0899 O                         UDATE Y    8                               ZINQRY
+0900 O                         WKSID     10                               ZINQRY
+0901 O                         FLD,1     16                               ZINQRY
+0902 O                         VLU,1     24                               ZINQRY
+0903 O                         AO,1      27                               ZINQRY
+0904 O                         FLD,2     33                               ZINQRY
+0905 O                         VLU,2     41                               ZINQRY
+0906 O                         AO,2      44                               ZINQRY
+0907 O                         FLD,3     50                               ZINQRY
+0908 O                         VLU,3     58                               ZINQRY
+0909 O                         ERR,1     98                               ZINQRY
+0910 O                         ERR,2    138                               ZINQRY
+0911 O                         ERR,3    178                               ZINQRY
+0912 O                         ERR,4    218                               ZINQRY
+0913 O                         ERR,5    258                               ZINQRY
+0914 O                         SPROC    266                               ZINQRY
+0915 O********************************************************************ZINQRY
+0916 O*                                                                   ZINQRY
+0917 O* HEADING DISPLAY                                                   ZINQRY
+0918 O*                                                                   ZINQRY
+0919 O********************************************************************ZINQRY
+0920 O        E        83                                                 ZINQRY
+0921 O                                   K8 'AVA303  '                    ZINQRY
+0922 O                         UDATE Y    8                               ZINQRY
+0923 O                                   27 'LABEL'                       ZINQRY
+0924 O                                   35 'NAME'                        ZINQRY
+0925 O                                   45 'PROG.'                       ZINQRY
+0926 O                                   54 'PROC.'                       ZINQRY
+0927 O                                   73 'O C L STATEMENT'             ZINQRY
+0928 O********************************************************************ZINQRY
+0929 O*                                                                   ZINQRY
+0930 O* DETAIL RECORD DISPLAY                                             ZINQRY
+0931 O*                                                                   ZINQRY
+0932 O********************************************************************ZINQRY
+0933 O        E        81                                                 ZINQRY
+0934 O                                   K8 'AVA304  '                    ZINQRY
+0935 O                      N93L3    Z    3                               ZINQRY
+0936 O                      N93FLD001    12                               ZINQRY
+0937 O                      N93FLD002    21                               ZINQRY
+0938 O                      N93FLD003    30                               ZINQRY
+0939 O                      N93FLD004    39                               ZINQRY
+0940 O                      N93FLD005    78                               ZINQRY
+0941 O********************************************************************ZINQRY
+0942 O*                                                                   ZINQRY
+0943 O* MESSAGE AND COMMAND FUNCTION KEY DISPLAY                          ZINQRY
+0944 O* FULL SCREEN OR END OF SEARCH - 1920 CHARACTER SCREEN              ZINQRY
+0945 O*                                                                   ZINQRY
+0946 O********************************************************************ZINQRY
+0947 O        E        80NU2                                              ZINQRY
+0948 O                                   K8 'AVA305  '                    ZINQRY
+0949 O                         ACTCD      1                               ZINQRY
+0950 O                         NUMBR      4                               ZINQRY
+0951 O                         MSG,1     44                               ZINQRY
+0952 O                 92      MSG,2     44                               ZINQRY
+0953 O                 40      MSG,3     44                               ZINQRY
+0954 O                       77MSG,4     44                               ZINQRY
+0955 O********************************************************************ZINQRY
+0956 O*                                                                   ZINQRY
+0957 O* DISPLAY UP TO 256 CHARACTERS OF A RECORD                          ZINQRY
+0958 O*                                                                   ZINQRY
+0959 O********************************************************************ZINQRY
+0960 O        E        84                                                 ZINQRY
+0961 O                                   K8 'AVA307  '                    ZINQRY
+0962 O                N77      DUMP   B 256                               ZINQRY
+0963 O                    77   ACTCD      2                               ZINQRY
+0964 O                    77   NUMBR      6                               ZINQRY
+0965 O                    77   MSG,4     50                               ZINQRY
+** ARC/ARD
+FLLBL 00250032 AZ1
+FILNM 00170024 A
+PROGNM00010008 A
+PROCNM00090016 A
+STMNT 00330070 A
+**  ERR
+          UNDEFINED FIELD NAME
+          INVALID OPERATOR SPECIFIED
+          INVALID FIELD VALUE
+          INVALID AND/OR RELATIONSHIP
+          MORE THAN ONE OR SPECIFIED
+**  MSG
+         MORE POSSIBLE MATCHES
+        END OF SEARCH
+        END OF 100 MATCHES
+        NO RECORD FOUND

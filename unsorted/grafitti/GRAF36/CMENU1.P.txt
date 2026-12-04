@@ -1,0 +1,79 @@
+// * 'CREATE MENU SKELETON'
+********************************************
+*    THIS PROGRAM IS THE PROPERTY OF       *
+*          OHIO GEAR                       *
+*          WALLACE MURRAY CORPORATION      *
+*          P. O. BOX 238                   *
+*          LIBERTY, S. C.  29657           *
+*          803 843-9231                    *
+********************************************
+* AUTHOR - R. D. DAVIS      (COMMON 4021)  *
+* DATE WRITTEN - 06/15/81                  *
+********************************************
+// TAG START
+// PROMPT MEMBER-PROMPT,FORMAT-CMENU
+// IF ?CD?/2007 CANCEL
+// IFF SOURCE-'?1?,?2?' IFF SOURCE-'?1?##,?2?' GOTO WORK
+// PAUSE 'THE NAMED MEMBER OR MEMBER## SOURCE ALREADY EXISTS'
+// GOTO START
+// TAG WORK
+// LOAD $MAINT
+// RUN
+// COPY FROM-READER,TO-?2?,LIBRARY-S,NAME-?1?
+     SMENU      0124 Y    NY
+     DFL0001  00050130Y                                CMENU:
+     DWSID    00020179Y
+     DFL0003  13190305Y                                CBuild Customized Menu UX
+     Dtility                                               --> SDA Update mode X
+     Dis now executing <--                                            Rules forX
+     D creating a menu screen.                                                 X
+     D                                                                         X
+     D         1. The screen must contain exactly 120 bytes of input for       X
+     D                   SSP.  The input may be split into several fields and  X
+     D                          may be defaulted and/or protected.  A method ofX
+     D signing                         off should be allowed.                  X
+     D                                                                         X
+     D                                            2. The screen must contain twX
+     Do bytes of execution time                             output for the workX
+     Dstation ID.  See upper right corner.                                     X
+     D                                                                 3. Do noX
+     Dt use any of line 22 (SSP messages).  When SSP messages are              X
+     D  output, column 1 of lines 21 & 24 are overlayed with a hex 20.         X
+     D                                                                         X
+     D             4. Data to be displayed during inquiry mode shoud be coded  X
+     D                       as nondisplay with indicator 05.
+     DINQUIRY 00242103Y                 Y 05Y          C INQUIRY MODE IS ACTIVEX
+     D
+     DFA0001  00412129Y                   05           CPress CMD KEY 1 to resuX
+     Dme interrupted job
+     DOCL1    00602303   Y
+     DOCL2    00602403   Y
+// CEND
+// COPY FROM-READER,TO-?2?,LIBRARY-S,NAME-?1?##,RECL-120
+?1?##,2
+0001 PROC1 PARM1,PARM2,...,PARM11
+0002 PROC2 PARM1,PARM2,...,PARM11
+0003 // OFF
+0004 // OFF
+0005 // OFF
+0006 // OFF
+0007 // OFF
+0008 // OFF
+0009 // OFF
+0010 // OFF
+0011 // OFF
+0012 // OFF
+0013 // OFF
+0014 // OFF
+0015 // OFF
+0016 // OFF
+0017 // OFF
+0018 // OFF
+0019 // OFF
+0020 // OFF
+0021 // OFF
+0022 // OFF
+0023 // OFF
+0024 // OFF
+// CEND
+// END

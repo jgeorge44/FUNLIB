@@ -1,0 +1,21 @@
+0001 H                                                                    MAGSLT
+0002 F*******************************************************************
+0003 F*    READ THE SYSTEM COMMUNICATION AREA AND PUT THE LAST          *
+0004 F*      DISKETTE SLOT NUMBER INTO THE LOCAL DATA AREA, 1-5         *
+0005 F*      DISKETTE VOLUME LABEL INTO THE LOCAL DATA AREA, 6-11       *
+0006 F*      SYS COMM. AREA LAYOUT IS DESCRIBED IN THE IBM 'SYSTEM DATA *
+0007 F*      AREAS & DIAGNOSTIC AIDS MANUAL' LY21-0592.                 *
+0008 F*******************************************************************
+0009 ISCA         DS
+0010 I                                       87  92 DSKVOL
+0011 I                                       99 103 DSKSLT
+0012 I           UDS
+0013 I                                        1   5 MAGSLT
+0014 I                                        6  11 VOLID
+0015 C                     SETON                     LR
+0016 C*
+0017 C                     EXIT SUBRSC
+0018 C                     RLABL          SCA
+0019 C*
+0020 C                     MOVE DSKSLT    MAGSLT
+0021 C                     MOVE DSKVOL    VOLID

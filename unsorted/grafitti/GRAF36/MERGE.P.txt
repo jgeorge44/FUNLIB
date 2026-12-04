@@ -1,0 +1,51 @@
+*****
+*  -10/14/81- #6  PROCEDURE NAME -- MERGE
+*
+*  UTILITY PROCEDURE TO MERGE UPTO 5 BATCH FILES TOGETHER INTO ON FILE
+*
+*  MERGE INPUT1,INPUT2,INPUT3,INPUT4,INPUT5,OUTPUT,RCDS,LEN,SORT-LEN,SORT-START,SORT-STOP
+*  P#        1     2      3      4      5      6    7    8      9        10         11
+*                                                      *4.0*  *5.0*     *4.0*     *4.0*
+*
+******************
+*
+// IF ?1?/    GOTO PROMPT
+// IF ?6?/    GOTO PROMPT
+// IF JOBQ-NO IF EVOKED-NO * ' MERGE PROCEDURE EXECUTING'
+// GOTO START
+// TAG PROMPT      *------ PROMPT -----*
+// PROMPT MEMBER-PROMPT1,FORMAT-ONLY1
+*
+// TAG START       *------ START ------*
+// IF ?8?>256 GOTO JUMP
+*
+// LOAD #GSORT
+// FILE NAME-OUTPUT,LABEL-?6?,RECORDS-?7?,EXTEND-?7?
+// FILE NAME-INPUT1,LABEL-?1?,DISP-SHR
+// IFF ?2?/ IF DATAF1-?2? FILE NAME-INPUT2,LABEL-?2?,DISP-SHR
+// IFF ?3?/ IF DATAF1-?3? FILE NAME-INPUT3,LABEL-?3?,DISP-SHR
+// IFF ?4?/ IF DATAF1-?4? FILE NAME-INPUT4,LABEL-?4?,DISP-SHR
+// IFF ?5?/ IF DATAF1-?5? FILE NAME-INPUT5,LABEL-?5?,DISP-SHR
+// RUN
+     HSORTRE?9?A        0X?8?          *MERGE* ?1?,?2?,?3?,?4?,?5?
+      *    E-----------------------------------------------+ 3
+     FNC?10??11?                       SORT FROM ?10?-?11?
+     FDC   1?8?                       DATA  1 - ?8? BYTES
+// END
+// RETURN
+*
+// TAG JUMP        *-------- JUMP -----*
+// LOAD #GSORT
+// FILE NAME-OUTPUT,LABEL-?6?,RECORDS-?7?,EXTEND-?7?
+// FILE NAME-INPUT1,LABEL-?1?,DISP-SHR
+// IFF ?2?/ IF DATAF1-?2? FILE NAME-INPUT2,LABEL-?2?,DISP-SHR
+// IFF ?3?/ IF DATAF1-?3? FILE NAME-INPUT3,LABEL-?3?,DISP-SHR
+// IFF ?4?/ IF DATAF1-?4? FILE NAME-INPUT4,LABEL-?4?,DISP-SHR
+// IFF ?5?/ IF DATAF1-?5? FILE NAME-INPUT5,LABEL-?5?,DISP-SHR
+// RUN
+     HSORTRE?9?A        0X?8?          *MERGE* ?1?,?2?,?3?,?4?,?5?
+      *    E-----------------------------------------------+ 3
+     FNC?10??11?                       SORT FROM ?10?-?11?
+     FDC   1 256                       DATA1 1 - 256 BYTES
+     FDC 257?8?                       DATA2 257 - ?8? BYTES
+// END

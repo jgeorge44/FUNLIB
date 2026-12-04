@@ -1,0 +1,39 @@
+* THIS SUBROUTINE COPIES A FIELD OF 0'S AND 1'S INTO INDICATORS.
+*
+*   MOVEA #1    *IN,#2
+*
+*   #1 = FIELD CONTAINING INPUT
+*   #2 = STARTING INDICATOR
+*
+* THE LENGTH OF THE FIELD DETERMINES THE NO. OF INDICATORS TO BE OUTPUT.
+*
+SUBRI2   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD1(3,1),2(,2)
+         MVC   $002+2(2),5(,2)
+         MVI   @FLD1-3(,1),0
+         LA    6(,2),2
+         ST    @RTN(,1),2
+         L     @FLD1(,1),2
+         S     @FLD1-2(,1),2
+$001     MVI   $002,X'7B'
+         CLI   0(,2),X'F0'
+         JE    $002
+         MVI   $002,X'7A'
+$002     SBF   0(,1),0
+$003     ST    @WRK(,1),2
+         CLC   @WRK(2,1),@FLD1(,1)
+         JE    $END
+         LA    1(,2),2
+         ALC   $002+1(1),$002+1
+         JNOL  $001
+         MVI   $002+1,X'01'
+         ALC   $002+2(1),@0001(,1)
+         J     $001
+$END     L     @RTN(,1),X'10'
+@RTN     EQU   X'FF'
+@FLD1    EQU   X'FD'
+@WRK     EQU   X'F9'
+@0001    EQU   X'95'
+         END

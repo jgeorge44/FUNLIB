@@ -1,0 +1,49 @@
+* THIS SUBROUTINE CONVERTS A "CURSOR TABLE" FIELD FROM ZONED DECIMAL TO HEX.
+*
+*   RLABL      #1
+*
+*   #1 = "CURSOR TABLE" FIELD (LENGTH = MULTIPLE OF 4):
+*          INPUT- EACH 4-BYTE SEGMENT CONTAINS ROW/COLUMN NOS. IN ZONED DECIMAL (RRCC)
+*          OUTPUT- BYTES 1-2 IN EACH SEGMENT ARE UNCHANGED; BYTES 3-4 CONTAIN
+*                  ROW/COLUMN NOS. IN HEX (__RC)
+*
+SUBRCT   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD1(3,1),2(,2)
+         MVI   @FLD1-3(,1),0
+         MVC   @WRK1(2,1),2(,2)
+         ALC   @RTN(2,1),@0003
+         SLC   @WRK1(2,1),@FLD1-2(,1)
+         ALC   @WRK1(2,1),@0003
+$001     MVC   @WRK2(2,1),@WRK1(,1)
+         L     @WRK1(,1),2
+         MVC   @WRK3(4,1),0(,2)
+         SLC   @WRK3(4,1),@F0
+         ALC   @WRK3-1(1,1),@WRK3-1(,1)
+         ALC   @WRK3(1,1),@WRK3-1(,1)
+         ALC   @WRK3-1(1,1),@WRK3-1(,1)
+         ALC   @WRK3-1(1,1),@WRK3-1(,1)
+         ALC   @WRK3(1,1),@WRK3-1(,1)
+         MVC   @WRK3-1(1,1),@WRK3-2(,1)
+         ALC   @WRK3-3(1,1),@WRK3-3(,1)
+         ALC   @WRK3-1(1,1),@WRK3-3(,1)
+         ALC   @WRK3-3(1,1),@WRK3-3(,1)
+         ALC   @WRK3-3(1,1),@WRK3-3(,1)
+         ALC   @WRK3-1(1,1),@WRK3-3(,1)
+         L     @WRK2(,1),2
+         MVC   0(2,2),@WRK3(,1)
+         CLC   @WRK1(2,1),@FLD1(,1)
+         JE    $END
+         ALC   @WRK1(2,1),@0004
+         J     $001
+$END     L     @RTN(,1),X'10'
+@0003    DC    XL2'03'
+@0004    DC    XL2'04'
+@F0      DC    4XL1'F0'
+@RTN     EQU   X'FF'
+@FLD1    EQU   X'FD'
+@WRK1    EQU   X'F9'
+@WRK2    EQU   X'F7'
+@WRK3    EQU   X'F5'
+         END

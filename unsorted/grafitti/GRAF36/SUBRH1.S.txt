@@ -1,0 +1,59 @@
+* THIS SUBROUTINE TRANSLATES AN INPUT FIELD IN HEX INTO TWO CHARACTER OUTPUT FIELDS:
+*   ONE CONTAINS THE 'ZONES' AND THE OTHER CONTAINS THE 'DIGITS'.
+*   E.G., INPUT = X'C25F', OUTPUT#1 = X'C3F5', OUTPUT#2 = X'F2C6'.
+* OPTIONALLY, ANY INPUT BYTES < X'40' CAN BE REPLACED SO THAT THE INPUT FIELD IS DISPLAYABLE.
+*
+* PARM1 = INPUT HEX
+* PARM2 = OUTPUT ZONES
+* PARM3 = OUTPUT DIGITS
+* PARM4 = REPLACEABLE CHARACTER FOR INPUT BYTE < X'40' (X'00' = NO REPLACEMENT)
+SUBRH1   START
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD1(3,1),2(,2)
+         MVI   @FLD1-3(,1),0
+         MVC   @FLD4(9,1),X'0B'(,2)
+         SLC   @FLD1(2,1),@FLD1-2(,1)
+         SLC   @FLD2(2,1),@FLD1-2(,1)
+         SLC   @FLD3(2,1),@FLD1-2(,1)
+         LA    X'0C'(,2),2
+         ST    @RTN(,1),2
+         L     @FLD4(,1),2
+         MVC   $005+1(1),0(,2)
+         L     @FLD1(,1),2
+$001     SBN   @WRK(,1),X'F0'
+         MNZ   @WRK(,1),0(,2)
+         CLI   @WRK(,1),X'FA'
+         JL    $002
+         SLI   @WRK(,1),X'39'
+$002     ST    $003+4,2
+         L     @FLD2(,1),2
+         MVC   0(1,2),@WRK(,1)
+         SBN   @WRK(,1),X'F0'
+$003     MNN   @WRK(,1),0
+         CLI   @WRK(,1),X'FA'
+         JL    $004
+         SLI   @WRK(,1),X'39'
+$004     L     @FLD3(,1),2
+         MVC   0(1,2),@WRK(,1)
+         L     $003+4,2
+         CLI   0(,2),X'3F'
+         JH    $006
+         CLI   $005+1,0
+         JE    $006
+$005     MVI   0(,2),0
+$006     SLI   @FLD1-2(,1),1
+         JL    $END
+         LA    1(,2),2
+         ALC   @FLD2(2,1),@0001(,1)
+         ALC   @FLD3(2,1),@0001(,1)
+         J     $001
+$END     L     @RTN(,1),X'10'
+@RTN     EQU   X'FF'
+@FLD4    EQU   X'FD'
+@FLD3    EQU   X'FA'
+@FLD2    EQU   X'F7'
+@FLD1    EQU   X'F4'
+@WRK     EQU   X'F0'
+@0001    EQU   X'95'
+         END

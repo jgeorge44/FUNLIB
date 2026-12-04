@@ -1,0 +1,159 @@
+0001 SCINQ1     0124
+0002 DSCRCOD     10102Y  Y          Y     Y             1
+0003 D          290106Y                       Y         CUSTOMER  MASTER  INQUIX
+0004 DRY ---
+0005 DCUSNR      60302Y
+0006 DCUSNM     250311Y  Y     Y
+0007 D          150348Y                       Y         A/R Information
+0008 DCUSA1     250411Y  Y
+0009 DCUSA2     250511Y  Y
+0010 D           90548Y                                 Amt Due -
+0011 DAMDUE     150561Y  YN   B
+0012 DCUSA3     250611Y  Y
+0013 DZIP        50637Y  YN
+0014 D          190648Y                                 30 - 60 Days ------
+0015 DPAMT1      70669Y  YN   B
+0016 D          190748Y                                 60 - 90 Days ------
+0017 DPAMT2      70769Y  YN   B
+0018 D          260802Y                                 Record Status ---------X
+0019 D---
+0020 DACREC      10829Y  Y          Y
+0021 D          190848Y                                 90 - 120 Days -----
+0022 DPAMT3      70869Y  YN   B
+0023 D          260902Y                                 Salesman --------------X
+0024 D---
+0025 DSLSNR      30929Y  YN
+0026 D          190949Y                                 Over 120 Days -----
+0027 DPAMT4      70969Y  YN
+0028 D          161102Y                                 Tax Codes ------
+0029 DTXCD1      11121Y  Y
+0030 DTXCD2      11127Y  Y
+0031 DTXCD3      11133Y  Y
+0032 D          161202Y                                 Tax Percents ---
+0033 DTAXP1      31221Y  YN
+0034 DTAXP2      31227Y  YN
+0035 DTAXP3      31233Y  YN
+0036 D          191248Y                       Y         Activity This Month
+0037 D          261402Y                                 Date Last Order -------X
+0038 D---
+0039 DDTLOA      61429Y  YN
+0040 D          191448Y                                 Previous Balance --
+0041 DPRBAL      71469Y  YN   B
+0042 D          261502Y                                 Date Last Payment -----X
+0043 D---
+0044 DDLTPM      61529Y  YN
+0045 D          191548Y                                 Charges -----------
+0046 DCHGTD      71569Y  YN   B
+0047 D          261602Y                                 Date Last Statement ---X
+0048 D---
+0049 DSMTDT      61629Y  YN
+0050 D          191648Y                                 Credits -----------
+0051 DCRDTD      71669Y  YN   B
+0052 D          191748Y                                 Bill Period Amt ---
+0053 DBPAMT      71769Y  YN   B
+0054 D          152202Y                                 COMMAND KEYS --
+0055 D          682302Y                                 1- CHANGE/UPDATE MASTERX
+0056 D   2- END JOB          KEY 'ENTER' TO RESTART
+0057 SCINQ2     0124        Y
+0058 DSCRCOD     10102Y  Y          Y     Y             2
+0059 D          290106Y                       Y         CUSTOMER  MASTER  INQUIX
+0060 DRY ---
+0061 D          480306Y                       Y         Key in Customer Number,X
+0062 D.If Known (SIX DIGITS) --
+0063 DCN         60355   YN   ZY   Y        Y
+0064 D          690506Y                       Y         Otherwise Key Part or AX
+0065 Dll of Customer Name (1-25 CHARACTERS) Below --
+0066 DARS       250716   Y         Y        Y
+0067 D           51308Y                   8080          ERROR
+0068 D           51317Y                   8080          ERROR
+0069 D           51326Y                   8080          ERROR
+0070 D           51335Y                   8080          ERROR
+0071 D          641508Y               81  81            - CUSTOMER NUMBER NOT FX
+0072 DOUND - RE-KEY CUSTOMER OR SEARCH ARGUMENT
+0073 D          441608Y               82  82            -NO EQUAL FOUND FOR SEAX
+0074 DRCH ARGUMENT - RE-KEY
+0075 D          561708Y               85  85            -NOTHING KEYED - TRY AGX
+0076 DAIN OR END JOB WITH COMMAND KEY 2
+0077 D          152202Y                                 COMMAND KEYS --
+0078 D          312302Y                                 2- END JOB   3- SHIP-TO
+0079 SCINQ3     2001  N Y         Y
+0080 D          110151Y               Y                 END OF LIST
+0081 SCINQ41    0124  N           Y
+0082 DCNUM       60106Y
+0083 DCNAM      250116Y
+0084 SCINQ42    0301  N           Y
+0085 DCNUM       60106Y
+0086 DCNAM      250116Y
+0087 SCINQ43    0501  N           Y
+0088 DCNUM       60106Y
+0089 DCNAM      250116Y
+0090 SCINQ44    0701  N           Y
+0091 DCNUM       60106Y
+0092 DCNAM      250116Y
+0093 SCINQ45    0901  N           Y
+0094 DCNUM       60106Y
+0095 DCNAM      250116Y
+0096 SCINQ46    1101  N           Y
+0097 DCNUM       60106Y
+0098 DCNAM      250116Y
+0099 SCINQ47    1301  N           Y
+0100 DCNUM       60106Y
+0101 DCNAM      250116Y
+0102 SCINQ48    1501  N           Y
+0103 DCNUM       60106Y
+0104 DCNAM      250116Y
+0105 SCINQ49    1701  N           Y
+0106 DCNUM       60106Y
+0107 DCNAM      250116Y
+0108 SCINQ4A    1901  N           Y
+0109 DCNUM       60106Y
+0110 DCNAM      250116Y
+0111 SCINQ5     2103  Y     Y
+0112 DSCRCOD     10102Y  Y          Y     Y             3
+0113 D          460106Y                       Y         Key in Customer Number X
+0114 DDesired (SIX DIGITS) --
+0115 DCN         60153   YN   ZY            Y
+0116 D          150202Y                                 COMMAND KEYS --
+0117 D          450302Y                                 2- END JOB   3- CONTINUX
+0118 DE DISPLAY   4- RESTART
+0119 SCINQ6     2401    Y
+0120 D           50106Y               Y     Y           ERROR
+0121 D          350112Y               Y                 -CUSTOMER NUMBER NOT FOX
+0122 DUND - RE-KEY
+0123 SCINQ7     0124        Y
+0124 DSCRCOD     10102Y  Y          Y     Y             4
+0125 D          270106Y                       Y         SHIP-TO ADDRESS INQUIRYX
+0126 D ---
+0127 D          330306Y                       Y         Key in Customer No. (6 X
+0128 DDIGITS) --
+0129 DCUSNO      60340   YN   ZY            Y
+0130 D          310506Y                       Y         Key in Ship-To ID (2 DIX
+0131 DGITS) --
+0132 DSHPID      20538   YN   Z             Y
+0133 D          152302Y                                 COMMAND KEYS --
+0134 D          662402Y                                 2- END JOB   3- RETURN X
+0135 DTO CUST INQUIRY    4- UPDATE SHIP-TO MASTER
+0136 SCINQ8     0705  N
+0137 DSCOD       10102Y  Y          Y     Y             5
+0138 D           40106Y                     Y           Name
+0139 DSHPNM     250116Y  Y     Y
+0140 D           60206Y                     Y           Addr 1
+0141 DSHPA1     250216Y  Y
+0142 D           60306Y                     Y           Addr 2
+0143 DSHPA2     250316Y  Y
+0144 D           60406Y                     Y           Addr 3
+0145 DSHPA3     250416Y  Y
+0146 D           30506Y                     Y           Zip
+0147 DSHPZP      50516Y  Y
+0148 SCINQ9     0100    86
+0149 DSCOD       10102Y  Y          Y     Y             6
+0150 DCUSNO      60340   YN   ZY            Y
+0151 DSHPID      20538   YN   Z             Y
+0152 D           51308Y               86  5686          ERROR
+0153 D           51317Y               86  5686          ERROR
+0154 D           51326Y               86  5686          ERROR
+0155 D           51335Y               86  5686          ERROR
+0156 D          571508Y               67  5767          - EITHER CUST NO., SHIPX
+0157 D-TO ID OR BOTH IS MISSING -- RETRY
+0158 D          381608Y               68  5868          - RECORD NOT FOUND - REX
+0159 D-TRY OR END JOB

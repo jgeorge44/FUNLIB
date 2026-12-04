@@ -1,0 +1,58 @@
+// * 'ZJAS EXECUTING - JOB ACCOUNTING SYSTEM'
+// * 'DO YOU WISH TO CONTINUE (Y/N)'
+// IFF ?R?/Y CANCEL
+// LOAD $HIST
+// PRINTER NAME-$SYSLIST,FORMSNO-ZJAS,PRIORITY-0
+// RUN
+// DISPLAY VIEWED,NORESET,TOTAL,EONLY,
+// IFF   ?2?/   USER-?2?,
+// IFF   ?3?/   WORKSTN-?3?
+//              SYSTEM-YES
+// END
+*
+// IF    DATAF1-ZJASINPT     DELETE ZJASINPT,F1
+*
+// LOAD $UASF
+// RUN
+// SPOOL SPOOLID-FZJAS,NAME-ZJASINPT,RELCANS-CANCEL
+// END
+* THE FOLLOWING IS FROM ZJAS1
+// * 'ZJAS1------PRINT PROCEDURE SUMMARY'
+* THE FOLLOWING IS FROM ZJASSRT1
+// REGION SIZE-28
+*
+// LOAD #GSORT
+// FILE NAME-INPUT,LABEL-?1'ZJASINPT'?
+// FILE NAME-OUTPUT,LABEL-ZJASSORT,RECORDS-?F'A,?1?'?,RETAIN-J
+// RUN
+     HSORTRE   13A        3X  54
+     I C   1   1NECH
+     IAC  11  13EQC*EJ                 SELECT END-OF-JOB RECORDS
+// IFF ?2?/    IAC  46  53EQC?2?                 SELECT DATE
+// IFF ?3?/    IAC  56  63EQC?3?                 SELECT USER-ID
+// IFF ?4?/    IAC  66  67EQC?4?                 SELECT WS-ID
+     FNC  70  77                       SORT BY PROC NAME
+     FNC  66  67                            BY WS-ID
+     FDC 125 132                       JOB NAME
+     FDC  70  77                       PROC NAME
+     FDC  56  63                       USER-ID
+     FDC  66  67                       WS-ID
+     FDC  46  47                       MONTH
+     FDC  49  50                       DAY
+     FDC  52  53                       YEAR
+     FDC  16  17                       START HOURS
+     FDC  19  20                       START MINUTES
+     FDC  22  23                       START SECONDS
+     FDC  26  27                       END HOURS
+     FDC  29  30                       END MINUTES
+     FDC  32  33                       END SECONDS
+     FDC  36  37                       ELAPSED HOURS
+     FDC  39  40                       ELAPSED MINUTES
+     FDC  42  43                       ELAPSED SECONDS
+     FDC  90  93                       TASK- MRT, NRT OR JOBQ
+// END
+* THE FOLLOWING IS FROM ZJASL1
+// LOAD ZJASL1
+// FILE NAME-ZJASSORT
+// RUN
+// IF    DATAF1-ZJASINPT     DELETE ZJASINPT,F1

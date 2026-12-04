@@ -1,0 +1,446 @@
+0001 H      641                             1                             MIFPX2
+00020F**                                                                  MIFPX2
+00030F**   1 = FILE / PROGRAM CROSS REFERENCE                             MIFPX2
+00040F**   2 = FILE / PROCEDURE CROSS REFERENCE                           MIFPX2
+00050F**   4 = PROGRAM / PROCEDURE CROSS REFERENCE                        MIFPX2
+00060F**   3 = CALLED / CALLING PROCEDURE CROSS REFERENCE                 MIFPX2
+0007 F**   5 = PRINTER ID / PROCEDURE CROSS REFERENCE                     MIFPX2
+00080F**                                                                  MIFPX2
+00090F**  LAST CHANGE  4/21/83                                            MIFPX2
+00100F**                                                                  MIFPX2
+00110FALLOCL  IP    960  96    2       DISK                               MIFPX2
+00120FXREF    UC     29  29R29AI     1 DISK                      A        MIFPX2
+0013 FPRINTER O     105 105            PRINTER                            MIFPX2
+0014 E                    P1          9  1               PARAM #1         MIFPX2
+0015 E                    P2          9  1               PARAM #2         MIFPX2
+0016 E                    P3          9  1               PARAM #3         MIFPX2
+0017 E                    P4          9  1               PARAM #4         MIFPX2
+0018 E                    P5          9  1               PARAM #5         MIFPX2
+0019 E                    P6          9  1               PARAM #6         MIFPX2
+0020 E                    P7          9  1               PARAM #7         MIFPX2
+00210E                    OCL        96  1               OCL RECORD       MIFPX2
+00220E                    PN          8  1               PROG/PROC/CALLINGMIFPX2
+00230E                    FL         15  1               FILE/PROG/CALLED MIFPX2
+00240E                    HLD        25  1                                MIFPX2
+0025 E                    PAC         4  1                                MIFPX2
+0026 E                    AL          7  1                                MIFPX2
+0027 E                    AL2         7  1                                MIFPX2
+0028 E                    TABALF 29  29  1                                MIFPX2
+0029 E                    TABSSP  1  16  8  A                             MIFPX2
+00300IALLOCL  NO  01                                                      MIFPX2
+00310I                                        1  96 OCL                   MIFPX2
+00320I                                        1   8 STMTID                MIFPX2
+0033 I                                        1   1 ALF                   MIFPX2
+00340I                                        9  15 FROM                  MIFPX2
+0035 IXREF    NO                                                          MIFPX2
+0036 C   14                GOTO BYPASS                                    MIFPX2
+0037 C                     TIME           TIME6   60                      MIFPX2
+0038 C                     MOVELTIME6     TIME4   4                       MIFPX2
+0039 C                     MOVEA'0'       HLD,1                           MIFPX2
+0040 C                     MOVE UDATE     UDATEA  6                       MIFPX2
+0041 C                     MOVEAUDATEA    HLD,2                           MIFPX2
+0042 C                     MOVEATIME4     HLD,8                           MIFPX2
+0043 C                     MOVEAHLD       HLDF                            MIFPX2
+0044 C           HLDF      CHAINXREF                 20                   MIFPX2
+0045 C   20                SETON                     14                   MIFPX2
+0046 C   20                EXCPT                                          MIFPX2
+0047 C           BYPASS    TAG                                            MIFPX2
+00480C           STMTID    COMP '// COPY '               10               MIFPX2
+00490C           STMTID    COMP '// LOAD '               13               MIFPX2
+00500C           ALF       LOKUPTABALF                   71               MIFPX2
+00510C           STMTID    COMP '// FILE '               72               MIFPX2
+00520C           STMTID    COMP '// SCRAT'               73               MIFPX2
+0053 C           STMTID    COMP '// EVOKE'               74               MIFPX2
+0054 C           STMTID    COMP '// INCLU'               75               MIFPX2
+0055 C           STMTID    COMP '// PRINT'               78               MIFPX2
+0056 C   10                EXSR PROC                                      MIFPX2
+0057 C   13                EXSR PRGPRC                                    MIFPX2
+0058 C   71                                                               MIFPX2
+00590COR 74                                                               MIFPX2
+00600COR 75                EXSR CLDCLG                                    MIFPX2
+00610C   72                                                               MIFPX2
+00620COR 73                EXSR FILES                                     MIFPX2
+0063 C   78                EXSR GETFN                                     MIFPX2
+0064 C**                                                                  MIFPX2
+0065 C**                                                                  MIFPX2
+0066 C**                                                                  MIFPX2
+0067 CSR         FILES     BEGSR                                          MIFPX2
+0068 CSR                   EXSR GETFN                                     MIFPX2
+00690CSR                   MOVEA'1'       HLD,1                           MIFPX2
+00700CSR                   MOVEAPN,1      HLD,17                          MIFPX2
+00710CSR                   MOVEALABEL     HLD,2                           MIFPX2
+00720CSR                   EXSR EXCPT                      FILE/PROGRAM   MIFPX2
+00730CSR                   MOVEA'2'       HLD,1                           MIFPX2
+00740CSR                   MOVEAPROC      HLD,17                          MIFPX2
+00750CSR                   MOVEALABEL     HLD,2                           MIFPX2
+0076 CSR 72 66             MOVEA'B'       HLD,25                          MIFPX2
+0077 CSR 72 67             MOVEA'R'       HLD,25                          MIFPX2
+00780CSR                   EXSR EXCPT                      FILE/PROCEDURE MIFPX2
+0079 CSR 72                MOVEA*BLANKS   HLD,25                          MIFPX2
+0080 CSR         FILEED    ENDSR                                          MIFPX2
+0081  ******************************************************************* MIFPX2
+0082 CSR         PRGPRC    BEGSR                                          MIFPX2
+0083 CSR                   EXSR GETPN                                     MIFPX2
+00840CSR                   MOVE ' '       HLD                             MIFPX2
+00850CSR                   MOVEA'4'       HLD,1                           MIFPX2
+00860CSR                   MOVEAPROC      HLD,17                          MIFPX2
+00870CSR                   MOVEAPN        HLD,2                           MIFPX2
+00880CSR                   EXSR EXCPT                      PROGRAM/PROC.  MIFPX2
+0089 CSR                   ENDSR                                          MIFPX2
+0090  ******************************************************************* MIFPX2
+0091 CSR         CLDCLG    BEGSR                                          MIFPX2
+0092 CSR                   EXSR GETFN                                     MIFPX2
+00930CSR                   MOVEA'3'       HLD,1                           MIFPX2
+00940CSR                   MOVEAPROC      HLD,17                          MIFPX2
+00950CSR                   MOVEAFL,1      HLD,2                           MIFPX2
+00960CSR                   EXSR EXCPT                      CALLED/CALLING MIFPX2
+0097 CSR                   MOVEAFL        FLA     8                       MIFPX2
+0098 CSR         FLA       LOKUPTABSSP                   99               MIFPX2
+0099 CSRN99                GOTO CCEND                                     MIFPX2
+0100 CSR         FLA       COMP 'DELETE  '               80               MIFPX2
+0101 CSR         FLA       COMP 'POST    '               81               MIFPX2
+0102 CSR                   MOVEA*BLANKS   P1                              MIFPX2
+0103 CSR                   MOVEA*BLANKS   P2                              MIFPX2
+0104 CSR                   MOVEA*BLANKS   P3                              MIFPX2
+0105 CSR                   MOVEA*BLANKS   P4                              MIFPX2
+0106 CSR                   MOVEA*BLANKS   P5                              MIFPX2
+0107 CSR                   MOVEA*BLANKS   P6                              MIFPX2
+0108 CSR                   MOVEA*BLANKS   P7                              MIFPX2
+0109 CSR         X         ADD  1         X                               MIFPX2
+0110 C                     MOVE 'TAG01'   TAG     5                       MIFPX2
+0111 C                     EXSR DEBUG                                     MIFPX2
+0112 CSR                   MOVEAOCL,X     P1                              MIFPX2
+0113 CSR                   Z-ADD1         Z       20                      MIFPX2
+0114 CSR         ','       LOKUPP1,Z                     98               MIFPX2
+0115 CSRN98                GOTO ENDPRM                                    MIFPX2
+0116 CSR                   MOVEA*BLANKS   P1,Z                            MIFPX2
+0117 CSR         X         ADD  Z         X                               MIFPX2
+0118 C                     MOVE 'TAG02'   TAG                             MIFPX2
+0119 C                     EXSR DEBUG                                     MIFPX2
+0120 CSR                   MOVEAOCL,X     P2                              MIFPX2
+0121 CSR                   Z-ADD1         Z                               MIFPX2
+0122 CSR         ','       LOKUPP2,Z                     98               MIFPX2
+0123 CSRN98                GOTO ENDPRM                                    MIFPX2
+0124 CSR                   MOVEA*BLANKS   P2,Z                            MIFPX2
+0125 CSR         X         ADD  Z         X                               MIFPX2
+0126 C                     MOVE 'TAG03'   TAG                             MIFPX2
+0127 C                     EXSR DEBUG                                     MIFPX2
+0128 CSR                   MOVEAOCL,X     P3                              MIFPX2
+0129 CSR                   Z-ADD1         Z                               MIFPX2
+0130 CSR         ','       LOKUPP3,Z                     98               MIFPX2
+0131 CSRN98                GOTO ENDPRM                                    MIFPX2
+0132 CSR                   MOVEA*BLANKS   P3,Z                            MIFPX2
+0133 CSR         X         ADD  Z         X                               MIFPX2
+0134 C                     MOVE 'TAG04'   TAG                             MIFPX2
+0135 C                     EXSR DEBUG                                     MIFPX2
+0136 CSR                   MOVEAOCL,X     P4                              MIFPX2
+0137 CSR                   Z-ADD1         Z                               MIFPX2
+0138 CSR         ','       LOKUPP4,Z                     98               MIFPX2
+0139 CSRN98                GOTO ENDPRM                                    MIFPX2
+0140 CSR                   MOVEA*BLANKS   P4,Z                            MIFPX2
+0141 CSR         X         ADD  Z         X                               MIFPX2
+0142 C                     MOVE 'TAG05'   TAG                             MIFPX2
+0143 C                     EXSR DEBUG                                     MIFPX2
+0144 CSR                   MOVEAOCL,X     P5                              MIFPX2
+0145 CSR                   Z-ADD1         Z                               MIFPX2
+0146 CSR         ','       LOKUPP5,Z                     98               MIFPX2
+0147 CSRN98                GOTO ENDPRM                                    MIFPX2
+0148 CSR                   MOVEA*BLANKS   P5,Z                            MIFPX2
+0149 CSR         X         ADD  Z         X                               MIFPX2
+0150 C                     MOVE 'TAG06'   TAG                             MIFPX2
+0151 C                     EXSR DEBUG                                     MIFPX2
+0152 CSR                   MOVEAOCL,X     P6                              MIFPX2
+0153 CSR                   Z-ADD1         Z                               MIFPX2
+0154 CSR         ','       LOKUPP6,Z                     98               MIFPX2
+0155 CSRN98                GOTO ENDPRM                                    MIFPX2
+0156 CSR                   MOVEA*BLANKS   P6,Z                            MIFPX2
+0157 CSR         X         ADD  Z         X                               MIFPX2
+0158 C                     MOVE 'TAG07'   TAG                             MIFPX2
+0159 C                     EXSR DEBUG                                     MIFPX2
+0160 CSR                   MOVEAOCL,X     P7                              MIFPX2
+0161 CSR                   Z-ADD1         Z                               MIFPX2
+0162 CSR         ','       LOKUPP7,Z                     98               MIFPX2
+0163 CSR 98                MOVEA*BLANKS   P7,Z                            MIFPX2
+0164 CSR         ENDPRM    TAG                                            MIFPX2
+0165 CSR                   MOVEAP1        P1A     8                       MIFPX2
+0166 CSR                   MOVEAP2        P2A     8                       MIFPX2
+0167 CSR                   MOVEAP3        P3A     8                       MIFPX2
+0168 CSR                   MOVEAP4        P4A     8                       MIFPX2
+0169 CSR                   MOVEAP5        P5A     8                       MIFPX2
+0170 CSR                   MOVEAP6        P6A     8                       MIFPX2
+0171 CSR                   MOVEAP7        P7A     8                       MIFPX2
+0172 CSR         P1A       COMP *BLANKS                  91               MIFPX2
+0173 CSR         P2A       COMP *BLANKS                  92               MIFPX2
+0174 CSR         P3A       COMP *BLANKS                  93               MIFPX2
+0175 CSR         P4A       COMP *BLANKS                  94               MIFPX2
+0176 CSR         P5A       COMP *BLANKS                  95               MIFPX2
+0177 CSR         P6A       COMP *BLANKS                  76               MIFPX2
+0178 CSR         P7A       COMP *BLANKS                  77               MIFPX2
+0179 CSR    80             MOVEAP2        F1      2                       MIFPX2
+0180 CSR    80   F1        COMP 'F1'                     94               MIFPX2
+0181 CSR    81             MOVEAP5        A       1                       MIFPX2
+0182 CSR    81   A         LOKUPTABALF                   96               MIFPX2
+0183 CSR                   MOVEA*BLANKS   HLD,25                          MIFPX2
+0184 CSR    80 94                                                         MIFPX2
+0185 COR    81 96                                                         MIFPX2
+0186 COR   N80N81          MOVEA'2'       HLD,1                           MIFPX2
+0187 CSR    80 94                                                         MIFPX2
+0188 COR    81 96                                                         MIFPX2
+0189 COR   N80N81          MOVEAPROC      HLD,17                          MIFPX2
+0190 CSR    80 94                                                         MIFPX2
+0191 COR    81 96                                                         MIFPX2
+0192 COR   N80N81          MOVEAP1A       HLD,2                           MIFPX2
+0193 CSR         FLA       COMP 'BLDFILE '               87               MIFPX2
+0194 CSR    87   P3A       COMP 'BLOCKS  '               40               MIFPX2
+0195 CSR    87   P3A       COMP 'RECORDS '               41               MIFPX2
+0196 CSR    87 40          MOVEA'B'       HLD,25                          MIFPX2
+0197 CSR    87 41          MOVEA'R'       HLD,25                          MIFPX2
+0198 CSR    80 94                                                         MIFPX2
+0199 COR    81 96                                                         MIFPX2
+0200 COR   N80N81          EXSR EXCPT                                     MIFPX2
+0201 CSR         FLA       COMP 'ORGANIZE'               81               MIFPX2
+0202 CSR         FLA       COMP 'RENAME  '               82               MIFPX2
+0203 CSR         FLA       COMP 'SORT    '               83               MIFPX2
+0204 CSR         FLA       COMP 'REBLD   '               84               MIFPX2
+0205 CSR         FLA       COMP 'EXTRACT '               85               MIFPX2
+0206 CSR         FLA       COMP 'POST    '               86               MIFPX2
+0207 CSRN81N82N83                                                         MIFPX2
+0208 CANN84N85N86          GOTO CCEND                                     MIFPX2
+0209 CSR    82                                                            MIFPX2
+0210 COR    84             MOVEAP2A       HLD,2                           MIFPX2
+0211 CSR    81                                                            MIFPX2
+0212 COR    86 96          MOVEAP4A       HLD,2                           MIFPX2
+0213 CSR    83             MOVEAP3A       HLD,2                           MIFPX2
+0214 CSR    86   P6A       COMP 'ADD     '               89               MIFPX2
+0215 CSR    86 89          MOVEAP7A       HLD,2                           MIFPX2
+0216 CSR                   EXSR EXCPT                                     MIFPX2
+02170CSR         CCEND     ENDSR                                          MIFPX2
+0218  ******************************************************************* MIFPX2
+0219 CSR         PROC      BEGSR                                          MIFPX2
+02200CSR         FROM      COMP 'LIBRARY'                11               MIFPX2
+02210CSRN11                GOTO PROCED                                    MIFPX2
+02220CSR                   EXSR GETPN                                     MIFPX2
+02230CSR                   MOVEAPN        PROC    8                       MIFPX2
+0224 CSR         PROCED    ENDSR                                          MIFPX2
+0225  ******************************************************************* MIFPX2
+02260CSR         GETPN     BEGSR                                          MIFPX2
+02270CSR                   Z-ADD1         Y                               MIFPX2
+02280CSR 13                Z-ADD9         X                               MIFPX2
+02290CSR 10                Z-ADD24        X                               MIFPX2
+02300CSR                   MOVE ' '       PN                              MIFPX2
+02310CSR         NXTPN     TAG                                            MIFPX2
+0232 C                     MOVE 'TAG08'   TAG                             MIFPX2
+0233 C                     EXSR DEBUG                                     MIFPX2
+02340CSR         OCL,X     COMP ','                      50               MIFPX2
+0235 CSRN50      OCL,X     COMP ' '                      50               MIFPX2
+02360CSR 50                GOTO PNGOT                                     MIFPX2
+02370CSR                   MOVE OCL,X     PN,Y                            MIFPX2
+02380CSR         1         ADD  X         X                               MIFPX2
+02390CSR         1         ADD  Y         Y                               MIFPX2
+02400CSR         Y         COMP 9                    06  06               MIFPX2
+02410CSR 06                GOTO PNGOT                                     MIFPX2
+02420CSR                   GOTO NXTPN                                     MIFPX2
+02430CSR         PNGOT     ENDSR                                          MIFPX2
+0244  ******************************************************************* MIFPX2
+02450CSR         GETFN     BEGSR                                          MIFPX2
+0246 CSR                   SETOF                     606364               MIFPX2
+0247 CSR                   SETOF                     656667               MIFPX2
+0248 CSR                   SETOF                     6869                 MIFPX2
+0249 CSR 71                Z-ADD1         X                               MIFPX2
+02500CSRN71                Z-ADD9         X                               MIFPX2
+0251 CSR 74                Z-ADD10        X                               MIFPX2
+0252 CSR 78                                                               MIFPX2
+0253 COR 75                Z-ADD12        X                               MIFPX2
+02540CSR                   Z-ADD1         Y                               MIFPX2
+02550CSR                   MOVE ' '       FL                              MIFPX2
+0256 CSR 71                                                               MIFPX2
+02570COR 74                                                               MIFPX2
+02580COR 75                GOTO NXTFNM                                    MIFPX2
+02590CSR         NXTFL     TAG                                            MIFPX2
+0260 C                     MOVE 'TAG09'   TAG                             MIFPX2
+0261 C                     EXSR DEBUG                                     MIFPX2
+02620CSR                   MOVEAOCL,X     LABELF  6                       MIFPX2
+0263 CSR                   MOVEAOCL,X     LABELG  7                       MIFPX2
+02640CSR 72      LABELF    COMP 'LABEL-'                 60               MIFPX2
+0265 CSR 72      LABELF    COMP 'BLOCKS'                 63               MIFPX2
+0266 CSR 72      LABELG    COMP 'RECORDS'                64               MIFPX2
+0267 CSR 78      LABELF    COMP 'DEVICE'                 68               MIFPX2
+0268 CSR 60                SETON                     65                   MIFPX2
+0269 CSR 63                SETON                     66                   MIFPX2
+0270 CSR 64                SETON                     67                   MIFPX2
+0271 CSRN68                                                               MIFPX2
+02720CANN60N63N641         ADD  X         X                               MIFPX2
+02730CSR         X         COMP 91                       62               MIFPX2
+0274 CSR    62 78          GOTO FLGOT                                     MIFPX2
+02750CSR 62N65N78          GOTO NAME                                      MIFPX2
+0276 CSR 62 65             GOTO FLGOT                                     MIFPX2
+0277 CSRN68                                                               MIFPX2
+02780CANN60N63N64          GOTO NXTFL                                     MIFPX2
+02790CSR 60      X         ADD  6         X                               MIFPX2
+0280 CSR 63      X         ADD  7         X                               MIFPX2
+0281 CSR 64      X         ADD  8         X                               MIFPX2
+0282 CSR 68      X         ADD  7         X                               MIFPX2
+02830CSR                   Z-ADD1         Y                               MIFPX2
+02840CSR         NXTFLM    TAG                                            MIFPX2
+0285 C                     MOVE 'TAG10'   TAG                             MIFPX2
+0286 C                     EXSR DEBUG                                     MIFPX2
+02870CSR         OCL,X     COMP ','                      61               MIFPX2
+02880CSRN61      OCL,X     COMP ' '                      61               MIFPX2
+0289 CSR 61 68                                                            MIFPX2
+0290 COR 61 60             MOVEAFL        LABEL  15                       MIFPX2
+0291 CSR 61 63                                                            MIFPX2
+0292 COR 61 64             MOVEAFL        SIZE    7                       MIFPX2
+0293 CSR 61                MOVE ' '       FL                              MIFPX2
+02940CSR 61N78             GOTO NXTFL                                     MIFPX2
+0295 CSR 61 78             GOTO TAG78                                     MIFPX2
+0296 CSR                   EXSR FLY                                       MIFPX2
+0297 C                     MOVE 'TAG11'   TAG                             MIFPX2
+0298 C                     EXSR DEBUG                                     MIFPX2
+02990CSR                   MOVE OCL,X     FL,Y                            MIFPX2
+03000CSR         1         ADD  X         X                               MIFPX2
+03010CSR         1         ADD  Y         Y                               MIFPX2
+03020CSR                   GOTO NXTFLM                                    MIFPX2
+03030CSR         NAME      TAG                                            MIFPX2
+03040CSR                   Z-ADD9         X       40                      MIFPX2
+03050CSR                   Z-ADD1         Y       40                      MIFPX2
+03060CSR         NXTFN     TAG                                            MIFPX2
+0307 C                     MOVE 'TAG12'   TAG                             MIFPX2
+0308 C                     EXSR DEBUG                                     MIFPX2
+03090CSR                   MOVEAOCL,X     LABELE  5                       MIFPX2
+03100CSR         LABELE    COMP 'NAME-'                  60               MIFPX2
+03110CSRN60      1         ADD  X         X                               MIFPX2
+03120CSR         X         COMP 92                       79               MIFPX2
+0313 CSR 79                MOVEL'*-*-*-*' LABEL                           MIFPX2
+03140CSR 79                GOTO FLGOT                                     MIFPX2
+03150CSRN60                GOTO NXTFN                                     MIFPX2
+03160CSR         X         ADD  5         X                               MIFPX2
+03170CSR                   Z-ADD1         Y                               MIFPX2
+03180CSR         NXTFNM    TAG                                            MIFPX2
+0319 C                     MOVE 'TAG13'   TAG                             MIFPX2
+0320 C                     EXSR DEBUG                                     MIFPX2
+03210CSR         OCL,X     COMP ','                      61               MIFPX2
+03220CSRN61      OCL,X     COMP ' '                      61               MIFPX2
+0323 CSR 61                MOVEAFL        LABEL                           MIFPX2
+03240CSR 61                GOTO FLGOT                                     MIFPX2
+0325 CSR                   EXSR FLY                                       MIFPX2
+03260CSR                   MOVE OCL,X     FL,Y                            MIFPX2
+03270CSR         1         ADD  X         X                               MIFPX2
+03280CSR         1         ADD  Y         Y                               MIFPX2
+03290CSR                   GOTO NXTFNM                                    MIFPX2
+0330 CSR         TAG78     TAG                                            MIFPX2
+0331 CSR                   MOVEA'5'       HLD,1                           MIFPX2
+0332 CSR                   MOVEALABEL     HLD,2                           MIFPX2
+0333 CSR                   MOVEAPROC      HLD,17                          MIFPX2
+0334 C                     MOVEAHLD       HLDF                            MIFPX2
+0335 C           HLDF      CHAINXREF                 20                   MIFPX2
+0336 CSR 20                EXCPT                                          MIFPX2
+03370CSR         FLGOT     ENDSR                                          MIFPX2
+0338  ******************************************************************* MIFPX2
+0339 CSR         FLY       BEGSR                                          MIFPX2
+0340 CSR         Y         COMP 15                   97                   MIFPX2
+0341 CSR         Y         COMP 1                      90                 MIFPX2
+0342 CSR 90                                                               MIFPX2
+0343 COR 97                EXCPT                                          MIFPX2
+0344 CSR                   ENDSR                                          MIFPX2
+0345  ******************************************************************* MIFPX2
+0346 CSR         EXCPT     BEGSR                                          MIFPX2
+0347 CSR                   MOVEAHLD       HLDF   29                       MIFPX2
+0348 CSR         HLD,25    COMP ' '                      22               MIFPX2
+0349 CSR 22                MOVE '    '    HLDF                            MIFPX2
+0350 CSRN22                EXSR PACK                                      MIFPX2
+0351 CSR         HLDF      CHAINXREF                 31                   MIFPX2
+0352 CSR 31                EXCPT                                          MIFPX2
+0353 CSR                   ENDSR                                          MIFPX2
+0354  ******************************************************************* MIFPX2
+0355 CSR         PACK      BEGSR                                          MIFPX2
+0356 CSR                   MOVEASIZE      AL                              MIFPX2
+0357 CSR                   Z-ADD8         C       10                      MIFPX2
+0358 CSR         NEXTC     TAG                                            MIFPX2
+0359 CSR                   SUB  1         C                               MIFPX2
+0360 CSR         AL,C      COMP ' '                      55               MIFPX2
+0361 CSR 55                GOTO NEXTC                                     MIFPX2
+0362 CSR         8         SUB  C         D       10                      MIFPX2
+0363 CSR                   MOVE ' '       AL2                             MIFPX2
+0364 CSR                   MOVEAAL        AL2,D                           MIFPX2
+0365 CSR                   MOVEAAL2       AL                              MIFPX2
+0366 CSR                   Z-ADD0         I       10                      MIFPX2
+0367 CSR                   Z-ADD0         B       10                      MIFPX2
+0368 CSR                   ADD  1         I                               MIFPX2
+0369 CSR                   BITOF'01234567'ONOFF   1                       MIFPX2
+0370 CSR         LOOP      TAG                                            MIFPX2
+0371 CSR                   ADD  1         END     10                      MIFPX2
+0372 CSR                   ADD  1         B                               MIFPX2
+0373 CSR         B         COMP 8                        88               MIFPX2
+0374 CSR 88                GOTO FINISH                                    MIFPX2
+0375 CSR         AL,B      COMP '1'                      31               MIFPX2
+0376 CSR         AL,B      COMP '2'                      32               MIFPX2
+0377 CSR         AL,B      COMP '3'                      33               MIFPX2
+0378 CSR         AL,B      COMP '4'                      34               MIFPX2
+0379 CSR         AL,B      COMP '5'                      35               MIFPX2
+0380 CSR         AL,B      COMP '6'                      36               MIFPX2
+0381 CSR         AL,B      COMP '7'                      37               MIFPX2
+0382 CSR         AL,B      COMP '8'                      38               MIFPX2
+0383 CSR         AL,B      COMP '9'                      39               MIFPX2
+0384 CSR         END       COMP 2                        99               MIFPX2
+0385 CSR 99                GOTO MOVBOT                                    MIFPX2
+0386 CSR    31             BITON'3'       ONOFF                           MIFPX2
+0387 CSR    32             BITON'2'       ONOFF                           MIFPX2
+0388 CSR    33             BITON'23'      ONOFF                           MIFPX2
+0389 CSR    34             BITON'1'       ONOFF                           MIFPX2
+0390 CSR    35             BITON'13'      ONOFF                           MIFPX2
+0391 CSR    36             BITON'12'      ONOFF                           MIFPX2
+0392 CSR    37             BITON'123'     ONOFF                           MIFPX2
+0393 CSR    38             BITON'0'       ONOFF                           MIFPX2
+0394 CSR    39             BITON'03'      ONOFF                           MIFPX2
+0395 CSR                   GOTO LOOP                                      MIFPX2
+0396 CSR         MOVBOT    TAG                                            MIFPX2
+0397 CSR    31             BITON'7'       ONOFF                           MIFPX2
+0398 CSR    32             BITON'6'       ONOFF                           MIFPX2
+0399 CSR    33             BITON'67'      ONOFF                           MIFPX2
+0400 CSR    34             BITON'5'       ONOFF                           MIFPX2
+0401 CSR    35             BITON'57'      ONOFF                           MIFPX2
+0402 CSR    36             BITON'56'      ONOFF                           MIFPX2
+0403 CSR    37             BITON'567'     ONOFF                           MIFPX2
+0404 CSR    38             BITON'4'       ONOFF                           MIFPX2
+0405 CSR    39             BITON'47'      ONOFF                           MIFPX2
+0406 CSRN88N99             GOTO LOOP                                      MIFPX2
+0407 CSR         FINISH    TAG                                            MIFPX2
+0408 CSR 88                BITON'4567'    ONOFF                           MIFPX2
+0409 CSR                   MOVE ONOFF     PAC,I                           MIFPX2
+0410 CSR                   BITOF'01234567'ONOFF                           MIFPX2
+0411 CSR                   Z-ADD0         END                             MIFPX2
+0412 CSR 88                MOVEAPAC       PACA    4                       MIFPX2
+0413 CSR 88                MOVE PACA      HLDF                            MIFPX2
+0414 CSR 88                GOTO DONE                                      MIFPX2
+0415 CSR 99                ADD  1         I                               MIFPX2
+0416 CSR                   GOTO LOOP                                      MIFPX2
+0417 CSR         DONE      ENDSR                                          MIFPX2
+0418 C           DEBUG     BEGSR                                          MIFPX2
+0419 C           X         COMP 1                      45                 MIFPX2
+0420 C  N45      X         COMP 96                   45                   MIFPX2
+0421 C   45      TAG       DEBUGPRINTER   X                               MIFPX2
+0422 C                     ENDSR                                          MIFPX2
+04230OXREF    EADD    N90N97                                              MIFPX2
+04240O                         HLDF      29                               MIFPX2
+0425 OPRINTER E        90                                                 MIFPX2
+0426 O       OR        97                                                 MIFPX2
+0427 O                         OCL       96                               MIFPX2
+**     TABALF                                                             DKFPXR
+ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$                                             DKFPXR
+**     TABSSP
+BLDFILE
+DELETE
+DISPLAY
+ENTER
+EXTRACT
+INQUIRY
+KEYSORT
+LISTFILE
+ORGANIZE
+POST
+REBLD
+RENAME
+RESTORE
+SAVE
+SETFILE
+SORT

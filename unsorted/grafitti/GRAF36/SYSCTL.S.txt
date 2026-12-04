@@ -1,0 +1,205 @@
+     H     064                                     02                     SYSCTL
+     F* PROGRAM WRITTEN BY JAMES F. MEYER
+     F* HANKSCRAFT DIV OF GERBER
+     F* 728 BOOSTER BLVD
+     F* REEDSBURG WI 53959
+     F* PHONE (608) 524-4341 EXT-380
+     FWORKSTA CP  F     157            WORKSTN
+     F                                              KFMTS  SYSCTL00
+     FSYSCTL  UCE F 128 128R 6AI     3 DISK                   150
+     IWORKSTA NS  01   1 C1
+     I* FORMAT- SYSCTL01
+     I                                        2   7 FILE
+     I* FORMAT- SYSCTL02
+     I        NS  02   1 C2
+     I                                        2   7 FL0003
+     I                                        8  123FL0005
+     I                                       13  190FL0007
+     I                                       20  25 FL0009
+     I                                       26  320FL0011
+     I                                       33  350FL0013
+     I                                       36  420FL0015
+     I                                       43  430FL0017
+     I                                       44  500FL0019
+     I                                       51  510FL0021
+     I                                       52  580FL0023
+     I                                       59  610FL0025
+     I                                       62  620FL0027
+     I                                       63  650FL0029
+     I                                       66  680FL0031
+     I                                       69  69 FL0033
+     I                                       70  740FL0035
+     I                                       75  770FL0037
+     I                                       78  800FL0039
+     I                                       81  820FL0041
+     I                                       83  870FL0043
+     I                                       88  940FL0045
+     I                                       95  970FL0047
+     I                                       98  980FL0049
+     I                                       99 1000FL0051
+     I                                      101 1070FL0053
+     I                                      108 1100FL0055
+     I                                      111 111 FL0057
+     I                                      112 112 FL0059
+     I                                      113 114 FL0061
+     I                                      115 1190FL0063
+     I                                      120 120 FL0065
+     I                                      121 126 FL0067
+     I                                      127 130 FL0069
+     I                                      131 157 FL0071
+     I        NS  98
+     ISYSCTL  NS  03
+     I                                        1   2 RCDCD
+     I                                        3   8 SCKEY
+     I                                       10  10 SCNDC
+     I                                    P  11  140UCAPM
+     I                                    P  15  180UCNTM
+     I                                    P  19  220UDELM
+     I                                    P  23  260UCTLM
+     I                                    P  27  300UMAXM
+     I                                       31  310REORG
+     I                                    P  32  330ISGNO
+     I                                    P  34  360ISGSZ
+     I                                    P  37  380DSGNO
+     I                                    P  39  410DSGSZ
+     I                                    P  42  430RECDL
+     I                                       44  450KEYLH
+     I                                    P  46  470KEYST
+     I                                       48  48 DIRCT
+     I                                    P  49  510BLCKS
+     I                                       52  57 CHAIN
+     I                                    P  58  603MPXFC
+     I                                       61  66 RPROC
+     I                                    P  67  680MBTCH
+     I                                       69  690LOCAT
+     I                                       70  700REBLD
+     I                                    P  71  720ISGHS
+     I                                    P  73  740DSGHS
+     I                                       75  75 SZORG
+     I                                    P  81  820SEGUS
+     I                                       83  840ACTWS
+     I                                    P  85  880UCAPH
+     I                                       89  890REFMT
+     I                                    P  90  930ULIMT
+     I                                       94 120 DESCP
+     I                                      121 121 FILBT
+     I                                      122 123 FSBYTS
+     I                                      124 124 PRIOR
+     I                                      125 128 L4BYTE
+     C   02                GOTO END
+     C   KG                SETON                     LR
+     C   KG                GOTO END
+     C   01      FILE      CHAINSYSCTL               99
+     C   99                GOTO END
+     C                     MOVE SCKEY     FL0003
+     C                     MOVE MPXFC     FL0005
+     C                     MOVE UCAPM     FL0007
+     C                     MOVE RPROC     FL0009
+     C                     MOVE UCNTM     FL0011
+     C                     MOVE MBTCH     FL0013
+     C                     MOVE UDELM     FL0015
+     C                     MOVE LOCAT     FL0017
+     C                     MOVE UCTLM     FL0019
+     C                     MOVE REBLD     FL0021
+     C                     MOVE UMAXM     FL0023
+     C                     MOVE ISGHS     FL0025
+     C                     MOVE REORG     FL0027
+     C                     MOVE DSGHS     FL0029
+     C                     MOVE ISGNO     FL0031
+     C                     MOVE SZORG     FL0033
+     C                     MOVE ISGSZ     FL0035
+     C                     MOVE SEGUS     FL0037
+     C                     MOVE DSGNO     FL0039
+     C                     MOVE ACTWS     FL0041
+     C                     MOVE DSGSZ     FL0043
+     C                     MOVE UCAPH     FL0045
+     C                     MOVE RECDL     FL0047
+     C                     MOVE REFMT     FL0049
+     C                     MOVE KEYLH     FL0051
+     C                     MOVE ULIMT     FL0053
+     C                     MOVE KEYST     FL0055
+     C                     MOVE FILBT     FL0057
+     C                     MOVE DIRCT     FL0059
+     C                     MOVE FSBYTS    FL0061
+     C                     MOVE BLCKS     FL0063
+     C                     MOVE PRIOR     FL0065
+     C                     MOVE CHAIN     FL0067
+     C                     MOVE DESCP     FL0071
+     C           END       TAG
+     OWORKSTA D        02NKGNKA
+     O       OR        KBNKGNKA
+     O       OR        KA
+     O       OR        98
+     O                                   K8 'SYSCTL01'
+     O        D        01N99NKB
+     O       AND      NKGNKA
+     O                                   K8 'SYSCTL02'
+     O                         FL0003  0006
+     O                         FL0005  0011
+     O                         FL0007  0018
+     O                         FL0009  0024
+     O                         FL0011  0031
+     O                         FL0013  0034
+     O                         FL0015  0041
+     O                         FL0017  0042
+     O                         FL0019  0049
+     O                         FL0021  0050
+     O                         FL0023  0057
+     O                         FL0025  0060
+     O                         FL0027  0061
+     O                         FL0029  0064
+     O                         FL0031  0067
+     O                         FL0033  0068
+     O                         FL0035  0073
+     O                         FL0037  0076
+     O                         FL0039  0079
+     O                         FL0041  0081
+     O                         FL0043  0086
+     O                         FL0045  0093
+     O                         FL0047  0096
+     O                         FL0049  0097
+     O                         FL0051  0099
+     O                         FL0053  0106
+     O                         FL0055  0109
+     O                         FL0057  0110
+     O                         FL0059  0111
+     O                         FL0061  0113
+     O                         FL0063  0118
+     O                         FL0065  0119
+     O                         FL0067  0125
+     O                         FL0071  0156
+     O        TR       KG LR
+     OSYSCTL  D        KAN99 02
+     O                         FL0005    60P
+     O                         FL0007    14P
+     O                         FL0009    66
+     O                         FL0011    18P
+     O                         FL0013    68P
+     O                         FL0015    22P
+     O                         FL0017    69
+     O                         FL0019    26P
+     O                         FL0021    70
+     O                         FL0023    30P
+     O                         FL0025    72P
+     O                         FL0027    31
+     O                         FL0029    74P
+     O                         FL0031    33P
+     O                         FL0033    75
+     O                         FL0035    36P
+     O                         FL0037    82P
+     O                         FL0039    38P
+     O                         FL0041    84
+     O                         FL0043    41P
+     O                         FL0045    88P
+     O                         FL0047    43P
+     O                         FL0049    89
+     O                         FL0051    45
+     O                         FL0053    93P
+     O                         FL0055    47P
+     O                         FL0057   121
+     O                         FL0059    48
+     O                         FL0061   123
+     O                         FL0063    51P
+     O                         FL0065   124
+     O                         FL0067    57
+     O                         FL0071   120

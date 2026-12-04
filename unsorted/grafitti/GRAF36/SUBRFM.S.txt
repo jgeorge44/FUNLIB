@@ -1,0 +1,44 @@
+* THIS SUBROUTINE SETS UP A FUNCTION-KEY MASK IN THE WORKSTATION DTF (BYTES 38 & 44).
+*
+*   2-BYTE INPUT FIELD:
+*        BYTE 1: BIT 1 (X'20') ON  = USE THIS MASK
+*                BIT 1 (X'20') OFF = USE MASK IN FORMAT
+*        BYTE 2: BIT 0 = PRINT
+*                BIT 1 = ROLL UP
+*                BIT 2 = ROLL DOWN
+*                BIT 3 = CLEAR
+*                BIT 4 = HELP
+*                BIT 5 = RECORD BACKSPACE
+*                BIT 6 = RETURN DATA
+*                BIT 7 = IGNORED
+*
+* NOTE: THIS SUBROUTINE ALTERS THE KEY MASK ONLY -- ENABLE/DISABLE IS SPECIFIED
+*       IN THE FORMAT.
+*
+SUBRFM   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         ALC   @RTN(2,1),@0003
+         L     2(,2),2
+         MVC   @WRK(2,1),0(,2)
+         L     @IOCB(,1),2
+         L     5(,2),2
+$001     CLI   0(,2),X'C0'
+         JE    $002
+         L     9(,2),2
+         J     $001
+$002     SBN   X'38'(,2),X'20'
+         TBN   @WRK-1(,1),X'20'
+         JT    $003
+         SBF   X'38'(,2),X'20'
+$003     SBN   @WRK(,1),X'01'
+         TBN   X'44'(,2),X'01'
+         JT    $004
+         SBF   @WRK(,1),X'01'
+$004     MVC   X'44'(1,2),@WRK(,1)
+         L     @RTN(,1),X'10'
+@0003    DC    XL2'03'
+@RTN     EQU   X'FF'
+@WRK     EQU   X'FD'
+@IOCB    EQU   X'99'
+         END

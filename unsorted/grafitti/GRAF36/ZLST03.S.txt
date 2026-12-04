@@ -1,0 +1,57 @@
+0001 H     016                              1                             ZLST03
+0002 F*                       *****  *       ****  *****   ***   *****
+0003 F*                           *  *      *        *    *   *      *
+0004 F*                          *   *      *        *    *   *      *
+0005 F*                         *    *       ***     *    * 0 *   ***
+0006 F*                        *     *          *    *    *   *      *
+0007 F*                       *      *          *    *    *   *      *
+0008 F*                       *****  *****  ****     *     ***   ****
+0009 F/EJECT
+0010 FFILE0016IP  F 320  16    2       DISK                           U1
+0011 FFILE0032IP  F 640  32    2       DISK                           U2
+0012 FFILE0034IP  F 680  34    2       DISK                           U3
+0013 FFILE0040IP  F 800  40    2       DISK                           U4
+0014 FFILE0048IP  F 480  48    2       DISK                           U5
+0015 FFILE0064IP  F 640  64    2       DISK                           U6
+0016 FPRINTER O   F  79  79            CRT
+0017 E                    @PO    79  79  1
+0018 IFILE0016NS  01
+0019 I                                        1  16 BUF016
+0020 IFILE0032NS  01
+0021 I                                        1  32 BUF032
+0022 IFILE0034NS  01
+0023 I                                        1  34 BUF034
+0024 IFILE0040NS  01
+0025 I                                        1  40 BUF040
+0026 IFILE0048NS  01
+0027 I                                        1  48 BUF048
+0028 IFILE0064NS  01
+0029 I                                        1  64 BUF064
+0030 ILDA        UDS
+0031 I                                        1   8 FILE
+0032 I                                      233 2400LOW
+0033 I                                      243 2500HIGH
+0034 C   U1                MOVELBUF016    BUF064 64
+0035 C   U2                MOVELBUF032    BUF064
+0036 C   U3                MOVELBUF034    BUF064
+0037 C   U4                MOVELBUF040    BUF064
+0038 C   U5                MOVELBUF048    BUF064
+0039 C   U6                MOVELBUF064    BUF064
+0040 C           BUF064    COMP SAV064                   29
+0041 C  N29                MOVE BUF064    SAV064 64
+0042 C           1         ADD  RECNO     RECNO   40
+0043 C           RECNO     DIV  10        X       40
+0044 C                     MVR            Y       10     40
+0045 C           RECNO     COMP LOW                  30  30
+0046 C   30      RECNO     COMP HIGH                 LR3030
+0047 OPRINTER D  1     40
+0048 O                         @PO       79
+0049 O        D  1     01 30N29
+0050 O                         BUF064    64
+0051 O                         RECNO Z   75
+0052 O        T 22     LR
+0053 O                                   14 'TOTAL RECORDS'
+0054 O                         RECNO Z   20
+0055 O                         FILE      35
+**
+1234567890123456789012345678901234567890123456789012345678901234     RECORD #

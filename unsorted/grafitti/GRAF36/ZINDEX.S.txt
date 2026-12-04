@@ -1,0 +1,359 @@
+0001 H                                                                    ZINDEX
+0002 F******************************************************************* ZINDEX
+0003 F* PROGRAM NAME - AVA20                                            * ZINDEX
+0004 F*                                                                 * ZINDEX
+0005 F* DESCRIPTIVE NAME -  INDEX CREATE PROGRAM                        * ZINDEX
+0006 F*                                                                 * ZINDEX
+0007 F* 5726-XR1 COPYRIGHT IBM CORP 1978                                * ZINDEX
+0008 F* LICENSED MATERIAL - PROGRAM PROPERTY OF IBM                     * ZINDEX
+0009 F* REFER TO COPYRIGHT INSTRUCTIONS FORM NUMBER G120-2083.          * ZINDEX
+0010 F*                                                                 * ZINDEX
+0011 F* VERSION 01/MODIFICATION 00      PTF NONE                        * ZINDEX
+0012 F* DATE 07/11/78                                                   * ZINDEX
+0013 F* APARS APPLIED - NONE                                            * ZINDEX
+0014 F*                                                                 * ZINDEX
+0015 F*                                                                 * ZINDEX
+0016 F* PROGRAM PURPOSE                                                 * ZINDEX
+0017 F* THIS PROGRAM CREATES 1 TO 13 INDEX FILES FOR USE BY THE         * ZINDEX
+0018 F* WORK STATION SEARCH PROGRAM.                                    * ZINDEX
+0019 F*                                                                 * ZINDEX
+0020 F******************************************************************* ZINDEX
+0021 F*                                                                 * ZINDEX
+0022 F* ID F  C  H  L    FUNCTION OF INDICATORS                         * ZINDEX
+0023 F*                                                                 * ZINDEX
+0024 F* 01            MASTER RECORD                                     * ZINDEX
+0025 F*       20      LOKUP RESULTING INDICATOR                         * ZINDEX
+0026 F*       21      USED TO TEST FILE EXTENTS                         * ZINDEX
+0027 F*       22      ONE OR MORE INDEX FILES WILL EXCEED EXTENTS       * ZINDEX
+0028 F*       23      NOT FIRST CYCLE                                   * ZINDEX
+0029 F*       30      COMP RESULTING INDICATOR                          * ZINDEX
+0030 F*       35      TESTB RESULTING INDICATOR                         * ZINDEX
+0031 F*       36      USED IN TRIMMING KEY                              * ZINDEX
+0032 F*       37      8 CHARACTERS HAVE BEEN EXAMINED                   * ZINDEX
+0033 F*       41      INDEXZ1 FILE PROCESSING                           * ZINDEX
+0034 F*       61      INDEX NOT CREATED FOR SINGLE CHARACTERS           * ZINDEX
+0035 F*       62      INDICATES CHARACTER IS ALPHABETIC OR NUMERIC      * ZINDEX
+0036 F*       63      INDICATES A BLANK OR SINGLE CHARACTER INDEX       * ZINDEX
+0037 F*       64      INDICATES THAT KEY IS IN EXCLUDE ARRAY            * ZINDEX
+0038 F*       65      DATA FIELD FORMAT - PACKED, LEFT JUSTIFIED        * ZINDEX
+0039 F*       66      DATA FIELD FORMAT - ALPHABETIC                    * ZINDEX
+0040 F*       67      DATA FIELD FORMAT - ZONED DECIMAL, RIGHT JUSTIFIED* ZINDEX
+0041 F*       68      DATA FIELD FORMAT - PACKED, RIGHT JUSTIFIED       * ZINDEX
+0042 F*       69      DATA FIELD FORMAT - RIGHT JUSTIFY                 * ZINDEX
+0043 F*       70      USED AS RESULT INDICATOR IN LOKUP AND COMP        * ZINDEX
+0044 F*       99      NOT IN CURRENT USE-RESERVE                        * ZINDEX
+0045 F*          LR   LAST RECORD                                       * ZINDEX
+0046 F*                                                                 * ZINDEX
+0047 F******************************************************************* ZINDEX
+0048 FINPUT   IPE F 122 122    2       DISK                               ZINDEX
+0049 FINDEXZ1 O   F 480  12    2       DISK                               ZINDEX
+0050 FOCL     O   F  96  96            DISK                               ZINDEX
+0051 E                    ARC     1   5 16   ARD     2   DATA DICTIONARY  ZINDEX
+0052 E                    ARE     1   1  8               EXCLUDE TABLE    ZINDEX
+0053 E                    ARF       122  1  D            MASTER FILE REC. ZINDEX
+0054 E                    ARG         8  1               SEARCH WORK AREA ZINDEX
+0055 E                    ARO     1  13 96               OCL FOR OUTPUT   ZINDEX
+0056 E                    LIB         9  1               LIBRARY NAME     ZINDEX
+0057 IINPUT   NS  01                                                      ZINDEX
+0058 I                                        1 122 ARF                   ZINDEX
+0059 I        NS  99                                                      ZINDEX
+0060 I                                        1   1 DUMMY                 ZINDEX
+0061 I/SPACE 3
+0062 I           UDS
+0063 I                                      241 246 SLIB
+0064 C   23                GOTO DET010                                    ZINDEX
+0065 C*     FIRST RECORD PROCESSING                                       ZINDEX
+0066 C                     MOVE DUMMY     DUMMY                           ZINDEX
+0067 C                     SETON                     61                   ZINDEX
+0068 C                     MOVE 'ZINDEX'  IPROG   6                       ZINDEX
+0069 C                     MOVEL'Z.'      FLENM   8                       ZINDEX
+0070 C                     MOVE SLIB      FLENM
+0071 C                     MOVEL'#LIBRARY'LIBNM   8                       ZINDEX
+0072 C                     MOVE ' '       DELCD   1                       ZINDEX
+0073 C                     Z-ADD0000      DP      40                      ZINDEX
+0074 C                     EXSR LIBNAM                                    ZINDEX
+0075 C                     TIME           TIMEP   60                      ZINDEX
+0076 C                     SETON                     23                   ZINDEX
+0077 C           DET010    TAG                                            ZINDEX
+0078 C   99                GOTO DETEND                                    ZINDEX
+0079 C*     COUNT ALL MASTER FILE RECORDS                                 ZINDEX
+0080 C   01      1         ADD  RECNO     RECNO   70                      ZINDEX
+0081 C*     CHECK FOR DELETED RECORD                                      ZINDEX
+0082 C           DELCD     COMP ' '                  7070                 ZINDEX
+0083 C   70      ARF,DP    COMP DELCD                    70               ZINDEX
+0084 C   70                GOTO DETEND                                    ZINDEX
+0085 C*     COUNT ALL ACTIVE MASTER FILE RECORDS                          ZINDEX
+0086 C   01      1         ADD  TOTREC    TOTREC  60                      ZINDEX
+0087 C                     Z-ADD1         I       20                      ZINDEX
+0088 C           'Z1'      LOKUPARD,I                    41               ZINDEX
+0089 C   41                MOVELARC,I     FLDZ1   6                       ZINDEX
+0090 C   41                EXSR FORMAT                                    ZINDEX
+0091 C   41                Z-ADD002000    MAX     60                      ZINDEX
+0092 C   41                Z-ADDCNTZ1     TOTAL   60                      ZINDEX
+0093 C   41                EXSR CONSTK                                    ZINDEX
+0094 C   41      CNTZ1     ADD  COUNT     CNTZ1   60                      ZINDEX
+0095 C   41                Z-ADD0         COUNT                           ZINDEX
+0096 C   41                SETOF                     41                   ZINDEX
+0097 C           DETEND    TAG                                            ZINDEX
+0098 C*     IF FILE EXTENTS EXCEEDED GO TO END                            ZINDEX
+0099 CLR 22                GOTO END                                       ZINDEX
+0100 CLR                   BITOF'01234567'HEX0    1                       ZINDEX
+0101 CLR         CNTZ1     ADD  1         CNTZ1                           ZINDEX
+0102 CLR                   Z-ADDCNTZ1     RCD     60 60                   ZINDEX
+0103 CLR                   Z-ADD1         I                               ZINDEX
+0104 CLR 60      'Z1'      LOKUPARD,I                    60               ZINDEX
+0105 CLR 60                EXSR FORMAT                                    ZINDEX
+0106 CLR                   MOVE 'Z1'      FIL     2                       ZINDEX
+0107 CLRN22                EXCPT                                          ZINDEX
+0108 CLR         END       TAG                                            ZINDEX
+0109 C********************************************************************ZINDEX
+0110 C********************************************************************ZINDEX
+0111 C*                                                                   ZINDEX
+0112 C*   BLANK - BLANKS THE END OF A FIELD BEING CONSIDERED FOR A MATCH. ZINDEX
+0113 C*           EVERYTHING AFTER THE FIRST BLANK AND ANY SPECIAL        ZINDEX
+0114 C*           CHARACTERS IMMEDIATELY PRECEEDING THE FIRST BLANK       ZINDEX
+0115 C*           ARE BLANKED OUT                                         ZINDEX
+0116 C*                                                                   ZINDEX
+0117 C********************************************************************ZINDEX
+0118 CSR         BLANK     BEGSR                                          ZINDEX
+0119 CSR                   Z-ADD1         K                               ZINDEX
+0120 CSR         ' '       LOKUPARG,K                    70               ZINDEX
+0121 CSRN70                Z-ADD9         K                               ZINDEX
+0122 CSR         BLANKA    TAG                                            ZINDEX
+0123 CSR         K         SUB  1         K              70               ZINDEX
+0124 CSR 70                GOTO BLANKB                                    ZINDEX
+0125 CSR                   MOVE ARG,K     CHAR    1                       ZINDEX
+0126 CSR                   SETON                     62                   ZINDEX
+0127 CSRN62                GOTO BLANKA                                    ZINDEX
+0128 CSR         BLANKB    TAG                                            ZINDEX
+0129 CSR         K         ADD  1         K                               ZINDEX
+0130 CSR         K         COMP 9                      70                 ZINDEX
+0131 CSR 70                MOVEA'        'ARG,K                           ZINDEX
+0132 CSR                   ENDSR                                          ZINDEX
+0133 C********************************************************************ZINDEX
+0134 C*                                                                   ZINDEX
+0135 C*   CONSTK - CONSTRUCT INDEX KEYS                                   ZINDEX
+0136 C*                                                                   ZINDEX
+0137 C********************************************************************ZINDEX
+0138 CSR         CONSTK    BEGSR                                          ZINDEX
+0139 C*     GET START AND END POSITIONS                                   ZINDEX
+0140 CSR                   MOVE ARC,I     WK10   10                       ZINDEX
+0141 CSR                   MOVELWK10      WK08    8                       ZINDEX
+0142 CSR                   MOVELWK10      WK04    4                       ZINDEX
+0143 CSR                   MOVE WK08      END     40                      ZINDEX
+0144 CSR                   MOVE WK04      START   40                      ZINDEX
+0145 C*     REMOVE TRAILING BLANKS ETC FROM END OF SEARCH FIELD           ZINDEX
+0146 CSR         CON001    TAG                                            ZINDEX
+0147 CSR 66      ARF,END   COMP 'A'                    20                 ZINDEX
+0148 CSR 66 20   END       SUB  1         END        20                   ZINDEX
+0149 CSR 66 20             GOTO CON001                                    ZINDEX
+0150 C*     LIMIT RIGHT ADJUST FIELDS TO A MAXIMUM OF 8 BYTES IF          ZINDEX
+0151 C*     NOT PACKED DATA AND 5 BYTES IF PACKED DATA                    ZINDEX
+0152 CSR         END       SUB  START     J                               ZINDEX
+0153 CSR 67      J         COMP 7                    20                   ZINDEX
+0154 CSR 67 20   END       SUB  7         START                           ZINDEX
+0155 CSR 68      J         COMP 4                    20                   ZINDEX
+0156 CSR 68 20   END       SUB  4         START                           ZINDEX
+0157 C*     IF END LESS THAN START SET END EQUAL TO START                 ZINDEX
+0158 CSR         END       COMP START                  20                 ZINDEX
+0159 CSR 20                Z-ADDSTART     END                             ZINDEX
+0160 CSR                   Z-ADDSTART     J       40                      ZINDEX
+0161 C*                                                                   ZINDEX
+0162 CSRN66                GOTO CON003                                    ZINDEX
+0163 CSR                   MOVE ARF,J     CHAR                            ZINDEX
+0164 CSR                   SETON                     62                   ZINDEX
+0165 CSR 62                GOTO CON003                                    ZINDEX
+0166 C*                                                                   ZINDEX
+0167 C*                                                                   ZINDEX
+0168 CSR         CON003    TAG                                            ZINDEX
+0169 C*     ISOLATE 8 CHARACTERS FOR COMPARE                              ZINDEX
+0170 CSRN65N68             MOVEAARF,J     ARG                             ZINDEX
+0171 CSR         END       SUB  J         K       40                      ZINDEX
+0172 C*     FILL FIELD WITH TRAILING BLANKS IF NOT FULL                   ZINDEX
+0173 CSR         2         ADD  K         K                               ZINDEX
+0174 CSR         K         COMP 9                      20                 ZINDEX
+0175 CSRN68 20             MOVEA'        'ARG,K                           ZINDEX
+0176 CSR                   MOVEAARG       WK08    8                       ZINDEX
+0177 CSR                   MOVEAWK08      ARG                             ZINDEX
+0178 C*     BLANK END OF FIELD IF NOT FULL                                ZINDEX
+0179 CSRN69                EXSR BLANK                                     ZINDEX
+0180 CSR                   MOVEAARG       WK08                            ZINDEX
+0181 CSR                   MOVELWK08      KEY     8                       ZINDEX
+0182 CSR 69                MOVE WK08      KEY                             ZINDEX
+0183 C*     LOOK UP KEY IN EXCLUDE TABLE AND SKIP OUTPUT IF THERE         ZINDEX
+0184 CSR                   Z-ADD1         L       40                      ZINDEX
+0185 CSR         WK08      LOKUPARE,L                    64               ZINDEX
+0186 CSR 64                GOTO CON004                                    ZINDEX
+0187 C*     CHECK FOR BLANK INDEX KEY                                     ZINDEX
+0188 CSR         ARG,1     COMP ' '                      63               ZINDEX
+0189 CSR 63                GOTO CON004                                    ZINDEX
+0190 C*     CHECK FOR SINGLE CHARACTER INDEX KEY                          ZINDEX
+0191 CSR         ARG,2     COMP ' '                      63               ZINDEX
+0192 CSR 61 63             GOTO CON004                                    ZINDEX
+0193 CSR         1         ADD  COUNT     COUNT   60                      ZINDEX
+0194 C*     CHECK FOR FILE EXTENTS OVER RUN                               ZINDEX
+0195 CSRNU1      COUNT     ADD  TOTAL     TOTAL2  60                      ZINDEX
+0196 CSRNU1      TOTAL2    ADD  1         TOTAL2                          ZINDEX
+0197 CSRNU1      TOTAL2    COMP MAX                  21  21               ZINDEX
+0198 CSRNU1 21             SETON                     22                   ZINDEX
+0199 CSRN22                EXCPT                                          ZINDEX
+0200 CSR         CON004    TAG                                            ZINDEX
+0201 CSR         CONEND    ENDSR                                          ZINDEX
+0202 C********************************************************************ZINDEX
+0203 C*                                                                   ZINDEX
+0204 C*   FORMAT - SETS INDICATORS TO SHOW FIELD TYPE PER DATA DICTIONARY ZINDEX
+0205 C*                                                                   ZINDEX
+0206 C********************************************************************ZINDEX
+0207 CSR         FORMAT    BEGSR                                          ZINDEX
+0208 CSR                   MOVE ARC,I     FMT     1                       ZINDEX
+0209 CSR                   SETOF                     69                   ZINDEX
+0210 CSR         FMT       COMP 'C'                      65               ZINDEX
+0211 CSR         FMT       COMP 'B'                      66               ZINDEX
+0212 CSRN66      FMT       COMP 'A'                      66               ZINDEX
+0213 CSR         FMT       COMP 'N'                      67               ZINDEX
+0214 CSR         FMT       COMP 'P'                      68               ZINDEX
+0215 CSR 67                                                               ZINDEX
+0216 COR 68                SETON                     69                   ZINDEX
+0217 CSR                   ENDSR                                          ZINDEX
+0218 C********************************************************************ZINDEX
+0219 C********************************************************************ZINDEX
+0220 C*                                                                   ZINDEX
+0221 C*   LIBNAM - FORMAT LIBRARY NAME FOR USE IN OCL                     ZINDEX
+0222 C*                                                                   ZINDEX
+0223 C********************************************************************ZINDEX
+0224 CSR         LIBNAM    BEGSR                                          ZINDEX
+0225 C* FILL LIB ARRAY WITH LIBRARY NAME FOLLOWED BY AN APOSTROPHE        ZINDEX
+0226 CSR                   MOVEALIBNM     LIB                             ZINDEX
+0227 CSR                   Z-ADD9         X       10                      ZINDEX
+0228 CSR         LIB01     TAG                                            ZINDEX
+0229 CSR         X         SUB  1         X          20                   ZINDEX
+0230 CSR 20      LIB,X     COMP ' '                      20               ZINDEX
+0231 CSR 20                GOTO LIB01                                     ZINDEX
+0232 CSR         X         ADD  1         X                               ZINDEX
+0233 CSR                   MOVE ''''      LIB,X                           ZINDEX
+0234 CSR                   ENDSR                                          ZINDEX
+0235 C********************************************************************ZINDEX
+0236 OINDEXZ1 E        41                                                 ZINDEX
+0237 O                         KEY        8                               ZINDEX
+0238 O                         RECNO     12P                              ZINDEX
+0239 O        T        LRN22                                              ZINDEX
+0240 O                         HEX0       1                               ZINDEX
+0241 O                         HEX0       2                               ZINDEX
+0242 O                         HEX0       3                               ZINDEX
+0243 O                         HEX0       4                               ZINDEX
+0244 O                         HEX0       5
+0245 O                         HEX0       6
+0246 O                         HEX0       7
+0247 O                         HEX0       8
+0248 O                         CNTZ1     12P                              ZINDEX
+0249 O*                                                                  *ZINDEX
+0250 O* WRITE OCL FOR SORTING INDEXES                                    *ZINDEX
+0251 O*                                                                  *ZINDEX
+0252 OOCL     E        LR 60                                              ZINDEX
+0253 O                                   18 '// COPY LIBRARY-P,'          ZINDEX
+0254 O                                   29 'NAME-AVAPIN'                 ZINDEX
+0255 O                         FIL       31                               ZINDEX
+0256 O                                   35 ',TO-'                        ZINDEX
+0257 O                         LIBNM     43                               ZINDEX
+0258 O        E        LR 60                                              ZINDEX
+0259 O                                   14 '// LOAD #GSORT'              ZINDEX
+0260 O        E        LR 60                                              ZINDEX
+0261 O                                   19 '// FILE NAME-INPUT,'         ZINDEX
+0262 O                                   39 'RETAIN-S,LABEL-V.IND'        ZINDEX
+0263 O                         FIL       41                               ZINDEX
+0264 O        E        LR 60                                              ZINDEX
+0265 O                                   20 '// FILE NAME-OUTPUT,'        ZINDEX
+0266 O                                   35 'RECORDS-      ,'             ZINDEX
+0267 O                                   43 'LABEL-V.'                    ZINDEX
+0268 O                         SLIB      49                               ZINDEX
+0269 O                         RCD       34                               ZINDEX
+0270 O        E        LR 60                                              ZINDEX
+0271 O                                    6 '// RUN'                      ZINDEX
+0272 O        E        LR 60                                              ZINDEX
+0273 O                                   24 '0000 HSORTRS   12A      '    ZINDEX
+0274 O                                   32 '  3X  12'                    ZINDEX
+0275 O        E        LR 60                                              ZINDEX
+0276 O                                   16 '0007 FNC   1   8'            ZINDEX
+0277 O        E        LR 60                                              ZINDEX
+0278 O                                   16 '0008 FNP   9  12'            ZINDEX
+0279 O        E        LR 60                                              ZINDEX
+0280 O                                   16 '0009 FDC   1  12'            ZINDEX
+0281 O        E        LR 60                                              ZINDEX
+0282 O                                    6 '// END'                      ZINDEX
+0283 O        E        LR 60                                              ZINDEX
+0284 O                                    7 '// CEND'                     ZINDEX
+0285 O        T        LRN22                                              ZINDEX
+0286 O                                   18 '// COPY LIBRARY-P,'          ZINDEX
+0287 O                                   33 'NAME-AVAPIN,TO-'             ZINDEX
+0288 O                         LIBNM     41                               ZINDEX
+0289 O*     OCL TO BE GENERATED IN CASE INDEX WORK FILES ARE NOT LARGE    ZINDEX
+0290 O*     ENOUGH AND THE INDEX CREATE NEEDS TO BE RERUN                 ZINDEX
+0291 O        T        LR 22                                              ZINDEX
+0292 O                         ARO,1     96                               ZINDEX
+0293 O                         LIBNM     41                               ZINDEX
+0294 O        T        LR 22                                              ZINDEX
+0295 O                         ARO,2     96                               ZINDEX
+0296 O        T        LR 22                                              ZINDEX
+0297 O                         ARO,3     96                               ZINDEX
+0298 O                                   20 'Z1'                          ZINDEX
+0299 O                                   35 'Z1'                          ZINDEX
+0300 O        T        LR 22                                              ZINDEX
+0301 O                         ARO,4     96                               ZINDEX
+0302 O                         LIB       28                               ZINDEX
+0303 O                         LIBNM     60                               ZINDEX
+0304 O        T        LR 22                                              ZINDEX
+0305 O                         ARO,5     96                               ZINDEX
+0306 O        T        LR 22                                              ZINDEX
+0307 O                         ARO,6     96                               ZINDEX
+0308 O                         IPROG     14                               ZINDEX
+0309 O        T        LR 22                                              ZINDEX
+0310 O                         ARO,7     96                               ZINDEX
+0311 O                         FLENM     33                               ZINDEX
+0312 O        T        LR 22                                              ZINDEX
+0313 O                         ARO,8     96                               ZINDEX
+0314 O                                   20 'Z1'                          ZINDEX
+0315 O                                   34 'Z1'                          ZINDEX
+0316 O                         CNTZ1     49                               ZINDEX
+0317 O        T        LR 22                                              ZINDEX
+0318 O                         ARO,9     96                               ZINDEX
+0319 O        T        LR 22                                              ZINDEX
+0320 O                         ARO,10    96                               ZINDEX
+0321 O        T        LR 22                                              ZINDEX
+0322 O                         ARO,11    96                               ZINDEX
+0323 O                         LIBNM     26                               ZINDEX
+0324 O        T        LR 22                                              ZINDEX
+0325 O                         ARO,12    96                               ZINDEX
+0326 O        T        LR 22                                              ZINDEX
+0327 O                         ARO,13    96                               ZINDEX
+0328 O                         LIBNM     27                               ZINDEX
+0329 O        T        LR 22                                              ZINDEX
+0330 O                                    7 '// CEND'                     ZINDEX
+0331 O        T        LRN22                                              ZINDEX
+0332 O                                    8 'AVAPINZ1'                    ZINDEX
+0333 O        T        LRN22                                              ZINDEX
+0334 O                                   23 'REMOVE AVAPIN,ALL,PROC,'     ZINDEX
+0335 O                         LIBNM     31                               ZINDEX
+0336 O        T        LRN22                                              ZINDEX
+0337 O                                    7 '// CEND'                     ZINDEX
+** ARC..........ARD
+FLLBL 00250032 AZ1
+FILNM 00170024 A
+PROGNM00010008 A
+PROCNM00090016 A
+STMNT 00330070 A
+** ARE
+
+** ARO
+// COPY LIBRARY-P,NAME-AVAPRT,TO-********
+// IF DATAF1-V.OCL DELETE V.OCL,F1
+// IF DATAF1-V.IND** DELETE V.IND**,F1
+// IF PROC-'AVAPIN,********* REMOVE AVAPIN,ALL,PROC,********
+// SWITCH 1XXXXXXX
+// LOAD ******
+// FILE NAME-INPUT,LABEL-********
+// FILE NAME-INDEX**,LABEL-V.IND**,RECORDS-******
+// FILE NAME-OCL,LABEL-V.OCL,RECORDS-500
+// RUN
+TOLIBR V.OCL,F1,,,********
+// SWITCH 0XXXXXXX
+REMOVE AVAPRT,PROC,********

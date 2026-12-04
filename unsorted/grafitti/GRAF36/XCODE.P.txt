@@ -1,0 +1,8 @@
+*        PROC - XCODE        MENU -
+*
+*        TAKE 'TIME' AND 'UMONTH' FROM LDA, CALCULATE SECURITY CODE.
+*        PUT SECURITY CODE IN LDA.
+*
+*
+// LOAD XCODE
+// RUN

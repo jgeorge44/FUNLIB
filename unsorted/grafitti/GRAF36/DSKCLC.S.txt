@@ -1,0 +1,308 @@
+0001 H      14                                     01                     DSKCLC
+0002 FWORKSTN CP  F     500            WORKSTN
+0003 F                                              KID    TNO
+0004 FDESKCALCUC  F 256 256R           DISK
+0005 FPRINTER O   F 132 132            PRINTER
+0006 E                    A          26 15 6             STORAGE
+0007 E                    B          26 15 6             DISK STORAGE
+0008 E                    F          16  1               FIELD WORK
+0009 E                    ALPH   26  26  1               ALPHABET
+0010 E                    TABM    8   8  2   TABN    2 0 WORKSTATION ID
+0011 IWORKSTN NS
+0012 I                                        1   2 OP
+0013 I                                        3  18 F
+0014 IDESKCALCNS
+0015 I                                    P   4 211 B
+0016 I           UDS
+0017 I                                      225 226 $OP
+0018 I                                      227 2416$ACCUM
+0019 I                                      242 2566$NUMBR
+0020 C   KG                SETON                     LR
+0021 C   KG                GOTO END1
+0022 C   U1                Z-ADD$ACCUM    ACCUM
+0023 C   U1      TNO       LOKUPTABM      TABN           01
+0024 C   U1      TABN      ADD  50        TABN
+0025 C   U1      TABN      CHAINDESKCALC
+0026 C   U1                MOVE B         A
+0027 C   U1                SETON                     02
+0028 C  N90
+0029 COR U1                GOTO EXIT
+0030 C*
+0031 C                     SETOF                     83
+0032 C           OP        COMP 'CN'                     85
+0033 C   85                EXSR CANCEL
+0034 C   85                GOTO EXIT
+0035 C                     Z-ADDA         B
+0036 C                     Z-ADDACCUM     ACCUMX 156
+0037 C*
+0038 C                     MOVEAF         FIELD  15
+0039 C           FIELD     COMP BLANKS                   84
+0040 C                     Z-ADD1         Z     0020
+0041 C           F,1       LOKUPALPH,Z                   89STORAGE LOCATION
+0042 C   89                Z-ADDA,Z       NUMBER           RETRIVE STORED VALUE
+0043 C*
+0044 C  N89                EXSR CNVRT                      CONVERT TO NUMERIC FIELD
+0045 C*
+0046 C           OP        COMP 'F '                 85  85
+0047 C   85      OP        COMP 'F9'                   8585
+0048 C   85                SETON                     LRU1
+0049 C   85                MOVE OP        $OP
+0050 C   85                Z-ADDACCUM     $ACCUM
+0051 C   85                Z-ADDNUMBER    $NUMBR
+0052 C   85      TNO       LOKUPTABM      TABN           01
+0053 C   85      TABN      ADD  50        TABN
+0054 C   85      TABN      CHAINDESKCALC
+0055 C   85                SETON                     70
+0056 C   85                EXCPT
+0057 C   85                SETOF                     70
+0058 C   85                GOTO END1
+0059 C* SUBROUTINE OPER IDENTIFIES AND EXECUTES THE OPERATION CODE
+0060 C                     EXSR OPER
+0061 C*
+0062 C           EXIT      TAG
+0063 C                     SETOF                     U1
+0064 C                     SETON                     90    FIRST CYCLE INDICATOR
+0065 C                     EXSR EDIT                       EDIT ACCUMULATOR
+0066 C           END1      TAG
+0067 C/SPACE 3
+0068 CLR                   MOVE ' '       BLANKS 16
+0069 C/SPACE 3
+0070 C           EDIT      BEGSR
+0071 C                     MOVE ACCUM     ACCUMA 15
+0072 C                     MOVEAACCUMA    F,2
+0073 C                     SETOF                     414243
+0074 C                     SETOF                     434445
+0075 C                     SETOF                     4647
+0076 C           F,16      COMP '0'                      46
+0077 C                     BITON'03'      MINZER  1
+0078 C  N46      F,16      COMP MINZER                   46
+0079 C   46      F,15      COMP '0'                      45
+0080 C   45      F,14      COMP '0'                      44
+0081 C   44      F,13      COMP '0'                      43
+0082 C   43      F,12      COMP '0'                      42
+0083 C   42      F,11      COMP '0'                      41
+0084 C           ACCUM     COMP 0                      47
+0085 C                     ENDSR
+0086 C/SPACE 3
+0087 C           CNVRT     BEGSR
+0088 C                     Z-ADD1         X     0020
+0089 C           ' '       LOKUPF,X                      88
+0090 C                     Z-ADD1         Y     0020
+0091 C           '.'       LOKUPF,Y                      87
+0092 C  N87                Z-ADDX         Y
+0093 C                     MOVE BLANKS    DECA  007
+0094 C                     MOVE BLANKS    INTA  009
+0095 C   88                MOVEAF,Y       DECA
+0096 C                     MOVE DECA      DEC   0066
+0097 C*
+0098 C  N88                GOTO NUMBLD
+0099 C                     Z-ADD17        X
+0100 C           LOOP1     TAG
+0101 C           X         SUB  1         X              88
+0102 C           Y         SUB  1         Y            8787
+0103 C   87N88             MOVE '0'       F,X
+0104 C  N87N88             MOVE F,Y       F,X
+0105 C  N88                GOTO LOOP1
+0106 C*
+0107 C           NUMBLD    TAG
+0108 C                     MOVEAF,8       INTA
+0109 C                     MOVE INTA      INT   0090
+0110 C           INT       ADD  DEC       NUMBER0156
+0111 C   84                Z-ADDACCUM     NUMBER
+0112 C                     ENDSR
+0113 C/SPACE 3
+0114 C           OPER      BEGSR
+0115 C   KE                MOVE 'PC'      OP
+0116 C   KH                MOVE 'ML'      OP
+0117 C   KK                MOVE 'SB'      OP
+0118 C   KL                MOVE 'AD'      OP
+0119 C           OP        COMP 'AD'                     85
+0120 C  N85      OP        COMP '+ '                     85
+0121 C   85      ACCUM     ADD  NUMBER    ACCUM
+0122 C   85                GOTO OPERX
+0123 C*
+0124 C           OP        COMP 'SB'                     85
+0125 C  N85      OP        COMP '- '                     85
+0126 C   85      ACCUM     SUB  NUMBER    ACCUM
+0127 C   85                GOTO OPERX
+0128 C*
+0129 C           OP        COMP 'ML'                     85
+0130 C  N85      OP        COMP '* '                     85
+0131 C   85      ACCUM     MULT NUMBER    ACCUM 0156
+0132 C   85                GOTO OPERX
+0133 C*
+0134 C           OP        COMP 'DV'                     85
+0135 C  N85      OP        COMP '/ '                     85
+0136 C   85      NUMBER    COMP 0                        83
+0137 C   85N83   ACCUM     DIV  NUMBER    ACCUM
+0138 C   85N83   ACCUM     DIV  NUMBER    DIVNUM0150
+0139 C   85N83             MVR            REMAIN0090
+0140 C   85                GOTO OPERX
+0141 C*
+0142 C           OP        COMP 'XF'                     85
+0143 C   85                XFOOTA         ACCUM
+0144 C   85                GOTO OPERX
+0145 C*
+0146 C           OP        COMP 'AV'                     85
+0147 C   85N84   NUMBER    COMP 0                        83
+0148 C   85N83             XFOOTA         ACCUM
+0149 C   85N84N83ACCUM     DIV  NUMBER    ACCUM
+0150 C   85 84   ACCUM     DIV  26        ACCUM
+0151 C   85                GOTO OPERX
+0152 C*
+0153 C           OP        COMP 'SQ'                     85
+0154 C   85      ACCUM     COMP 0                      8383
+0155 C   85N83             SQRT ACCUM     ACCUM
+0156 C   85                GOTO OPERX
+0157 C*
+0158 C           OP        COMP 'RM'                     85
+0159 C   85                Z-ADDREMAIN    ACCUM
+0160 C   85                GOTO OPERX
+0161 C*
+0162 C           OP        COMP 'PC'                     85
+0163 C  N85      OP        COMP '%'                      85
+0164 C   85      NUMBER    DIV  100       PCNT   158H
+0165 C   85      ACCUM     MULT PCNT      ACCUM
+0166 C   85                GOTO OPERX
+0167 C           OP        COMP 'CL'                     85
+0168 C   85                Z-ADD0         A,Z            80
+0169 C   85                GOTO OPERX
+0170 C*
+0171 C           OP        COMP 'RS'                     85
+0172 C   85                Z-ADD0         A
+0173 C   85                GOTO OPERX
+0174 C*
+0175 C           OP        COMP 'ST'                     85
+0176 C   85                Z-ADDACCUM     A,Z
+0177 C   85                GOTO OPERX
+0178 C*
+0179 C           OP        COMP 'CA'                     85
+0180 C   85                Z-ADD0         ACCUM
+0181 C   85                GOTO OPERX
+0182 C*
+0183 C           OP        COMP 'EN'                     LR
+0184 C   LR                GOTO OPERX
+0185 C*
+0186 C           OP        COMP 'SV'                     85
+0187 C   85      TNO       LOKUPTABM      TABN           01
+0188 C   85      TABN      CHAINDESKCALC
+0189 C   85                SETON                     70
+0190 C   85                EXCPT
+0191 C   85                SETOF                     70
+0192 C   85                GOTO OPERX
+0193 C*
+0194 C           OP        COMP 'RT'                     85
+0195 C   85      TNO       LOKUPTABM      TABN           01
+0196 C   85      TABN      CHAINDESKCALC
+0197 C   85                MOVE B         A
+0198 C   85                GOTO OPERX
+0199 C*
+0200 C           OP        COMP 'PT'                     85
+0201 C   85                SETON                     71
+0202 C   85                EXCPT
+0203 C   85                SETOF                     71
+0204 C   85                GOTO OPERX
+0205 C*
+0206 C           OP        COMP 'GT'                     85
+0207 C   85                Z-ADDA,Z       ACCUM
+0208 C   85                GOTO OPERX
+0209 C*
+0210 C           OP        COMP 'SG'                     85
+0211 C   85                Z-SUBACCUM     ACCUM
+0212 C   85                GOTO OPERX
+0213 C*
+0214 C           OP        COMP 'IN'                     85
+0215 C   85                Z-ADDACCUM     ACCUM9  90
+0216 C   85                Z-ADDACCUM9    ACCUM
+0217 C   85                GOTO OPERX
+0218 C                     EXSR CANCEL
+0219 C           OPERX     ENDSR
+0220 C/SPACE 3
+0221 C           CANCEL    BEGSR
+0222 C                     Z-ADDB         A
+0223 C                     Z-ADDACCUMX    ACCUM
+0224 C                     ENDSR
+0225 OWORKSTN D        90NLR
+0226 O                                   K8 'DSKCLC01'
+0227 O                         ACCUM   0016 '       0 .      '
+0228 O                 83                16 '****************'
+0229 O                         A        477 '         .     0-'
+0230 O                 41              0011 '  '
+0231 O                 42              0012 ' '
+0232 O                 43              0013 ' '
+0233 O                 44              0014 ' '
+0234 O                 45              0015 ' '
+0235 O                 46              0016 ' '
+0236 O                N46 47             17 '-'
+0237 O                 46 47             16 '-'
+0238 O                 45 47             16 '- '
+0239 O                 44 47             16 '-  '
+0240 O                 43 47             16 '-   '
+0241 O                 42 47             16 '-    '
+0242 O                 41 47             16 '-     '
+0243 ODESKCALCE        70
+0244 O                         A        211P
+0245 OPRINTER E  206   71
+0246 O                                 0009 'ACCUM. = '
+0247 O                         ACCUM   0026 '       0 .      -'
+0248 O        E  1     71
+0249 O                                 0001 'A'
+0250 O                                 0021 'F'
+0251 O                                 0041 'K'
+0252 O                                 0061 'P'
+0253 O                                 0081 'U'
+0254 O                                 0101 'Z'
+0255 O                         A,1   L 0019
+0256 O                         A,6   L 0039
+0257 O                         A,11  L 0059
+0258 O                         A,16  L 0079
+0259 O                         A,21  L 0099
+0260 O                         A,26  L 0119
+0261 O        E  1     71
+0262 O                                 0001 'B'
+0263 O                                 0021 'G'
+0264 O                                 0041 'L'
+0265 O                                 0061 'Q'
+0266 O                                 0081 'V'
+0267 O                         A,2   L 0019
+0268 O                         A,7   L 0039
+0269 O                         A,12  L 0059
+0270 O                         A,17  L 0079
+0271 O                         A,22  L 0099
+0272 O        E  1     71
+0273 O                                 0001 'C'
+0274 O                                 0021 'H'
+0275 O                                 0041 'M'
+0276 O                                 0061 'R'
+0277 O                                 0081 'W'
+0278 O                         A,3   L 0019
+0279 O                         A,8   L 0039
+0280 O                         A,13  L 0059
+0281 O                         A,18  L 0079
+0282 O                         A,23  L 0099
+0283 O        E  1     71
+0284 O                                 0001 'D'
+0285 O                                 0021 'I'
+0286 O                                 0041 'N'
+0287 O                                 0061 'S'
+0288 O                                 0081 'X'
+0289 O                         A,4   L 0019
+0290 O                         A,9   L 0039
+0291 O                         A,14  L 0059
+0292 O                         A,19  L 0079
+0293 O                         A,24  L 0099
+0294 O        E  3     71
+0295 O                                 0001 'E'
+0296 O                                 0021 'J'
+0297 O                                 0041 'O'
+0298 O                                 0061 'T'
+0299 O                                 0081 'Y'
+0300 O                         A,5   L 0019
+0301 O                         A,10  L 0039
+0302 O                         A,15  L 0059
+0303 O                         A,20  L 0079
+0304 O                         A,25  L 0099
+**
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+**
+C101C202A103A204S105M106M207E108

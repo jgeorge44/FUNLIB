@@ -1,0 +1,61 @@
+0001 H                                      1                             CUSTSA
+0002 FCUSTSA  IPE F 244 244            DISK                               CUSTSA
+0003 FPRT     O   F 132 132    2OF     PRINTER                            CUSTSA
+0004 ICUSTSA  NS  20                                                      CUSTSA
+0005 I                                        4   90CUSNR                 CUSTSA
+0006 I                                       11  35 CUSNM                 CUSTSA
+0007 I                                    P 179 1800SLSNR                 CUSTSA
+0008 I                                    P 181 1842CSALA                 CUSTSA
+0009 I                                    P 187 1912ASALA                 CUSTSA
+0010 I                                    P 201 2042CCSTA                 CUSTSA
+0011 I                                    P 205 2092ACSTA                 CUSTSA
+0012EC   20                EXSR A$$SUM                                    CUSTSA
+0013 C   99                SETOF                     98
+0014 C  N99                TIME           TIME    60
+0015 C  N99                SETON                     9899
+0016ECSR         A$$SUM    BEGSR                                          CUSTSA
+0017ECSR         CSALAR    ADD  CSALA     CSALAR  92                      CUSTSA
+0018ECSR         CCSTAR    ADD  CCSTA     CCSTAR  92                      CUSTSA
+0019ECSR         ASALAR    ADD  ASALA     ASALAR 112                      CUSTSA
+0020ECSR         ACSTAR    ADD  ACSTA     ACSTAR 112                      CUSTSA
+0021ECSR                   ENDSR                                          CUSTSA
+0022 OPRT     H  206   98                                                 CUSTSA
+0023 O       OR        OF                                                 CUSTSA
+0024 O                                   61 'Y-T-D SALES BY CUSTOMER'     CUSTSA
+0025 O                         UDATE Y    8                               CUSTSA
+0026 O                         TIME      17 '0 .  .  '
+0027 O                                    9 '-'
+0028 O                         PAGE  Z  100                               CUSTSA
+0029 O                                   96 'PAGE '                       CUSTSA
+0030EOPRT     H  1     98                                                 CUSTSA
+0031EO       OR        OF                                                 CUSTSA
+0032EO                                    8 'CUSTOMER'                    CUSTSA
+0033EO                                   18 'CUSTOMER'                    CUSTSA
+0034EO                                   42 'SLSMN'                       CUSTSA
+0035EO                                   57 'M-T-D'                       CUSTSA
+0036EO                                   72 'M-T-D'                       CUSTSA
+0037EO                                   89 'Y-T-D'                       CUSTSA
+0038EO                                  106 'Y-T-D'                       CUSTSA
+0039EOPRT     H  2     98                                                 CUSTSA
+0040EO       OR        OF                                                 CUSTSA
+0041EO                                    7 'NUMBER'                      CUSTSA
+0042EO                                   16 'NAME'                        CUSTSA
+0043EO                                   41 'NO.'                         CUSTSA
+0044EO                                   57 'SALES'                       CUSTSA
+0045EO                                   71 'COST'                        CUSTSA
+0046EO                                   89 'SALES'                       CUSTSA
+0047EO                                  105 'COST'                        CUSTSA
+0048EOPRT     D  1     20                                                 CUSTSA
+0049EO                         CUSNR Z    7                               CUSTSA
+0050EO                         CUSNM     35                               CUSTSA
+0051EO                         SLSNR Z   41                               CUSTSA
+0052EO                         CSALA KB  57                               CUSTSA
+0053EO                         CCSTA KB  72                               CUSTSA
+0054EO                         ASALA KB  89                               CUSTSA
+0055EO                         ACSTA KB 106                               CUSTSA
+0056EOPRT     T 12     LR                                                 CUSTSA
+0057EO                         CSALARKB  57                               CUSTSA
+0058EO                         CCSTARKB  72                               CUSTSA
+0059EO                         ASALARKB  89                               CUSTSA
+0060EO                         ACSTARKB 106                               CUSTSA
+0061EO                                  107 '*'                           CUSTSA

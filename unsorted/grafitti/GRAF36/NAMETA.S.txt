@@ -1,0 +1,66 @@
+0001 H                                                                    NAMETA
+0002 FKEYBOARDID         79            KEYBORD
+0003 FCRT     O          79            CRT
+0004 E                    X       1   1 79
+0005 C                     SETON                     99
+0006 C                     SET01                     KG
+0007 C           X,1       KEY01          NAME   30
+0008 C                     MOVE NAME      HOLD   30
+0009 C   KG                SETON                     LR
+0010 C  NKG                EXSR SUBN
+0011 CSR         SUBN      BEGSR
+0012 CSR                   MOVE NAME      FIELD1 30         FIELD LENGTH
+0013 CSR         LABEL2    TAG
+0014 CSR                   MOVELFIELD1    FIELD2  1
+0015 CSR                   MOVE FIELD1    FIELD3 29         FIELD LEN - 1
+0016 CSR                   MOVELFIELD3    FIELD1
+0017 CSR                   MOVE ' '       FIELD1
+0018 CSR         FIELD1    COMP ' '                      50
+0019 CSR 50                MOVE NAME      NAMEA
+0020 CSR 50                GOTO LABEL1
+0021 CSR         FIELD2    COMP ','                      50
+0022 CSRN50                GOTO LABEL2
+0023 CSR         LABEL3    TAG
+0024 CSR                   MOVE NAME      FIELD2
+0025 CSR                   MOVELNAME      FIELD3
+0026 CSR                   MOVE FIELD3    NAME
+0027 CSR                   MOVEL' '       NAME
+0028 CSR         FIELD2    COMP ','                      50
+0029 CSRN50                GOTO LABEL3
+0030 CSR         LABEL4    TAG
+0031 CSR                   MOVELNAME      FIELD2
+0032 CSR         FIELD2    COMP ' '                      50
+0033 CSRN50                GOTO LABEL5
+0034 CSR                   MOVE NAME      FIELD3
+0035 CSR                   MOVELFIELD3    NAME
+0036 CSR                   MOVE ' '       NAME
+0037 CSR                   GOTO LABEL4
+0038 CSR         LABEL5    TAG
+0039 CSR                   MOVE FIELD1    FIELD4  2
+0040 CSR         FIELD4    COMP ' '                      50
+0041 CSRN50                GOTO LABEL6
+0042 CSR                   MOVELFIELD1    FIELD3
+0043 CSR                   MOVE FIELD3    FIELD1
+0044 CSR                   MOVEL' '       FIELD1
+0045 CSR                   GOTO LABEL5
+0046 CSR         LABEL6    TAG
+0047 CSR                   MOVELFIELD1    FIELD5 60         FIELD TIMES 2
+0048 CSR                   MOVE NAME      FIELD5
+0049 CSR         LABEL7    TAG
+0050 CSR                   MOVELFIELD5    FIELD2
+0051 CSR         FIELD2    COMP ' '                      50
+0052 CSRN50                GOTO LABEL8
+0053 CSR                   MOVE FIELD5    FIELD6 59         FIELD5 MINUS 1
+0054 CSR                   MOVELFIELD6    FIELD5
+0055 CSR                   MOVE ' '       FIELD5
+0056 CSR                   GOTO LABEL7
+0057 CSR         LABEL8    TAG
+0058 CSR                   MOVELFIELD5    NAME
+0059 CSR                   MOVE NAME      NAMEA  30         FIELD LENGTH
+0060 CSR         LABEL1    TAG
+0061 CSR                   ENDSR
+0062 OCRT     D  1     99NLR
+0063 O                         HOLD      30
+0064 O                         NAMEA     61
+**
+ENTER THE NAME FIELD.  ONLY ONE COMMA ALLOWED.  CMD 7 TO END JOB.

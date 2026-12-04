@@ -1,0 +1,41 @@
+0001 H                                             05                     CRTDEM
+0002 FTERM    CP         30            WORKSTN
+0003 ITERM    NS  10   1 D1   2 D0
+0004 I                                        3  27 NAME            11
+0005 I        NS  20   1 D2   2 D0
+0006 I                                        3  27 NAME2           21
+0007 I        NS  30   1 D3   2 D0
+0008 I                                        3   7 CODE
+0009 I        NS  70   1 D4   2 D0
+0010 I        NS  50   1 D5   2 D0
+0011 I        NS  60   1 C
+0012 C   70                SETON                     51
+0013 C   70                GOTO END
+0014 C                     SETON                     404142
+0015 C                     SETON                     4344
+0016 C   60                GOTO END
+0017 C                     SETOF                     515212
+0018 C   11 10             SETON                     51
+0019 C   11 10             GOTO END
+0020 C   20N21             MOVE NAME2     NAME
+0021 C  N10N20N30
+0022 CANN50N60             SETON                     52
+0023 C   50 KA             SETON                     12
+0024 C   50NKA             SETON                     LR
+0025 C           END       TAG
+0026 C                     SETOF                     KA
+0027 OTERM    D        60
+0028 O       OR        12
+0029 O                                   K2 'D1'
+0030 O        D        51
+0031 O       OR        52
+0032 O                                   K2 'D5'
+0033 O        D        10N11
+0034 O       OR        20N21
+0035 O                                   K2 'D2'
+0036 O                         NAME      25
+0037 O        D        21 20
+0038 O                                   K2 'D3'
+0039 O        D        30
+0040 O                                   K2 'D4'
+0041 O                         CODE       5

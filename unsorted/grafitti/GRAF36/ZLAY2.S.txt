@@ -1,0 +1,67 @@
+0001 H                              B       1                             ZLAY2
+0002 F*                       *****  *        *    *   *   ***
+0003 F*                           *  *       * *   *   *  *   *
+0004 F*                          *   *      *   *   ***       *
+0005 F*                         *    *      *****    *       *
+0006 F*                        *     *      *   *    *      *
+0007 F*                       *      *      *   *    *     *
+0008 F*                       *****  *****  *   *    *    *****
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 01/19/81     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - BUILD FLDUSAGE FILE FROM RPG INPUT SPECS
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FSOURCE  IP    960  96    2       DISK
+0029 FFLDUSAGEO     512  32    2       DISK
+0030 ISOURCE  NS  01   7 C*
+0031 I                                        9  43 DESC
+0032 I        NS  02   6 CF
+0033 I                                        7  14 FILNAM
+0034 I        NS  03   6 CI  15NC   16NC
+0035 I                                       27  27 RIC1
+0036 I                                       34  34 RIC2
+0037 I                                       41  41 RIC3
+0038 I        NS  04   6 CI
+0039 I                                       43  43 PACKED
+0040 I                                       44  470FROM
+0041 I                                       48  510TO
+0042 I                                       52  52 DECPOS          11
+0043 I                                       53  58 FLDNAM
+0044 I        NS  09
+0045 I            DS
+0046 I                                        1   3 RIC
+0047 I                                        1   1 RIC1
+0048 I                                        2   2 RIC2
+0049 I                                        3   3 RIC3
+0050 C   04      TO        SUB  FROM      FLDLEN  30   H1
+0051 C   04      FLDLEN    ADD  1         FLDLEN
+0052 C   04      PACKED    COMP 'P'                      25
+0053 C   04 25   FLDLEN    ADD  FLDLEN    FLDLEN
+0054 C   04 25   FLDLEN    SUB  1         FLDLEN
+0055 C   04N11             Z-ADDFLDLEN    FLDLN2  20
+0056 OFLDUSAGED        04
+0057 O                         FLDNAM     6
+0058 O                         FILNAM    14
+0059 O                         RIC       17
+0060 O                         FROM      21
+0061 O                         TO        25
+0062 O                         PACKED    26
+0063 O                 11      FLDLENZ   29
+0064 O                 11                30 'A'
+0065 O                N11      FLDLN2Z   28
+0066 O                N11                29 '.'
+0067 O                N11      DECPOS    30

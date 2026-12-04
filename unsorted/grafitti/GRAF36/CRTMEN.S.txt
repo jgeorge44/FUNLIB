@@ -1,0 +1,81 @@
+0001 H    P064                      B                                     CRTMEN
+0002 F*
+0003 F*  CRTMEN - DISPLAY UP TO 22 MENU NAMES FROM A GIVEN LIBRARY ON CRT
+0004 F*            SORTED BY NAME
+0005 F*
+0006 FMENUS   IPE F 160   8    2       DISK
+0007 FCRT     O   F  79  79            CRT
+0008 F*
+0009 E                    PROG        8  1
+0010 E                    MEN        24  8
+0011 IMENUS   NS  01
+0012 I                                        1   8 PROG
+0013 ILDA        UDS
+0014 I                                        1   8 LIBR
+0015 C*
+0016 C   01                SETOF                     111299
+0017 C                     Z-ADD1         X       10
+0018 C           AGAIN     TAG
+0019 C           PROG,X    COMP '#'                      11
+0020 C  N11      X         COMP 8                        99
+0021 C  N11N99             ADD  1         X
+0022 C  N11N99             GOTO AGAIN
+0023 C  N11 99             GOTO END
+0024 C   11                ADD  1         X
+0025 C   11      PROG,X    COMP '#'                      12
+0026 C   11N12   X         COMP 8                        99
+0027 C   11N12 99          GOTO END
+0028 C   11N12N99          ADD  1         X
+0029 C   11N12N99          GOTO AGAIN
+0030 C   11 12             MOVE ' '       PROG,X
+0031 C   11 12             SUB  1         X
+0032 C   11 12             MOVE ' '       PROG,X
+0033 C   11 12             ADD  1         G       20
+0034 C   11 12             MOVEAPROG      MEN,G
+0035 C           G         COMP 24                       LR
+0036 C           END       TAG
+0037 C*
+0038 OCRT     T  2     LR
+0039 O                         UDATE Y    8
+0040 O                                   15 'CRTMEN'
+0041 O                                   40 'MENUS FOR LIBRARY  **'
+0042 O                         LIBR      49
+0043 O                                   52 '**'
+0044 O        T  1     LR
+0045 O                                   26 'NAME      NAME      NAME'
+0046 O                                   46 'NAME      NAME'
+0047 O                                   56 'NAME'
+0048 O        T  1     LR
+0049 O                                   26 '----      ----      ----'
+0050 O                                   46 '----      ----'
+0051 O                                   56 '----'
+0052 O        T  1     LR
+0053 O                         MEN,1     10
+0054 O                         MEN,2     20
+0055 O                         MEN,3     30
+0056 O                         MEN,4     40
+0057 O                         MEN,5     50
+0058 O                         MEN,6     60
+0059 O        T  1     LR
+0060 O                         MEN,7     10
+0061 O                         MEN,8     20
+0062 O                         MEN,9     30
+0063 O                         MEN,10    40
+0064 O                         MEN,11    50
+0065 O                         MEN,12    60
+0066 O        T  1     LR
+0067 O                         MEN,13    10
+0068 O                         MEN,14    20
+0069 O                         MEN,15    30
+0070 O                         MEN,16    40
+0071 O                         MEN,17    50
+0072 O                         MEN,18    60
+0073 O        T  1     LR
+0074 O                         MEN,19    10
+0075 O                         MEN,20    20
+0076 O                         MEN,21    30
+0077 O                         MEN,22    40
+0078 O                         MEN,23    50
+0079 O                         MEN,24    60
+0080 O        T 21     LR
+0081 O                                   22 '**** ENTER TO END ****'

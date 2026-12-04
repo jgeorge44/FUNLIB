@@ -1,0 +1,706 @@
+00010H     030                              1                             DCA
+00020F********************************************************************DCA
+0003 F****  DATA CONVERSION AID                                       ****DCA
+0004 F****                                                            ****DCA
+00050F****    THIS PROGRAM READS UP TO 99 FROM AND TO FIELD NAMES     ****DCA
+00060F****       OF NO MORE THAN TEN CHARACTERS EACH, THEN READS      ****DCA
+00070F****       THE PRIMARY FILE, ALTERING ALL FROM FIELDS WITH      ****DCA
+00080F****       TO FIELDS.  POSITIONING MAY BE SPECIFIED SO ONLY     ****DCA
+0009 F****       FROM FIELDS BEGINNING IN USER-DEFINED POSITIONS      ****DCA
+0010 F****       WILL BE CHANGED.  OR, SPECIFYING AN ID OF "I"        ****DCA
+0011 F****       OR "F"      WILL INSURE ONLY VALID RPG INDICATORS    ****DCA
+0012 F****       OR FIELDS WILL BE ALTERED.  RPG COMPILE-TIME         ****DCA
+0013 F****       TABLES/ARRAYS WILL BE BYPASSED.                      ****DCA
+00140F****                                                            ****DCA
+0015 F****             THE FROM PARAMETER MAY BE A SUB-LIST.          ****DCA
+0016 F****                 EX:  // ALTER FROM-'A,B,C',TO-ABC          ****DCA
+0017 F****                                                            ****DCA
+0018 F****             IF A PREVIOUS TO FIELD MATCHES A FROM FIELD,   ****DCA
+0019 F****             IT WILL AGAIN BE ALTERED.  ALSO APPLIES TO     ****DCA
+0020 F****             A SUB-LISTED FROM PARAMETER.                   ****DCA
+0021 F****                                                            ****DCA
+00220F****         'U1' ON FOR A PRINTED LISTING                      ****DCA
+00230F********************************************************************DCA
+00240FDCA#CNRLID  F1280 128  4AI   125 DISK                               DCA
+00250FDCA#INPTIP  F 960  96    2       DISK                               DCA
+00260FDCA#OUT O   F 960  96    2       DISK                               DCA
+00270FDCA#VER O   F     132    2OF     PRINTER                        U1  DCA
+0028 E                    $CIN       96  1               $COI INPUT WORK  DCA
+0029 E                    $CK     1   9 10   $CT     2   $COI KEYWORD/TYPEDCA
+0030 E                    $CO         9 10               $COI OUTPUT      DCA
+0031 E                    $CS        30 10               $COI SUBLIST OUTPDCA
+0032 E                    $CW1       10  1               $COI WORK        DCA
+0033 E                    $C1        10  1               $COI WORK        DCA
+0034 E                    $C2        10  1               $COI WORK        DCA
+00350E                    FROM       99 10               OCL SAVE         DCA
+00360E                    TO         99 10               OCL SAVE         DCA
+00370E                    DAT        96  1               DISKETTE INPUT/OUDCA
+00380E                    SUBF       10  1               KEYWORD WORK     DCA
+00390E                    SUBT       10  1               KEYWORD WORK     DCA
+0040 E                    #RS        10  1               SUBT SUBSTN WORK DCA
+0041 E                    POS        15  3               POSITION SUB-LISTDCA
+0042 E                    PSX        99 45               OCL SAVE POSITIONDCA
+0043 E                    ID         99  1               OCL SAVE ID      DCA
+0044 E                    PFG        99  1               OCL SAVE POS FLAGDCA
+0045 E                    TY         99  2               OCL SAVE TYPE    DCA
+0046 E                    SUB        99  1               OCL SAVE SUBSTIONDCA
+0047 E                    TABTYP  1   4  2               VALID TYPE PARAMRDCA
+0048 E                    RPGII   1   7  3 0A            RPG INPUT  INC   DCA
+0049 E                    RPGIF   1   2  3 0ARPGIE   3 0 RPG INPUT  FIELD DCA
+0050 E                    RPGCI   1   7  3 0A            RPG CALC   INC   DCA
+0051 E                    RPGCF   1   3  3 0ARPGCE   3 0 RPG CALC   FIELD DCA
+0052 E                    RPGOI   1   3  3 0A            RPG OUTPUT INC   DCA
+0053 E                    RPGOF   1   2  3 0ARPGOE   3 0 RPG OUTPUT FIELD DCA
+0054 E                    RPGFF   1   2  3 0ARPGFE   3 0 RPG FILE   FIELD DCA
+0055 E                    RPGFI   1   1  3 0A            RPG FILE   INC   DCA
+0056 E                    RPGEF   1   4  3 0ARPGEE   3 0 RPG EXTEND FIELD DCA
+0057 E                    HLD        96  1               FLOAT HOLD AREA  DCA
+0058 E                    HD2        96  1               FLOAT HOLD AREA  DCA
+00590IDCA#CNRLNS  01   1 C/   2 C/   3 C                                  DCA
+00600I       AND       4 CA   5 CL   6 CT                                 DCA
+00610I       AND       7 CE   8 CR   9 C                                  DCA
+00620I                                       10  96 $CMAIN                DCA
+0063 I                                      124 124 DELETE                DCA
+0064 I        NS  03   1 C/   2 C/   3 C                                  DCA
+0065 I       AND       4NCE   5NCN   6NCD                                 DCA
+0066 I                                        4  96 $CCONT                DCA
+0067 I                                      124 124 DELETE                DCA
+0068 I        NS  05   1 C/   2 C/   3 C                                  DCA
+0069 I       AND       4 CE   5 CN   6 CD                                 DCA
+00700IDCA#INPTNS  02                                                      DCA
+00710I                                        1  96 DAT                   DCA
+0072 I                                        1  96 OLD                   DCA
+0073 C   02N60             EXSR READ                                      DCA
+0074 C********************************************************************DCA
+00750C                     SETOF                     90                   DCA
+00760C                     Z-ADD1         X                SET            DCA
+00770C                     Z-ADD1         A       30        INDEXS        DCA
+00780C           LOOP      TAG                                            DCA
+0079 C                     SETOF                     20                   DCA
+00800C                     MOVEAFROM,X    SUBF             MOVE TO WORK   DCA
+0081 C           SUB,X     COMP ' '                      28SUBSTITUTION?  DCA
+0082 C  N28      SUBF,1    COMP SUB,X                    21IS THIS SB CHARDCA
+0083 C  N28 21   ' '       LOKUPDAT,A                    20               DCA
+0084 C  N28N21   SUBF,1    LOKUPDAT,A                    20               DCA
+00850C   28      SUBF,1    LOKUPDAT,A                    20SEARCH FOR FLD DCA
+00860C  N20                GOTO CHKEOD                                    DCA
+0087 C                     SETOF                     23                   DCA
+0088 C           PFG,X     COMP 'X'                      24               DCA
+0089 C   24                MOVEAPSX,X     POS                             DCA
+0090 C   24                MOVE A         AA      3                       DCA
+0091 C   24      AA        LOKUPPOS                      23               DCA
+0092 C   24N23             SETOF                     20                   DCA
+0093 C           ID,X      COMP 'I'                      30               DCA
+0094 C           ID,X      COMP 'F'                      31               DCA
+0095 C   30                                                               DCA
+0096 COR 31                EXSR RPG                                       DCA
+0097 C  N20      A         ADD  1         A                               DCA
+0098 C  N20      A         COMP EOC                      21               DCA
+0099 C  N20 21             GOTO CHKEOD                                    DCA
+0100 C  N20                GOTO LOOP                       DESELECTED     DCA
+01010C                     Z-ADD1         Z       30                      DCA
+01020C                     Z-ADDA         B       30                      DCA
+01030C           LOOP2     TAG                                            DCA
+01040C           Z         ADD  1         Z                               DCA
+01050C           Z         COMP IO$OF                    20ALL BYTES MATCHDCA
+01060C  N20      SUBF,Z    COMP ' '                      20ALL THRU BLK MTDCA
+01070C   20                EXSR BUILD                                     DCA
+01080C   20      A         COMP EOC                      21               DCA
+01090C   20 21             GOTO CHKEOD                                    DCA
+01100C   20                GOTO LOOP                                      DCA
+01110C           B         ADD  1         B                               DCA
+01120C           B         COMP EOC                      20               DCA
+01130C   20                GOTO CHKEOD                                    DCA
+01140C   28      SUBF,Z    COMP DAT,B                    20               DCA
+0115 C  N28      SUBF,Z    COMP SUB,X                    21               DCA
+0116 C  N28 21   ' '       COMP DAT,B                    20               DCA
+01170C  N28N21   SUBF,Z    COMP DAT,B                    20               DCA
+01180C   20                GOTO LOOP2                                     DCA
+01190C           A         ADD  1         A                               DCA
+01200C                     GOTO LOOP                                      DCA
+01210C           CHKEOD    TAG                                            DCA
+01220C           X         ADD  1         X                               DCA
+01230C           X         COMP 99                       21               DCA
+01240C  N21      FROM,X    COMP ' '                      21               DCA
+01250C   21                GOTO END                                       DCA
+01260C                     Z-ADD1         A                               DCA
+01270C                     GOTO LOOP                                      DCA
+01280C           END       TAG                                            DCA
+0129 C********************************************************************DCA
+0130 C****  READ IN THE PARAMETER RECORDS FROM CONTROL FILE           ****DCA
+0131 C********************************************************************DCA
+0132 CSR         READ      BEGSR                                          DCA
+0133 CSR                   SETON                     60                   DCA
+0134 CSR                   Z-ADD87        $CMLM            $COI MAIN LIMITDCA
+0135 CSR                   Z-ADD93        $CCLM            $COI CONT LIMITDCA
+0136 CSR                   Z-ADD97        EOC     20       INPUT LIMIT    DCA
+0137 CSR                   Z-ADD11        IO$OF   20       MAX I/O FLD +1 DCA
+0138 CSR         READNX    TAG                                            DCA
+0139 CSR                   SETOF                     010305               DCA
+0140 CSR                   READ DCA#CNRL                 05               DCA
+0141 CSR 05                GOTO READEX                                    DCA
+0142 CSR         DELETE    COMP '*'                      20DELETED RECORD DCA
+0143 CSR 20                GOTO READNX                                    DCA
+0144 CSR                   EXSR $COIV2                                    DCA
+01450CSR 01 88                                                            DCA
+0146 COR 03 88             GOTO READNX                     CONTINUED      DCA
+01470CSR 01 89                                                            DCA
+0148 COR 03 89             SETON                     H1    INVALID SYNTAX DCA
+01490CSR       H1          GOTO READEX                                    DCA
+01500CSR         X         ADD  1         X       30                      DCA
+01510CSR         X         COMP 99                       H2MAX NO. REACHEDDCA
+01520CSRNH2                EXSR POS                                       DCA
+01530CSRNH2                EXSR ID                                        DCA
+0154 CSRNH2                EXSR MOVE                                      DCA
+0155 CSRNH2                EXSR TYPE                                      DCA
+0156 CSRNH2                EXSR SUB                                       DCA
+0157 CSR                   GOTO READNX                                    DCA
+0158 CSR         READEX    TAG                                            DCA
+01590CSR                   ENDSR                                          DCA
+0160 C********************************************************************DCA
+0161 C****  SET INDEXES, EXIT TO REQUESTED TYPE OF LOGIC              ****DCA
+0162 C********************************************************************DCA
+0163 CSR         BUILD     BEGSR                                          DCA
+0164 CSR                   SETON                     90    LIST           DCA
+0165 CSR                   MOVE ' '       HLD              BLANK HOLD AREADCA
+0166 CSR                   MOVE ' '       HD2              BLANK HOLD AREADCA
+0167 CSR                   MOVEATO,X      SUBT             MOVE TO WORK   DCA
+0168 CSR                   SETOF                     21    RESET LOKUP INCDCA
+0169 CSR                   Z-ADD1         S       30                      DCA
+0170 CSR         ' '       LOKUPSUBT,S                   21FIND AVAIL SPACDCA
+0171 CSRN21                Z-ADDIO$OF     S                ALL IS FULL    DCA
+0172 CSR         A         ADD  S         W1      30       2ND AFTER 'TO' DCA
+0173 CSR         W1        SUB  1         W       30       1ST AFTER 'TO' DCA
+0174 CSR         B         ADD  1         B1      30       1ST AFTER 'FROMDCA
+0175 C*                                                                   DCA
+0176 CSR         TY,X      COMP 'OV'                     21OVERLAY LOGIC  DCA
+0177 CSR 21                EXSR #OV                                       DCA
+0178 CSR         TY,X      COMP 'FL'                     21FLOAT LOGIC    DCA
+0179 CSR 21                EXSR #FL                                       DCA
+0180 CSR         TY,X      COMP 'CF'                     21CONDITIONAL    DCA
+0181 CSR 21                EXSR #CF                         FLOAT LOGIC   DCA
+0182 CSR         TY,X      COMP 'MV'                     21MOVE LOGIC     DCA
+0183 CSR 21                EXSR #MV                                       DCA
+0184 CSR                   ENDSR                                          DCA
+0185 C********************************************************************DCA
+0186 C****  #OV:  OVERLAY LOGIC SUBROUTINE                            ****DCA
+0187 C********************************************************************DCA
+0188 CSR         #OV       BEGSR                                          DCA
+0189 CSR         W         COMP B1                   22    WHICH IS LARGERDCA
+0190 CSR 22                Z-ADDW         B1               NEW FIRST AFTERDCA
+0191 CSR         B1        COMP EOC                  21  21ROOM TO SAVE?  DCA
+0192 CSRN21                MOVEADAT,B1    HLD,1            YES, SAVE TRAILDCA
+0193 CSR                   EXSR #REPLC                     MOVEIN TO DATA DCA
+0194 CSR 22      W         COMP EOC                  21  21TO>FRM,CHK EOD DCA
+0195 CSR 22 21             Z-ADDEOC       A                SET TO EOD     DCA
+0196 CSR 22 21             GOTO #OVEND                     AND JUMP OUT   DCA
+0197 CSR 22                MOVEAHLD,1     DAT,W                           DCA
+0198 CSR 22                Z-ADDW         A                SET NEXT PAST  DCA
+0199 CSRN22      B1        COMP EOC                  21  21FRM>TO,CHK EOD DCA
+0200 CSRN22N21             MOVEAHLD,1     DAT,B1           NOT EOD,PUT BCKDCA
+0201 CSRN22N21             Z-ADDB1        A                NOT EOD,SET NXTDCA
+0202 CSRN22 21             Z-ADDEOC       A                EOD,SET TO EOD DCA
+0203 CSR         #OVEND    ENDSR                                          DCA
+0204 C********************************************************************DCA
+0205 C****  #FL:  FLOAT LOGIC SUBROUTINE                              ****DCA
+0206 C********************************************************************DCA
+0207 CSR         #FL       BEGSR                                          DCA
+0208 CSR         W         COMP EOC                  21  21ROOM TO SAVE?  DCA
+0209 CSRN21                MOVEADAT,B1    HLD,1            YES,SAVE TRLINGDCA
+0210 CSR                   EXSR #REPLC                     MOVEIN TO DATA DCA
+0211 CSR         W         COMP EOC                  21  21ROOM AFTER TO? DCA
+0212 CSR 21                Z-ADDEOC       A                NO,SET TO EOD  DCA
+0213 CSR 21                GOTO #FLEND                        JUMP OUT    DCA
+0214 CSR                   MOVEAHLD,1     DAT,W            PUT BACK DATA  DCA
+0215 CSR                   Z-ADDW         A                SET NEXT PAST  DCA
+0216 CSR         #FLEND    ENDSR                                          DCA
+0217 C********************************************************************DCA
+0218 C****  #CF:  CONDITIONAL FLOAT LOGIC SUBROUTINE                  ****DCA
+0219 C********************************************************************DCA
+0220 CSR         #CF       BEGSR                                          DCA
+0221 CSR         B1        COMP W                    26    TO SMALLER     DCA
+0222 CSR 26                GOTO #CFPUT                      THAN FROM FLD DCA
+0223 CSR         W         SUB  1         F       30       LAST BYTE      DCA
+0224 CSR                   Z-ADDB1        F1      30       WORK INDEX     DCA
+0225 CSR         #CFTRY    TAG                                            DCA
+0226 CSR         DAT,F1    COMP ' '                      26CF ONLY IF BLNKDCA
+0227 CSRN26                GOTO #CFPUT                     DATA FOUND     DCA
+0228 CSR         F1        COMP F                        26DONE & ALL BLNKDCA
+0229 CSR 26                MOVEADAT,W     HLD,1            SAVE TRAILING  DCA
+0230 CSR 26                GOTO #CFNXT                     GET OUT CF LOGCDCA
+0231 CSR         F1        ADD  1         F1               INCR. INDEX    DCA
+0232 CSR                   GOTO #CFTRY                     RETURN         DCA
+0233 CSR         #CFPUT    TAG                                            DCA
+0234 CSR                   MOVEADAT,B1    HLD,1            FLOAT LOGIC    DCA
+0235 CSR         #CFNXT    TAG                                            DCA
+0236 CSR                   EXSR #REPLC                     MOVEIN TO DATA DCA
+0237 CSR         W         COMP EOC                  21  21ROOM AFTER TO? DCA
+0238 CSR 21                Z-ADDEOC       A                NO,SET TO EOD  DCA
+0239 CSR 21                GOTO #CFEND                        JUMP OUT    DCA
+0240 CSR                   MOVEAHLD,1     DAT,W            PUT BACK DATA  DCA
+0241 CSR                   Z-ADDW         A                SET NEXT PAST  DCA
+0242 CSR         #CFEND    ENDSR                                          DCA
+0243 C********************************************************************DCA
+0244 C****  #MV:  MOVE LOGIC SUBROUTINE                               ****DCA
+0245 C********************************************************************DCA
+0246 CSR         #MV       BEGSR                                          DCA
+0247 CSR                   Z-ADD0         BL      30                      DCA
+0248 CSR         W         COMP B1                   22  22WHICH IS LARGERDCA
+0249 CSRN22                GOTO #MVSM                      FROM IS LARGER DCA
+0250 CSR         W         SUB  B1        F                DIFF IN SIZE   DCA
+0251 CSR                   Z-ADDB1        B2      30       SET WORK INDEX DCA
+0252 CSR         #MVLG     TAG                                            DCA
+0253 CSR         DAT,B2    COMP ' '                      21FIND FIRST     DCA
+0254 CSRN21      B2        ADD  1         B2                BLANK         DCA
+0255 CSRN21      B2        COMP EOC                  22    EOD REACHED    DCA
+0256 CSRN21 22             GOTO #MV#OV                     EXIT TO OVERLAYDCA
+0257 CSRN21                GOTO #MVLG                                     DCA
+0258 CSR         #MVLB     TAG                                            DCA
+0259 CSR         BL        ADD  1         BL               NO.BLANKS FOUNDDCA
+0260 CSR         BL        COMP F                    21  21SUCESSFUL      DCA
+0261 CSR 21                GOTO #MVFL                                     DCA
+0262 CSR         B2        ADD  1         B2               INCR. INDEX    DCA
+0263 CSR         B2        COMP EOC                  22    EOD REACHED    DCA
+0264 CSR 22                GOTO #MV#OV                     EXIT TO OVERLAYDCA
+0265 CSR         DAT,B2    COMP ' '                      21CYCLE PAST ALL DCA
+0266 CSR 21                GOTO #MVLB                       BLANKS        DCA
+0267 CSR         #MVFL     TAG                                            DCA
+0268 CSR         B2        ADD  1         B2               ?????IS THIS OKDCA
+0269 CSR         B2        COMP EOC                  22    EOD REACHED    DCA
+0270 CSR 22                GOTO #MV#OV                     EXIT TO OVERLAYDCA
+0271 CSR                   MOVEADAT,B2    HD2,1            SAVE NON-FLOAT DCA
+0272 CSR                   MOVEADAT,B1    HLD,1            SAVE FOLW N-BLKDCA
+0273 CSR                   EXSR #REPLC                     MOVEIN TO DATA DCA
+0274 CSR         W         COMP EOC                  21  21ROOM AFTER TO? DCA
+0275 CSR 21                Z-ADDEOC       A                NO,SET TO EOD  DCA
+0276 CSR 21                GOTO #MVEND                        JUMP OUT    DCA
+0277 CSR                   MOVEAHLD,1     DAT,W            PUT BACK FOLWNGDCA
+0278 CSR                   MOVEAHD2,1     DAT,B2           PUT BACK N-FLT DCA
+0279 CSR                   Z-ADDW         A                SET NEXT PAST  DCA
+0280 CSR                   GOTO #MVEND                     DONE           DCA
+0281 C*                                                                   DCA
+0282 CSR         #MV#OV    TAG                                            DCA
+0283 CSR                   EXSR #OV                        OVERLAY LOGIC  DCA
+0284 CSR                   GOTO #MVEND                     DONE           DCA
+0285 C*                                                                   DCA
+0286 CSR         #MVSM     TAG                                            DCA
+0287 CSR                   MOVE ' '       BLK96  96        SETUP BLANKS   DCA
+0288 CSR                   SETOF                     21                   DCA
+0289 CSR                   MOVEADAT,B1    HLD,1            SAVE FLT DATA  DCA
+0290 CSR                   Z-ADD1         BL               SET LOKUP INDEXDCA
+0291 CSR         ' '       LOKUPHLD,BL                   21FIND FIRST BLNKDCA
+0292 CSR 21                MOVEABLK96     HLD,BL           WIPE OUT DATA  DCA
+0293 CSR                   SETOF                     21                   DCA
+0294 CSR                   Z-ADDB1        B2               SET WORK INDEX DCA
+0295 CSR         ' '       LOKUPDAT,B2                   21               DCA
+0296 CSRN21                GOTO #MV#OV                     OVERLAY LOGIC  DCA
+0297 CSR                   MOVEADAT,B2    HD2,1            SAVE N-FLT DATADCA
+0298 CSR                   EXSR #REPLC                     MOVE IN TO DATADCA
+0299 CSR                   MOVEAHLD,1     DAT,W            PUT BACK FLT   DCA
+0300 CSR                   MOVEAHD2,1     DAT,B2           PUT BACK N-FLT DCA
+0301 CSR         #MVEND    ENDSR                                          DCA
+0302 C********************************************************************DCA
+0303 C****  REPLACE DATA WITH 'TO' DATA USEING SUBSTITUTUION          ****DCA
+0304 C********************************************************************DCA
+0305 CSR         #REPLC    BEGSR                                          DCA
+0306 CSR                   MOVEASUBT      #RS              MOVE TO WORK   DCA
+0307 CSR         SUB,X     COMP ' '                      29NO SUBSTITUTIONDCA
+0308 CSR 29                GOTO #REPNX                      SKIP LOGIC    DCA
+0309 CSR                   Z-ADD1         #R      30       SET WORK INDEX DCA
+0310 CSR         #REPLP    TAG                                            DCA
+0311 CSR                   SETOF                     29    RESET LOKUP INCDCA
+0312 CSR         SUB,X     LOKUP#RS,#R                   29SEARCH FOR     DCA
+0313 CSR 29                MOVE ' '       #RS,#R           MOVE IN BLANK  DCA
+0314 CSR 29                GOTO #REPLP                     RETURN         DCA
+0315 CSR         #REPNX    TAG                                            DCA
+0316 CSR                   MOVEA#RS,1     DAT,A            MOVE TO DATA LNDCA
+0317 CSR                   ENDSR                                          DCA
+0318 C********************************************************************DCA
+0319 C****  BUILD THE FROM/TO ARRAYS                                  ****DCA
+0320 C********************************************************************DCA
+0321 CSR         MOVE      BEGSR                                          DCA
+0322 CSR                   MOVEL$CO,1     MVWORK  1                       DCA
+0323 CSR         MVWORK    COMP ''''                     20SUB-LISTED     DCA
+0324 CSRN20                MOVEL$CO,1     FROM,X                          DCA
+0325 CSRN20                MOVEL$CO,2     TO,X                            DCA
+0326 CSRN20                GOTO MVEXIT                                    DCA
+0327 C*                                                                   DCA
+0328 CSR                   MOVE $CO,1     S       30                      DCA
+0329 CSR                   Z-ADDX         XS      30                      DCA
+0330 CSR         MVLOOP    TAG                                            DCA
+0331 CSR         $CS,S     COMP '''EOD'                  21               DCA
+0332 CSRN21                MOVEL$CS,S     FROM,X                          DCA
+0333 CSRN21                MOVEL$CO,2     TO,X                            DCA
+0334 CSRN21                MOVE PSX,XS    PSX,X                           DCA
+0335 CSRN21                MOVE PFG,XS    PFG,X                           DCA
+0336 CSRN21                MOVE ID,XS     ID,X                            DCA
+0337 CSRN21      S         ADD  1         S                               DCA
+0338 CSRN21      S         COMP 31                       21MAX NO. REACHEDDCA
+0339 CSRN21      X         COMP 99                       H2MAX NO. REACHEDDCA
+0340 CSRN21NH2   X         ADD  1         X                               DCA
+0341 CSRN21NH2             GOTO MVLOOP                                    DCA
+0342 CSR         MVEXIT    ENDSR                                          DCA
+0343 C********************************************************************DCA
+0344 C****  BUILD POSTIONING ARRAY                                    ****DCA
+0345 C********************************************************************DCA
+0346 CSR         POS       BEGSR                                          DCA
+0347 CSR                   MOVEL$CO,3     SLSTCK  1                       DCA
+0348 CSR         SLSTCK    COMP ''''                     20SUB-LISTED     DCA
+0349 CSR 20                MOVE $CO,3     S       30       GET $CSL INDEX DCA
+0350 CSR 20                Z-ADD0         P       30       SET WORK INDEX DCA
+0351 CSR 20                MOVE '   '     POS              BLANK ARRAY    DCA
+0352 CSR         SLSTLP    TAG                                            DCA
+0353 CSR 20      $CS,S     COMP '''EOD'                  21CHECK FOR EOD  DCA
+0354 CSR 20N21   P         COMP 16                       22MAX NO. REACHEDDCA
+0355 CSR 20N21N22P         ADD  1         P                INCR. INDEX    DCA
+0356 CSR 20N21N22          MOVE $CS,S     POS,P            TRANSFR TO WORKDCA
+0357 CSR 20N21N22S         ADD  1         S                               DCA
+0358 CSR 20N21N22S         COMP 31                       22               DCA
+0359 CSR 20N21N22          GOTO SLSTLP                     RETURN FOR MOREDCA
+0360 CSRN20                MOVE $CO,3     POS,1            POS KYWD USED  DCA
+0361 CSRN20      POS,1     COMP '000'                    21SEE IF USED    DCA
+0362 CSRN20N21   POS,1     COMP '   '                    21SEE IF USED    DCA
+0363 CSRN20N21             MOVEAPOS       PSX,X            MOVE TO MAIN SVDCA
+0364 CSRN20N21             MOVE 'X'       PFG,X            FLAG FOR POSINGDCA
+0365 CSR 20                MOVEAPOS       PSX,X            MOVE TO MAIN SVDCA
+0366 CSR 20                MOVE 'X'       PFG,X            FLAG FOR POSINGDCA
+0367 CSR                   ENDSR                                          DCA
+0368 C********************************************************************DCA
+0369 C****  BUILD ID ARRAY                                            ****DCA
+0370 C********************************************************************DCA
+0371 CSR         ID        BEGSR                                          DCA
+0372 CSR         $CO,4     COMP 'I'                      20               DCA
+0373 CSR         $CO,4     COMP 'F'                      21               DCA
+0374 CSR 20                                                               DCA
+0375 COR 21                MOVEL$CO,4     ID,X                            DCA
+0376 CSR                   ENDSR                                          DCA
+0377 C********************************************************************DCA
+0378 C****  BUILD TYPE OF LOGIC ARRAY                                 ****DCA
+0379 C********************************************************************DCA
+0380 CSR         TYPE      BEGSR                                          DCA
+0381 CSR                   MOVEL$CO,5     TY,X                            DCA
+0382 CSR         TY,X      COMP '  '                     20USE DEFUALTS   DCA
+0383 CSR 20      ID,X      COMP 'F'                      21ID-RPGFLD      DCA
+0384 CSR 20 21             MOVE 'MV'      TY,X                            DCA
+0385 CSR 20N21             MOVE 'OV'      TY,X                            DCA
+0386 CSR                   SETOF                     20                   DCA
+0387 CSR         TY,X      LOKUPTABTYP                   20SEE IF VALID   DCA
+0388 CSRN20                SETON                     H3                   DCA
+0389 CSR                   ENDSR                                          DCA
+0390 C********************************************************************DCA
+0391 C****  BUILD SUBSTITUTION ARRAY                                  ****DCA
+0392 C********************************************************************DCA
+0393 CSR         SUB       BEGSR                                          DCA
+0394 CSR                   MOVEL$CO,6     SUB,X                           DCA
+0395 CSR                   ENDSR                                          DCA
+0396 C********************************************************************DCA
+0397 C****  VERIFY POSITIONING FOR CHAINGES TO RPG INDICATORS OR      ****DCA
+0398 C****         FIELDS.                                            ****DCA
+0399 C********************************************************************DCA
+0400 CSR         RPG       BEGSR                                          DCA
+0401 CSR 33                MOVEADAT       CEND    7                       DCA
+0402 CSR 33      CEND      COMP '// CEND'            3333  END OF PROGRAM DCA
+0403 CSR 33                GOTO RPGEND                     COMPL-TIME TABLDCA
+0404 CSR         DAT,7     COMP '*'                      32COMMENT LINE,  DCA
+0405 CSR 32                SETOF                     20      BYPASSED     DCA
+0406 CSR 32                GOTO RPGEND                                    DCA
+0407 CSR         DAT,1     COMP '*'                      33COMPLE-TIME    DCA
+0408 CSR 33      DAT,2     COMP '*'                      33TABLE FOUND,   DCA
+0409 CSR 33      DAT,3     COMP ' '                      33  BYPASS REST  DCA
+0410 CSR 33                GOTO RPGEND                                    DCA
+0411 CSR                   SETOF                     3435  SETOF LOKUP INCDCA
+0412 CSR                   Z-ADD1         R       20       FIELD END POS IDCA
+0413 CSR         DAT,6     COMP 'I'                      32INPUT SPEC     DCA
+0414 CSR 32 30   A         LOKUPRPGII                    34INPUT-INDICATORDCA
+0415 CSR 32 31   A         LOKUPRPGIF,R                3534INPUT-FIELD    DCA
+0416 CSR 32 31 35RPGIE,R   COMP A                    35  35WITHIN LOCATIONDCA
+0417 CSR 32 31 35A         SUB  1         R1      30       BACKUP ONE POS DCA
+0418 CSR 32 31 35DAT,R1    COMP ','                      34ARRAY INDEX    DCA
+0419 CSR 32N34             SETOF                     20    NOT VALID POS  DCA
+0420 CSR 32                GOTO RPGEND                     EXIT           DCA
+0421 C*                                                                   DCA
+0422 CSR         DAT,6     COMP 'C'                      32CALC SPEC      DCA
+0423 CSR 32 30   A         LOKUPRPGCI                    34CALC-INDICATORSDCA
+0424 CSR 32 31   A         LOKUPRPGCF,R                3534CALC-FIELDS    DCA
+0425 CSR 32 31 35RPGCE,R   COMP A                    35  35WITHIN LOCATIONDCA
+0426 CSR 32 31 35A         SUB  1         R1      30       BACKUP ONE POS DCA
+0427 CSR 32 31 35DAT,R1    COMP ','                      34ARRAY INDEX    DCA
+0428 CSR 32N34             SETOF                     20    NOT VALID POS  DCA
+0429 CSR 32                GOTO RPGEND                     EXIT           DCA
+0430 C*                                                                   DCA
+0431 CSR         DAT,6     COMP 'O'                      32OUTPUT SPEC    DCA
+0432 CSR 32 30   A         LOKUPRPGOI                    34OUTPUT-INDICATRDCA
+0433 CSR 32 31   A         LOKUPRPGOF,R                3534OUTPUT-FIELD   DCA
+0434 CSR 32 31 35RPGOE,R   COMP A                    35  35WITHIN LOCATIONDCA
+0435 CSR 32 31 35A         SUB  1         R1      30       BACKUP ONE POS DCA
+0436 CSR 32 31 35DAT,R1    COMP ','                      34ARRAY INDEX    DCA
+0437 CSR 32N34             SETOF                     20    NOT VALID POS  DCA
+0438 CSR 32                GOTO RPGEND                     EXIT           DCA
+0439 C*                                                                   DCA
+0440 CSR         DAT,6     COMP 'F'                      32FILE SPEC      DCA
+0441 CSR 32 30   A         LOKUPRPGFI                    34FILE-INDICATORSDCA
+0442 CSR 32 31   A         LOKUPRPGFF,R                3534FILE-FIELD     DCA
+0443 CSR 32 31 35RPGFE,R   COMP A                    35  35WITHIN LOCATIONDCA
+0444 CSR 32 31 35A         SUB  1         R1      30       BACKUP ONE POS DCA
+0445 CSR 32 31 35DAT,R1    COMP ','                      34ARRAY INDEX    DCA
+0446 CSR 32N34             SETOF                     20    NOT VALID POS  DCA
+0447 CSR 32                GOTO RPGEND                     EXIT           DCA
+0448 C*                                                                   DCA
+0449 CSR         DAT,6     COMP 'E'                      32EXTEN SPEC     DCA
+0450 CSR 32 31   A         LOKUPRPGEF,R                3534EXTEN-FIELD    DCA
+0451 CSR 32 31 35RPGEE,R   COMP A                    35  35WITHIN LOCATIONDCA
+0452 CSR 32 31 35A         SUB  1         R1      30       BACKUP ONE POS DCA
+0453 CSR 32 31 35DAT,R1    COMP ','                      34ARRAY INDEX    DCA
+0454 CSR 32N34             SETOF                     20    NOT VALID POS  DCA
+0455 CSR 32                GOTO RPGEND                     EXIT           DCA
+0456 C*                                                                   DCA
+0457 CSR                   SETOF                     20    BYPASS OTHERS  DCA
+0458 CSR         RPGEND    TAG                                            DCA
+0459 CSR 33                SETOF                     20                   DCA
+0460 CSR                   ENDSR                                          DCA
+04610C********************************************************************DCA
+0462 C********************************************************************DCA
+0463 C****  $COIV2                                    VERSION II      ****DCA
+0464 C****  SUBROUTINE TO BUILD AN ARRAY OF DATA CORRESPONDING TO     ****DCA
+0465 C****     THE USERS ARRAY OF KEYWORDS FROM OCL TYPE INPUT DATA   ****DCA
+0466 C****     NOTE-   IF $CO,NNN POSITION ONE CONTAINS A ' (QUOTE),  ****DCA
+0467 C****             DATA IS A SUB-LIST.  $CO,NNN POSTIONS 8-10     ****DCA
+0468 C****             IS A INDEX POINTER TO $CS.  READ $CS DATA      ****DCA
+0469 C****             INTIL A 'EOD (QUOTE EOD) IS FOUND.             ****DCA
+0470 C****     NOTE-   SYSTEM/34 SUBSITUTION EXPRESSIONS RETURN       ****DCA
+0471 C****             ONLY A QUESTION MARK IN POSTION ONE.  DO       ****DCA
+0472 C****             NOT ATTEMPT TO INPUT A SUB.EXP. WITHIN A       ****DCA
+0473 C****             SUB-LIST.                                      ****DCA
+0474 C****     INPUT-  $CIN-  OCL INPUT ARRAY                         ****DCA
+0475 C****             $CK-   USER KEYWORD ARRAY                      ****DCA
+0476 C****             $CT-   POSTION 1,'N' (NUMERIC), 'A' (ALPHA)    ****DCA
+0477 C****                    POSTION 2,'Y' (SUBLIST ALLOWED),        ****DCA
+0478 C****                              'N' (SUBLIST NOT ALLOWED)     ****DCA
+0479 C****             $CMLM- LENGTH OF $CMAIN                        ****DCA
+0480 C****             $CCLM- LENGTH OF $CCONT                        ****DCA
+0481 C****     OUTPUT- $CO-   DATA ARRAY                              ****DCA
+0482 C****             $CS-   SUB-LIST DATA ARRAY                     ****DCA
+0483 C****             INC 88 DATA CONTINUED ON NEXT INPUT RECORD     ****DCA
+0484 C****             INC 89 SYNTAX ERROR                            ****DCA
+0485 C****     INCICATORS USED-  80/88/89                             ****DCA
+0486 C********************************************************************DCA
+0487 CSR         $COIV2    BEGSR                                          DCA
+0488 CSR                   SETOF                     8089  RESET INC      DCA
+0489 CSR                   Z-ADD31        $CSLOV  20       DEFINE $CS LIMTDCA
+0490 CSR         $CMLM     ADD  0         $CMLM   30       DEFINE         DCA
+0491 CSR         $CCLM     ADD  0         $CCLM   30       DEFINE         DCA
+0492 CSR                   MOVE ' '       $CIN             BLANK IN-WORK  DCA
+0493 CSRN88                MOVEA$CMAIN    $CIN             MOVE IN MAIN   DCA
+0494 CSRN88                Z-ADD$CMLM     $CLIM   30       USE MAIN LIMITSDCA
+0495 CSR 88                MOVEA$CCONT    $CIN             MOVE IN CONTINUDCA
+0496 CSR 88                Z-ADD$CCLM     $CLIM            USE CONT LIMITSDCA
+0497 CSR                   MOVE ' '       $BLK10 10                       DCA
+0498 CSRN88                MOVE $BLK10    $CO              BLANK OUPUT    DCA
+0499 CSRN88                MOVE $BLK10    $CS              BLANK SL OUTPUTDCA
+0500 CSRN88                Z-ADD0         $A      30                      DCA
+0501 CSRN88                Z-ADD1         $D      30       SET SUB-LST INXDCA
+0502 CSR                   Z-ADD1         $I      30       INPUT INDEX    DCA
+0503 CSR                   SETOF                     88    RESET CONT INC DCA
+0504 CSR         $CSRCH    TAG                                            DCA
+0505 CSR         $CIN,$I   COMP ' '                      80S/B NON-BLANK, DCA
+0506 CSRN80                GOTO $CFIND                     IT IS BLK,CONT.DCA
+0507 CSR         $I        ADD  1         $I               INCR. INDEX    DCA
+0508 CSR         $I        COMP $CLIM                    80EOD            DCA
+0509 CSR 80                GOTO $CEND                      NO INPUT,EXIT  DCA
+0510 CSR                   GOTO $CSRCH                     OTHERWISE RETRNDCA
+0511 CSR         $CFIND    TAG                                            DCA
+0512 CSR         $A        ADD  1         $A               KEYWORD AR. INXDCA
+0513 CSR                   Z-ADD1         $B      30       KEYWORD DETAIL DCA
+0514 CSR                   Z-ADD$I        $C      30       TEMP. INPUT INXDCA
+0515 CSR         $A        COMP 9                        89END OF KEYW ARYDCA
+0516 CSRN89      $CK,$A    COMP ' '                      89EFFECTIVE EOD  DCA
+0517 CSR 89                GOTO $CEND                      NO MATCH,ERROR DCA
+0518 CSR                   MOVE ' '       $CW1             BLANK WORK FLD DCA
+0519 CSR                   MOVEA$CK,$A    $CW1             KEYWORD TO WORKDCA
+0520 CSR         $CCK      TAG                                            DCA
+0521 CSR         $CW1,$B   COMP $CIN,$C                  80CHAR. MATCH    DCA
+0522 CSRN80                GOTO $CFIND                     NEXT           DCA
+0523 CSR         $B        ADD  1         $B                              DCA
+0524 CSR         $C        ADD  1         $C                              DCA
+0525 CSR         $B        COMP 10                       80 END OF ARRAY  DCA
+0526 CSRN80      $CW1,$B   COMP ' '                      80END OF KEYWORD DCA
+0527 CSR         $C        COMP $CLIM                    89INPUT LIMIT,   DCA
+0528 CSR 89                GOTO $CEND                       ERROR         DCA
+0529 CSRN80                GOTO $CCK                                      DCA
+0530 CSR                   Z-ADD$C        $I               SET INPUT INDEXDCA
+0531 CSR         $I        COMP $CLIM                89  89EOD            DCA
+0532 CSRN89      $CIN,$I   COMP '-'                      80DELIMITER      DCA
+0533 CSRN80                SETON                         89               DCA
+0534 CSR 89                GOTO $CEND                      ERROR          DCA
+0535 CSR                   Z-ADD0         $CSW#1  10       SETOF SWITCH#1 DCA
+0536 CSR                   Z-ADD0         $CSW#2  10       SETOF SWITCH#2 DCA
+0537 CSR         $CSLST    TAG                                            DCA
+0538 CSR                   MOVE $BLK10    $C1              BLANK ARRAY    DCA
+0539 CSR                   MOVE $BLK10    $C2              BLANK ARRAY    DCA
+0540 CSR                   Z-ADD1         $B               SET WORK INDEX DCA
+0541 CSR         $I        ADD  1         $I               INCR. INX      DCA
+0542 CSR         $I        COMP $CLIM                89    EOD            DCA
+0543 CSRN89      $CIN,$I   COMP ' '                      89EMBEDDED BLANK DCA
+0544 CSR 89                GOTO $CEND                      ERROR          DCA
+0545 CSR         $CIN,$I   COMP '?'                      80SYS/34 SUB.EXP.DCA
+0546 CSR 80                Z-ADD1         $CSW#2           SET SWITCH ON  DCA
+0547 CSR         $CSW#1    COMP 0                    80    IF IN SUB-LIST DCA
+0548 CSR 80                GOTO $CS1                        SKIP CHK FOR  DCA
+0549 CSR         $CIN,$I   COMP ''''                     80SUBLIST FOUND  DCA
+0550 CSR 80                MOVE $CT,$A    $CT#2   1        SEE IF SBLST OKDCA
+0551 CSR 80      $CT#2     COMP 'Y'                  8989  NOT ALLOWED    DCA
+0552 CSR 80 89             GOTO $CEND                      ERROR          DCA
+0553 CSR 80                Z-ADD1         $CSW#1           SET SWITCH     DCA
+0554 CSR 80                GOTO $CSLST                     AND GET DATA   DCA
+0555 CSR         $CS1      TAG                                            DCA
+0556 CSR         $B        COMP 11                       89OVER 10 BYTES  DCA
+0557 CSR 89                GOTO $CEND                      ERROR          DCA
+0558 CSR                   MOVE $CIN,$I   $C1,$B           TRANSFER DATA  DCA
+0559 CSR         $I        COMP $CLIM                    80EOD            DCA
+0560 CSR 80                GOTO $CNMCK                     ESCAPE         DCA
+0561 CSR         $I        ADD  1         $I                              DCA
+0562 CSR         $CSW#2    COMP 1                        80SYS/34 SUB.EXP.DCA
+0563 CSRN80                GOTO $CSW2N                     NO,SKIP PAST   DCA
+0564 CSR         $CIN,$I   COMP '?'                      80END OF SUB.EXP.DCA
+0565 CSRN80                GOTO $CS1                       NO, RETURN     DCA
+0566 CSR                   Z-ADD0         $CSW#2           DONE, SO RESET DCA
+0567 CSR                   GOTO $CS1                       AND RETURN     DCA
+0568 CSR         $CSW2N    TAG                                            DCA
+0569 CSR         $B        ADD  1         $B                              DCA
+0570 CSR         $CIN,$I   COMP ' '                      80END OF DATA BLKDCA
+0571 CSR 80      $CSW#1    COMP 0                    89    BROKE SUBLIST  DCA
+0572 CSR 80 89             GOTO $CEND                      ERROR          DCA
+0573 CSR 80                GOTO $CNMCK                     JUMP OTHER CHKSDCA
+0574 CSR         $CIN,$I   COMP ''''                     80END OF SUB-LST DCA
+0575 CSR 80      $CSW#1    COMP 0                    80    ..IF A SUB-LST DCA
+0576 CSR 80                Z-ADD3         $CSW#1           STOP NXT RETURNDCA
+0577 CSR 80                GOTO $CNMCK                     JUMP OTHER CHK DCA
+0578 CSR         $CIN,$I   COMP ','                      80END OF DATA BLKDCA
+0579 CSRN80                GOTO $CS1                                      DCA
+0580 CSR         $CNMCK    TAG                                            DCA
+0581 CSR                   MOVEL$CT,$A    $CT#1   1        GET NUM FLAG   DCA
+0582 CSR         $CT#1     COMP 'N'                      80SEE IF NUMERIC DCA
+0583 CSR 80      $C1,1     COMP '?'                  8080  BUT NOT SUB.EXPDCA
+0584 CSRN80                MOVEA$C1       $C2              ALPHA DATA     DCA
+0585 CSRN80                GOTO $CSAVE                     BYPASS NUMERIC DCA
+0586 CSR                   MOVE '00000000'$C2              SET TO ZEROS   DCA
+0587 CSR                   MOVEL'00'      $C2                             DCA
+0588 CSR                   Z-ADD11        $B               SET TO HIGHEST DCA
+0589 CSR                   Z-ADD10        $C               END OF FIELD   DCA
+0590 CSR         $CS2      TAG                                            DCA
+0591 CSR         $B        SUB  1         $B                              DCA
+0592 CSR         $C1,$B    COMP ' '                      80FIND FIRST     DCA
+0593 CSR 80                GOTO $CS2                       LEFT-MOST DIGITDCA
+0594 CSR         $CSUB2    TAG                                            DCA
+0595 CSR                   MOVE $C1,$B    $C2,$C           TRANSFER DIGIT DCA
+0596 CSR         $B        SUB  1         $B                              DCA
+0597 CSR         $C        SUB  1         $C                              DCA
+0598 CSR         $B        COMP 0                        80END OF FIELD   DCA
+0599 CSRN80                GOTO $CSUB2                     GET NEXT DIGIT DCA
+0600 CSR         $CSAVE    TAG                                            DCA
+0601 CSR         $CSW#1    COMP 1                        80FIRST PASS     DCA
+0602 CSR 80      $D        COMP $CSLOV               89  89SUBLIST OVERFLWDCA
+0603 CSR 80 89             GOTO $CEND                      ERROR          DCA
+0604 CSR 80                MOVE $D        $CO,$A           PUT $CS INX IN DCA
+0605 CSR 80                MOVEL''''      $CO,$A           FLAG IS SUB-LSTDCA
+0606 CSR 80                MOVEA$C2       $CS,$D           MOVE DATA TO SLDCA
+0607 CSR 80      $D        ADD  1         $D               INCR. INDEX    DCA
+0608 CSR 80      $CSW#1    ADD  1         $CSW#1           SET SWITCH TO 2DCA
+0609 CSR 80                GOTO $CSLST                     RETURN         DCA
+0610 CSR         $CSW#1    COMP 2                        80MIDDLE PASS    DCA
+0611 CSR 80      $D        COMP $CSLOV               89  89SUBLIST OVERFLWDCA
+0612 CSR 80 89             GOTO $CEND                      ERROR          DCA
+0613 CSR 80                MOVEA$C2       $CS,$D           MOVE TO OUTPUT DCA
+0614 CSR 80      $D        ADD  1         $D               INCR. INDEX    DCA
+0615 CSR 80                GOTO $CSLST                     RETURN         DCA
+0616 CSR         $CSW#1    COMP 3                        80LAST PASS      DCA
+0617 CSR 80      $D        COMP $CSLOV               89  89SUBLIST OVERFLWDCA
+0618 CSR 80 89             GOTO $CEND                      ERROR          DCA
+0619 CSR 80                MOVEA$C2       $CS,$D           MOVE TO OUTPUT DCA
+0620 CSR 80      $D        ADD  1         $D               INCR. INDEX    DCA
+0621 CSR 80      $D        COMP $CSLOV               89  89SUBLIST OVERFLWDCA
+0622 CSR 80 89             GOTO $CEND                      ERROR          DCA
+0623 CSR 80                MOVEL'''EOD'   $CS,$D           FLAG AS EOD    DCA
+0624 CSR 80      $D        ADD  1         $D               INCR. INDEX    DCA
+0625 CSR 80      $I        ADD  1         $I               ADV. TO COMMA  DCA
+0626 CSRN80                MOVEA$C2       $CO,$A           TRNSFR TO OUTPTDCA
+0627 CSR                   Z-ADD0         $A               RESET KYWRD INXDCA
+0628 CSR         $I        COMP $CLIM                80  80END OF FIELD   DCA
+0629 CSRN80      $CIN,$I   COMP ' '                      80END OF DATA    DCA
+0630 CSR 80                GOTO $CEND                      EXIT OK        DCA
+0631 CSR         $CIN,$I   COMP ','                      80ANOTHER KEYWORDDCA
+0632 CSRN80                SETON                         89UNDEFINED DATA DCA
+0633 CSR 89                GOTO $CEND                      ERROR          DCA
+0634 CSR         $I        ADD  1         $I               INCR. INDEX    DCA
+0635 CSR         $CIN,$I   COMP ' '                      88DATA CONTINUED DCA
+0636 CSRN88                GOTO $CFIND                     RETURN         DCA
+0637 CSR         $CEND     ENDSR                                          DCA
+0638 C********************************************************************DCA
+06390ODCA#VER D  303   1P U1                                              DCA
+0640 O       OR        OF U1                                              DCA
+06410O                                   20 'DATA CONVERSION AID'         DCA
+06420O                                   59 'VERIFICATION REPORT'         DCA
+0643 O                                   86 'DATE'                        DCA
+0644 O                         UDATE     95 '0  /  /  '                   DCA
+0645 O                                  127 'PAGE'                        DCA
+0646 O                         PAGE     132                               DCA
+06470O        D  1     02 U1                                              DCA
+06480O                       90           4 'OLD'                         DCA
+06490O                         OLD      106                               DCA
+0650 O        D  1     02 U1 90                                           DCA
+0651 O                                    4 'NEW'                         DCA
+0652 O                         DAT      106                               DCA
+06530ODCA#OUT D        02                                                 DCA
+06540O                         DAT       96                               DCA
+** KEYWORDS
+FROM      AY
+TO        AN
+POS       NY
+ID        AN
+TYPE      AN
+SUB       AN
+**  VALID TYPE PARAMETERS
+OV  OVERLAY
+FL  FLOAT
+CF  CONDITIONAL FLOAT
+MV  MOVE
+**  RPG INPUT SPEC INDICATOR POSITIONS
+019
+059
+061
+063
+065
+067
+069
+**  RPG INPUT SPEC FIELD POSITIONS
+007007
+053058
+**  RPG CALC SPEC INDICATOR POSITIONS
+007
+010
+013
+016
+054
+056
+058
+**  RPG CALC SPEC FIELD POSITIONS
+018027
+033042
+043048
+**  RPG OUTPUT SPEC INDICATOR POSITIONS
+024
+027
+030
+**  RPG OUTPUT SPEC FIELD POSITIONS
+007007
+032037
+**  RPG FILE SPEC FIELD POSTIONS
+007007
+054059
+**  RPG FILE SPEC INDICATOR POSITIONS
+071
+**  RPG EXTEN SPEC FIELD POSTIONS
+011011
+019019
+027027
+046046

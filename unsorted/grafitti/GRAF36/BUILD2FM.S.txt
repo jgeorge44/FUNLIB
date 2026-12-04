@@ -1,0 +1,65 @@
+0001 SS1                    Y
+0002 DCODE    00010202Y  Y          Y     Y            C1
+0003 DFL0002  01320217Y               Y                CTHIS IS THE FIRST SCREEX
+0004 DN TOWARD CREATING A DISK RECORD                          WHICH ANOTHER PRX
+0005 DOGRAM WILL USE TO CREATE A BARCHART.
+0006 DFL0003  01340517Y               Y                CTHE DISK RECORD WILL HAX
+0007 DVE A NAME BY WHICH IT WILL BE CALLED                     WHENEVER YOU WANX
+0008 DT THE BARCHART PRODUCED ON THE SCREEN.
+0009 DFL0004  00500817Y               Y                CPLEASE ENTER THE NAME YX
+0010 DOU WANT THIS CHART TO HAVE:
+0011 DRECKEY  00110868   Y                  Y   Y
+0012 DFL0006  01981217Y               Y                CTHE BARCHART WILL CREATX
+0013 DE BARS FOR UP TO 24 FIELDS                               EACH FIELD WILL X
+0014 DBE 5 DIGITS LONG                                                ENTER THEX
+0015 D CONTENTS OF THE FIELDS HERE:
+0016 DFL0007  00051502   YN   Z             Y
+0017 DFL0008  00051508   YN   Z             Y
+0018 DFL0009  00051514   YN   Z             Y
+0019 DFL0010  00051520   YN   Z             Y
+0020 DFL0011  00051526   YN   Z             Y
+0021 DFL0012  00051532   YN   Z             Y
+0022 DFL0019  00051602   YN   Z             Y
+0023 DFL0020  00051608   YN   Z             Y
+0024 DFL0021  00051614   YN   Z             Y
+0025 DFL0022  00051620   YN   Z             Y
+0026 DFL0023  00051626   YN   Z             Y
+0027 DFL0024  00051632   YN   Z             Y
+0028 DFL0031  00951817Y               Y                CPLEASE PROVIDE THE RANGX
+0029 DE FOR THE NUMBERS YOU HAVEW PROVIDED-                    THEY RANGE FROM
+0030 DFL0032  00051933   YN   Z             Y
+0031 DFL0033  00021939Y               Y                CTO
+0032 DFL0034  00051942   YN   Z             Y
+0033 DFL0035  00281948Y               Y                C. PLEASE FILL IN THE BLX
+0034 DANKS.
+0035 SS2                    Y
+0036 DCODE    00010202Y  Y          Y     Y            C2
+0037 DFL0002  01820221Y               Y                CTHIS IS THE SECOND SCREX
+0038 DEN ON WHICH YOU MUST                                     DESCRIBE THE TITX
+0039 DLE FOR THE CHART WHICH WILL                                     APPEAR ONX
+0040 D THE TO LINE-
+0041 DTITLE   00400521   Y                  Y   Y
+0042 DFL0005  00521920Y               Y                CAND YOU MUST DESCRIBE WX
+0043 DHAT YOU WANT TO APPEAR ON THE
+0044 DFL0011  00552019Y                                CBOTTOM 2 LINES OF THE CX
+0045 DHART. THE LINES BELOW THE BARS.
+0046 DFL0012  00052110Y                     Y
+0047 DFL0014     52116Y                     Y
+0048 DFL0016     52134Y                     Y
+0049 DFL0018     52146Y                     Y
+0050 DFL0020     52170Y                     Y
+0051 DFL0022     52176Y                     Y
+0052 DFL0024     52210Y                     Y
+0053 DFL0026     52216Y                     Y
+0054 DFL0028     52222Y                     Y
+0055 DFL0030     52228Y                     Y
+0056 DFL0032     52234Y                     Y
+0057 DFL0034     52240Y                     Y
+0058 DFL0036     52246Y                     Y
+0059 DFL0038     52252Y                     Y
+0060 DFL0040     52258Y                     Y
+0061 DFL0042     52264Y                     Y
+0062 DFL0044     52270Y                     Y
+0063 DFL0046     52276Y                     Y
+0064 DLINE23    712310   Y
+     DLINE24    692411   Y

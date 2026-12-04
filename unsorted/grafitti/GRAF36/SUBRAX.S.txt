@@ -1,0 +1,33 @@
+* THIS SUBROUTINE ADDS ONE FIELD TO A SECOND FIELD IN HEX (BINARY).
+*
+* PARM1 = FIRST FIELD
+* PARM2 = SECOND FIELD ("RESULT FIELD")
+SUBRAX   START
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         SLC   @FLD1-3(17,1),@FLD1-3(,1)
+         MVC   @FLD2(6,1),5(,2)
+         MVI   @WRK(,1),X'01'
+         LA    6(,2),2
+         ST    @RTN(,1),2
+$001     MVC   $003+3(3),@FLD2(,1)
+         CLC   @FLD1-2(1,1),@FLD2-2(,1)
+         JNL   $002
+         MVC   $003+1(1),@FLD1-2(,1)
+$002     MVC   $003+5(2),@FLD1(,1)
+$003     ALC   0(1),0
+         JNOL  $END
+         CLC   $003+1(1),@FLD2-2(,1)
+         JE    $END
+         ALC   @FLD1-2(1,1),@WRK(,1)
+         SLC   @FLD2-2(1,1),@FLD1-2(,1)
+         SLC   @FLD2(2,1),@FLD1-2(,1)
+         MVC   @FLD1(3,1),@WRK@
+         J     $001
+$END     L     @RTN(,1),X'10'
+@WRK@    DC    XL3'0F00F6'
+@RTN     EQU   X'FF'
+@FLD2    EQU   X'FD'
+@FLD1    EQU   X'FA'
+@WRK     EQU   X'F6'
+         END

@@ -1,0 +1,22 @@
+* THIS SUBROUTINE FILLS A FIELD WITH ALL OF A 1-BYTE FIELD.
+*
+*   RLABL    #1  (1-BYTE "ALL" FIELD)
+*   RLABL    #2  (FIELD TO BE FILLED)
+*
+SUBRMX   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         ALC   @RTN(2,1),@0006
+         MVC   $001+4(2),2(,2)
+         MVC   $002+1(1),3(,2)
+         L     5(,2),2
+$001     MVC   0(1,2),0
+         SLI   $002+1,X'01'
+         JL    $END
+         S     @0001(,1),2
+$002     MVC   0(0,2),1(,2)
+$END     L     @RTN(,1),X'10'
+@0006    DC    XL2'06'
+@RTN     EQU   X'FF'
+@0001    EQU   X'95'
+         END

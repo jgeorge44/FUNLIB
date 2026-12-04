@@ -1,0 +1,56 @@
+0001 H                                                                    DAYS
+0002 FNUMBERS CP         80            WORKSTN                            DAYS
+0003 INUMBERS NS  01   1NC                                                DAYS
+0004 I                                        1   20IMO                   DAYS
+0005 I                                        3   40IDYMO                 DAYS
+0006 I                                        5   80IYR                   DAYS
+0007 I                                        7   80IYEAR                 DAYS
+0008 INUMBERS NS  02   1 C                                                DAYS
+0009 C   KG                GOTO END                                       DAYS
+0010 C*  INITIALIZE LEAPYEAR FIELD                                        DAYS
+0011 C   01                Z-ADD2         LEAPYR  20                      DAYS
+0012 C*  IS IT LEAPYEAR?                                                  DAYS
+0013 C   01      IYEAR     DIV  4         FLDA    20                      DAYS
+0014 C   01      FLDA      MULT 4         FLDA                            DAYS
+0015 C   01      FLDA      COMP IYEAR                    99               DAYS
+0016 C   99                Z-ADD1         LEAPYR                          DAYS
+0017 C*  DAY OF THE YEAR - 1 TO 366                                       DAYS
+0018 C   01      IMO       MULT 275       FLDB    40                      DAYS
+0019 C   01      FLDB      DIV  9         FLDB                            DAYS
+0020 C   01      FLDB      ADD  IDYMO     FLDB                            DAYS
+0021 C   01      FLDB      SUB  30        IDYYR   30                      DAYS
+0022 C*  ADJUST FOR LEAPYEAR                                              DAYS
+0023 C   01      IMO       COMP 2                    99                   DAYS
+0024 C   01 99   IDYYR     SUB  LEAPYR    IDYYR                           DAYS
+0025 C*  DAY OF THE CENTURY 01/01/01 THRU 12/31/99                        DAYS
+0026 C   01      IYEAR     SUB  1         FLDC    60                      DAYS
+0027 C   01      FLDC      MULT 1461      FLDC                            DAYS
+0028 C   01      FLDC      DIV  4         FLDC                            DAYS
+0029 C   01      FLDC      ADD  IDYYR     IDYCT   50                      DAYS
+0030 C*  DAY OF WEEK - 1 IS MONDAY                                        DAYS
+0031 C   01      IDYCT     DIV  7         FLDD    40                      DAYS
+0032 C   01      FLDD      MULT 7         FLDD                            DAYS
+0033 C   01      IDYCT     SUB  FLDD      FLDD                            DAYS
+0034 C   01      FLDD      ADD  1         IDYWK   10                      DAYS
+0035 C   01      1         COMP IDYWK                    11               DAYS
+0036 C   01      2         COMP IDYWK                    22               DAYS
+0037 C   01      3         COMP IDYWK                    33               DAYS
+0038 C   01      4         COMP IDYWK                    44               DAYS
+0039 C   01      5         COMP IDYWK                    55               DAYS
+0040 C   01      6         COMP IDYWK                    66               DAYS
+0041 C   01      7         COMP IDYWK                    77               DAYS
+0042 C           END       TAG                                            DAYS
+0043 ONUMBERS DR       KG                                                 DAYS
+0044 ONUMBERS D        01NKG                                              DAYS
+0045 O       OR        02NKG                                              DAYS
+0046 O                                   K7 'NUMBERS'                     DAYS
+0047 O                 11NKG             10 'MONDAY    '                  DAYS
+0048 O                 22NKG             10 'TUESDAY   '                  DAYS
+0049 O                 33NKG             10 'WEDNESDAY '                  DAYS
+0050 O                 44NKG             10 'THURSDAY  '                  DAYS
+0051 O                 55NKG             10 'FRIDAY    '                  DAYS
+0052 O                 66NKG             10 'SATURDAY  '                  DAYS
+0053 O                 77NKG             10 'SUNDAY    '                  DAYS
+0054 O                         IMO       12                               DAYS
+0055 O                         IDYMO     14                               DAYS
+0056 O                         IYR       18                               DAYS

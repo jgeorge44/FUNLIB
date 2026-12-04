@@ -1,0 +1,9 @@
+** CUBE-34 IS A PROGRAM PRODUCT OF PHASE IV , LTD.
+** IT IS NOT FOR SALE , BUT FREE UPON REQUEST.
+** AUTHOR OF CUBE-34 -       BILL MCLEAN
+**                           PRESIDENT PHASE IV , LTD.
+**********************************************************************
+// LOCAL OFFSET-101,DATA-'?WS??USER?'
+// SWITCH 00000000
+// LOAD CUBE34
+// RUN

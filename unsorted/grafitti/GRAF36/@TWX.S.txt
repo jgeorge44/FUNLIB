@@ -1,0 +1,131 @@
+00010SSCRN01    0124       Y                                   G
+0002 DCODE    00010102Y  Y          Y     Y            C1
+00030DFL0001  00040202Y                                CDATE
+00040DFL0002  00080207Y
+00050DFL0003  00420120Y               Y                CT W X    M E S S A G E X
+00060D  S W I T C H I N G
+00070DFL0004  00040267Y                                CTIME
+00080DFL0005  00080272Y
+00090DFL0006  00110534Y                                CMASTER MENU
+00100DFL0007  00020727Y                                C1.
+00110DFL0008  00170731Y                                CCREATE A MESSAGE.
+00120DFL0009  00020927Y                                C2.
+00130DFL0010  00170931Y                                CUPDATE A MESSAGE.
+00140DFL0011  00021127Y                                C3.
+00150DFL0012  00151131Y                                CSEND A MESSAGE.
+00160DFL0013  00021327Y                                C4.
+00170DFL0014  00261331Y                                CDELETE A COMPLETE MESSAX
+00180DGE.
+00190DFL0017  00171901Y                                CSELECTED OPTION =
+00200DOPTION  00011919   Y         Y
+00210DFL0019  00182308Y                                CCMD 7 = END OF JOB
+00220SSCRN02    0124       Y                                   ABG
+0023 DCODE    00010102Y  Y          Y     Y            C2
+00240DFL0002  00080207Y
+00250DFL0003  00420120Y               Y                CT W X    M E S S A G E X
+00260D  S W I T C H I N G
+00270DFL0004  00040267Y                                CTIME
+00280DFL0005  00080272Y
+00290D        00040202Y                                CDATE
+00300DFL0001  00180333Y
+00310DFL0002  00090401Y                                CMESSAGE #
+00320DFL0003  00080411Y  Y     20
+00330DFL0004  00030452Y                                CPLT
+00340DFL0005  00080462Y                                CLOCATION
+00350DFL0006  00040501Y                                CFROM
+00360DFL0007  00250506Y  Y     Y      Y
+00370DFL0008  00030552Y  Y            Y
+00380DFL0009  00220557Y  Y            Y
+00390DFL0010  00020601Y                                CTO
+00400DFL0011  00250606Y  Y            Y
+00410DFL0012  00030652Y  Y            Y
+00420DFL0013  00220657Y  Y            Y
+00430DFL0014  00100801Y                                CCOPIES TO:
+00440DFL0015  00250906Y  Y            Y
+00450DFL0016  00030952Y  Y            Y
+00460DFL0017  00220957Y  Y            Y
+00470DFL0018  00251006Y  Y            Y
+00480DFL0019  00031052Y  Y            Y
+00490DFL0020  00221057Y  Y            Y
+00500DFL0021  00251106Y  Y            Y
+00510DFL0022  00031152Y  Y            Y
+00520DFL0023  00221157Y  Y            Y
+00530DFL0024  00251206Y  Y            Y
+00540DFL0025  00031252Y  Y            Y
+00550DFL0026  00221257Y  Y            Y
+00560DFL0027  00251306Y  Y            Y
+00570DFL0028  00031352Y  Y            Y
+00580DFL0029  00221357Y  Y            Y
+00590DFL0030  00251406Y  Y            Y
+00600DFL0031  00031452Y  Y            Y
+00610DFL0032  00221457Y  Y            Y
+00620DFL0033  00251506Y  Y            Y
+00630DFL0034  00031552Y  Y            Y
+00640DFL0035  00221557Y  Y            Y
+00650DFL0036  00251606Y  Y            Y
+00660DFL0037  00031652Y  Y            Y
+00670DFL0038  00221657Y  Y            Y
+00680DFL0039  00251706Y  Y            Y
+00690DFL0040  00031752Y  Y            Y
+00700DFL0041  00221757Y  Y            Y
+00710DFL0042  00251806Y  Y            Y
+00720DFL0043  00031852Y  Y            Y
+00730DFL0044  00221857Y  Y            Y
+00740DFL0045  00251906Y  Y            Y
+00750DFL0046  00031952Y  Y            Y
+00760DFL0047  00221957Y  Y            Y
+00770DFL0048  00252006Y                                C-----------------------X
+00780D--
+00790DFL0049  00272052Y                                C-----------------------X
+00800D----
+00810DFL0050  00652301Y                                CCMD 1 = RETURN TO MAIN X
+00820DMENU  CMD 2 = ACCEPT INPUT  CMD 7 = CANCEL
+00830SSCRN03    0124       Y                                   AGI
+0084 DCODE    00010102Y  Y          Y     Y            C3
+00850DFL0002  00080207Y
+00860DFL0003  00420120Y               Y                CT W X    M E S S A G E X
+00870D  S W I T C H I N G
+00880DFL0004  00040267Y                                CTIME
+00890DFL0005  00080272Y
+00900DFL0001  00040202Y                                CDATE
+00910DFL0002  00180333Y
+00920DFL0003  00090401Y                                CMESSAGE #
+00930DFL0004  00080411Y  Y     20
+00940DFL0005  00040435Y                                CPAGE
+00950DFL0006  00020440Y
+00960DFL0007  00020443Y                                COF
+00970DFL0008  00020446Y
+00980DFL0009  00020454Y                                CTO
+00990DFL0010  00240457Y
+01000DFL0011  00070502Y                                CSUBJECT
+01010DFL0012  00710510Y  Y     Y      Y
+01020DFL0013  00770602Y                                C-----------------------X
+01030D------------------------------------------------------
+01040DFL0014  12790701Y  Y            Y
+01050DFL0015  00402302Y                                CPRESS ENTER/REC ADV TWIX
+01060DCE TO ENTER PAGE.
+01070DFL0016  00532401Y                                CCMD: 1=RETURN TO MENU, X
+01080D7=END SESSION, 9=ERASE SCREEN.
+01090SSCRN04    0124       Y
+0110 DCODE    00010102Y  Y          Y     Y            C4
+01110DFL0001  00040202Y                                CDATE
+01120DFL0002  00080207Y
+01130DFL0003  00420120Y               Y                CT W X    M E S S A G E X
+01140D  S W I T C H I N G
+01150DFL0004  00040267Y                                CTIME
+01160DFL0005  00080272Y
+01170DFL0001  00130933Y                                CM E S S A G E
+01180DFL0002  00151132Y                                CD E L E T I O N
+01190DFL0003  00091430Y                                CMESSAGE #
+01200DFL0004  00081440   Y            Y
+01210SSCRN05    0124
+0122 DCODE    00010102Y  Y          Y     Y            C5
+01230DFL0001  00040202Y                                CDATE
+01240DFL0002  00080207Y
+01250DFL0003  00420120Y               Y                CT W X    M E S S A G E X
+01260D  S W I T C H I N G
+01270DFL0004  00040267Y                                CTIME
+01280DFL0005  00080272Y
+01290DFL0001  00220928Y                                CSEND COMPLETED MESSAGE
+01300DFL0002  00091229Y                                CMESSAGE #
+01310DFL0003  00081239   Y            Y

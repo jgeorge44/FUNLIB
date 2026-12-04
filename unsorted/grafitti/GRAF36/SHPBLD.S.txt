@@ -1,0 +1,40 @@
+0001 H                                                                    SHPBLD
+0002 F*  BUILD SHIP - TO MASTER FILE
+0003 FCUSTMST IPE F 244 244  6AI     4 DISK
+0004 FSHIPMSTRO   F 146 146  8AI     3 DISK                      U
+0005 FCUST    ID  F 244 244L 6AI     4 DISK
+0006 ICUSTMST NS  01
+0007 I                                        4   90CNO
+0008 I                                        4   90STRT
+0009 ICUST    NS  02
+0010 I                                       11  35 CNM
+0011 I                                       36  60 CA1
+0012 I                                       61  85 CA2
+0013 I                                       86 110 CA3
+0014 I                                      111 1150CZIP
+0015 C           #NO       ADD  5         #NO     10     50 SWITCH
+0016 C   50                GOTO END                        NO SHIP-TO
+0017 C                     Z-ADD0         CNT     20       INITIALIZE
+0018 C                     Z-ADD0         ID      20       INITIALIZE
+0019 C           SET       TAG
+0020 C                     SETOF                     8991  RESET
+0021 C           STRT      SETLLCUST
+0022 C           LOOP      TAG
+0023 C                     READ CUST                     89GET RECORD
+0024 C   89                Z-ADD0         STRT             RESET STRT KEY
+0025 C   89                GOTO SET                        SET LIMIT AT STRT OF FILE
+0026 C           CNT       ADD  25        CNT            90GET EVERY 4TH
+0027 C   90      ID        ADD  1         ID               * CREATE 4
+0028 C   90                EXCPT                           * SHIP-TO
+0029 C   90      ID        COMP 4                        91* RECORDS
+0030 C  N91                GOTO LOOP                       DO FOR 4
+0031 C           END       TAG
+0032 OSHIPMSTRE        01 90
+0033 O                                    2 'A1'
+0034 O                         CNO        8
+0035 O                         ID        10
+0036 O                         CNM       35
+0037 O                         CA1       60
+0038 O                         CA2       85
+0039 O                         CA3      110
+0040 O                         CZIP     115

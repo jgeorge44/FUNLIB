@@ -1,0 +1,4 @@
+0001 FFILDICT IC         64R 8AI     1 DISK
+0002 IFILDICT NS  91
+0003 I                                        1   8 FILNAM
+0004 I                                        9  43 FILDES

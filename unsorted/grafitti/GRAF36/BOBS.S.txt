@@ -1,0 +1,29 @@
+0001 SGEORG8    0124  Y
+0002 D           10115Y                         Y      C
+0003 D           10215Y                         Y      C
+0004 D           10315Y                         Y      C
+0005 D           10415Y                         Y      C
+0006 D           10515Y                         Y      C
+0007 D           10615Y                         Y      C
+0008 D           10715Y                         Y      C
+0009 D           10815Y                         Y      C
+0010 D           10915Y                         Y      C
+0011 D           11015Y                         Y      C
+0012 D           11115Y                         Y      C
+0013 D           11215Y                         Y      C
+0014 D           11315Y                         Y      C
+0015 D           11415Y                         Y      C
+0016 D           11515Y                         Y      C
+0017 D           11615Y                         Y      C
+0018 D           11715Y                         Y      C
+0019 D           11815Y                         Y      C
+0020 D           11915Y                         Y      C
+0021 D           12015Y                         Y      C
+0022 D           12115Y                         Y      C
+0023 D          652117Y                       Y        C
+0024 SGEORG9    V 00  99
+0025 DAMOUNT    100104Y
+0026 DPGROSS     20120Y                     70         C
+0027 DNGROSS     20123Y               71    71         C
+0028 DPNET       20130Y                     72         C
+0029 DNNET       20133Y               73    73         C

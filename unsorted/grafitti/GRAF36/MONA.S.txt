@@ -1,0 +1,231 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+;IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIMMMMMMMMMMMMMMXXIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+                                                     $$$$$$$$$$$$$
+;IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJMMMMMMMMMMMMMMMMMMMMMMMMMMMIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+                                                 $$$$$$$$$$$$$$$$$$$$$$$$$$$
+;IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+                                              $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+                                            $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+                                         $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIMMMMMMMMMMMZMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+                                        $$$$$$$$$$ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;I.III.III.III.III.III.III.III.III.IIJMMMMMMMMMMMZZMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLI.III.III.III.III.III.III.III.I
+                                     $$$$$$$$$$$$  $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;II.III.III.III.III.III.III.III.IIIJMMMMMMMMMMMMMZZMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMIII.III.III.III.III.III.III.II
+                                    $$$$$$$$$$$$  $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;II.II.II.II.II.II.II.II.III.III.IJMMMMMMMMMMMMMXIIIIMMM$$$$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLII.II.II.II.II.II.II.II.II.I
+                                   $$$$$$$$$$$          $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;.II.II.II.I.I.I.II.II....II.II.IJMMMMM$MMIIIII..........IIIIIXMMM$MMMMMMMMMMMMMMMMMMMMMMMMM.II.I.I..II.I..I.II.I..II.II
+                                  $$$$$                           $$$$$$$$$$$$$$$$$$$$$$$$$$
+;..II..I.I.I.I.I.I.I..I..II..I..JMMMM$MI..............IIIXXXXXXMMMM$MMMMMMMMMMMMMMMMMMMMMMMMML.I..I..I.I.I.I.I.III,..I.I
+                                 $$$$                              $$$$$$$$$$$$$$$$$$$$$$$$$$
+;..I...I..I...I..I..I..I.I..I..JMMMM$$XXXII...................IXMMM$$MMMMMMMMMMMMMMMMMMMMMMMMML.I..I..I..I..I...I..I..I.
+                                $$$$$                               $$$$$$$$$$$$$$$$$$$$$$$$$$
+;..I..I...I...I...I...I..II....MMMMMXI.........................IXXXMM$MMMMMMMMMMMMMMMMMMMMMMMMMLI...I...I...I..I...I..I.
+                               $$$$                                   $$$$$$$$$$$$$$$$$$$$$$$$$
+;I....I.....I.....I....I....I.JMMMMMXII.........................IXXXMM$MMMMMMMMMMMMMMMMMMMMMMMMML...I....I....I....I....
+                              $$$$$                                    $$$$$$$$$$$$$$$$$$$$$$$$$
+;I.....I.......I........I....JMMMMMXII..........................IIXMMMMM$MMMMMMMMMMMMMMMMMMMMMMM$...I.....I......I......
+                             $$$$$                                       $$$$$$$$$$$$$$$$$$$$$$$$
+;...........................IMMMMMMMXIII.......................IIIXXXXMM$MMMMMMMMMMMMMMMMMMMMMMMML......................
+                            $$$$$$                                       $$$$$$$$$$$$$$$$$$$$$$$$$
+;.........................ZZMMMMM$$XII......................IIIIIIIXXXXX$$$MMMMMMMMMMMMMMMMMMMMMMMMIIXIX.........I......
+                            $$$$$                                          $$$$$$$$$$$$$$$$$$$$$$$
+;.......................IZZMMMMMMMXXIII.....................IIIIIIIXXXXXMM$$MMMMMMMMMMMMMMMMMMMMMMMIIIIX.......IIII...II
+                           $$$$$$                                            $$$$$$$$$$$$$$$$$$$$$$
+;......................IZZMMMMMM$MXIIII...........................IIIIIXXXM$$MMMMMMMMMMMMMMMMMMMMMMLIIIX...IIIIIIIIIIIIX
+                          $$$$$$$                                            $$$$$$$$$$$$$$$$$$$$$$
+;.....................MZZMMMMMMMMXXIII.................................IIIXM$MMMMMMMMMMMMMMMMMMMMMMMIIXIXIIIIIIIIIIIIIXI
+                          $$$$$$                                             $$$$$$$$$$$$$$$$$$$$$$
+;.....................IZZMMMMMMMMXII..................................IIIXXM$MMMMMMMMMMMMMMMMMMMMMMMIIIXXIIIIIIIIIIIIIXI
+                          $$$$$$                                             $$$$$$$$$$$$$$$$$$$$$$$
+;.....................ZZZMMMMMM$XIIIII..................IIIIIII.....IIIIXXX$$MMMMMMMMMMMMMMMMMMMMMMMLXXXXX.IIIIIIIIIIXII
+                          $$$$$                                              $$$$$$$$$$$$$$$$$$$$$$$
+;XX..................IZZZ$MMMMM$$XIIIIIIXXXII..........XXMMMMMXXXXXXXXXXXXM$$MMMMMMMMMMMMMMMMMMMMMMMMXXXXXXIIIIIIIIIXXII
+                          $$$$$                                              $$$$$$$$$$$$$$$$$$$$$$$
+;MMMXI...............ZZZZ$MMMMMM$$$XXMM$$MMMMMI......I$MMMMMMMM$MMMXXMMM$$$$$MMMMMMMMMMMMMMMMMMMMMMMMXXXXXXXXXXIXIIXXXXX
+                          $$$$$$         $$$$          $$$$$$$$              $$$$$$$$$$$$$$$$$$$$$$$
+;MMMMJ...............MZZMMMMMMMMMMMMMMM$FXXM$MMI....IX$MMMM$XXIXX$$$MMMMMMM$M$MMMMMMMMMMMMMMMMMMMMMMLXXXXXXXXXXIXIXXXIXX
+                         $$$$$$$$$$$$$$      $$        $$$$         $$$$$$$   $$$$$$$$$$$$$$$$$$$$$$
+;MMMMJ...............MZZMMMMMMM$MMMMM$$$MMMMMIMM...IXMMMMM$$$$$MMMM$$$MMMM$MXM$MMMMMMMMMMMMMMMMMMMMMMXXXIXXXXXXXXXXXMMXX
+                         $$$$$$ $$$$$   $$$$  $      $$$$$     $$$$   $$$$     $$$$$$$$$$$$$$$$$$$$$$
+;MXMMJ.....MXXX.X....LZMMMMMMMMMOIMMM$MIMMMMMMMX...I$MMM$$$MX.IMMMMMMMM$MMXIXM$MMMMMMMMMMMMMMMMMMMMMMXXXMXXMXXMXXMXXMXMM
+                       $$$$$$$$$   $$    $$$$$       $$$       $$$$$$$$        $$$$$$$$$$$$$$$$$$$$$$
+;MMX......XXXMXIMJ...JMMMMMMMMM$IIIIXIII.IFFFFIX...I$$MMXXI....FFFFFMMIIIIIIXX$MMMMMMMMMMMMMMMMMMMMMMXXMXXXMXMMMMMMXXXMM
+                     $$$$$$$$$$                                                $$$$$$$$$$$$$$$$$$$$$$
+;MMX....CXMMMMMXMJ..CJ$MMMMMMMMMXIIIIIIXXXXMXII....IMMXXXIIIIIXXXXXMMM.....IXMMMMMMMMMMMMMMMMMMMMMMMMXMMXMMXXMXMXXMXMMMM
+                       $$$$$$$$                                                $$$$$$$$$$$$$$$$$$$$$$
+;$MXIIIXMMMMMMMMMJ..J$$MMMMMMMM$XI......IIIII......IMMXXII..IIXIIIII.....IIIX$$MMMMMMMMMMMMMMMMMMMMMMJMMMMMMMXXXXMXXMMMM
+                       $$$$$$$$                                                $$$$$$$$$$$$$$$$$$$$$$
+;$MMXIIMMMMMXXXMMMMJ$$$MMMMMMMM$XI.................IMMXII................IIXX$$MMMMMMMMMMMMMMMMMMMMMMMMMMXMXMXMXMXMXMMMX
+                   $   $$$$$$$$                                                $$$$$$$$$$$$$$$$$$$$$$
+;M$$MXX$$MMMXMMM$$MM$$MMMMMMMMM$XII................IXXXII...............IIIXM$$MMMMMMMMMMMMMMMMMMMMMMNNNNNXMXMXNXMXNXHXM
+                   $   $$$$$$$$$                                               $$$$$$$$$$$$$$$$$$$$$$
+;MM$$MXMMM$$MMMMMMMMMMMMMMMMMMMXII.................IIIIII...............IIXX$$MMMMMMMMMMMMMMMMMMMMMMMMXXIIMMAIIIIIII..II
+                   $   $$$$$$$$$                                               $$$$$$$$$$$$$$$$$$$$$$
+;$$MXM$$MMMMMMXMMXMM$$$MMMMMMMMM$XI................XXXXII..............IIIXX$$MMMMMMMMMMMMMMMMMMMMMMMMXXIIMMAIIIIIII..II
+                   $   $$$$$$$$$                                              $$$$$$$$$$$$$$$$$$$$$$$$
+;M$$$M$$$$$$$MNMXXMM$$$MMMMMMMMM$XII..............IIIIXXI..............IIIXM$MMMMMMMMMMMMMMMMMMMMMMMMMZHXHXHXMAXNXMCXMNC
+                  $$   $$$$$$$$$                                             $$$$$$$$$$$$$$$$$$$$$$$$$
+;MXXIMMMMM$MMNMMMMMMMMMMMMMMMMMMM$XII......II.....IIXIWLI.............IIIXX$$$$$$$$$$$$$$$$$$$$$$$$$$$IJXHMXHMMXHWHEMNXN
+                  $  $$$$$$$$$$$$                                            MMMMMMMMMMMMMMMMMMMMMMMMM
+;MMXMNMNM$MNNMMMMMMMMMMMMMMMMMMMM$$XII......XX. .Z$MMM$$$............IIIXXX$$MMMMMMMMMMMMMMMMMMMMMMMMMXIHXMXMNXNEMWNXMEX
+                 $$$$$$$$$$$$$$$$                  $$$                     $$$$$$$$$$$$$$$$$$$$$$$$$$$
+;MMXXXNMXNXMNMNMMXMMMMMMMMMMMMMMMM$XII........$$MMMMMMM$MI..........IIIXXX$$$MMMMMMMMMMMMMMMMMMMMMMMMMJHMMNKXWWXMMXXXMWH
+                  $$$$$$$$$$$$$$$$              $$$$$$$                   $$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;XNXXXXNMMXXMXMMNMMMMMMMMMMMMMMMMM$XXII.........MMMMMMMXI..........IIIIXXXX$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMXNMMXMXNMZXNXMM
+                   $$$$$$$$$$$$$$$              $$$$$$                    $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;WEXFXMNMXEXXXAMMMMMMMMMMMMMMMMMMM$$XXII.........IXXXXXIIIIIIII...IIIXXX$$$$MMMMMMMMMMMMMMMMMMMMMMMMMMMXXNIXXMXMXNXZXNXZ
+                   $$$$$$$$$$$$$$$                                      $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;FXMIMMXMMXMXMMMAMMMMMMMMMMMMMMMMMM$XXIIIIX$X.II.IIXXXMMM$MM$MI....IXXXMMM$$MMMMMMMMMMMMMMMMMMMMMMMMMMMXNMZHNMXXMNXMZXMZ
+                   $$$$$$$$$$$$$$$$                      $$$              $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;XFNMMNAMXMAXMXMMIMMMMMMMMMMMMMMMMM$XII....$MMM$L.MM$MMMMMM$II......IXXMM$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMXMXMMMJJMXXMXHZX
+                   $$$$$$$$$$$$$$$$         $$$      $$$$$$              $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;XXXXAAMXMMMXMXMMMIMMMMMMMMMMMMMMMMMMEI..............IXXXMIII.......IXX$$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXNMMMMMMJMIIIXXI
+                   $$$$$$$$$$$$$$$$$                                   $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;MNXNXXMZHXIXMMXMXXMMMMMMMMMMMMMMMMMMMSI........MM$$XXXXXXXXI......IIXX$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXMMXMXJIJMHZXXXM
+                   $$$$$$$$$$$$$$$$$$$                                 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;NNXNXMXMXNNXMXMMIMMMMMMMMMMMMMMMMMMMMMM$XI....IIIIXXII.IIXXX......IXX$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMNXMXMXMMXXHXWXZW
+                  $$$$$$$$$$$$$$$$$$$$$                               $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;XXXNNXXMIMIMIMIMIXMMMMMMMMMMMMMMMMMMMMMM$I...................IIXXX$$$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXXINXIXHXXMXHIX
+                   $$$$$$$$$$$$$$$$$$$$$$                            $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;MNXMXMXMMXMMMXMMMMMMMMMMMMMMMMMMMMMMMMMMMM$I.............IXXXXX$$$$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXNXIXIXXHXZMXIX
+                   $$$$$$$$$$$$$$$$$$$$$$$$                          $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;XMMMMXMXXMMXMXMMXXMMMMMMMMMMMMMMMMMMMMMMMMMMI..........IIIXXXXX$$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXXNMNNXXXHXXIXX
+                   $$$$$$$$$$$$$$$$$$$$$$$$$$                      $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;XXXXIIIIIIIIIIIIIIIMMMMMMMMMMMMMMMMMMMMMMMMMM$I.....IIXXX$$$$$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXXXIIIXMXXXIXMM
+                    $$$$$$$$$$$$$$$$$$$$$$$$$$                  $$$$$$  $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;MXMMMMMMXIIXIIIIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMWMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLXNXMXZMMIIIIIXM
+                     $$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLMXXNXMXZXXXXXIXXXXXXIIMMMMMMMMXXXXXMMMMMXXXXIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+                     $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;XXXXXXIIIIIIIIIIIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLMXXZXZXMXMXMXZX
+                     $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$        $$$$$$$$$$$$$$$$$$$$$$$$
+;MMIXXXIIIIIIIIIIIIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMMMIXMMM$$MMMMMMMMMMMM$$$$MMMMM$MMMMMMMMMMMMMMMMMMMMMMMMLMIXZHNXMXNZMXNX
+                      $$$$$$$$$$$$$$$$$$$$$$$$$$$$$        $$$$$$$$$$$            $$$$$$$$$$$$$$$$$$$$$$$$
+;IIXXIIIIIIIIIIIIIIIIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMIIXXX$$M$$MMMMMMMM$$$MMMMMMMMM$MMMMMMMMMMMMMMMMMMMMMMMMLZZXMHIMEMKXXX
+                        $$$$$$$$$$$$$$$$$$$$$$$$$$$          $$$$$$$$             $$$$$$$$$$$$$$$$$$$$$$$$
+;IIIIIIIIIIIIIIIIIIIIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMIIIIXXXXMM$$$$$$$$MMMMMXXXMMMMM$MMMMMMMMMMMMMMMMMMMMMMMLXMXXMMMMXXIII
+                        $$$$$$$$$$$$$$$$$$$$$$$$$$$                                $$$$$$$$$$$$$$$$$$$$$$$
+;IIIIIIIIIIXXXXXXXXXXIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMXI...IIXXXXXMMMMMMMMMMMXXIIXXXM$$$MMMMMMMMMMMMMMMMMMMMMMMXMXXXXIIIIII
+                        $$$$$$$$$$$$$$$$$$$$$$$$$$$                                  $$$$$$$$$$$$$$$$$$$$$$
+;IIIIIIIIIIIIIIIIIIXIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMXI...IIIXXXXMMMMMMMXXXXXIIIIIXXM$$$MMMMMMMMMMMMMMMMMMMMMXMXMXMDAVELUI
+                        $$$$$$$$$$$$$$$$$$$$$$$$$$$                                   $$$$$$$$$$$$$$$$$$$$$$
+;IIIXMXXMXIIIIIIIIXXXIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMMXIIIIIIIIXXXMXXXXXXXXII.IIIXXX$$M$MMMMMMMMMMMMMMMMMMMMM$XXMXXHXDAVID
+                        $$$$$$$$$$$$$$$$$$$$$$$$$$$$                                   $$$$$$$$$$$$$$$$$$$$$
+;MMMMXXXXX$IIMMMMXXXXXIMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXIII....IIXXXXXXXXXIII......IIXM$M$MMMMMMMMMXMMMMMMMMMMMXXMXXAXXAIXX
+                       $$$$$$$$$$$$$$$$$$$$$$$$$$$$$                                 $ $$$$$$$$$$$$$$$$$$$$$$
+;MMMMMMXMMXMMXXMMMMXXXXMMMMMMMMMMMMMMMMMMMMMMMMMMFXXIIII.....IIIXXXXXII.........IIXXM$M$MXM$MXXMMXMMMMMMMMMMMMXXXIXXIXMI
+                       $$$$$$$$$$$$$$$$$$$$$$$$$                                         $$  $$$$$$$$$$$$$$$$$
+;MXWXNXCXRMMMIIXXXXXIXMMMMMMMMMMMMMMMMMMMMMMM$$$XXIIII........IIIIIXI...........IIIXXMM$MMMXMXXXMMXMMMMMMMMMMMMIXIXMMXIX
+                      $$$$$$$$$$$$$$$$$$$$$$$                                           $ $$$ $ $$$$$$$$$$$$$$$
+;XXXXXXXXXMMXIIIXXIIXJMMMMMMMMMMMMMMMMMMMMMXIII.................IIIII............IIXXM*MMMMMMXJJMMXMMMMMMMMMMMMMXXIXMWWX
+                      $$$$$$$$$$$$$$$$$$$$$                                             $$$ $$$$$$$ $$$$$$$$$$$$
+;XIIIXXXIXMMXIIIXXXXIMMMMMMMMMMMMMMMMMMMMLXXI.....................III............IJJJIX$MMMX$X$ZMMIMMMMMMMMMMMMMMLXXMXII
+                     $$$$$$$$$$$$ $$$$$$$                                             $ $$ $$   $$ $$$$$$$$$$$$$$
+;CXMXIXNXCXMMXIIXXXXMMMMMMMMMMMMMMMMMMMI........................................IJJIXJMMMMMMMXMMMMIMMMMMMMMMMMMMMMLXXEXB
+                    $$$$$$$$$$$$$$$$$$$                                                $$$$$$ $ $   $$$$$$$$$$$$$$
+;MXXXIIXNMXXXIXXXXIMMMMMMMMMMMMMMMMMMLII........................................IJIJLMMMMMMMXMMXMXXMMMMMMMMMMMMMMMMLXSS8
+                   $$$$$$$$$$$$$$$$$$                                                $$ $$$ $ $ $ $ $$$$$$$$$$$$$$$
+;XXXMIINMNMXMXXXXXMMMMMMMMMMMMMMMMMMJ.I.........................................JIJJMMMMMMCMSSMMXMMMMMMMMMMMMMMMMMMMMXIX
+                  $$$$$$$$$$$$$$$$$$                                                 $ $$$$X SS $ $$$$$$$$$$$$ $$$$$
+;NXXMIXXMXMXXXXXIMMMMMMMMMMMMMMMMMMJIX...........................................I.IXDMXZMMMXXXMMMMMMMMMMMMMMMMMMMMMMMXX
+               $$$$$$$$$$$$$$$$$$$                                                  $ $$ $$$ $$ $$$$ $$$$$$$$$$$$$$$$$
+;XXIIXIXIXIXIIIMMMMMMMMMMMMMMMMMMJMXXJ..........................................IJXI.XMMXMMMMXXXMMMMMMMMMMMMMMMMMMMMMMML
+               $$$$$$$$$$$$$$$$$$                                                    $$ $$$ $$$ $$$$$$$$$$$$$ $$$$$$$$$
+;XXXMXXXMXMXMMMMMMMMMMMMMMMMMXMXJXIIII..........................................JJIIJXMMMMMMXXIMMMMMMMMMMMMMMMMMMMMMMMMM
+              $$$$$$$$$$$$$$$$$$                                                    $$$ $$$ $$ 99999 $$$$$$$$ $$$$   $$$
+;XMXXMMMMXXXXMMMMMMMMMMMMMXXXMXJJII.............................................JJIIMXMMZMMMMXIXMMMMMMMJJXMMXXMMMMMMMMMM
+             $$$$$$$$$$$$$$$$$$$                                                   $$$ $ $$ $$  $$$$  $   $$        $$$$
+;XXXXXXXMMXXMMMMMMMMMMMMMMMXXJIXXJJJ.I.........................................IJI.JIMZXXMMMM$ZMMMMMMXXIXMMMMMXMMMMXXXMM
+            $$$$$$$$$$$$$$$$$  $$                                                    $$$  $ $$  $$$            $$$$
+;MMXXXXMXMMMMMMMMMMMMMMMMMMJIIXJJII............................................J.JJXMXXMMMMMMXXMMMJJJFFFMMMMMMIIIXMMMMMM
+         $$$$$$$$$$$$$$$$$$   $                                                     $ $ $ $ $    $       $$$$       $$$$
+;MMXXXXMMMMMMMMMMMMMMMMMMMMXIIIJJ..............................................JI.JXMJXMMMMMMMFFIIIIMMMMMXXIIIMMMMMMMMMM
+       *****$$$$$$$$$$$$$$$  $                                                      $               *****         **** *
+;MXXXXMMMMMJMMMMMMMMMMMMMXIIIILI..............................................IJ.IXJMJXMXMXIJIXXMMMMMMIIIXXMMMMMMXMMMMMM
+      ******$$$$$$$$$$$$$$                                                          $  $ $      XXX        ***   ****  *
+;XXXXMMMMMMJMMMMMMMMMMMMXIJIIIXJJ............................................IJ.JJXMIXJJJJJJXMMMXMXXIIXMXXXMMMMMMMMMMMMM
+     ******$$$$$$$$$$$$$$                                                          $                       ****  ******
+;IXMMMMMMMMJMMMMMMMMMMMM$I.....I..................................................JJJJIIXMMMMMXMIIXMMMMMMMMMMMMMMMMMMMMM
+   ********$$$$$$$$$$$$$                                                                            ********** ***** ***
+;IMMMMMWMWMMMMMMMMMMMMMMML....J.................................................J.I.I.ZMMMMMMIIIMZZMMMMMMMMMMMMMMMMMMMMM
+  **********$$$$$$$$$$$**                                                                          ********************
+;MMMMMMMMMMMMMMMMMMMMMMMMML.....................................................II.XMMMMMI.IXXMMWMMMMMMMMMMMMMMMMMMMMMMM
+ ***********$$$$$$$$$$$***                                                                    *** *********************
+;MMMMMMMMMMMMMMMMMMMMMMMMMM...............I.....................................IMMMMMIIMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+ ***********$$$$$$$$$ ** **                                                               ***********  ****** *** ******
+;MMMWMWMMWMMMMWMMMMMWWMMMMMMML...........II..................................MMMMMMIIXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+ ***********$$$$$$$$ **  *****                                                         ******* ** ************ *** *****
+;MWMMNMWMWMMMMMMMMMWWMMXWMMMMMMMMMLI.IIIIIII..............................IJMMMMMIXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+ **********$$$$$$$$ **** ** ******                                                  ********** *** ** ******************
+;MMNNWWMMWNMMMMMMMWNXWXXWWZMMMMMMMMMMM$IXIII.............................IMMMMM.IXXMMMMWMWWWMWMMWMMWMMMWWMMMMWWMMMMMMMMW
+ **********$$$$$$$  * * ****   *******                                             * ******** ************ * ***********
+;MWMMMWMMWWMMMMMMMWMWIIMWWXIXIWMWMMMMMMMMMMMMMLX......................I.XMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXMMWMWWMWWMMMMMMM
+ **********$$$$$$** * ** **    ***************                                   ***********  ********* ***** **********
+;MWMWWMMMMWMMMMMWMNNNWMWIXXMWMWMXXMWMWMWMMMMMMMMMMMMMMXXLMMMMMMMMMIXXMMMMMFI.JMMMMMMMMXXXMMMMMWMWMMWMMXMMMMMWMWMWWMMMMWW
+ **********$$$$$*** * * - ** * *  * * ***************   YYYYYYYYYY            ******************* *** *** **************
+;MMNWNWNNWWMMMMXWWNMWWXXXMWMNNXXWMMMWNXXMWWMWWMWWMMMMMMMMMMMMMMMMMMMMMMM.IXMMMMXXMMMMMMMMMMMWXIXMXXMMMIIMWWMMMMMMMMMMWMM
+           $$$** * **** *** ** *** ** * ** *** * ******************               *********** -****** --* ************ *
+;MMWWWMNMWMMMMWMMMXMWXNWNWMMWIIWMMMMXXIWWMWNMMMMNNNMWMMWMMMMMMMMMMMMMMFIIMMMMMIXXMMMMMMMMMMMMXMMXXMXXMMXWMWWMMMWWNNNMMMM
+ ****   *  $$$*** *** * * ** --* * *** ***  *** * **  *  **********      ****  *********************** *** *********  *
+;WMMMWNWNMMWMMMMXMMMMXMMMMMXIXMMMMMXIIWWWMMXNNWXXWMWWWXXNWWWMMMZMNMXIXMMMMXMMMXXMMMMMMMWWMWMMMXMMMXIXMMMMMMMWMWMWMMWWMWW
+ ************** * *** ** ** - * ***   *** ** * *  *** ** * *** ** **-  *** **** ************ *** ** ** *  ******** * *
+;NWWMMNWMMNWMMMNXMMMXMMMMMMXMMMMMMXXIWMWWIWWMMMWWWIIXWMMWMMMMXMMNNNMMMMMMMMMMNMNMNMMNMMNNMWXMNXMMXXMMMMMWWMMMMMNMNMXXXMM
+ ****************** *  *** **  *** *  ***  * ** **   **** **       *****   ** ********** ***** *** * ***  *******
+;MWWMWMWMWWMMMMMMMMMXMMMMMMXMMMMMMXXMMMMMMIMMMIMMMWWXMMWWWMMMMIXXMXXIIXMMWMWMMMMMWMWMMMWWMMMXMMMXXXMMMMMXXMMMMXNXNMMMXXX
+ ************* * * ** ****  ******$ * **  -   *+**     *  * * -* *     ******************** *** **** ***   ****  * *
+;WMMMMMWWMWMMMMMMMMMMMMMMMMXMMMMMXMMMWWXMMMIMMMWMWMWNMWNMMMMXIXMMIIXMMMMMMMMMMMMMMMMMNNM$MMNMMMXMXMXMMMMMMXMMNWMWXXXXXXX
+ ** *****  **** *** *** *** ****    ***       ***  * $$ **  *  **- ** **************** *$* * ** **  ** *****  *   *
+;MWNMWMWMMMMMMMMMMMMMMMMMMMMMMMMWMMMMMMXXMMMXMMMMWXWMMMWMMMIIMMXXMMMMMMMMMMMMMMMMMMMMMMWNMMMMMWWMMWMMMWXXMXXXXZZZIIIIIXM
+ * *** * * ********************  ***  ** *** ***  *** * * *- **   ****************** **** **** * * *   *** *    *
+;MMMMMMWMWMWMWWMMNMWWMMNNMMMMMMMMMMMMMMXMMMXMMMMMXMWMWMMMMXMMMMXXWWMWMWMWMMWMMMWWMWMMWNMXMMXMMMMMMNMMMMWMXXXXMMMZZIIIIXM
+ * **** * * *******************  ****** **  ***   ** ***   ****   **************** * * *** ******** **** ***      *  -
+;MMMMMMMMMMWNWNWMMMMZMNWMMMWMMMMMMMMMMMXMMXMMMMMXMWMWMMWWXMMMXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXXZZIIXXMMMMMMIX
+ ** ******************************** *  ** **  * *   **   **  **   *********** ** ******** ******** ****     -     *
+;WNWWMMMWMWMWMWWWWWWMMMMMMMMMMMMNNWMWWMMMWMWMMMWWMMMMMMNWMMXMMMXMMMMMMMMMMMMMNZXMMMMMMMMMMMMMMMMMMMMMXMXXZIIIZXMMMIXXIMN
+ * ******************** * *****  ****  ******** ** ***  ***  *   *********** *** ** ***** ********** *      -*    -    *
+;NWMMWNMMMMMNMMNMWWNNMMMMMWMNWMMMMMMMMWMMWMMWWMMWMMMWMNMMMMMMXXMMMMMMMMMMMMMMMMMMMMNNNMMMMMMMMMMMMXXXXXZZMMMXXXMXMXMMMMM
+ ********************************************   **** *  *** *  *********** ** ** *************** ** ***  **    *
+;MMMMNWNWMMWMNWMMNWMWWWMNWMMWNWMMMWMMMWNMWNMMWWWMWWMMMMMMMXIMMMMMMMMMMMMMNMZMMNMNMMMMMMMMNMNMNWWMMMMXXZMXXXMXXXXMMMMMMMM
+ ********************  **** ** * *** *************** * ** *   *********** **** * ******  ***********   *  *   *  ***  **
+;MNMMNWWWMWWMWMNMMMWNWNNNMMNNMWWMWWMMWWMMMWWNMMMWWWMMWWMXXMMMMMMMMWNWMMMMMMMMXXMMMMMMMMMMMMMMMWWMXZMMMMMXXXMXXXMMMWMMMMM
+ *********************** * * * * ******************* ***      ************ **** ******* **************            ** ***
+;MMWWMMMMWMNWWNZNNMMMMMMMMMMMMWWMNMMWWNNMWWWMMNMMMNWNMXIMMMMMMMMMMMMMMMMMMMMXXMMMMMMMMNMNMNWNWMXMXWMWXWXXXXMMMXMMMMMMMMM
+ ** *********************** * ** *** * ** ******* * **   * **************************************** **          *** ****
+;MMMMMMMMMMNMWNMWNMWNNNMWWMMMNWNMMNWWWNWWMMMWNWMMMNWMXMMMMMMMMMMMMMMMMMMWMWMMMMMMMMMMMMMMMMWWNNZZXXXXMXXXMMMMMXMMMMMWWWM
+ ***** *********************** ** *  *** *   ****  **  ********************** ******  ***************       * * ********
+;WNWNWMWNWWNWNMWNMWWNMMMWMMMMMWWNWWMMNWWMNNMWWNMMWWNMMMMMMMMMMMMMNZWWWWWMMMMMWWWWMMWMWMWMMMMMMXXWWXMMMXMXXWWMWMMMMMMMWMW
+ *********************** ***** **** ****** ** ****  * ************* **** * *** ** * ****************    * * ************
+
+
+
+
+                                                                                                 MONA LISA  BY  DE VINCI
+ DE VINCI  1452-1519
+
+
+

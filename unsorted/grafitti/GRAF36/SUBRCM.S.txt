@@ -1,0 +1,37 @@
+* THIS SUBROUTINE SETS UP A COMMAND-KEY MASK IN THE WORKSTATION DTF (BYTES 38-3B).
+*
+*   MOVE  #1   DTF+3B
+*
+*   #1 = 4-BYTE INPUT FIELD:
+*        BYTE 1: BIT 1 (X'40') ON  = USE THIS MASK
+*                BIT 1 (X'40') OFF = USE MASK IN FORMAT
+*        BYTE 2: BITS 0-7 = CMD1-8
+*        BYTE 3: BITS 0-7 = CMD9-16
+*        BYTE 4: BITS 0-7 = CMD17-24
+*
+* NOTE: THIS SUBROUTINE ALTERS THE KEY MASK ONLY -- ENABLE/DISABLE IS SPECIFIED
+*       IN THE FORMAT.
+*
+SUBRCM   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         ALC   @RTN(2,1),@0003
+         L     2(,2),2
+         MVC   @WRK(4,1),0(,2)
+         L     @IOCB(,1),2
+         L     5(,2),2
+$001     CLI   0(,2),X'C0'
+         JE    $002
+         L     9(,2),2
+         J     $001
+$002     SBN   X'38'(,2),X'40'
+         TBN   @WRK-3(,1),X'40'
+         JT    $003
+         SBF   X'38'(,2),X'40'
+$003     MVC   X'3B'(3,2),@WRK(,1)
+         L     @RTN(,1),X'10'
+@0003    DC    XL2'03'
+@RTN     EQU   X'FF'
+@WRK     EQU   X'FD'
+@IOCB    EQU   X'99'
+         END

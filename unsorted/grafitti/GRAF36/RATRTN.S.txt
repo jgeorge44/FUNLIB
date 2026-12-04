@@ -1,0 +1,86 @@
+0001 H                                      1                             RATRTN
+0002 FKEYBOARDIP         79            KEYBORD
+0003 FCRT     O         132            CRT
+0004 E                    DISP    1   3 79
+0005 E                    CF         99  7 0
+0006 C                     SET01                     KG
+0007 C           DISP,1    KEY01          INVEST  90
+0008 C   KG                SETON                     LR
+0009 C   KG                GOTO END
+0010 C                     SETON                     99
+0011 C                     Z-ADD0         CF
+0012 C           DISP,2    KEY01          PERIOD  20
+0013 C                     Z-ADD0         X       20
+0014 C           TAG1      TAG
+0015 C           X         ADD  1         X
+0016 C           X         COMP PERIOD               21
+0017 C  N21      X         SET01
+0018 C  N21      DISP,3    KEY01          CF,X
+0019 C  N21                GOTO TAG1
+0020 C                     Z-ADD1.0000    RATE   114
+0021 C                     Z-ADD0         X
+0022 C           TAG2      TAG
+0023 C           RATE      ADD  .0005     RATE
+0024 C           RATE      COMP 4.0000               31  31
+0025 C   31                GOTO END
+0026 C           TAG3      TAG
+0027 C           X         ADD  1         X
+0028 C           X         COMP PERIOD               41
+0029 C   41                GOTO TAG4
+0030 C                     EXSR POWER
+0031 C           CF,X      DIV  XRATE     WORK   112H
+0032 C           WORK      ADD  CURR      CURR   112
+0033 C                     GOTO TAG3
+0034 C           TAG4      TAG
+0035 C           CURR      COMP INVEST               51  50
+0036 C   51      RATE      SUB  1         PREVRT 114
+0037 C   51      PREVRT    MULT 100       PRTPRV  92
+0038 C   51                Z-ADDCURR      PREV   112
+0039 C   51                Z-ADD0         CURR
+0040 C   51                Z-ADD0         X
+0041 C   51                GOTO TAG2
+0042 C           RATE      SUB  1         PRATE  114
+0043 C           PRATE     MULT 100       PRTRAT  92
+0044 C                     XFOOTCF        TCF     90
+0045 C           END       TAG
+0046 CSR         POWER     BEGSR
+0047 CSR                   Z-ADDRATE      XRATE  156
+0048 CSR         START     TAG
+0049 CSR         Y         ADD  1         Y       20
+0050 CSR         Y         COMP X                        21
+0051 CSRN21      XRATE     MULT RATE      XRATE
+0052 CSRN21                GOTO START
+0053 CSR                   Z-ADD0         Y
+0054 CSR                   ENDSR
+0055 OCRT     D  301   99NLR
+0056 O                                   18 'INITIAL INVESTMENT'
+0057 O                         INVESTJ   33
+0058 O                                   56 '     NUMBER OF PERIODS'
+0059 O                         PERIOD    60
+0060 O        D  2     99NLR
+0061 O                                    9 'CASH FLOW'
+0062 O                         CF,1  K   22
+0063 O                         CF,2  K   33
+0064 O                         CF,3  K   44
+0065 O                         CF,4  K   55
+0066 O                         CF,5  K   66
+0067 O                         CF,6  K   77
+0068 O        D  2     99NLR
+0069 O                         CF,7  K   22
+0070 O                         CF,8  K   33
+0071 O                         CF,9  K   44
+0072 O                         CF,10 K   55
+0073 O                         CF,11 K   66
+0074 O                         CF,12 K   77
+0075 O        D  3     99NLRN31
+0076 O                                   11 'APPROXIMATE'
+0077 O                                   36 'INTERNAL RATE OF RETURN='
+0078 O                      N50PRTPRVJ   50
+0079 O                                   51 '%'
+0080 O                       50PRTRATJ   50
+0081 O        D  1     99NLR 31
+0082 O                                   24 'RATE EXCEEDS 300.00%    '
+**
+ENTER THE INITIAL INVESTMENT          CMD 7 TO END JOB
+ENTER THE NUMBER OF PERIODS. MAXIMUM = 99.
+ENTER THE PERIODIC CASH FLOW

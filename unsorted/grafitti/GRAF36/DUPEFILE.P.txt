@@ -1,0 +1,23 @@
+*   PARM 1    INPUT FILE NAME
+*   PARM 2    OUTPUT FILE NAME
+*   PARM 3    USE ACTUAL OR ALLOCATED RECORD SIZE
+*   PARM 4    DELETE OUTPUT FILE  IF ON DISK PRIOR TO COPY
+*
+// * 'DUPEFILE PROCEDURE EXECUTING'
+//  IF DATAF1-?1? GOTO SKIP
+*
+// * '* * *   ERROR   file  ?1?  is not on disk'
+// PAUSE
+// RETURN
+*
+// TAG SKIP
+*
+//  IF ?4?/D  IF DATAF1-?2?  DELETE ?2?,F1
+*
+// * 'Input file = ?1?     Output file = ?2?      ?3?'
+//  LOAD $COPY
+//  FILE   NAME-COPYIN,LABEL-?1?,DISP-SHR
+//  FILE  NAME-COPYO,LABEL-?2?,RECORDS-?F'?3'S'?,?1?'?
+// RUN
+// COPYFILE OUTPUT-DISK
+// END

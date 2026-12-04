@@ -1,0 +1,41 @@
+0001 H                                                                    BANKPR
+0002 FAMOUNTS ID     10  10            KEYBORD                            BANKPR
+0003 FREPORT  O      45  45            PRINTER                            BANKPR
+0004 C  N40                KEY01          PRINC   92                      BANKPR
+0005 C  N40                KEY02          ANNINT  43                      BANKPR
+0006 C  N40                KEY03          DEPOST  82                      BANKPR
+0007 C  N40                KEY04          NUMBNO  40                      BANKPR
+0008 C                     SETON                     40LR                 BANKPR
+0009 C                     MOVE PRINC     PRINC1  92                      BANKPR
+0010 C           ANNINT    DIV  12        MOINT   76H                     BANKPR
+0011 C           1         ADD  MOINT     FACTOR  76                      BANKPR
+0012 C           START     TAG                                            BANKPR
+0013 C           1         ADD  COUNT     COUNT   40                      BANKPR
+0014 C           PRINC     MULT FACTOR    PRINC                           BANKPR
+0015 C           DEPOST    ADD  PRINC     PRINC                           BANKPR
+0016 C           COUNT     COMP NUMBNO                   99               BANKPR
+0017 C  N99                GOTO START                                     BANKPR
+0018 C   99      DEPOST    MULT NUMBNO    TOTDEP  92                      BANKPR
+0019 C   99      PRINC     SUB  PRINC1    INT     92                      BANKPR
+0020 C   99      INT       SUB  TOTDEP    INT     92                      BANKPR
+0021 OREPORT  D 3      99                                                 BANKPR
+0022 O                         PRINC11   32 '$'                           BANKPR
+0023 O                                   20 'STARTING BALANCE'            BANKPR
+0024 O        D 1      99                                                 BANKPR
+0025 O                         ANNINT1   32                               BANKPR
+0026 O                                   20 'ANNUAL INTEREST RATE'        BANKPR
+0027 O        D 1      99                                                 BANKPR
+0028 O                         DEPOST1   32 '$'                           BANKPR
+0029 O                                   20 'MONTHLY DEPOSIT'             BANKPR
+0030 O        D 1      99                                                 BANKPR
+0031 O                         NUMBNO1   32                               BANKPR
+0032 O                                   20 'NUMBER OF MONTHS'            BANKPR
+0033 O        D 3      99                                                 BANKPR
+0034 O                         PRINC 1   45 '$'                           BANKPR
+0035 O                                   23 'AFTER     MONTHS, YOUR'      BANKPR
+0036 O                                   34 'BALANCE IS'                  BANKPR
+0037 O                         COUNT Z   10                               BANKPR
+0038 O        D 1      99                                                 BANKPR
+0039 O                         INT   1   45 '$'                           BANKPR
+0040 O                                   18 'AMOUNT OF'                   BANKPR
+0041 O                                   34 'INTEREST EARNED'             BANKPR

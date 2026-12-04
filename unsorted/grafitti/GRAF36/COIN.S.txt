@@ -1,0 +1,46 @@
+0001 H      16                                                            COIN
+0002 F*                                                                   COIN
+0003 F*TO SIMULATE THE FLIPPING OF A COIN BY USING A RANDOM NUMBER GENERATCOIN
+0004 F*IF THE RANDOM NUMBER IS BETWEEN 0&4 IT IS CONSIDERED TAILS         COIN
+0005 F*IF THE RANDOM NUMBER IS BETWEEN 5&9 IT IS CONSIDERED HEADS         COIN
+0006 F*                                                                   COIN
+0007 FKEYBORD IP         79            KEYBORD                            COIN
+0008 FCRT     O          79            CRT                                COIN
+0009 E                    RN          6  1 0             RANDOM NBR ARRAY COIN
+0010 E                    X       1   2 79               KEYBORD PROMPTS  COIN
+0011 IDATA        DS                                                      COIN
+0012 I                                        1   63RANDOM                COIN
+0013 I                                        1   6 RN                    COIN
+0014 C           START     TAG                                            COIN
+0015 C   98                EXCPT                                          COIN
+0016 C           X,1       SET01                     KG                   COIN
+0017 C           X,2       KEY01          FLIPS   60                      COIN
+0018 C   KG                SETON                     LR    END OF JOB     COIN
+0019 C   KG                GOTO ENDCAL                                    COIN
+0020 C           LOOP      TAG                                            COIN
+0021 C                     EXSR RANDOM                                    COIN
+0022 C           RDMNUM    COMP 4                    101111HEADS OR TAILS COIN
+0023 C   10      HEADS     ADD  1         HEADS   60                      COIN
+0024 C   11      TAILS     ADD  1         TAILS   60                      COIN
+0025 C           FLIPS     SUB  1         FLIPS        9898               COIN
+0026 C  N98                GOTO LOOP                                      COIN
+0027 C   98                GOTO START                                     COIN
+0028 C           ENDCAL    TAG                                            COIN
+0029 C* RANDOM NUMBER GENERTOR                                            COIN
+0030 CSR         RANDOM    BEGSR                                          COIN
+0031 CSR                   TIME           TIME    60       GET TIME       COIN
+0032 CSR         CTR       SUB  1         CTR        99                   COIN
+0033 CSRN99                Z-ADD99999     CTR     50                      COIN
+0034 CSR         CTR       MULT TIME      TIME                            COIN
+0035 CSR                   MOVE TIME      RANDOM                          COIN
+0036 CSR         RANDOM    MULT RANDOM    RANDOM                          COIN
+0037 CSR                   XFOOTRN        RDMNUM  10       RANDOM NBR     COIN
+0038 CSR                   ENDSR                                          COIN
+0039 OCRT     E  2        98                                              COIN
+0040 O                                    6 'HEADS '                      COIN
+0041 O                         HEADS JB  16                               COIN
+0042 O                                   25 'TAILS '                      COIN
+0043 O                         TAILS JB  35                               COIN
+**
+ENTER THE NUMBER OF COIN FLIPS
+OR CMD 7 TO END JOB

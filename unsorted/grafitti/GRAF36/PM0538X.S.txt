@@ -1,0 +1,116 @@
+0001  /TITLE PM0538 - GENERATE SENDING JCL FOR LIBRARY MEMBERS
+0002 H      14                                     01                     PM0538
+0003 F* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+0004 F*                                                           *
+0005 F*    FUNCTION - GENERATE PROC WITH JCL FOR TRANSMITTING     *
+0006 F*       LIBRARY MEMBERS TO OTHER S/34'S                     *
+0007 F*                                                           *
+0008 F*  CHANGED G DUNCAN 07/06/81 TO USE TWO 5409 STEPS          *
+0009 F*    INSTEAD OF USING UT2400 AND 1 5409 STEP                *
+0010 F*                                                           *
+0011 F*  CHANGED P WINTER 02/23/82 TO USE TRANSMIT TO MULTIPLE    *
+0012 F*    DESTINATIONS INSTEAD OF JUST ONE.                      *
+0013 F*                                                           *
+0014 F*                                                           *
+0015 F*  CHANGED G DUNCAN 03/18/82 TO ROUTE 5409 STATS TO CLASS   *
+0016 F*    Q                                                      *
+0017 F*                                                           *
+0015 F*  CHANGED G DUNCAN 01/20/83 TO PUT OUT AQI TRAN CODE WHEN  *
+0016 F*    TRANSMITTING LIBRARY MEMBERS                           *
+0017 F*                                                           *
+0018 F* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+0019 FWKSTN   CP        200            WORKSTN
+0020 FJCL     O      80  80            DISK
+0021 E                    AR      1  13 60               JCL STMTS
+0022 E                    DTX        21  9               DESTINATION TABLE
+0023 IWKSTN   NS
+0024 I                                        1 189 DTX
+0025 I           UDS
+0026 I                                        1   2 WS
+0027 I            DS
+0028 I                                        1   9 DTG
+0029 I                                        1   8 DEST
+0030 I                                        9   9 GO
+0031 C   04                GOTO TG005
+0032 C                     SETON                     0104
+0033 C                     EXCPT
+0034 C                     SETOF                     01
+0035 C                     GOTO TG100
+0036 C           TG005     TAG
+0037 C                     SETON                     02
+0038 C                     Z-ADD1         X       20
+0039 C           TG010     TAG
+0040 C                     MOVE DTX,X     DTG
+0041 C           GO        COMP *BLANK               07
+0042 C   07                EXCPT
+0043 C           X         COMP 21                     06
+0044 C                     ADD  1         X
+0045 C   06                GOTO TG010
+0046 C                     SETOF                     0204
+0047 C                     SETON                     03
+0048 C                     EXCPT
+0049 C                     SETOF                     03
+0050 C                     SETON                     LR
+0051 C           TG100     TAG
+0052 OWKSTN   D        04
+0053 O                                   K4 'FMT1'
+0054 OJCL     E        01
+0055 O                                   23 '// COPY LIBRARY-P,NAME-'
+0056 O                                   30 'JCLMRJE'
+0057 O        E        01
+0058 O                         AR,1      60
+0059 O        E        01
+0060 O                         AR,2      60
+0061 O        E        01
+0062 O                         AR,13     60
+0063 O        E        01
+0064 O                         AR,3      60
+0065 O        E        01
+0066 O                         AR,4      60
+0067 O                         WS        12
+0068 O        E        01
+0069 O                                    2 '/*'
+0070 O        E        01
+0071 O                         AR,5      60
+0072 O        E        01
+0073 O                         AR,6      60
+0074 O*
+0075 O        E        02
+0076 O                         AR,7      60
+0077 O                         X          8
+0078 O        E        02
+0079 O                         AR,13     60
+0080 O        E        02
+0081 O                         AR,8      60
+0082 O                         DEST      45
+0083 O        E        02
+0084 O                         AR,9      60
+0085 O                         DEST      45
+0086 O        E        02
+0087 O                         AR,10     60
+0088 O*
+0089 O*
+0090 O        E        03
+0091 O                         AR,11     60
+0092 O        E        03
+0093 O                         AR,12     60
+0094 O        E        03
+0095 O                                    2 '//'
+0096 O        E        03
+0097 O                                    6 '.. END'
+0098 O        E        03
+0099 O                                    7 '// CEND'
+**  ARRAY 'AR' JCL ARRAY
+//S34TRAN  JOB  2510,MSGCLASS=Q,CLASS=O
+//STEP1    EXEC PR5409,PARM=(L,NOLIST)
+//IN       DD  DATA
+.. R NAME-WSPM05,CMD-N,TYPE-D
+//OUT    DD  DSN=S34TRAN,DISP=(NEW,CATLG,DELETE),UNIT=SYSDA,
+//         SPACE=(CYL,5),DCB=(RECFM=FB,BLKSIZE=800,LRECL=80)
+//STEPXX   EXEC PR5409,PARM='L,NOLIST,XMIT=(S34MOVE,I,,,8)'
+//SYSCTL   DD   SYSOUT=(B,,AQQ),DEST=XXXXXXXX
+//SYSPUNCH DD   SYSOUT=(B,,AQQ),DEST=XXXXXXXX
+//IN       DD   DSN=S34TRAN,DISP=OLD,DCB=LRECL=8
+//STEP99   EXEC  PGM=IEFBR14
+//IN       DD   DSN=S34TRAN,DISP=(OLD,DELETE,DELETE)
+//STATS    DD   SYSOUT=Q

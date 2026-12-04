@@ -1,0 +1,17 @@
+// MEMBER USER1-BATL
+// * 0100
+// * 0010
+// * 0020
+// * 0011
+// * 0012
+// * 0014
+// * 0016
+// * 0018
+// * 0019
+// * 0022
+// * 0030
+// * 0040
+// LOAD BATTLE
+// WORKSTN UNIT-?WS?,SYMID-?WS?
+// WORKSTN UNIT-?R'0100'?,SYMID-W4
+// RUN

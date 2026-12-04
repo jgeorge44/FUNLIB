@@ -1,0 +1,130 @@
+00010
+00020
+00030
+00040
+00050                                                                                         A    SSSSS     H     H
+00060                                                                       CCCCC  RRRR      A A   S         H     H
+00070                                                                       C     R   R     A   A  S         H     H
+00080                                                                    O C      R  R      AAAAA    SSSS   HHHHHHH
+00090                                                                    O C      R R      A     A       S  H     H
+00100                                                                    O C      R  R    A      A  SSSS    H     H
+00110                                                                    O  CCCCC R   R   A
+00120                                                                 OOO              R
+00130                                                              OOOO O
+00140                                                           OOOO O O
+00150                                                        OOOO O O O O
+00160                                                      OOO O O O O O                               XX
+00170                                                    OO O O O O O O O                             X  X
+00180                                                  OO  O O O O O O O                             X O XXX
+00190                                                   OOOOO O O O O O O                           X O  OO XXX
+00200                                                    OOO O O O O O O                           X O X  OOO XXX
+00210                                                 OOO O O O O O O O O                         X O XXXXXX  OO  X
+00220                                               OO O O O O O O O O OO                       XX O XXXXXXXXXX OO XX
+00230                                            OOOO O O O O O O O O OO                       X  O XXXXXXXXXXXXX OO XX
+00240                                           OOOOOO O O O O O O O O O                      X  O XXXXXXXXXXXXXXXX OO X
+00250                                              OO O O O O O O O O OXX                    X O XXXXXXXXXXXXXXXXXXXX  O
+00260                                             XX O O O O O O O XXXXXX                   XXO XXXX   XXXXXXXXXXXXXX  O
+00270                                             XXXXXXO O O OXXXXXXXXXX                  X O XXXXXXXX XXXXXXXXXXXXX O
+00280           OOOOOOO                           XXXXXXXXXXXXXXXXXXXXXXXXXX             XX O X   XXXXXXXXXXXXXXXXX  O X
+00290          O       O                          XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX     XX  O X      XXXXXXX   XXXX  O X
+00300         O         O                          XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  XXX   O X           XXXXX X X  O X
+00310         O         O                           XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO O O O O X    XX      XXXXXXX OO X
+00320          OO      O                            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXOO O O O OX     XXX      XXXX O XX
+00330            OOOOOO OOOOOOOOOOO                   XXXXXXXXXXXXXXXXXXXXXXXXXXXXO O O O O OX      XXXX    XX O X
+00340                 OO           O                    XXXXXXXXXXXXXXXXXXXXXXXXXX O O O O O OX            X  O X
+00350                O             O                      XXXXXXXXXXXXXXXXXXXXXXXXX O O O O O  X          X O OX
+00360               O              O                         XXXXXXXXXXXXXXXXXXXXXX O O O O O O OXXX   XXXX O X
+00370               O             O                             XXXXXXXXXXXXXXXXXXXXXXO O O O O O OXXXO O O X
+00380                O           O       F                       XXXXXXXXXXXXXXXXXXXXXXXXO OXO O O O O O O X
+00390                 OO       OO       F FF                     O O XXXXXXXXXXXXXXXXXXXXXXXXXO O O O O O O XXX
+00400                   OOOOOOO      FFF    FFF                 O O OXXXXXX        XXXXXXXXXXX O O O O O O O O X
+00410                              FF          FF             OO O O XXXX                XXXXXXXO O O O O O O O XX
+00420                           FFF  FF          FFF         OO O O OXXXX                  XXXXXXX O O O O O OXXXX
+00430                       FFFF       FFF                  OO O O OXXXXX                    XXXXXXXX O O OXXXXXXXX
+00440                   FFFF              FF              OOO O O O XXXXX                      XXXXXXXXXXXXXXXXXXXXX
+00450                                       F            O O O O O XXXXXXXX                     XXXXXXXXXXXXXXXXXXXXX
+00460                                                   O O O O O OXXXXXXXXX                    XXXXXXXXXXXXXXXXXXXXXX
+00470                                                  O O O O O OXXXXXXXXXXX                    XXXXXXXXXXXXXXXXXXXXXX
+00480                                                 O O O O O O XXXXXXXXXXXX                   XXXXXXXXXXXXXXXXXXXXXX
+00490                                                O O O O O O XXXXXXXXXXXXXX                  XXXXXXXXXXXXXXXXXXXXXX
+00500                                               O O O O O O XXXXXXXXXXXXXXXXXXX             XXXXXXXXXXXXXXXXXXXXXXXX
+00510                                              O O O O O O XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00520                                              OO O O O O OXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00530                                             OO O O O O OXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00540                                             O O O O O O XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00550                                             OO O O O O XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00560                                             O O O O O OXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00570                                              O O O O O OX X  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00580                                             O O O O O OX    X XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00590                                              O O O O OX            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+00600                                            O O O O OX              XXXXXXXXXXXXXXXXXXXXXXXXXXOXXXXXXXXXXXXXXXXXXX
+00610                                              O O O OXOO            XXXXXXXXXXMMMMMMXXXXXXXXXX XXXXXXXXXXXXXXXXXXX
+00620                                             O O OOXXO O OO         XXXXXXXXXM  O O MMXXXXXXX OXXXXXXXXXXXXXXXXXXX
+00630                                              O OXXO O OOO OOO        XXXXXXM  O O O MXXXXX O  XXXXXXXXXXXXXXXXXXX
+00640                                               OXO O O O O O OOOOOOO      XMO O O O OMXXXX O O XXXXXXXXXXXXXXXXXXX
+00650                                              XXO O O O O O O OOO O        M   O O O OMMMMMMMXOXXXXXXXXXXXXXXXXXXX
+00660                                               O O O O O O O O O O O        M   O O O O O O OMMMMMXXXXXXXXXXXXXXXX
+00670                                              O O O O O O O O O O O          M O O O O O O O O O OMXXXXXXXXXXXXXXX
+00680                                             O O.XXXXXXX.O O O O O OOOO       MMMMM O O O O O O O OMMXXXXXXXXXXXXX
+00690                                             XXXXXXXXXXXXXX.O O O O O OOO OO      MMOO O O O O O O O MXXXXXXXXXXXX
+00700                                            XXXXXXXXXXXXXXXXXO O O O O O O OOOO    OMM MMOO O O O O OMXXXXXXXXXXXX
+00710                                           XXXXXXXXXXXXXXXXXXXXOO O O O O O O OOOO   OMO MMM O O O O OMXXXXXXXXXXX
+00720                                           XXXXXXXXXXXXXXXXXXXXXXO O O O O O O O OO O O OMO M O O O O MXXXXXXXXXXX
+00730                                          XXXXXXXXXXXXXXXXXXXXXXXXO O O O O O O O O  O O O O M O O O OMXXXXXXXXXX
+00740                                          XXXXXXXXXXXXXXXXXXXXXXXXXO O O O O O O OO O O O O O M O O OOMXXXXXXXXX
+00750                                          XXXXXXXXXXXXXXXXXXXXXXXXX O O O O O O O O  O O O O O MO OMMMXXXXXXXXX
+00760                                          XXXXXXXXXXXXXXXXXXXXXXXXXX O O O O O O O    O O O O O MOM O O O O O X
+00770                                          XXXXXXXXXXXXXXXXXXXXXXXXXXO XXXXXXXXXXXXXX O O O O O O MO  O O O O O X
+00780                                          XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO O O O O O O O O O O O O O X
+00790                                          XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX O O O O O O O O O O O O O O X
+00800                                          XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO O O O O O O O O O O O O O O X
+00810                                          XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX O O O O O O O O O O O O O O O
+00820                                         XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO O O O O O O O O O O O O O O O
+00830                                         XXXXXXXXXXXXXXXXXXXXXXXXXOXXXXXXXXXXXXXXXXX O O O O O O O O O O O O O O O
+00840                                         XXXXXXXXXXXXXXXXXXXXXXXXXO XXXXXXXXXXXXXXXXO O O O O O O O O O O O O O O O
+00850                                       XXXXXXXXXXXXXXXXXXXXXXXXXXO OXXXXXXXXXXXXXXXX O O O O O O O O O O O O O O O
+00860                                     XXXXXXXXXXXXXXXXXXXXXXXXXXXO O XXXXXXXXXXXXXXXXO O O O O O O O O O O O O O O O
+00870                                    XXXXXXXXXXXXXXXXXXXXXXXXXX O O OXXXXXXXXXXXXXXXX O O O O O O O O O O O O O O O
+00880                                  XXXXXXXXXXXXXXXXXXXXXXXXXXX 0 0 0 XXXXXXXXXXXXXXXXO O O O O O O O O O O O O O O O
+00890                                 XXXXXXXXXXXXXXXXXXXXXXXXX.O O O O OXXXXXXXXXXXXXXXX O O O O XXX O O O OXXXXXX O O
+00900                                XXXXXXXXXXXXXXXXXXXXXXXXXX  O O O O XXXXXXXXXXXXXXXXO OXX OXX  XO O OXXX      X O O
+00910                               O O O O O O OXXXXXXXXXXXXX    O O O  XXXXXXXXXXXXXXXXXXX XXX    X OXXX          X O
+00920                              O O O O O O O XXXXXXXXXXX       OOO   XXXXXXXXXXXXXXXX    X      XXX             XO O
+00930                             O O O O O O O O XXXXXXXX               XXXXXXXXXXXXXXX            X                XO
+00940                            O O O O O O O O OXXXXXX                 XXXXXXXXXXXXXXX                             X X
+00950                           O O O O O O O O O OXXX                   XXXXXXXXXXXXXXX                             X X
+00960                          O O O O O O O O O O OX                    XXXXXXXXXXXXXXX                              X
+00970                          OO O O O O O O O O OO         OOOOOOOO    XXXXXXXXXXXXXX
+00980                         OO O O O O O O O OOO          O O O O OO   XXXXXXXXXXXXXX
+00990                         O O O O O O O O OO            OO O O O OOO XXXXXXXXXXXXX
+01000                        O O O O O O O OOO              O O O O O O OXXXXXXXXXXXXX
+01010                        OO O O O O O OO                OO O O O O O XXXXXXXXXXXXX
+01020                       OO O O O O O O                   OO O O O O OXXXXXXXXXXXXX
+01030                       O O O O O O O                     OO O O O O XXXXXXXXXXXXX
+01040                       OO O O O O O                       OO O O O OXXXXXXXXXXXXX
+01050                       O O O O O O                         OO O O XXXXXXXXXXXXXX
+01060                      O O O O O O                           OO O O XXXXXXXXXXXXX
+01070                      OO O O O O                            O O O O XXXXXXXXXXXX
+01080                     OO O O O O                              O O O OXXXXXXXXXXXX
+01090                    OO O O O                                  OOO O XXXXXXXXXXX
+01100                  O O O O O O                                   OOO XXXXXXXXXX
+01110                OO O O O O OO                                      O   XXXXXX
+01120               OO O O O O O O
+01130              OO O O O O O O
+01140             OO O O O O O OO
+01150            OO O O O O O O O            PPPPPPPPP
+01160           OO O O O O O O OO         PPP       P
+01170          OO O O O O O O OO       PPP       PPPP
+01180         OO O O O O O O OO        P      PPP
+01190        OO O O O O O O OO         P  PPPP                W
+01200       O O O O O O O O OO         PPP          OOOOO     W
+01210       O O O O O O O OO           P          OO     O   W    WWW   W
+01220      O O O O O O O OO           P          O       O  W   WW W   W
+01230       O O O O O O OO            P         O      OO   W WW   W WW
+01240        O O O O O O              P         O     O    WWW    W W
+01250         OOOOOOOO                           OOOOO    WW     WWW
+01260                                                            W    .
+01270
+01280
+01290
+01300

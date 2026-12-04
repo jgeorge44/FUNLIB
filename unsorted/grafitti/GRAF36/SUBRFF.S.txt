@@ -1,0 +1,24 @@
+* THIS SUBROUTINE CHANGES AN INPUT FIELD INTO ITS "TWO'S COMPLEMENT" EQUIVALENT --
+*   ALL BITS ARE "REVERSED" ('ON' ARE SET 'OFF'; 'OFF' ARE SET 'ON').
+*   THE RESULT CAN BE USED AS A "DESCENDING" KEY.
+*
+* PARM1 = FIELD TO BE CHANGED
+SUBRFF   START
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD1(3,1),2(,2)
+         MVI   @FLD1-3(,1),0
+         LA    3(,2),2
+         ST    @RTN(,1),2
+         L     @FLD1(,1),2
+         S     @FLD1-2(,1),2
+$001     MVC   $002+1(1),0(,2)
+         MVI   0(,2),X'FF'
+$002     SBF   0(,2),0
+         LA    1(,2),2
+         SLI   @FLD1-2(,1),X'01'
+         JNL   $001
+         L     @RTN(,1),X'10'
+@RTN     EQU   X'FF'
+@FLD1    EQU   X'FD'
+         END

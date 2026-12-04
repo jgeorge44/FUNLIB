@@ -1,0 +1,124 @@
+0001 H      16                                                            SCM010
+0002 FKEYBOARDIP         79            KEYBORD                            SCM010
+0003 FCRT     O          79            CRT                                SCM010
+0004 FREPORT  O         132     OF     PRINTER                            SCM010
+0005 E                    X       1   4 79                                SCM010
+0006 C   99                SETOF                     98    FIRST          SCM010
+0007 C  N99                SETON                     9899  TIME           SCM010
+0008 C           RETRY     TAG                                            SCM010
+0009 C                     SET01                     KG                   SCM010
+0010 C           X,1       KEY01          NAME    8        FILE NAME      SCM010
+0011 C   KG                GOTO ENDJOB                     E.O.J.         SCM010
+0012 C           X,2       KEY01          LENGTH  40     01RECORD LENGTH  SCM010
+0013 C   01      X,4       SET                             CANNOT BE ZERO SCM010
+0014 C   01                GOTO RETRY                                     SCM010
+0015 C           X,3       KEY01          NORECS  70     02NUMBER OF RECS SCM010
+0016 C   02      X,4       SET                             CANNOT BE ZERO SCM010
+0017 C   02                GOTO RETRY                                     SCM010
+0018 C*                                                                   SCM010
+0019 C           LENGTH    MULT NORECS    NOCHAR 100       NUMBER OF CHARSSCM010
+0020 C*                                                                   SCM010
+0021 C*DISKETTE 1 - FORMAT                                                SCM010
+0022 C*                                                                   SCM010
+0023 C           NOCHAR    DIV  128       WORK    70                      SCM010
+0024 C                     MVR            REMAIN  70 12                   SCM010
+0025 C   12      WORK      ADD  1         WORK             ROUND UP       SCM010
+0026 C           WORK      ADD  1         WORK                            SCM010
+0027 C                     Z-ADDWORK      SD1F1   70       SCTRS-DSKI-FMT1SCM010
+0028 C           SD1F1     DIV  1924      DD1F1   41H      DSKTS-DSK1 FMT1SCM010
+0029 C           SD1F1     ADD  TSD1F1    TSD1F1  70       TOTAL SECTORS  SCM010
+0030 C*                                                                   SCM010
+0031 C* DISKETTE 1 - FORMAT2                                              SCM010
+0032 C*                                                                   SCM010
+0033 C           NOCHAR    DIV  512       WORK                            SCM010
+0034 C                     MVR            REMAIN     12                   SCM010
+0035 C   12      WORK      ADD  1         WORK             ROUND UP       SCM010
+0036 C           WORK      ADD  1         WORK                            SCM010
+0037 C                     Z-ADDWORK      SD1F2   70                      SCM010
+0038 C           SD1F2     DIV  592       DD1F2   41H                     SCM010
+0039 C           SD1F2     ADD  TSD1F2    TSD1F2  70                      SCM010
+0040 C*                                                                   SCM010
+0041 C* DISKETTE 2D- FORMAT                                               SCM010
+0042 C*                                                                   SCM010
+0043 C           NOCHAR    DIV  256       WORK                            SCM010
+0044 C                     MVR            REMAIN     12                   SCM010
+0045 C   12      WORK      ADD  1         WORK             ROUND UP       SCM010
+0046 C           WORK      ADD  1         WORK                            SCM010
+0047 C                     Z-ADDWORK      SD2F1   70                      SCM010
+0048 C           SD2F1     DIV  3848      DD2F1   41H                     SCM010
+0049 C           SD2F1     ADD  TSD2F1    TSD2F1  70                      SCM010
+0050 C*                                                                   SCM010
+0051 C* DISKETTE 2D- FORMAT2                                              SCM010
+0052 C*                                                                   SCM010
+0053 C           NOCHAR    DIV  1024      WORK                            SCM010
+0054 C                     MVR            REMAIN     12                   SCM010
+0055 C   12      WORK      ADD  1         WORK                            SCM010
+0056 C           WORK      ADD  1         WORK                            SCM010
+0057 C                     Z-ADDWORK      SD2F2   70                      SCM010
+0058 C           SD2F2     DIV  1184      DD2F2   41H                     SCM010
+0059 C           SD2F2     ADD  TSD2F2    TSD2F2  70                      SCM010
+0060 C*                                                                   SCM010
+0061 C*                                                                   SCM010
+0062 C           ENDJOB    TAG                                            SCM010
+0063 C      KG             SETON                     LR                   SCM010
+0064 C      KG   TSD1F1    DIV  1924      TDD1F1  41H      TOTAL DISKETTE SCM010
+0065 C      KG   TSD1F2    DIV  592       TDD1F2  41H                     SCM010
+0066 C      KG   TSD2F1    DIV  3848      TDD2F1  41H                     SCM010
+0067 C      KG   TSD2F2    DIV  1184      TDD2F2  41H                     SCM010
+0068 OREPORT  D  103      98                                              SCM010
+0069 O       OR        OFN98                                              SCM010
+0070 O                                   86 'DISKETTE REQUIREMENTS'       SCM010
+0071 O                         UDATE Y  108                               SCM010
+0072 O        D  2     98                                                 SCM010
+0073 O       OR        OFN98                                              SCM010
+0074 O                                   82 'FOR DISK FILES'              SCM010
+0075 O        D  1     98                                                 SCM010
+0076 O       OR       N98 OF                                              SCM010
+0077 O                                   53 'DISKETTE 1'                  SCM010
+0078 O                                  107 'DISKETTE 2D'                 SCM010
+0079 O        D  1        98                                              SCM010
+0080 O       OR       N98 OF                                              SCM010
+0081 O                                   15 'FILE     RECORD'             SCM010
+0082 O                                   25 'RECORDS'                     SCM010
+0083 O                                   47 '-------FORMAT-------'        SCM010
+0084 O                                   69 '-------FORMAT2------'        SCM010
+0085 O                                  100 '-------FORMAT-------'        SCM010
+0086 O                                  122 '-------FORMAT2------'        SCM010
+0087 O        D  2     98                                                 SCM010
+0088 O       OR       N98 OF                                              SCM010
+0089 O                                   23 'NAME     LENGTH    USED'     SCM010
+0090 O                                   47 'SECTORS  DISKETTES'          SCM010
+0091 O                                   69 'SECTORS  DISKETTES'          SCM010
+0092 O                                  100 'SECTORS  DISKETTES'          SCM010
+0093 O                                  122 'SECTORS  DISKETTES'          SCM010
+0094 O        D  2     99NLR                                              SCM010
+0095 O                         NAME       8                               SCM010
+0096 O                         LENGTHZ   15                               SCM010
+0097 O                         NORECSJ   26                               SCM010
+0098 O                         SD1F1 J   37                               SCM010
+0099 O                         DD1F1 J   48                               SCM010
+0100 O                         SD1F2 J   59                               SCM010
+0101 O                         DD1F2 J   70                               SCM010
+0102 O                         SD2F1 J   90                               SCM010
+0103 O                         DD2F1 J  101                               SCM010
+0104 O                         SD2F2 J  112                               SCM010
+0105 O                         DD2F2 J  123                               SCM010
+0106 O        T  2     LR                                                 SCM010
+0107 O                                    8 'TOTAL'                       SCM010
+0108 O                         TSD1F1J   37                               SCM010
+0109 O                         TDD1F1J   48                               SCM010
+0110 O                         TSD1F2J   59                               SCM010
+0111 O                         TDD1F2J   70                               SCM010
+0112 O                         TSD2F1J   90                               SCM010
+0113 O                         TDD2F1J  101                               SCM010
+0114 O                         TSD2F2J  112                               SCM010
+0115 O                         TDD2F2J  123                               SCM010
+0116 OCRT     D  201      99NLR                                           SCM010
+0117 O                         NAME       8                               SCM010
+0118 O                         LENGTHZ   15                               SCM010
+0119 O                         NORECSJ   26                               SCM010
+**
+ENTER FILE NAME-OPTIONAL. CMD KEY 7 TO END JOB.
+ENTER RECORD LENGTH.
+ENTER RECORDS USED.
+CANNOT BE ZERO - REENTER

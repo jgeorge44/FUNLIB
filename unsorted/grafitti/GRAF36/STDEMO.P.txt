@@ -1,0 +1,25 @@
+* ' STATUS DISPLAY DEMONSTRATION'
+* THIS PROCEDURE EXECUTES PROGRAM STDEMO. STDEMO IS A SRT PROGRAM THAT USES
+* ASEMBLER SUBROUTINES TO ACCESS AND DISPLAY USER TASK STATUS'S
+*
+* THE FORMAT FOR THIS PROCEDURE IS:
+*                                      STDEMO (SS,SCALE,OPTION)
+*                                      SS = INTERVAL IN SECONDS 05-60 DEFAULT 15
+*                                                SCALE = 16,32,48 OR 64 DEFAULT IS AUTO SCALE
+*                                                     OPTION :
+*                                                     SYS= SYSTEM TASK ONLY
+*                                                     USER= USER TASK ONLY
+*                                                     BOTH= SYSTEM & USER TASK
+*
+*   QUESTIONS OR PROBLEMS CONTACT BILL CONYERS TIE LINE 456-3121
+*
+// IFF LOAD-'STDEMMSG,?CLIB?' STDEMN
+// IF ?1?/ PROMPT MEMBER-STDEMOFM,FORMAT-SCREEN03
+// ATTR PRIORITY-YES
+// LOCAL OFFSET-01,DATA-'                        '
+// LOCAL OFFSET-01,DATA-'?1?'
+// LOCAL OFFSET-03,DATA-'?2?'
+// LOCAL OFFSET-5,DATA-'?3?'
+// MEMBER USER1-STDEMMSG
+// LOAD STDEMO
+// RUN

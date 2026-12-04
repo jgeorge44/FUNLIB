@@ -1,0 +1,7 @@
+        *ENT/UPD*NOLIST *,124   *COLUMNS
+        *KEY    *FIELDS
+        *       KEY     KEY
+1       *TITLE  DCA CNTRL INFORMATION
+01      *RECORD
+        *       OCL1    LINE1
+        *       OCL2    LINE2

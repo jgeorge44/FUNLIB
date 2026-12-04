@@ -1,0 +1,20 @@
+* MAYBE allows random execution of a procedure
+* Program MAYBE generates a Y or N pseudo-randomly.
+* This proc then calls param1 (w/ up to 9 params) IF (& ONLY IF) Y.
+// IF A/A * '?11F'?L'1,4'?'?'
+// LOAD MAYBE
+// RUN
+* The following displays are for testing/demonstration.
+* They would be replaced by-
+*    // IFF ?L'1,1'?/Y  RETURN
+*    // LOCAL OFFSET-1,DATA-'?11?'
+*    // INCLUDE ?1? ?2?,?3?,?4?,?4?,?5?,?6?,?7?,?8?,?9?,?10?
+* Note that the called proc can only have 9 params,
+*        because the procname is ?1?.
+******* For demo purposes
+// * 'VARIABLES ARE ?1?,?11?,?L'1,4'?'
+// IF ?L'1,1'?/Y * '?1? would be executed.'
+// ELSE          * '?1? would NOT be executed.'
+// IFF ?11?/ LOCAL OFFSET-1,DATA-'?11?'
+// ELSE     LOCAL OFFSET-1,DATA-'    '
+SHOWLDA

@@ -1,0 +1,6 @@
+0001 H      14                                                            DRAW5
+0002 F* SET POSITIONS 1 - 7 BLANK ON DRAW FILE
+0003 FCA      UP  F 128 128            DISK
+0004 ICA      NS  01
+0005 OCA      D        01
+0006 O                                    7 '       '

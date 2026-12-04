@@ -1,0 +1,216 @@
+00010H      14                              1                             UTLBLD
+      * 'DISKETTE LABEL PRINT DOCUMENTATION'
+      * ' '
+      * 'UTLBLD PROCEDURE'
+      * ' '
+      * 'GENERAL'
+      * 'UTLBLD IS A PROCEDURE FOR PRINTING DISKETTE LABELS ON THE SYSTEM 34.  STATIC'
+      * 'INFORMATION FOR THE LABEL IS TAKEN FROM THE MASTER FILES LBLDMAST AND LBLDPLNT'
+      * 'DYNAMIC INFORMATION IS TAKEN FROM A TRANSACTION FILE LBLDTRAN. ONE UP DIS-'
+      * 'KETTE LABELS ARE PRINTED AS PER TRANSACTION REQUIREMENTS.'
+      * ' '
+      * ' MASTER FILE'
+      * 'THE MASTER FILE LBLDMAST IS LOADED FROM DISKETTE TO DISK BEFORE THE L ABELS'
+      * 'ARE PRINTED. THE RECORD LAYOUT IS AS FOLLOWS:'
+      * ' '
+      * '    COLUMN    CONTENTS'
+      * '    01-32     TITLE'
+      * '    33-38     VOLUME ID'
+      * '    39-68     REMARK LINE 1'
+      * '    69-106    REMARK LINE 2'
+      * '    111-112   VOLUME BINDER'
+      * '    114-115   SLOT'
+      * '    116-125   REMARK'
+      * '    126-127   NUMBER OF VOLUMES'
+      * '    128       DISKETTE TYPE'
+      *  PAUSE
+      * 'TRANSACTION FILE'
+      * 'THE TRANSACTION FILE IS LOADED FROM DISKETTE TO DISK BEFORE THE LABEL S ARE'
+      * 'PRINTED. THERE ARE TWO TYPES OF RECORDS, A DATE RECORD AND A TRANSACT ION'
+      * 'RECORD. THE LAYOUT FOR THE DATE RECORD IS AS FOLLOWS:'
+      * ' '
+      * '    COLUMN    CONTENTS'
+      * '    01-04     DATE'
+      * '    05        BLANK'
+      * '    06-11     MMDDYY - OR BLANK TO RESET'
+      * '    13-15     OPERATOR INITIALS - OR BLANK'
+      * '    16-44     BLANK'
+      * ' '
+      * 'THIS DATE RECORD CONDITIONS ALL TRANSACTION RECORDS UNTIL ANOTHER DATERECORD'
+      * 'IS ENCOUNTERED. A BLANK DATE RECORD WILL CAUSE UNDATED LABELS TO      PRINT'
+      * ' '
+      * 'THE TRANSACTION RECORD HAS TWO FIELDS AS FOLLOWS:'
+      * ' '
+      * '    COLUMN    CONTENTS'
+      * '    01-03     LABEL MASTER NUMBER - ACTUAL KEY'
+      * '    04-05     PLANT NUMBER - ACTUAL KEY IN PLANT MASTER FILE'
+      * '    06-44     RESERVED'
+      * PAUSE
+      * 'PLANT MASTER FILE'
+      * 'THE PLANT MASTER FILE LBLDPLNT IS LOADED FROM DISKETTE TO DISK BEFORE THE LABELS'
+      * 'ARE PRINTED. IT CONTAINS THE PLANT TITLES. IT SHOULD ONLY INCLUDE PL  ANT TITLES'
+      * 'FOR THOSE PLANTS REQUIRING LABELS. WHEN PLANT CODE 99 IS USED, A SET  OF LABELS'
+      * 'IS GENERATED FOR EACH PLANT IN THE PLANT MASTER FILE. IF LABELS       FOR THE ONE'
+      * 'PLANT ARE REQUIRED, PUT THE ACTUAL KEY OF THE PLANT MASTER RECORD     IN THE PLANT'
+      * 'CODE FIELD OF THE TRANSACTION.'
+      * ' '
+      * 'THE PLANT MASTER RECORD HAS ONE FIELD AS FOLLOWS:'
+      * ' '
+      * '    COLUMN    CONTENTS'
+      * '    01-22     PLANT NAME'
+      * PAUSE
+      * 'THE PROGRAM IS DESIGNED TO PRINT ON 4" X 1 AND 15/16" REMOVEABLE'
+      * 'LABELS-PIN-STICK # RP31-400 OR EQUIVALENT'
+      * 'LABEL SAMPLE FOLLOWS:'
+      * ' '
+      * ' '
+      * ' '
+      * 'TITLE'
+      * '      --------------------------------'
+      * 'DT          TM      OP     VL  1 OF  1'
+      * '   --------    ----    ---    --    --'
+      * 'ID        PLANT'
+      * '   ------       ----------------------'
+      * 'REMARKS'
+      * '        ------------------------------'
+      * '--------------------------------------'
+      * '          BLANK               0 101-01'
+      * PAUSE
+00020FLTRANS  IC  F00440044R           DISK                               UTLBLD
+00030FLMSTR   IC   01280128R           DISK                               UTLBLD
+00040FLABELS  O    00500050           LPRINTER                            UTLBLD
+00050FPMSTR   IC     22  22R           DISK                               UTLBLD
+00060LLABELS   12FL 12OL                                                  UTLBLD
+00070ILMSTR   NS  01 128NCT                                               UTLBLD
+00080I                                        1  32 TITLE                 UTLBLD
+00090I                                       33  38 VOLID                 UTLBLD
+00100I                                       39  68 REMRK1                UTLBLD
+00110I                                       69 106 REMRK2                UTLBLD
+     I                                      107 108 APPSYS
+     I                                      111 111 LIBVOL
+     I                                      112 1120LIBVSB
+     I                                      114 1150LIBVSL
+0012 I                                      116 125 REMRK3                UTLBLD
+00130I                                      126 1270VOLCT                 UTLBLD
+0014 I                                      128 128 TYPE                  UTLBLD
+00150ILTRANS  NS  03   1NCD                                               UTLBLD
+00160I                                        1   30MSTKEY                UTLBLD
+0017 I                                        4   50PLNTNO                UTLBLD
+     I                                        6   70ALTVOL
+00180I                                        8  43 TXRMRK                UTLBLD
+00190I        NS  04   1 CD   2 CA   3 CT                                 UTLBLD
+00200I       AND       4 CE                                               UTLBLD
+00210I                                        6  110DATE                  UTLBLD
+0022 I                                       13  15 OPRATR                UTLBLD
+00230IPMSTR   NS  05                                                      UTLBLD
+00240I                                        1  22 PLANT                 UTLBLD
+0025 ILDADAT     UDS                                                      UTLBLD
+0026 I                                        1   60DATELD                UTLBLD
+00270C   99                GOTO GUTS                                      UTLBLD
+00280C                     Z-ADD0         TXKEY   30                      UTLBLD
+00290C                     SETON                     99                   UTLBLD
+0030 C           PREGUT    TAG                             PREGUT **      UTLBLD
+0031 C                     SETOF                     979693               UTLBLD
+0032 C                     SETOF                     04                   UTLBLD
+00330C           GUTS      TAG                                            UTLBLD
+00340C           TXKEY     ADD  1         TXKEY                           UTLBLD
+00350C           TXKEY     CHAINLTRANS               98                   UTLBLD
+0036 C   04      DATE      COMP 0                    9494  DATE=0 SUPPRESSUTLBLD
+0037 C   04      DATE      COMP 999999                   89CHK USE LDA    UTLBLD
+0038 C   04 89             Z-ADDDATELD    DATE             USE LDA        UTLBLD
+0039 C   04                GOTO PREGUT                     DATE,READ NEXT UTLBLD
+00400C   98                GOTO ENDIT                                     UTLBLD
+00410C           MSTKEY    CHAINLMSTR                97                   UTLBLD
+0042 C   97                EXCPT                           PRINT ERROR    UTLBLD
+0043 C   97                GOTO PREGUT                     BYPASS NO MAST UTLBLD
+     C                     Z-ADDLIBVSL    SAVVSL  20
+00440C                     Z-ADD0         PLTKEY  30                      UTLBLD
+0045 C           PLNTNO    COMP 0                        25PLANT LABEL?   UTLBLD
+0046 C   25                SETOF                     2627                 UTLBLD
+00470C   25                GOTO VLINIT                     SKIP IF NO PLNTUTLBLD
+0048 C           PLNTNO    COMP 99                   272726PLANT LBL LOOP=UTLBLD
+0049 C   27      PLTKEY    ADD  PLNTNO    PLTKEY           SET SPECIFIC   UTLBLD
+0050 C           PLLOOP    TAG                             PLLOOP **      UTLBLD
+00510C   26      PLTKEY    ADD  1         PLTKEY                          UTLBLD
+00520C           PLTKEY    CHAINPMSTR                96                   UTLBLD
+0053 C   26 96   PLTKEY    COMP 1                    93    LOOP 1ST INV   UTLBLD
+0054 C   93                GOTO PREGUT                     NORM EOF RETURNUTLBLD
+0055 C   96                EXCPT                           PRINT PLT ERRORUTLBLD
+0056 C   96                GOTO PREGUT                     INV KEY PLT    UTLBLD
+00570C           VLINIT    TAG                             VOLINIT  **    UTLBLD
+00580C                     Z-ADD0         VOLCUR  20                      UTLBLD
+     C           ALTVOL    COMP 0                        80ALT VOLUME CT
+     C  N80                Z-ADDALTVOL    VOLCT            USE ALT COUNT
+     C                     Z-ADDSAVVSL    LIBVSL
+00590C           VLLOOP    TAG                             VLLOOP  **     UTLBLD
+00600C           VOLCUR    ADD  1         VOLCUR                          UTLBLD
+0061 C                     SETON                     95                   UTLBLD
+00620C   95                EXCPT                           PRINT LABEL    UTLBLD
+0063 C                     SETOF                     95                   UTLBLD
+00640C           VOLCUR    COMP VOLCT                10  10               UTLBLD
+     C           LIBVSL    ADD  1         LIBVSL
+00650C  N10                GOTO VLLOOP                                    UTLBLD
+0066 C   26                GOTO PLLOOP                                    UTLBLD
+0067 C                     GOTO GUTS                                      UTLBLD
+0068 C           ENDIT     TAG                             ENDIT     **   UTLBLD
+0069 C                     SETON                     LR                   UTLBLD
+00700OLABELS  E   01   97                                                 UTLBLD
+0071 O       OR        96                                                 UTLBLD
+00720O                 97N96             24 'MASTER RECORD NOT FOUND'     UTLBLD
+00730O                 97N96   MSTKEY    29                               UTLBLD
+0074 O                 96N97             24 'PLANT RECORD NOT FOUND'      UTLBLD
+0075 O                 96N97   PLTKEY    29                               UTLBLD
+0076 O        E 1      97                                                 UTLBLD
+0077 O       OR        96                                                 UTLBLD
+0078 O                                   12 'TRANSACTION'                 UTLBLD
+0079 O                         TXKEY     17                               UTLBLD
+0080 O        E 1      97                                                 UTLBLD
+0081 O       OR        96                                                 UTLBLD
+0082 O                                   31 '******  E R R O R ******'    UTLBLD
+00830O        E   01   95                                                 UTLBLD
+00840O                                    7 'TITLE '                      UTLBLD
+00850O                         TITLE     39                               UTLBLD
+00860O        E 1      95                                                 UTLBLD
+00870O                                   31 '------------------------'    UTLBLD
+00880O                                   39 '-------------------'         UTLBLD
+00890O        E 1      95                                                 UTLBLD
+00900O                                    3 'DT'                          UTLBLD
+00910O                    94   DATE  Y   12                               UTLBLD
+00920O                                   23 'TM      OP'                  UTLBLD
+0093 O                    94   OPRATR    27                               UTLBLD
+0094 O                                   30 'VL'                          UTLBLD
+00950O                         VOLCURZ   33                               UTLBLD
+00960O                                   36 'OF'                          UTLBLD
+00970O                         VOLCT Z   39                               UTLBLD
+00980O        E 1      95                                                 UTLBLD
+00990O                                   20 '--------    ----'            UTLBLD
+01000O                                   39 '---    --    --'             UTLBLD
+01010O        E 1      95                                                 UTLBLD
+01020O                                    3 'ID'                          UTLBLD
+01030O                         VOLID     10                               UTLBLD
+01040O                                   16 'PLANT'                       UTLBLD
+01050O                N25      PLANT     39                               UTLBLD
+01060O        E 1      95                                                 UTLBLD
+01070O                                   10 '------'                      UTLBLD
+01080O                                   39 '----------------------'      UTLBLD
+01090O        E 1      95                                                 UTLBLD
+01100O                                    8 'REMARKS'                     UTLBLD
+01110O                         REMRK1    39                               UTLBLD
+01120O        E 1      95                                                 UTLBLD
+01130O                                   30 '---------------------'       UTLBLD
+01140O                                   39 '---------'                   UTLBLD
+0115 O        E 1      95                                                 UTLBLD
+0116 O                         REMRK2    39                               UTLBLD
+01170O        E 1      95                                                 UTLBLD
+01180O                                   22 '---------------------'       UTLBLD
+01190O                                   39 '-----------------'           UTLBLD
+0120 O        E 1      95                                                 UTLBLD
+     O                         APPSYS     3
+     O                         LIBVOL     6
+     O                         LIBVSBZ    7
+     O                         LIBVSLZ   10
+0121 O                         REMRK3    21                               UTLBLD
+0122 O                         TYPE      32                               UTLBLD
+0123 O                         MSTKEY    36                               UTLBLD
+0124 O                                   37 '-'                           UTLBLD
+0125 O                         VOLCUR    39                               UTLBLD

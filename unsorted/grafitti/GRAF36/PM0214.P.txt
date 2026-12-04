@@ -1,0 +1,35 @@
+* PROC - PM0214              REMOVE LIBRARY MEMBERS
+// IFF DATAF1-?10F'?SLIB?'?  CANCEL
+*
+//             TAG BEGIN
+//                 PROMPT MEMBER-PMPT02,FORMAT-PM0214
+*
+// IF ?CD?/2007    RETURN
+// IF ?1?/         RETURN
+//                 LOAD $MAINT
+//                 RUN
+//                 DELETE LIBRNAME-?10?,
+// IF ?3?/Y        NAME-?1?.ALL,
+// ELSE            NAME-?1?,
+// IF ?2?/A        LIBRARY-ALL
+// ELSE            LIBRARY-?2?
+//                 END
+// IF ?4?/         GOTO BEGIN
+//                 LOAD $MAINT
+//                 RUN
+//                 DELETE LIBRNAME-?10?,
+// IF ?6?/Y        NAME-?4?.ALL,
+// ELSE            NAME-?4?,
+// IF ?5?/A        LIBRARY-ALL
+// ELSE            LIBRARY-?5?
+//                 END
+// IF ?7?/         GOTO BEGIN
+//                 LOAD $MAINT
+//                 RUN
+//                 DELETE LIBRNAME-?10?,
+// IF ?9?/Y        NAME-?7?.ALL,
+// ELSE            NAME-?7?,
+// IF ?8?/A        LIBRARY-ALL
+// ELSE            LIBRARY-?8?
+//                 END
+//                 GOTO BEGIN

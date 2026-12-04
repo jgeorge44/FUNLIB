@@ -1,0 +1,28 @@
+     SUTFTXT00       N    YY
+     DFL0001  19180103Y                                C                       X
+     D        FUNCTION KEYS                                                    X
+     D                                                              (1) First PX
+     Dage      (4) Move Text       (7) Normal End      (10) Cancel Function(2) X
+     DNext Page       (5) Copy Text       (8) Search/Rep      (11) Cancel ProgrX
+     Dam (3) Display Mode    (6) Delete Text     (9) Search EOT      (PRINT) (RX
+     DOLL UP/DN)                                                               X
+     D                                                  EDIT SYMBOLS           X
+     D                                                                         X
+     D                               (`) Begin a New Line          (~) Skip to X
+     DNext Tab          (|) Margin Override                                    X
+     D                                                                         X
+     D     EDIT COMMANDS                                                       X
+     D                                                           Code  Operand X
+     D Description                          Examples                           X
+     D                                                                         X
+     D C    None     Centers the following line           {C}Center This Line` X
+     D        D    None     Begin double space printing          {D}`          X
+     D               H    String   Specify or suppress page header      {H'RepoX
+     Drt Title'}`  {H''}`   J    None     Begin right justification            X
+     D{J}`                         K    None     End right justification       X
+     D       {K}`                         M    Numeric  Specify or float left mX
+     Dargin         {M16}`  {M0}`                S    None     Begin single spaX
+     Dce printing          {S}`                         P    Numeric  Force newX
+     D page, number optional      {P}`  {P1}`  {P13}`          T    Numeric  SpX
+     Decify tabs, zero clears old        {T0,T11,T21,T51}`           Commands mX
+     Dust be enclosed in braces at start of logical line: {H'Report',D,J,M5}

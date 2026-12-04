@@ -1,0 +1,67 @@
+ OPTIONS NOXREF
+*    C*    SUBRLJ - LEFT ADJUST ANY FIELD WITH A LENGTH OF 1 TO 256.
+*    C                     EXIT SUBRLJ
+*    C                     RLABL          FIELD 256        ANY TYPE FIELD (MAX LENGTH = 256)
+*    C*
+SUBRLJ   START 0
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE PARM @
+         L     RTN+3,XR1                              LOAD PARM @ IN XR1
+         ALC   RTN+3(2),THREE                         INCREMENT TO RETURN @
+         MVC   FIELD@(3),2(,XR1)                      MOVE PARAMETERS
+         MVC   SAVE@(2),FIELD@                        SAVE FIELD @
+         LA    ADJUST,XR2
+         A     FIELDL,XR2
+         MVI   ADJUST+255,X'40'                       BLANK OUT WORK AREA
+         MVC   ADJUST+254(256),ADJUST+255             *
+         MVC   INITIAL+1(1),FIELDL
+         L     FIELD@,XR1
+INITIAL  MVC   0(1,XR2),0(,XR1)
+         MVI   COUNTER,X'00'                          *
+         SLC   FIELD@(2),FIELDL                       *
+         ST    RIGHT+3,XR2                            SET UP TO BLANK RIGHTMOST BYTE
+LOOP     EQU   *
+         CLI   ADJUST,X'40'
+         JNE   DONE
+         B     SHIFT
+RIGHT    MVI   #,C' '                                 BLANK RIGHTMOST BYTE
+         ALC   COUNTER(1),ONE
+         CLC   COUNTER(1),FIELDL
+         BL    LOOP
+DONE     EQU   *
+         MVC   RETURN+1(1),FIELDL
+         L     SAVE@,XR1
+RETURN   MVC   0(1,XR1),0(,XR2)
+         J     RXR1
+         SPACE 3
+SHIFT    EQU   *
+         ST    ENDSR+3,ARR                            SAVE RETURN
+         ST    R2HOLD+3,XR2
+         MVI   #MOVES,X'01'
+         LA    ADJUST,XR2
+LEFT     MVC   0(1,XR2),1(,XR2)
+         A     ONE,XR2
+         ALC   #MOVES(1),ONE
+         CLC   #MOVES(1),FIELDL
+         BNH   LEFT
+R2HOLD   LA    #,XR2
+ENDSR    B     #                                      RETURN FROM SUBROUTINE
+         SPACE 3
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+ONE      DC    IL2'1'
+THREE    DC    IL2'3'
+FIELDL   DC    AL2(#)
+FIELD@   DC    AL2(#)
+SAVE@    DC    AL2(#)
+COUNTER  DC    XL2'0000'
+#MOVES   DC    XL1'00'
+ADJUST   EQU   *
+         DC    CL256' '
+         END

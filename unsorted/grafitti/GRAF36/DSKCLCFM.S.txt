@@ -1,0 +1,70 @@
+00010SDSKCLC01  0124 YY    Y                                   EGHKL
+00020D        00110138Y                                CACCUMULATOR
+00030DACCUM   00170235Y                     Y
+00040D        00040327Y                       Y        COPER
+00050D        00050340Y                       Y        CVALUE
+00060DOP      00020428Y  Y     Y                Y
+00070DF       00160435Y  Y         Y            Y
+00080D        00070518Y                       Y        CSTORAGE
+00090D        00070555Y                       Y        CSTORAGE
+00100D        00010613Y                                CA
+00110DARRAY   00170615Y
+00120D        00010650Y                                CB
+00130D        00170652Y
+00140D        00010713Y                                CC
+00150D        00170715Y
+00160D        00010750Y                                CD
+00170D        00170752Y
+00180D        00010813Y                                CE
+00190D        00170815Y
+00200D        00010850Y                                CF
+00210D        00170852Y
+00220D        00010913Y                                CG
+00230D        00170915Y
+00240D        00010950Y                                CH
+00250D        00170952Y
+00260D        00011013Y                                CI
+00270D        00171015Y
+00280D        00011050Y                                CJ
+00290D        00171052Y
+00300D        00011113Y                                CK
+00310D        00171115Y
+00320D        00011150Y                                CL
+00330D        00171152Y
+00340D        00011213Y                                CM
+00350D        00171215Y
+00360D        00011250Y                                CN
+00370D        00171252Y
+00380D        00011313Y                                CO
+00390D        00171315Y
+00400D        00011350Y                                CP
+00410D        00171352Y
+00420D        00011413Y                                CQ
+00430D        00171415Y
+00440D        00011450Y                                CR
+00450D        00171452Y
+00460D        00011513Y                                CS
+00470D        00171515Y
+00480D        00011550Y                                CT
+00490D        00171552Y
+00500D        00011613Y                                CU
+00510D        00171615Y
+00520D        00011650Y                                CV
+00530D        00171652Y
+00540D        00011713Y                                CW
+00550D        00171715Y
+00560D        00011750Y                                CX
+00570D        00171752Y
+00580D        00011813Y                                CY
+00590D        00171815Y
+00600D        00011850Y                                CZ
+00610D        00171852Y
+00620D        00271928Y                                C----- OPERATION CODES -X
+00630D----
+00640D        03902002Y               Y                C+  Add        -  SubtraX
+00650Dct   *  Multiply   /  Divide     %  Percent    EN-End    AD            SBX
+00660D            ML            DV            PC            PT-Print  ST-Accum.X
+00670D to Store  CA-Clear Accum.  SQ-Square Root   SV-Save  RT-Restore       GTX
+00680D-Store to Accum.  RS-Clear Stores  XF-Crossfoot     CN-Cancel Last OperatX
+00690Dion  RM-Get Remainder    SG-Change Sign   IN-Integer Value Fx-User FunctiX
+00700Don

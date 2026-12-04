@@ -1,0 +1,209 @@
+
+
+
+                      00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    00                                                                                            00
+                  00                                                                                                00
+                 0                                                                                                    0
+                0                                                                                                      0
+               0       CCCCCC   UU    UU  RRRRRRR    SSSSSS   EEEEEEEE            YY    YY   OOOOOO   UU    UU
+              0       CC     C  UU    UU  RR    RR  SS     S  EE     E            YY    YY  OO    OO  UU    UU
+             0        CC        UU    UU  RR    RR  SS        EE                   YY  YY   OO    OO  UU    UU
+            0         CC        UU    UU  RRRRRRR    SSSSSS   EEEEE                 YYYY    OO    OO  UU    UU
+           0          CC        UU    UU  RR RR           SS  EE                     YY     OO    OO  UU    UU
+          0           CC        UU    UU  RR  RR    S     SS  EE                     YY     OO    OO  UU    UU
+         0            CC     C  UU    UU  RR   RR   S     SS  EE     E               YY     OO    OO  UU    UU  XX
+         0             CCCCCC    UUUUUU   RR    RR   SSSSSS   EEEEEEEE               YY      OOOOOO    UUUUUU    XX
+         0                                                                                                       X
+         0                                                                                                      X
+         0
+         0
+         0
+         0
+         0
+         0
+         0            RRRRRRR   EEEEEEEE  DDDDD               BBBBBBB      AA     RRRRRRR    OOOOOO   NN    NN    XX
+         0            RR    RR  EE     E  DD   D              BB    BB    AAAA    RR    RR  OO    OO  NN    NN    XX
+          0           RR    RR  EE        DD    D             BB    BB   A    A   RR    RR  OO    OO  NNN   NN    XX
+           0          RRRRRRR   EEEEE     DD    DD            BBBBBBB   AA    AA  RRRRRRR   OO    OO  NN N  NN    XX
+            0         RR RR     EE        DD    DD            BB    BB  AAAAAAAA  RR RR     OO    OO  NN  N NN    XX
+             0        RR  RR    EE        DD    D             BB    BB  AA    AA  RR  RR    OO    OO  NN   NNN
+              0       RR   RR   EE     E  DD   D              BB    BB  AA    AA  RR   RR   OO    OO  NN    NN    XX
+               0      RR    RR  EEEEEEEE  DDDDD               BBBBBBB   AA    AA  RR    RR   OOOOOO   NN    NN    XX
+                0                                                                                                      0
+                 0                                                                                                    0
+                  00                                                                                                00
+                    00                                                                                            00
+                      00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+
+
+
+
+
+                          0000000000
+                         0          0
+                        0            0
+                       0              0
+                       0              0
+                        0            0
+                         0          0
+                          0000000000
+
+
+                                000000000                  MMMMMMMMMMMMMM
+                               0         0             MMMM              MMMM
+                              0           0        MMMM                      MM
+                               0         0       MM                            MM
+                                000000000     MMM                                MMM
+                                            MM                                      MM
+                                           M                                          MM
+                                          M                                             MM
+                                        MM                                                M
+                                       M                                                  000000000
+                                      M                                                000         000
+                                     M                                               00    0000000    00
+                                     M                                              0   0XXXXXXXXXXX0   0
+                                    M                                              0  0XXXXXXXXXXXXXXX0  0
+                                    M                                             0  0XXXXXXXXXXXXXXXXX0  0
+                                   M                                             0  0XXXXXXXXXXXXXXXXXXX0  0
+                                   M                                             0 0XXXXXXXXXXXXXXXXXXXXX0 0
+                                  M                                              0 0XXXXXXXXXXXXXXXXXXXXX0 0
+                                  M                                              0 0XXXXXXXXXXXXXXXXXXXXX0 0
+                                  M                                      ZZZZZZZZ0  0XXXXXXXXXXXXXXXXXXX0  0
+                                  M                       NNNNNN    ZZZZZZZZZZZZZZ0  0XXXXXXXXXXXXXXXXX0  0
+                                  M                     NN      NZZZZZZZZZZZZZZZZZZ0  0XXXXXXXXXXXXXXX0  0
+                                  M                    N         NZZZZZZZZZZZZZZZZZZ0  0XXXXXXXXXXXXX0  0
+                                  M                   N           NZZZZZZZZZZ  MM    00    0000000    00
+                                  M                  N             NZZZZ     MM        000         000WWWWWWWWWWWW
+                                  M                 N               N      MM             000000000               W MMMM
+                                  M                 N                N    M                                        WMMMM
+                                  M                 N               NN   M                                          WMMM
+                                  M                 N            NNN    M                                           WMMM
+                                   M                 NNN      NNN      M                                           WMMMM
+                                    M                   NNNNNN        M                                             WMMM
+                                    M                                 M         WWWWWWWW                            WMMM
+                                     M                               M         W  V    VWWWWW                      W
+                                      M                              M        W   V    V     WWWWW                W
+                                       M                             M       WVVVVVVVVVVVVVVVV    WWWW      WWWWWW
+                                        M                            M        W   V    V     WWWWW    WWWWWW
+                                         MM                          M         W  V    VWWWWW        W
+                                           MM                        M          WWWWWWWW             W
+                                             MMM                      M                           WWWW
+                                                MM                    M          WWWWWWWWWWWWWWWWW
+            *                                     M                    M     WWWW
+          *  *                                     M                   M   WW
+          *  *                                      M                   M W
+         *  *                     MMMMMMMMMMMMM      M                  M W
+          * *                   MMMMMMMMMMMMMMMMMM   M                   MW
+           * *MMMM           MMMMMMMMMMMMMMMMMMMMMMM M                   MW
+            **MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+         * * *MMMMMMMMMMMMMMMMMMMMMMMMMM           MMMMMMMMMMMMMMMMMMMMMMMMMM
+            * MMMMMMMMMMMMMMMMMMMMMMMMM    MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+          *  *MMMMMMMMMMMMMMMMMMMMMM    MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM                    WWWWC
+         *   *MMMMMMMMMMMMMMMMMMMM  MMMMMMMMMMMMMMMM W                      W                 WW    C
+           ** MMMMMMMMMMMMMMMM    MMMMMMMM           W                      WWWWWWWWWWWWWWWWWW  WWWWWWC
+          *                   MMMMMMMMM             W                        W                 W      C
+         *    *  * MMMMMMMMMMMMMMMMM                W                         WWWWWWWWWWWWWWWWW      C
+               *  *MMMMMMMMMMMMMMM                 W                                             WW  WC
+              * * *MMMMMMMMMMMM                   WZ                                                   C
+                 * MMMMMMMMMM                    WZZ                                                  C
+               *  *MMMMMMMM                     WZZZ                                              WWWW
+              *  * MMMM                       WZZZZZ                                                  C
+             *    *                         WZZZZZZZ                                                  C
+                *                         WZZZZZZZZZ                             WWWWWWWWWWWWWWWWWWWWW
+              *  *                       WZZZZZZZZZZ                          WWW    W
+                                       WZZZZZZZZZZZZ                        WW        W
+                                      WZZZZZZZZZZZZZ                       W          W
+                                     WZZZZZZZZZZZZZZ                                   W
+                                    WZZZZZZZZZZZZZZZ                                   W
+                                   WZZZZZZZZZZZZZZZZ                                   W
+                                  WZZZZZZZZZZZZZZZZZ                                    W
+                                  WZZZZZZZZZZZZZZZZZ                                    W  WVVVVVVVVV
+                                  WZZZZZZZZZZZZZZZZ                                     W W         W
+                                  WZZZZZZZZZZZZZZ                                       WW WVVVVVVVVVVV
+                                  WZZZZZZZZZZZZZ                                        W WW    /  WW
+                                  WZZZZZZZZZZZZ                      W                  W W    /  W
+                                  WZZZZZZZZZZZ                       W                  W W   /    W
+                                  WZZZZZZZZZZ                         W                W W         W
+                                  WZZZZZZZ                            W                W W         W
+                                  WZZZZZ                               W              W  W         W
+                                  WZZZZ                                 WWW           W W          W
+                                  WZZ                                      WWWWWWW  WWW            W
+                                  WZ                                                               W
+                                   W                                                               W
+                                    W                                                              W
+                                    W                                                              W
+                     L               W                                                             W
+                     LL              W                                                             W
+                     LL              W                                                            W
+                       LL            W                                                            W
+                        LLLLLLLLLLLLL W                                                          W
+                         LLLLLLLLLLL   WWW                                                    WWW
+                               MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+                              A                                                                        A
+                              A                                                                        A
+                              A                                                                        A
+                             A                                                                          A
+                             A                                                                          A
+                             A                                                                          A
+                            A                                                                            A
+                            A                                                                            A
+                            A                                                                            A
+                           A                                                                              A
+                           A                                                                              A
+                           A                                                                              A
+                          A                                                                                A
+                          A                                                                                A
+                          A                                                                                A
+                         A                                                                                  A
+                         AUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUA
+                         A                                                                                  A
+                         A                                                                                  A
+                        A                                                                                    A
+                        A                                                                                    A
+                        A                                                                                    A
+                        A                                                                                    A
+                       A                                                                                      A
+                       A                                                                                      A
+                       A                                                                                      A
+                      A                                                                                        A
+                      A                                                                                        A
+                      A                                                                                        A
+                      A                                                                                        A
+                     A                                                                                          A
+                     A                                                                                          A
+                     A                                                                                          A
+                     AUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUA
+                              HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ   H
+                              HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ   H
+                              HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ   H
+                              HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ   H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              H                                                                        H
+                              HUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUH
+                              H                 Y                                                      H
+                            YYY                Y                  YY                  YYY              H   Y
+                              HYY             Y                  Y                       YY            H  Y
+                              H  Y           YY    Y             Y              Y          Y           H YY
+                              H   Y         YY     Y            Y                 YY        YY         HYY
+                              H   YY       YY       Y          YY          Y        Y       YY         YY
+                              H   YY      YY        YY         Y         YY          Y       YY       YY
+                    YYYYYYY   H   YY    YYY          YY       YY       YY             YY     YY      YYH
+                           YYYYY  YY   YYY           YY       YY     YY                 YY    YY   YYYYH
+                              YYY     YYY              YYY   YY  YYYYY                  YYYY  YY YYYY  H
+                              H YYYY  YY                 YY YYY YYY                        YYY YY YY   H
+
+
+

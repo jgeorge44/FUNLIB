@@ -1,0 +1,42 @@
+0001 SINV010
+0002 DAA01      110236Y               Y     Y          CINTERACTIVE
+0003 DAA02      300426Y               Y     Y          CINVENTORY RECEIPTS/ADJUX
+0004 DSTMENTS
+0005 DAA03      131026Y                       Y        CEnter Your ID
+0006 DOPID       31046Y  Y     05         Y     Y
+0007 DAA04      151526Y                       Y        CSelect Function
+0008 DRCD        11546Y  Y     08               Y
+0009 DAA05      151726Y                                CRECEIPTS     -1
+0010 DAA06      151926Y                                CADJUSTMENTS  -2
+0011 DAA07      252206Y                                CPRESS REC ADV TO CONTINX
+0012 DUE
+0013 DAA08      192312Y                                CCK12 TO END SESSION
+0014 DAA09      75240220              20    20         M
+0015 SINV020
+0016 DBB01      750231Y               Y                M
+0017 DBB02      200726Y                       Y        CTransaction Quantity
+0018 DTRAMT      5075004 YS    17     Y         Y
+0019 DBB03      110926Y                       Y        CItem Number
+0020 DITNBR      8095004 YN   Z12     Y         Y
+0021 DBB04      191126Y                       Y        CP.O./Memo Reference
+0022 DREFER     101150Y  Y     11  Y  Y         Y
+0023 DBB05      252206Y                                CPRESS REC ADV TO CONTINX
+0024 DUE
+0025 DBB06      192312Y                                CCK12 TO END SESSION
+0026 DBB07      75240220              20    20         M
+0027 SINV030
+0028 DCC01      750231Y               Y                M
+0029 DCC02      200726Y                       Y        CTransaction Quantity
+0030 DTRAMT      50750Y  YS         Y
+0031 DCC03      110926Y                       Y        CItem Number
+0032 DITNBR      80950Y
+0033 DCC04      191126Y                       Y        CP.O./Memo Reference
+0034 DREFER     101150Y  Y          Y
+0035 DCC05      161426Y                       Y        CItem Description
+0036 DITDSC     271450Y
+0037 DCC06      481715Y                       Y        CPLEASE VERIFY ENTRY ANDX
+0038 D ACCEPT, RETRY, OR CANCEL
+0039 DCC07      382206Y                                CPRESS REC ADV TO ACCEPTX
+0040 D, CK07 TO RETRY
+0041 DCC08      142312Y                                CCK11 TO CANCEL
+0042 DCC9       75240220              20    20         M

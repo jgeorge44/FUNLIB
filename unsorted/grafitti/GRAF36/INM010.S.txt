@@ -1,0 +1,1953 @@
+0001 H     026                      B       1      03                     INM010
+0002 F*
+0003 F*
+0004 F**************************************************************************
+0005 F*
+0006 F*
+0007 F*  TITLE   - MAINTENANCE STORES MASTER FILE MAINTENANCE - ONLINE.
+0008 F*
+0009 F*  PROCEDURE   P6878
+0010 F*
+0011 F*  PURPOSE - PERFORMS FILE MAINTENANCE TO FILES DMM0050, DMM0150,
+0012 F*            FR28, AND FS71. WILL ALSO ADD RECORDS TO FV93 -
+0013 F*            MANUFACTURER SEARCH KEY FILE. REPLACES DMAS II AND
+0014 F*            SEVERAL DFU AND WSU PROGRAMS.
+0015 F*
+0016 F*  AUTHOR  - DAVE ANNIS
+0017 F*
+0018 F*      DATE  11/10/80     PROJECT NUMBER  0509
+0019 F*
+0020 F*
+0021 F**************************************************************************
+0022 F*
+0023 F*
+0024 FDMM0050 UC    145 145R13AI     4 DISK                      A
+0025 FDMM0150 UC    141 141R14AI     4 DISK                      A
+0026 FLMM0150 ID    141 141L14AI     4 DISK
+0027 FFR28    UC     65  65R13AI     4 DISK                      A
+0028 FFS71    UC    191 191R10AI     4 DISK                      A
+0029 FFV93L   ID     32  32L22AI     1 DISK
+0030 FFV93A   O      32  32 22AI     1 DISK                      A
+0031 FERRORMSGIC     64  64R           DISK
+0032 FVENDOR  IC     32  32R 6AI     4 DISK
+0033 FSCREEN  CD  F     360            WORKSTN
+0034 F                                              KNUM       01
+0035 F                                              KID    TERMID
+0036 F                                              KFMTS  INM010FM
+0037 E/EJECT
+0038 E                    MES     1   4 24
+0039 E                    TABACT  1  34  3 0
+0040 E                    TABVWH  1  14  1   TABCWH  1
+0041 E                    TABUM   1  54  2
+0042 E                    WH          8  1
+0043 E                    DWH         8  1
+0044 I/EJECT
+0045 ISCREEN  NS  01   1 C1
+0046 I* FORMAT- SCREEN1
+0047 I                                        1   1 SCID1
+0048 I                                        2   20FUNC
+0049 I                                        3  12 IMAT
+0050 I                                       13  13 IWH
+0051 I* FORMAT- SCREEN2
+0052 I        NS  02   1 C2
+0053 I                                        1   1 SCID2
+0054 I                                        2  11 S2ITM
+0055 I                                       12  30 S2MFNO
+0056 I                                       31  47 S2MFNA
+0057 I                                       48  53 S2VEN
+0058 I                                       54  54 S2TAX
+0059 I                                       55  56 S2UM
+0060 I                                       57  610S2MULT
+0061 I                                       62  63 S2EXT
+0062 I                                       64  723S2CONV
+0063 I                                       73  73 S2RPR
+0064 I                                       74  74 S2SIMP
+0065 I                                       75  93 S2DRWN
+0066 I                                       94 103 S2DRWI
+0067 I                                      104 148 S2DES1
+0068 I                                      104 134 S2DS1A
+0069 I                                      135 148 S2DS1B
+0070 I                                      149 192 S2DES2
+0071 I                                      193 237 S2DES3
+0072 I                                      238 266 S2DES4
+0073 I                                      267 2710S2LOC
+0074 I                                      272 272 S2MORP
+0075 I                                      273 273 S2QUES
+0076 I* FORMAT- SCREEN3
+0077 I        NS  03   1 C3
+0078 I                                        1   1 SCID3
+0079 I                                        2  11 S3ITM
+0080 I                                       12  12 S3WH
+0081 I                                       13  150S3ACNT
+0082 I                                       16  200S3LOC
+0083 I                                       21  250S3MIN
+0084 I                                       26  300S3MAX
+0085 I                                       31  36 S3VEN
+0086 I                                       37  37 S3QUES
+0087 I        NS  09
+0088 I*
+0089 I*
+0090 I****************************************************************
+0091 I*
+0092 I*  ERROR MESSAGES - DIRECT FILE. USED FOR ALL DISPLAYED
+0093 I*  MESSAGES IN THIS PROGRAM
+0094 I*
+0095 I****************************************************************
+0096 I*
+0097 I*
+0098 IERRORMSGNS  16
+0099 I                                        1  64 ERRTXT
+0100 I*  TEXT OF MESSAGE.
+0101 I*
+0102 I*
+0103 I****************************************************************
+0104 I*
+0105 I*  VENDOR NAME FILE - USED TO VALIDATE VENDOR CODE ENTRY.
+0106 I*
+0107 I****************************************************************
+0108 I*
+0109 I*
+0110 IVENDOR  IC  12
+0111 I                                        3   3 VECODE
+0112 I                                        4   9 VEVEND
+0113 I                                       10  28 VENAME
+0114 I                                    P  29  320VEDATE
+0115 I*
+0116 I*
+0117 I********************************************************************
+0118 I*
+0119 I*  DMAS II ITEM MASTER RECORD
+0120 I*
+0121 I********************************************************************
+0122 I*
+0123 I*
+0124 IDMM0050 AB  14   1 CM   2 CB
+0125 I*
+0126 I                                        1   2 RCDCD
+0127 I                                        3   3 ACREC
+0128 I                                        4  16 ITNBR
+0129 I                                        4  13 ITM10
+0130 I                                       17  35 MFRNR
+0131 I                                       36  370ITCLC
+0132 I                                       38  380GROUP
+0133 I                                       39  430WHSLC
+0134 I                                       44  49 VNDNR
+0135 I                                       50  54 ALPHI
+0136 I                                       55  85 ITDSC
+0137 I                                       86  88 UNMSR
+0138 I                                       89  91 EXTUOM
+0139 I                                       92  920SURCD
+0140 I                                       93  970QMULT
+0141 I                                       98  980BCKCD
+0142 I                                    P  99 1033CONV
+0143 I                                    P 104 1083LSTPC
+0144 I                                      109 111 LSTUM
+0145 I                                    P 112 1153COCHG
+0146 I                                    P 116 1170PMULT
+0147 I                                      118 1180PTRCD
+0148 I                                    P 119 1212FETAX
+0149 I                                      122 1221TAXC1
+0150 I                                      123 1231TAXC2
+0151 I                                      124 1241TAXC3
+0152 I                                    P 125 1280MDATE
+0153 I                                      129 129 EDBB1
+0154 I                                    P 130 1350EXTR
+0155 I                                      130 135 EXT
+0156 I                                      136 136 PLANR
+0157 I                                      137 137 SIMPL
+0158 I                                      138 138 AVAIL
+0159 I                                      139 140 BUYER
+0160 I                                      141 141 MORP
+0161 I                                      142 142 COMPS
+0162 I                                    P 143 1450RELSA
+0163 I*
+0164 I*
+0165 I********************************************************************
+0166 I*
+0167 I*  DMAS II ITEM BALANCE RECORDS - ONE PER WAREHOUSE.
+0168 I*
+0169 I********************************************************************
+0170 I*
+0171 I*
+0172 IDMM0150 AA  13   1 CM   2 CC
+0173 I*
+0174 I                                        1   2 RCDCD
+0175 I*  RECORD CODE 'MC'.
+0176 I                                        3   3 ACREX
+0177 I*  ACTIVE CODE  A-ACTIVE D-DELETED.
+0178 I                                        4   50GRP1
+0179 I*  FIRST 2 DIGITS OF MATERIAL NO.
+0180 I                                        4  16 ITNBX
+0181 I*  MATERIAL NUMBER.
+0182 I                                       17  17 HOUSE
+0183 I*  WAREHOUSE CODE.
+0184 I                                        4  17 ITWHS
+0185 I*  14 CHARACTER MATERIAL NUMBER AND
+0186 I*  WAREHOUSE - THIS IS RECORD KEY.
+0187 I                                        4  13 ITNR10
+0188 I*  10 CHARACTER ITEM NUMBER.
+0189 I                                       18  190ITCLC
+0190 I*  ITEM CLASS - SAME AS 'GRP1'
+0191 I                                       20  240WHSLCB
+0192 I*  WAREHOUSE LOCATION CODE.
+0193 I                                       25  30 VNDNRB
+0194 I*  VENDOR NUMBER.
+0195 I                                       31  310AVCDV
+0196 I*  UNUSED FIELD.
+0197 I                                    P  32  363PHYPRC
+0198 I*  PRICE CALCULATED AT LAST PHYSICAL
+0199 I                                    P  37  413ACOST
+0200 I*  CURRENT CHARGE-OUT PRICE --
+0201 I*  LAST INVOICE PRICE.
+0202 I                                    P  42  440MINBL
+0203 I*  MINIMUM BALANCE.
+0204 I                                    P  45  470PHYQTY
+0205 I*  QUANTITY ON HAND AT LAST
+0206 I*  PHYSICAL.
+0207 I                                    P  48  510QTYOH
+0208 I*  CURRENT QUANTITY ON HAND.
+0209 I                                    P  49  510QTYOH5
+0210 I*  'QTYOH' 5 DIGITS.
+0211 I                                    P  52  550QTYOO
+0212 I*  CURRENT QUANTITY ON ORDER.
+0213 I                                    P  56  590QTYRS
+0214 I*  QUANTITY BACK-ORDERED TODAY.
+0215 I                                    P  60  630QTYOB
+0216 I*  TOTAL QUANTITY BACK-ORDERED.
+0217 I                                    P  64  670RECMO
+0218 I*  QUANTITY RECEIVED - MTD.
+0219 I                                    P  68  710ADJMO
+0220 I*  QUANTITY ADJUSTED - MTD.
+0221 I                                    P  72  750SAQMO
+0222 I*  QUANTITY ISSUED - MTD.
+0223 I                                    P  76  790SAQYR
+0224 I*  QUANTITY ISSUED - YTD.
+0225 I                                    P  80  830DRSYR
+0226 I*  QUANTITY SOLD LAST YEAR.
+0227 I                                    P  84  850YRSTK
+0228 I*  STOCK-OUTS THIS YEAR.
+0229 I                                    P  86  870ORDMO
+0230 I*  UNUSED FIELD.
+0231 I                                    P  88  900ORDYR
+0232 I*  NUMBER OF MONTHS ON SYSTEM -
+0233 I*  LAST YEAR.
+0234 I                                    P  91  952SALMO
+0235 I*  VALUE ISSUED - MTD.
+0236 I                                    P  96 1002SALYR
+0237 I*  VALUE ISSUED - YTD.
+0238 I                                    P 101 1052SACMO
+0239 I*  UNUSED FIELD.
+0240 I                                    P 106 1102SACYR
+0241 I*  VALUE ISSUED - LAST YEAR.
+0242 I                                      111 1120NOMOS
+0243 I*  NUMBER OF MONTHS ON SYSTEM - YTD.
+0244 I                                    P 113 1160TMEBL
+0245 I*  TOTAL OF MONTH ENDING BALANCES
+0246 I*  FOR THIS YEAR.
+0247 I                                    P 117 1200DOFLS
+0248 I*  DATE OF LAST ISSUE.
+0249 I                                    P 121 1240MDATE
+0250 I*  DATE OF LAST MAINTENANCE.
+0251 I                                      125 1290ALLBC
+0252 I*  NUMBER OF STOCK-OUTS LAST YEAR.
+0253 I                                      130 1310PHYYR
+0254 I*  YEAR OF LAST PHYSICAL.
+0255 I                                    P 132 1363EINVPR
+0256 I*  PRICE ON FIRST INVOICE OF THIS
+0257 I*  CALENDAR YEAR.
+0258 I                                    P 137 1380ACCNT
+0259 I*  INVENTORY ACCOUNT NUMBER.
+0260 I                                    P 139 1410WHMAXQ
+0261 I*  MAXIMUM BALANCE.
+0262 I*
+0263 I*
+0264 I****************************************************************
+0265 I*
+0266 I*  DEFINITION OF BALANCE FILE USED FOR LOOKING UP RECORDS
+0267 I*  FOR DELETION
+0268 I*
+0269 I*
+0270 I****************************************************************
+0271 I*
+0272 I*
+0273 ILMM0150 NS  15
+0274 I*
+0275 I                                        3   3 ACREX
+0276 I*  ACTIVE CODE  A-ACTIVE D-DELETED.
+0277 I                                        4  16 ITNBX
+0278 I*  MATERIAL NUMBER.
+0279 I                                       17  17 HOUSE
+0280 I*  WAREHOUSE CODE.
+0281 I                                    P  48  510QTYOH
+0282 I*  CURRENT QUANTITY ON HAND.
+0283 I                                    P  52  550QTYOO
+0284 I*  CURRENT QUANTITY ON ORDER.
+0285 I                                    P  60  630QTYOB
+0286 I*  TOTAL QUANTITY BACK-ORDERED.
+0287 I*
+0288 I*
+0289 I****************************************************************
+0290 I*
+0291 I*  EXTRA ITEM MASTER - FR28
+0292 I*
+0293 I****************************************************************
+0294 I*
+0295 I*
+0296 IFR28    AC  15
+0297 I                                        3   3 MMCODE
+0298 I                                        4  16 MMMATL
+0299 I                                       17  18 MMLEAD
+0300 I                                    P  19  210MMMAX
+0301 I                                    P  22  240MMOQTY
+0302 I                                    P  25  270MMEOQ
+0303 I                                       28  28 MMEXMP
+0304 I                                    P  29  340MMASST
+0305 I                                       35  35 MMEMCD
+0306 I                                    P  36  390MMPHYD
+0307 I                                    P  40  442MMPHYP
+0308 I                                    P  45  480MMPHYQ
+0309 I                                    P  49  522MMINVP
+0310 I                                       53  60 WH
+0311 I                                       53  53 MMW1
+0312 I                                       54  54 MMW2
+0313 I                                       55  55 MMW3
+0314 I                                       56  56 MMW4
+0315 I                                       57  57 MMW5
+0316 I                                       58  58 MMW6
+0317 I                                       59  59 MMW7
+0318 I                                       60  60 MMW8
+0319 I                                       61  61 MMRPR
+0320 I                                    P  62  650MMPO
+0321 I*
+0322 I*
+0323 I****************************************************************
+0324 I*
+0325 I*  EXTRA DESCRIPTION MASTER - FS71
+0326 I*
+0327 I****************************************************************
+0328 I*
+0329 I*
+0330 IFS71    AA  18
+0331 I                                        1   2 MNDCD
+0332 I                                        3   3 MNCODE
+0333 I                                        4  13 MNMATL
+0334 I                                        4  13 ASTKEY
+0335 I                                       14  27 MN1
+0336 I                                       28  71 MN2
+0337 I                                       72 116 MN3
+0338 I                                      117 145 MN4
+0339 I                                      146 162 MNMFG
+0340 I                                      163 181 MNDRWG
+0341 I                                      182 191 MNITEM
+0342 I*
+0343 I*
+0344 I********************************************************************
+0345 I*
+0346 I*  MANUFACTURER KEY FILE - FV93
+0347 I*
+0348 I********************************************************************
+0349 I*
+0350 IFV93L   NS  17
+0351 I                                        1  19 IMNO
+0352 I*
+0353 I*
+0354 I********************************************************************
+0355 I*
+0356 I*  DATA STRUCTURES
+0357 I*
+0358 I********************************************************************
+0359 I*
+0360 I            DS
+0361 I*
+0362 I                                        1  10 MAT
+0363 I                                        1   10CK1
+0364 I                                        2   20CK2
+0365 I                                        6   60CK3
+0366 I                                        7   70CK4
+0367 I                                        8   80CK5
+0368 I                                        9   90CK6
+0369 I                                       10  100MATCKD
+0370 I                                        3   3 MATA1
+0371 I                                        4   4 MATA2
+0372 I                                        5   5 MATDSH
+0373 I                                        1   20MATN2N
+0374 I                                        1   2 MATN2A
+0375 I                                        6  100MATN5N
+0376 I                                        6  10 MATN5A
+0377 I*  PARTS OF MATERIAL NUMBER -
+0378 I*  REDEFINED FOR EDITTING.
+0379 I                                       11  13 PZERO
+0380 I                                       11  11 BYTE1
+0381 I                                       12  12 BYTE2
+0382 I                                       13  13 BYTE3
+0383 I*  USED TO CONSTRUCT A PACKED ZERO.
+0384 I                                       14  150WRK2
+0385 I                                       14  140WRK2L
+0386 I                                       15  150WRK2R
+0387 I*  USED IN CHECK DIGIT CALCULATION.
+0388 I*
+0389 I*
+0390 I****************************************************************
+0391 I*
+0392 I*  LOCAL DATA AREA - USED TO PASS REQUEST TO THE PROC FOR
+0393 I*                    KEYSORTS OF FILES THAT HAD ADDITIONS.
+0394 I*
+0395 I****************************************************************
+0396 I*
+0397 ILDA        UDS
+0398 I*
+0399 I                                        1   1 KSRTIT
+0400 I*  KEYSORT ITEM MASTER DMM0050
+0401 I                                        2   2 KSRTBL
+0402 I*  KEYSORT BALANCE FILE DMM0150
+0403 I                                        3   3 KSRT28
+0404 I*  KEYSORT EXTRA MASTER FR28
+0405 I                                        4   4 KSRT71
+0406 I*  KEYSORT EXTRA DESCRITION FS71
+0407 I                                        5   5 KSRT93
+0408 I*  KEYSORT MANUFACTURER KEY FILE FV93
+0409 C/EJECT
+0410 C                     READ SCREEN
+0411 C*                                                    PRIMING READ - REQUIRED BY 'SSP'.
+0412 C                     BITOF'01234567'BYTE1
+0413 C                     BITOF'01234567'BYTE2
+0414 C                     BITOF'0123'    BYTE3
+0415 C                     BITON'4567'    BYTE3
+0416 C*                                                    1ST CYCLE PROCESSING-INITIALIZES
+0417 C*                                                    PZERO WITH PACKED DECIMAL ZERO.
+0418 C                     Z-ADD0         ZERO3   30
+0419 C                     Z-ADD0         ZERO5   50
+0420 C                     Z-ADD0         ZERO7   70
+0421 C                     Z-ADD0         ZERO9   90
+0422 C                     Z-ADD0         ZERO11 110
+0423 C*                                                    SET UP CONSTANTS FOR PACKED OUTPUT.
+0424 C           DISPS1    TAG
+0425 C  N47                Z-ADD0         FUNC
+0426 C                     SETON                     21
+0427 C                     EXCPT
+0428 C                     SETOF                     21
+0429 C*                                                    DISPLAY SCREEN1 - CONTROL SCREEN.
+0430 C                     READ SCREEN
+0431 C*
+0432 C   KG                SETON                     LR
+0433 C   KG                GOTO STOP
+0434 C*                                                    COMMAND KEY 7 - END OF JOB.
+0435 C           FUNC      COMP 0                        47
+0436 C  N47      FUNC      COMP 7                    47  47
+0437 C   47                Z-ADD1         E       30
+0438 C   47                GOTO END
+0439 C*                                                    FUNCTION CODE MUST BE '1' TO '6'.
+0440 C           IMAT      COMP ' '                      47
+0441 C   47                Z-ADD24        E
+0442 C   47                GOTO END
+0443 C*                                                    MATERIAL NUMBER MUST ALWAYS BE KEYED.
+0444 C           FUNC      COMP 1                        51
+0445 C  N51                GOTO F2
+0446 C*                                                    FUNCTION 1 - ADD NEW ITEM RECORDS.
+0447 C           IWH       COMP ' '                  4747
+0448 C   47                Z-ADD26        E
+0449 C   47                GOTO END
+0450 C*                                                    CANNOT ENTER W/H CODENOW.
+0451 C                     MOVELIMAT      KEY13  13
+0452 C           KEY13     CHAINDMM0050              51
+0453 C   51                GOTO OKF1
+0454 C*                                                    TRY READ OF ITEM MASTER - SHOULD NOT
+0455 C*                                                    FIND A MATCH.
+0456 C                     SETON                     47
+0457 C                     Z-ADD2         E
+0458 C*                                                    CANNOT BUILD ITEM RECORD - MATERIAL
+0459 C*                                                    NUMBER ALREADY ON FILE.
+0460 C                     SETON                     36
+0461 C                     EXCPT
+0462 C                     SETOF                     36
+0463 C*                                                    DUMMY WRITE TO RELEASE THIS RECORD.
+0464 C                     GOTO END
+0465 C*
+0466 C           OKF1      TAG
+0467 C                     MOVE IMAT      MAT
+0468 C*                                                    STORE REQUESTED MATERIAL NUMBER IN A
+0469 C*                                                    DATA STRUCTURE FOR USED BY THE CHECK
+0470 C*                                                    DIGIT ROUTINE.
+0471 C                     EXSR CHKMAT
+0472 C   47                GOTO END
+0473 C*                                                    INVALID MATERIAL NUMBER.
+0474 C                     EXSR BLDALL
+0475 C*                                                    BUILD ALL ITEM AND BALANCE RECORDS.
+0476 C                     GOTO END
+0477 C           F2        TAG
+0478 C           FUNC      COMP 2                        51
+0479 C  N51                GOTO F3
+0480 C*                                                    BUILD NEW BALANCE RECORDS.
+0481 C           IWH       LOKUPTABVWH                   51
+0482 C  N51                SETON                     47
+0483 C  N51                Z-ADD13        E
+0484 C  N51                GOTO END
+0485 C*                                                    INVALID WAREHOUSE CODE ENTERED.
+0486 C                     MOVELIMAT      KEY13
+0487 C           KEY13     CHAINDMM0050              47
+0488 C*                                                    READ ITEM MASTER.
+0489 C  N47      ACREC     COMP 'D'                      47
+0490 C   47                Z-ADD28        E
+0491 C   47                GOTO END
+0492 C*                                                    CANNOT BUILD BALANCE RECORD WITHOUT
+0493 C*                                                    ITEM MASTER PRESENT.
+0494 C                     MOVE WHSLC     SAVLOC
+0495 C                     MOVE VNDNR     VENNUM
+0496 C                     MOVELITNBR     CLASS
+0497 C*                                                    SAVE DATA FOR PASSING ON TO
+0498 C*                                                    BALANCE RECORD.
+0499 C                     SETON                     36
+0500 C                     EXCPT
+0501 C                     SETOF                     36
+0502 C*                                                    RELEASE ITEM RECORD.
+0503 C                     MOVELIMAT      KEY14  14
+0504 C                     MOVE IWH       KEY14
+0505 C*                                                    SETUP KEY FOR BALANCE FILE.
+0506 C           KEY14     CHAINDMM0150              51
+0507 C   51                GOTO OKF2
+0508 C*                                                    NOT FOUND - NOT SUPPOSED TO FIND ONE.
+0509 C                     SETON                     47
+0510 C                     Z-ADD27        E
+0511 C*                                                    CANNOT BUILD BALANCE RECORD - ONE
+0512 C*                                                    ALREADY EXISTS.
+0513 C                     SETON                     37
+0514 C                     EXCPT
+0515 C                     SETOF                     37
+0516 C*                                                    RELEASE BALANCE RECORD.
+0517 C                     GOTO END
+0518 C           OKF2      TAG
+0519 C                     EXSR BLDBAL
+0520 C*                                                    BUILD NEW BALANCE RECORD.
+0521 C                     GOTO END
+0522 C*
+0523 C           F3        TAG
+0524 C           FUNC      COMP 3                        51
+0525 C  N51                GOTO F4
+0526 C*                                                    MAINTAIN ITEM RECORDS.
+0527 C           IWH       COMP ' '                  4747
+0528 C   47                Z-ADD26        E
+0529 C   47                GOTO END
+0530 C*                                                    CANNOT ENTER A W/H CODE NOW.
+0531 C                     MOVELIMAT      KEY13
+0532 C           KEY13     CHAINDMM0050              47
+0533 C*                                                    READ ITEM MASTER.
+0534 C  N47      ACREC     COMP 'D'                      47
+0535 C   47                Z-ADD28        E
+0536 C   47                GOTO END
+0537 C*                                                    ITEM MASTER NOT FOUND.
+0538 C           KEY13     CHAINFR28                 47
+0539 C*                                                    READ EXTRA MASTER.
+0540 C  N47                GOTO OKF3
+0541 C                     Z-ADD30        E
+0542 C                     SETON                     36
+0543 C                     EXCPT
+0544 C                     SETOF                     36
+0545 C*                                                    RELEASE ITEM MASTER.
+0546 C                     GOTO END
+0547 C           OKF3      TAG
+0548 C           IMAT      CHAINFS71                 51
+0549 C  N51                MOVE 'Y'       AVAIL
+0550 C  N51                GOTO DOF3
+0551 C                     MOVE 'N'       AVAIL
+0552 C                     MOVE *BLANK    MNMFG
+0553 C                     MOVE *BLANK    MNDRWG
+0554 C                     MOVE *BLANK    MNITEM
+0555 C                     MOVE *BLANK    MN1
+0556 C                     MOVE *BLANK    MN2
+0557 C                     MOVE *BLANK    MN3
+0558 C                     MOVE *BLANK    MN4
+0559 C*                                                    CLEAR FIELDS USED BY UNFOUND RECORD.
+0560 C           DOF3      TAG
+0561 C                     EXSR MAINTI
+0562 C*                                                    MAINTAIN ITEM RECORDS.
+0563 C                     GOTO END
+0564 C           F4        TAG
+0565 C           FUNC      COMP 4                        51
+0566 C  N51                GOTO F5
+0567 C*                                                    UPDATE BALANCE FILE RECORDS.
+0568 C           IWH       COMP ' '                      47
+0569 C   47                Z-ADD25        E
+0570 C   47                GOTO END
+0571 C*                                                    MUST HAVE WAREHOUSE CODE.
+0572 C                     MOVELIMAT      KEY14
+0573 C                     MOVE IWH       KEY14
+0574 C*                                                    SETUP TO READ BALANCE RECORD.
+0575 C           KEY14     CHAINDMM0150              47
+0576 C  N47      ACREX     COMP 'D'                      47
+0577 C   47                Z-ADD29        E
+0578 C   47                GOTO END
+0579 C*                                                    RECORD NOT FOUND.
+0580 C                     EXSR MAINTB
+0581 C*                                                    MAINTAIN BALANCE RECORD.
+0582 C                     GOTO END
+0583 C           F5        TAG
+0584 C           FUNC      COMP 5                        51
+0585 C  N51                GOTO F6
+0586 C*                                                    DELETE ALL RECORDS FOR ITEM.
+0587 C           IWH       COMP ' '                  4747
+0588 C   47                Z-ADD26        E
+0589 C   47                GOTO END
+0590 C*                                                    WAREHOUSE CODE MUST BE BLANK.
+0591 C                     MOVELIMAT      KEY13
+0592 C           KEY13     CHAINDMM0050              47
+0593 C   47                Z-ADD28        E
+0594 C   47                GOTO END
+0595 C*                                                    MASTER RECORD NOT FOUND.
+0596 C           ACREC     COMP 'D'                      47
+0597 C  N47                GOTO OKF5
+0598 C                     Z-ADD18        E
+0599 C*                                                    RECORD ALREADY DELETED.
+0600 C                     SETON                     36
+0601 C                     EXCPT
+0602 C                     SETOF                     36
+0603 C*                                                    RELEASE ITEM RECORD.
+0604 C                     GOTO END
+0605 C           OKF5      TAG
+0606 C                     EXSR DELALL
+0607 C*                                                    DELETE ALL RECORDS FOR THIS ITEM.
+0608 C                     GOTO END
+0609 C           F6        TAG
+0610 C*                                                    DELETE A BALANCE RECORD.
+0611 C           IWH       COMP ' '                      47
+0612 C   47                Z-ADD25        E
+0613 C   47                GOTO END
+0614 C*                                                    MUST ENTER WAREHOUSE CODE.
+0615 C                     MOVELIMAT      KEY14
+0616 C                     MOVE IWH       KEY14
+0617 C           KEY14     CHAINDMM0150              47
+0618 C   47                Z-ADD29        E
+0619 C   47                GOTO END
+0620 C*                                                    RECORD NOT FOUND.
+0621 C           ACREX     COMP 'D'                      47
+0622 C  N47                GOTO OKF6
+0623 C                     Z-ADD18        E
+0624 C                     SETON                     37
+0625 C                     EXCPT
+0626 C                     SETOF                     37
+0627 C*                                                    RELEASE BALANCE RECORD.
+0628 C                     GOTO END
+0629 C*                                                    RECORD ALREADY DELETED.
+0630 C           OKF6      TAG
+0631 C                     EXSR DELBAL
+0632 C*                                                    DELETE BALANCE RECORD.
+0633 C           END       TAG
+0634 C   47                EXSR ERROR
+0635 C*                                                    GET MESSAGE FOR OPERATOR.
+0636 C                     GOTO DISPS1
+0637 C*                                                    REDISPLAY CONTROL SCREEN.
+0638 C           STOP      TAG
+0639 C/EJECT
+0640 C*
+0641 C*
+0642 C**************************************************************************
+0643 C*
+0644 C*
+0645 C* TITLE -  ERROR
+0646 C*
+0647 C* PURPOSE- READS ANY MESSAGES NEEDED FOR SCREEN DISPLAYS FROM
+0648 C*          THE ERRORMSG FILE. FILE IS A DIRECT FILE.
+0649 C*
+0650 C* INDICATORS USED/AFFECTED - 47  ERROR INDICATOR - EXTERNAL.
+0651 C*                            48  ERROR IN READING ERRORMSG FILE.
+0652 C*
+0653 C*
+0654 C**************************************************************************
+0655 C*
+0656 C*
+0657 CSR         ERROR     BEGSR
+0658 C*
+0659 C           E         CHAINERRORMSG             48
+0660 C*                                                    READ RECORD THAT CORRESPONDS TO THE
+0661 C*                                                    ERROR CODE SET IN OTHER ROUTINES.
+0662 C   48                MOVEL'ERRORMSG'WRK16  16
+0663 C   48                MOVE ' FILE ER'WRK16
+0664 C   48                MOVELWRK16     WRK32  32
+0665 C   48                MOVEL'ROR - NO'WRK16
+0666 C   48                MOVE 'TIFY S&P'WRK16
+0667 C   48                MOVE WRK16     WRK32
+0668 C   48                MOVE *BLANK    ERRTXT
+0669 C   48                MOVELWRK32     ERRTXT
+0670 C                     ENDSR
+0671 C/EJECT
+0672 C*
+0673 C*
+0674 C**************************************************************************
+0675 C*
+0676 C*
+0677 C* TITLE -  BLDALL
+0678 C*
+0679 C* PURPOSE- BUILDS ALL NEW RECORDS FOR AN ITEM IN FILES DMM0050,
+0680 C*          FR28, AND FS71. FS71 IS ONLY BUILT IF NECESSARY.
+0681 C*          WILL ALSO BUILD DMM0150 RECORDS IF OPERATOR REQUESTS
+0682 C*          THAT THEY BE BUILT.
+0683 C*
+0684 C*
+0685 C**************************************************************************
+0686 C*
+0687 C*
+0688 CSR         BLDALL    BEGSR
+0689 C*
+0690 C                     SETOF                     71
+0691 C*                                                    SCREEN CONTROL INDICATOR - SETS
+0692 C*                                                    SCREEN 2 FOR USE IN BUILDING.
+0693 C                     MOVE MES,1     S2TITL 24
+0694 C*                                                    SET UP SCREEN TITLE.
+0695 C                     EXSR NEWSC2
+0696 C*                                                    INITIALIZE SCREEN FIELDS FOR BUILD.
+0697 C           REDS2A    TAG
+0698 C*                                                    RETURN HERE TO RE-DISPLAY SCREEN 2.
+0699 C                     SETON                     22
+0700 C                     EXCPT
+0701 C                     SETOF                     22
+0702 C*                                                    OUTPUT SCREEN 2.
+0703 C                     READ SCREEN
+0704 C   KG                SETOF                     47
+0705 C   KG                GOTO ENDALL
+0706 C*                                                    READ SCREEN 2 - IF CMD 7, QUIT.
+0707 C*
+0708 C*                                                    PERFORM  EDITS FOR SCREEN 2.
+0709 C                     EXSR EDITS2
+0710 C   47                GOTO REDS2A
+0711 C*                                                    EDIT WILL GET ERROR MESSAGE FOR
+0712 C*                                                    DISPLAY. IF ERROR, REDISPLAY SCREEN 2
+0713 C                     MOVELS2ITM     CLASS   20
+0714 C                     MOVE S2LOC     SAVLOC  50
+0715 C*                                                    SAVE FIELDS USED ON SCREEN 3.
+0716 C                     MOVELS2DS1A    ALPHA   5
+0717 C                     MOVE S2VEN     VENNUM  6
+0718 C           S2SIMP    COMP 'S'                      51
+0719 C   51                MOVE '07'      LEAD    2
+0720 C  N51                MOVE '21'      LEAD
+0721 C                     MOVE 'N'       AVAIL
+0722 C           S2DRWN    COMP *BLANK               5151
+0723 C  N51      S2DRWI    COMP *BLANK               5151
+0724 C  N51      S2MFNA    COMP *BLANK               5151
+0725 C  N51      S2DS1B    COMP *BLANK               5151
+0726 C  N51      S2DES2    COMP *BLANK               5151
+0727 C  N51      S2DES3    COMP *BLANK               5151
+0728 C  N51      S2DES4    COMP *BLANK               5151
+0729 C  N51                GOTO NOAD71
+0730 C*                                                    IF NONE OF THE FIELDS FROM FS71 HAVE
+0731 C*                                                    DATA ENTERED IN THEM, DON'T PUT FS71.
+0732 C                     SETON                     27
+0733 C                     EXCPT
+0734 C                     SETOF                     27
+0735 C*                                                    ADD NEW FS71 RECORD.
+0736 C                     MOVE 'Y'       AVAIL
+0737 C*                                                    SET CODE IN DMM0050 FOR EXTRA DESC.
+0738 C                     MOVE 'Y'       KSRT71
+0739 C*                                                    SIGNAL TO PROC TO KEYSORT FS71 LATER.
+0740 C           NOAD71    TAG
+0741 C                     SETON                     2426
+0742 C                     EXCPT
+0743 C                     SETOF                     2426
+0744 C*                                                    ADD RECORD TO DMM0050 AND FR28.
+0745 C                     MOVE 'Y'       KSRTIT
+0746 C                     MOVE 'Y'       KSRT28
+0747 C*                                                    SIGNAL FOR KEYSORTS.
+0748 C                     EXSR PUTV93
+0749 C*                                                    CREATE A NEW MANUFACTURER NUMBER KEY
+0750 C*                                                    FILE RECORD FOR THIS ITEM
+0751 C           S2QUES    COMP 'Y'                  5151
+0752 C   51                GOTO ENDALL
+0753 C*                                                    IF OPERATOR DOES NOT REQUEST THE
+0754 C*                                                    BUILDING OF BALANCE RECORDS, QUIT.
+0755 C                     SETOF                     73
+0756 C*                                                    SCREEN CONTROL INDICATOR - ALLOW THE
+0757 C*                                                    BUILDING OF MORE THAN ONE RECORD
+0758 C                     MOVE MES,2     S3TITL 24
+0759 C           NEWBAL    TAG
+0760 C*                                                    START HERE FOR EACH BALANCE RECORD.
+0761 C                     EXSR NEWSC3
+0762 C           REDS3A    TAG
+0763 C*                                                    RETURN HERE TO REDISPLAY SCREEN 3.
+0764 C                     SETON                     23
+0765 C                     EXCPT
+0766 C                     SETOF                     23
+0767 C*                                                    OUTPUT SCREEN 3.
+0768 C                     READ SCREEN
+0769 C   KG                GOTO ENDALL
+0770 C*                                                    PERFORM ALL EDITS FOR SCREEN 3.
+0771 C                     EXSR EDITS3
+0772 C   47                GOTO REDS3A
+0773 C*                                                    ON ERROR, REDISPLAY SCREEN 3.
+0774 C                     SETON                     25
+0775 C                     EXCPT
+0776 C                     SETOF                     25
+0777 C*                                                    PUT NEW BALANCE RECORD.
+0778 C                     MOVE 'Y'       KSRTBL
+0779 C*                                                    SIGNAL FOR KEYSORT OF DMM0150.
+0780 C                     MOVELS3ITM     KEY13
+0781 C           KEY13     CHAINFR28                 47
+0782 C*                                                    READ EXTRA MASTER.
+0783 C   47                Z-ADD14        E
+0784 C   47                GOTO ENDALL
+0785 C*                                                    SYSTEM ERROR - WE JUST WROTE THIS
+0786 C*                                                    RECORD SO IT SHOULD BE THERE.
+0787 C                     Z-ADD1         X       10
+0788 C*                                                    INITIALIZE ARRAY POINTER.
+0789 C           ' '       LOKUPWH,X                     51
+0790 C*                                                    FIND A BLANK POSITION.
+0791 C  N51                SETON                     47
+0792 C  N51                Z-ADD15        E
+0793 C  N51                EXSR ERROR
+0794 C  N51                GOTO REDS3A
+0795 C*                                                    REPORT THAT THE FR28 ARRAY IS FULL.
+0796 C                     MOVE S3WH      WH,X
+0797 C                     SETON                     39
+0798 C                     EXCPT
+0799 C                     SETOF                     39
+0800 C*                                                    UPDATE FR28 ARRAY.
+0801 C           S3QUES    COMP 'Y'                      51
+0802 C   51                GOTO NEWBAL
+0803 C*                                                    IF OPERATOR WANTS TO BUILD MORE, GO
+0804 C*                                                    BACK TO START OF THIS SECTION.
+0805 C           ENDALL    ENDSR
+0806 C/EJECT
+0807 C*
+0808 C*
+0809 C**************************************************************************
+0810 C*
+0811 C*
+0812 C* TITLE -  MAINTI
+0813 C*
+0814 C* PURPOSE- MAINTAIN ITEM RECORDS. WILL UPDATE DMM0050, FR28, AND
+0815 C*          FS71. IF NO FS71, WILL ADD RECORD IF DATA THAT SHOULD
+0816 C*          BE IN FS71 IS ADDED.
+0817 C*
+0818 C*
+0819 C**************************************************************************
+0820 C*
+0821 C*
+0822 CSR         MAINTI    BEGSR
+0823 C*
+0824 C                     SETON                     71
+0825 C*                                                    SET SCREEN CONTROL INDICATOR FOR
+0826 C*                                                    UPDATE USE.
+0827 C                     MOVE MES,3     S2TITL
+0828 C*                                                    PUT TITLE ON SCREEN.
+0829 C                     EXSR UPDSC2
+0830 C*                                                    FILL SCREEN FIELDS WITH DATA FROM
+0831 C*                                                    MASTER RECORDS.
+0832 C           REDS2B    TAG
+0833 C*                                                    RETURN HERE TO REDISPLAY SCREEN 2.
+0834 C                     SETON                     22
+0835 C                     EXCPT
+0836 C                     SETOF                     22
+0837 C*                                                    OUTPUT SCREEN 2.
+0838 C                     READ SCREEN
+0839 C   KG                SETOF                     47
+0840 C   KG                GOTO NOUPDI
+0841 C*                                                    READ SCREEN, ON CMD 7 - QUIT.
+0842 C*                                                    PERFORM  EDITS FOR SCREEN 2.
+0843 C                     EXSR EDITS2
+0844 C   47                GOTO REDS2B
+0845 C*                                                    ON ERROR, REDISPLAY SCREEN 2.
+0846 C           S2MFNO    COMP MFRNR                5151
+0847 C   51                EXSR PUTV93
+0848 C*                                                    IF MANUFACTURER NUMBER WAS CHANGED,
+0849 C*                                                    PUT OUT A NEW ENTRY FOR IT IN FV93.
+0850 C                     MOVELS2DS1A    ALPHA
+0851 C           S2SIMP    COMP 'S'                      51
+0852 C   51                MOVE '07'      LEAD
+0853 C  N51                MOVE '21'      LEAD
+0854 C           AVAIL     COMP 'Y'                      51
+0855 C   51                GOTO UPD71
+0856 C*                                                    IF AN FS71 RECORD ALREADY EXISTED,
+0857 C*                                                    UPDATE IT - ELSE SEE IF IT NEEDS TO
+0858 C*                                                    HAVE A RECORD ADDED TO IT.
+0859 C           S2DRWN    COMP *BLANK               5151
+0860 C  N51      S2DRWI    COMP *BLANK               5151
+0861 C  N51      S2MFNA    COMP *BLANK               5151
+0862 C  N51      S2DS1B    COMP *BLANK               5151
+0863 C  N51      S2DES2    COMP *BLANK               5151
+0864 C  N51      S2DES3    COMP *BLANK               5151
+0865 C  N51      S2DES4    COMP *BLANK               5151
+0866 C  N51                GOTO UPDALL
+0867 C*                                                    IF NONE OF THE FIELDS FROM FS71 HAVE
+0868 C*                                                    DATA ENTERED IN THEM, DON'T PUT FS71.
+0869 C                     SETON                     27
+0870 C                     EXCPT
+0871 C                     SETOF                     27
+0872 C*                                                    ADD NEW FS71 RECORD.
+0873 C                     MOVE 'Y'       AVAIL
+0874 C*                                                    SET CODE IN DMM0050 FOR EXTRA DESC.
+0875 C                     MOVE 'Y'       KSRT71
+0876 C*                                                    SIGNAL TO PROC TO KEYSORT FS71 LATER.
+0877 C                     GOTO UPDALL
+0878 C           UPD71     TAG
+0879 C                     SETON                     31
+0880 C                     EXCPT
+0881 C                     SETOF                     31
+0882 C*                                                    UPDATE FS71.
+0883 C           UPDALL    TAG
+0884 C                     SETON                     2830
+0885 C                     EXCPT
+0886 C                     SETOF                     2830
+0887 C*                                                    UPDATE ITEM RECORDS.
+0888 C                     GOTO ENDUPI
+0889 C           NOUPDI    TAG
+0890 C                     SETON                     364142
+0891 C                     EXCPT
+0892 C                     SETOF                     364142
+0893 C*                                                    RELEASE RECORDS FROM DMM0050, FR28,
+0894 C*                                                    AND FS71.
+0895 C           ENDUPI    ENDSR
+0896 C/EJECT
+0897 C*
+0898 C*
+0899 C**************************************************************************
+0900 C*
+0901 C*
+0902 C* TITLE -  MAINTB
+0903 C*
+0904 C* PURPOSE- PERFORM UPDATES TO BALANCE RECORDS.
+0905 C*
+0906 C*
+0907 C**************************************************************************
+0908 C*
+0909 C*
+0910 CSR         MAINTB    BEGSR
+0911 C*
+0912 C                     SETON                     73
+0913 C*                                                    SCREEN CONTROL INDICATOR FOR UPDATE
+0914 C*                                                    OR ENTERING SINGLE BALANCE RECORD.
+0915 C                     MOVE MES,4     S3TITL
+0916 C                     EXSR UPDSC3
+0917 C*                                                    SET UP FIELDS ON SCREEN FROM THE
+0918 C*                                                    SELECTED BALANCE RECORD.
+0919 C           REDS3B    TAG
+0920 C*                                                    RETURN HERE TO REDISPLAY SCREEN 3.
+0921 C                     SETON                     23
+0922 C                     EXCPT
+0923 C                     SETOF                     23
+0924 C*                                                    OUTPUT SCREEN 3.
+0925 C                     READ SCREEN
+0926 C   KG                SETOF                     47
+0927 C   KG                GOTO NOUPDB
+0928 C*                                                    IF CMD 7, RELEASE RECORD AND QUIT.
+0929 C*                                                    PERFORM EDITS FOR SCREEN 3.
+0930 C                     EXSR EDITS3
+0931 C   47                GOTO REDS3B
+0932 C*                                                    ON ERROR, REDISPLAY SCREEN 3.
+0933 C                     SETON                     29
+0934 C                     EXCPT
+0935 C                     SETOF                     29
+0936 C*                                                    UPDATE BALANCE RECORD.
+0937 C                     GOTO ENDUPB
+0938 C           NOUPDB    TAG
+0939 C                     SETON                     37
+0940 C                     EXCPT
+0941 C                     SETOF                     37
+0942 C*                                                    RELEASE BALANCE RECORD.
+0943 C           ENDUPB    ENDSR
+0944 C/EJECT
+0945 C*
+0946 C*
+0947 C**************************************************************************
+0948 C*
+0949 C*
+0950 C* TITLE -  BLDBAL
+0951 C*
+0952 C* PURPOSE- BUILDS NEW BALANCE RECORDS ONE AT A TIME.
+0953 C*
+0954 C*
+0955 C**************************************************************************
+0956 C*
+0957 C*
+0958 CSR         BLDBAL    BEGSR
+0959 C*
+0960 C                     SETON                     73
+0961 C*                                                    SCREEN CONTROL INDICATOR FOR UPDATE
+0962 C*                                                    OR ENTERING SINGLE BALANCE RECORD.
+0963 C                     MOVE MES,2     S3TITL
+0964 C                     EXSR NEWSC3
+0965 C*                                                    SET UP FIELDS ON SCREEN FOR A NEW
+0966 C*                                                    BALANCE RECORD.
+0967 C           REDS3C    TAG
+0968 C*                                                    RETURN HERE TO REDISPLAY SCREEN 3.
+0969 C                     SETON                     23
+0970 C                     EXCPT
+0971 C                     SETOF                     23
+0972 C*                                                    OUTPUT SCREEN 3.
+0973 C                     READ SCREEN
+0974 C   KG                SETOF                     47
+0975 C   KG                GOTO ENDBLB
+0976 C*                                                    IF CMD 7, RELEASE RECORD AND QUIT.
+0977 C*                                                    PERFORM EDITS FOR SCREEN 3.
+0978 C                     EXSR EDITS3
+0979 C   47                GOTO REDS3C
+0980 C*                                                    ON ERROR, REDISPLAY SCREEN 3.
+0981 C                     SETON                     25
+0982 C                     EXCPT
+0983 C                     SETOF                     25
+0984 C*                                                    OUTPUT BALANCE RECORD.
+0985 C                     MOVE 'Y'       KSRTBL
+0986 C*                                                    SIGNAL FOR KEYSORT.
+0987 C                     MOVELS3ITM     KEY13
+0988 C           KEY13     CHAINFR28                 47
+0989 C*                                                    READ EXTRA MASTER.
+0990 C   47                Z-ADD14        E
+0991 C   47                GOTO ENDBLB
+0992 C*                                                    SYSTEM ERROR - WE JUST WROTE THIS
+0993 C*                                                    RECORD SO IT SHOULD BE THERE.
+0994 C                     Z-ADD1         X       10
+0995 C*                                                    INITIALIZE ARRAY POINTER.
+0996 C           ' '       LOKUPWH,X                     51
+0997 C*                                                    FIND A BLANK POSITION.
+0998 C  N51                SETON                     47
+0999 C  N51                Z-ADD15        E
+1000 C  N51                EXSR ERROR
+1001 C  N51                GOTO REDS3C
+1002 C*                                                    REPORT THAT THE FR28 ARRAY IS FULL.
+1003 C                     MOVE S3WH      WH,X
+1004 C                     SETON                     39
+1005 C                     EXCPT
+1006 C                     SETOF                     39
+1007 C*                                                    UPDATE FR28 ARRAY.
+1008 C           ENDBLB    ENDSR
+1009 C/EJECT
+1010 C*
+1011 C*
+1012 C**************************************************************************
+1013 C*
+1014 C*
+1015 C* TITLE -  DELALL
+1016 C*
+1017 C* PURPOSE- DELETES ALL RECORDS FROM DMM0050, DMM0150, FR28, AND
+1018 C*          FS71. ACTUALLY JUST SETS THE DELETE CODE TO 'D'. THE
+1019 C*          WEEKLY REORGANIZATION PHYSICALLY REMOVES THE RECORDS.
+1020 C*
+1021 C*
+1022 C**************************************************************************
+1023 C*
+1024 C*
+1025 CSR         DELALL    BEGSR
+1026 C*
+1027 C                     MOVELITNBR     SET150 14
+1028 C           SET150    SETLLLMM0150
+1029 C*                                                    GET READY TO READ ALL BALANCE RECORDS
+1030 C*                                                    FOR THIS ITEM.
+1031 C                     Z-ADD1         X
+1032 C*                                                    SET POINTER FOR ARRAYOF W/H CODES.
+1033 C           LUPCHK    TAG
+1034 C                     SETOF                     40
+1035 C                     READ LMM0150                  40
+1036 C*                                                    READ A BALANCE RECORD.
+1037 C  N40      ITNBR     COMP ITNBX                4040
+1038 C   40                GOTO ENDCHK
+1039 C*                                                    IF NO MORE BALANCE RECORDS MATCH THIS
+1040 C*                                                    ITEM RECORD, QUIT LOOKING.
+1041 C           ACREX     COMP 'D'                      51
+1042 C   51                GOTO LUPCHK
+1043 C*                                                    IF ALREADY DELETED, SKIP IT.
+1044 C           QTYOH     COMP 0                    4747
+1045 C  N47      QTYOO     COMP 0                    4747
+1046 C  N47      QTYOB     COMP 0                    4747
+1047 C   47                Z-ADD17        E
+1048 C   47                GOTO NODELA
+1049 C*                                                    CANNOT DELETE IF NOT ALL ZERO.
+1050 C                     MOVE HOUSE     DWH,X
+1051 C*                                                    SAVE WAREHOUSE CODE.
+1052 C           X         ADD  1         X
+1053 C*                                                    BUMP POINTER.
+1054 C                     GOTO LUPCHK
+1055 C*                                                    GET NEXT RECORD.
+1056 C           ENDCHK    TAG
+1057 C           X         COMP 1                        51
+1058 C   51                GOTO DELRST
+1059 C*                                                    IF NO BALANCE RECORDS FOUND, GO AND
+1060 C*                                                    DELETE OTHER RECORDS.
+1061 C                     Z-ADDX         U       10
+1062 C*                                                    SAVE END OF ARRAY.
+1063 C                     Z-ADD1         X
+1064 C*                                                    RE-SET POINTER.
+1065 C                     MOVELITNBR     KEY14
+1066 C*                                                    SET UP FIRST PART OF KEY FOR DMM0150.
+1067 C           LUPDBL    TAG
+1068 C                     MOVE DWH,X     KEY14
+1069 C*                                                    SET UP END OF KEY FOR DMM0150.
+1070 C           KEY14     CHAINDMM0150              47
+1071 C   47                Z-ADD20        E
+1072 C   47                GOTO ENDDAL
+1073 C*                                                    RECORD NOT FOUND - SINCE WE JUST READ
+1074 C*                                                    THESE RECORDS, THIS SHOULDN'T HAPPEN.
+1075 C                     SETON                     33
+1076 C                     EXCPT
+1077 C                     SETOF                     33
+1078 C*                                                    UPDATE DELETE CODE TO A 'D'.
+1079 C           X         ADD  1         X
+1080 C           X         COMP U                      51
+1081 C   51                GOTO LUPDBL
+1082 C*                                                    BUMP POINTER AND LOOP WHILE POINTER
+1083 C*                                                    IS LESS THAN THE END OF THE ARRAY.
+1084 C           DELRST    TAG
+1085 C*                                                    DELETE OTHER RECORDS.
+1086 C                     SETON                     32
+1087 C                     EXCPT
+1088 C                     SETOF                     32
+1089 C*                                                    CODE DMM0050 FOR DELETION.
+1090 C           ITNBR     CHAINFR28                 51
+1091 C   51                GOTO DEL71
+1092 C                     SETON                     34
+1093 C                     EXCPT
+1094 C                     SETOF                     34
+1095 C*                                                    CODE FR28 FOR DELETION.
+1096 C           DEL71     TAG
+1097 C                     MOVELITNBR     KEY10  10
+1098 C           KEY10     CHAINFS71                 51
+1099 C   51                GOTO GOODEL
+1100 C                     SETON                     35
+1101 C                     EXCPT
+1102 C                     SETOF                     35
+1103 C*                                                    CODE FS71 FOR DELETION.
+1104 C           GOODEL    TAG
+1105 C                     SETON                     47
+1106 C                     Z-ADD19        E
+1107 C*                                                    MESSAGE THAT DELETE WAS SUCCESSFUL.
+1108 C                     GOTO ENDDAL
+1109 C           NODELA    TAG
+1110 C                     SETON                     36
+1111 C                     EXCPT
+1112 C                     SETOF                     36
+1113 C*                                                    RELEASE DMM0050 RECORD FROM UPDATE.
+1114 C           ENDDAL    ENDSR
+1115 C/EJECT
+1116 C*
+1117 C*
+1118 C**************************************************************************
+1119 C*
+1120 C*
+1121 C* TITLE -  DELBAL
+1122 C*
+1123 C* PURPOSE- DELETES A SINGLE BALANCE RECORD AFTER VERIFYING THAT
+1124 C*          ON-HAND, ON-ORDER, ON-BACKORDER ARE ALL ZERO.
+1125 C*          ALSO REMOVES WAREHOUSE CODE FROM FR28 ARRAY.
+1126 C*
+1127 C*
+1128 C**************************************************************************
+1129 C*
+1130 C*
+1131 CSR         DELBAL    BEGSR
+1132 C*
+1133 C           QTYOH     COMP 0                    4747
+1134 C  N47      QTYOO     COMP 0                    4747
+1135 C  N47      QTYOB     COMP 0                    4747
+1136 C  N47                GOTO DBALOK
+1137 C*                                                    OK TO DELETE.
+1138 C                     Z-ADD16        E
+1139 C*                                                    SET ERROR CODE - DELETE NOT ALLOWED.
+1140 C                     SETON                     37
+1141 C                     EXCPT
+1142 C                     SETOF                     37
+1143 C*                                                    RELEASE BALANCE RECORD.
+1144 C                     GOTO ENDDBR
+1145 C           DBALOK    TAG
+1146 C                     SETON                     33
+1147 C                     EXCPT
+1148 C                     SETOF                     33
+1149 C*                                                    SET DELETE CODE IN DMM0150.
+1150 C           ITNBX     CHAINFR28                 51
+1151 C   51                GOTO DELBOK
+1152 C                     Z-ADD1         I       10
+1153 C           HOUSE     LOKUPWH,I                     51
+1154 C*                                                    FIND WAREHOUSE CODE IN ARRAY.
+1155 C  N51                GOTO UPDWH
+1156 C*                                                    NOT IN ARRAY - GO WRITE FR28 RECORD.
+1157 C           I         ADD  1         J       10
+1158 C*                                                    SET SECOND POINTER TO NEXT POSITION.
+1159 C           LUPCAR    TAG
+1160 C*                                                    WILL NOW COMPRESS ARRAY.
+1161 C           J         COMP 9                        51
+1162 C   51                MOVE ' '       WH,I
+1163 C*                                                    AT END OF ARRAY, BLANK LAST ELEMENT.
+1164 C   51                GOTO UPDWH
+1165 C*                                                    GO WRITE FR28 RECORD.
+1166 C                     MOVE WH,J      WH,I
+1167 C*                                                    SLIDE NEXT ELEMENT BACK ONE PLACE.
+1168 C           I         ADD  1         I
+1169 C           J         ADD  1         J
+1170 C*                                                    BUMP BOTH POINTERS.
+1171 C                     GOTO LUPCAR
+1172 C           UPDWH     TAG
+1173 C                     SETON                     39
+1174 C                     EXCPT
+1175 C                     SETOF                     39
+1176 C*                                                    UPDATE WAREHOUSE ARRAY IN FR28.
+1177 C           DELBOK    TAG
+1178 C                     Z-ADD19        E
+1179 C                     SETON                     47
+1180 C*                                                    MESSAGE THAT DELETE WAS OK.
+1181 C           ENDDBR    ENDSR
+1182 C/EJECT
+1183 C*
+1184 C*
+1185 C**************************************************************************
+1186 C*
+1187 C*
+1188 C* TITLE -  EDITS2
+1189 C*
+1190 C* PURPOSE- EDIT ALL FIELDS ON SCREEN 2 - USED IN 'BLDALL' AND
+1191 C*          'MAINTI' SUBROUTINES.
+1192 C*
+1193 C*
+1194 C**************************************************************************
+1195 C*
+1196 C*
+1197 CSR         EDITS2    BEGSR
+1198 C*
+1199 C*                                                    START OF EDITS FOR SCREEN 2.
+1200 C           S2VEN     CHAINVENDOR               47
+1201 C   47                Z-ADD3         E
+1202 C   47                EXSR ERROR
+1203 C   47                GOTO ENDED2
+1204 C           S2TAX     COMP 'T'                  4747
+1205 C   47      S2TAX     COMP '3'                  4747
+1206 C   47      S2TAX     COMP '4'                  4747
+1207 C   47      S2TAX     COMP '5'                  4747
+1208 C   47                Z-ADD4         E
+1209 C   47                EXSR ERROR
+1210 C   47                GOTO ENDED2
+1211 C           S2UM      LOKUPTABUM                    51
+1212 C  N51                SETON                     47
+1213 C   47                Z-ADD5         E
+1214 C   47                EXSR ERROR
+1215 C   47                GOTO ENDED2
+1216 C           S2RPR     COMP ' '                  4747
+1217 C   47      S2RPR     COMP 'R'                  4747
+1218 C   47                Z-ADD6         E
+1219 C   47                EXSR ERROR
+1220 C   47                GOTO ENDED2
+1221 C           S2SIMP    COMP ' '                  4747
+1222 C   47      S2SIMP    COMP 'S'                  4747
+1223 C   47                Z-ADD7         E
+1224 C   47                EXSR ERROR
+1225 C   47                GOTO ENDED2
+1226 C           S2MORP    COMP 'M'                  4747
+1227 C   47      S2MORP    COMP 'P'                  4747
+1228 C   47                Z-ADD8         E
+1229 C   47                EXSR ERROR
+1230 C           ENDED2    ENDSR
+1231 C/EJECT
+1232 C*
+1233 C*
+1234 C**************************************************************************
+1235 C*
+1236 C*
+1237 C* TITLE -  EDITS3
+1238 C*
+1239 C* PURPOSE- PERFORMS ALL EDITS ON DATA FROM SCREEN 3. USED IN
+1240 C*          SUBROUTINES 'BLDALL', 'BLDBAL', AND 'MAINTB'.
+1241 C*
+1242 C*
+1243 C**************************************************************************
+1244 C*
+1245 C*
+1246 CSR         EDITS3    BEGSR
+1247 C*
+1248 C*                                                    START EDITS FOR SCREEN 3
+1249 C           S3WH      LOKUPTABVWH    TABCWH         51
+1250 C  N51                SETON                     47
+1251 C  N51                Z-ADD13        E
+1252 C  N51                EXSR ERROR
+1253 C  N51                GOTO ENDED3
+1254 C           TABCWH    COMP 'Y'                      51
+1255 C   51                GOTO LOKACT
+1256 C           S3ACNT    COMP 0                    4747
+1257 C  N47                GOTO OKACT
+1258 C                     Z-ADD31        E
+1259 C                     EXSR ERROR
+1260 C                     GOTO ENDED3
+1261 C           LOKACT    TAG
+1262 C           S3ACNT    LOKUPTABACT                   51
+1263 C  N51                SETON                     47
+1264 C  N51                Z-ADD10        E
+1265 C  N51                EXSR ERROR
+1266 C  N51                GOTO ENDED3
+1267 C           OKACT     TAG
+1268 C           S3MIN     COMP S3MAX                47
+1269 C   47                Z-ADD9         E
+1270 C   47                EXSR ERROR
+1271 C   47                GOTO ENDED3
+1272 C           S3VEN     CHAINVENDOR               47
+1273 C   47                Z-ADD3         E
+1274 C   47                EXSR ERROR
+1275 C           ENDED3    ENDSR
+1276 C/EJECT
+1277 C*
+1278 C*
+1279 C**************************************************************************
+1280 C*
+1281 C*
+1282 C* TITLE -  PUTV93
+1283 C*
+1284 C* PURPOSE- ADDS A MANUFACTURER NUMBER KEY RECORD TO FV93 FOR USE
+1285 C*          IN THE FILE INQUIRY PROGRAM - P6875.
+1286 C*
+1287 C*
+1288 C**************************************************************************
+1289 C*
+1290 C*
+1291 CSR         PUTV93    BEGSR
+1292 C*
+1293 C           S2MFNO    COMP *BLANK                   51
+1294 C   51                GOTO ENDP93
+1295 C*                                                    DO NOT PUT OUT BLANK RECORDS.
+1296 C                     MOVELS2MFNO    KEY22  22
+1297 C                     MOVE PZERO     KEY22
+1298 C           KEY22     SETLLFV93L
+1299 C*                                                    THIS MAY BE A DUPLICATE OF A RECORD
+1300 C*                                                    IN FV93. THE SEQUENCE NUMBER ON THE
+1301 C*                                                    END OF THE KEY IS FOR AVOIDING THIS.
+1302 C*                                                    WE WILL NOW FIND THE NEXT SEQUENCE
+1303 C*                                                    NUMBER FOR THIS MFG. NUMBER.
+1304 C                     Z-ADD0         SEQ93   50
+1305 C           LUPG93    TAG
+1306 C           SEQ93     ADD  1         SEQ93
+1307 C*                                                    INCREMENT SEQUENCE NUMBER.
+1308 C                     SETOF                     40
+1309 C                     READ FV93L                    40
+1310 C*                                                    READ NEXT RECORD.
+1311 C  N40      S2MFNO    COMP IMNO                 4040
+1312 C  N40                GOTO LUPG93
+1313 C*                                                    IF MANUFACTURER NUMBER SAME, GO READ.
+1314 C                     SETON                     38
+1315 C                     EXCPT
+1316 C                     SETOF                     38
+1317 C*                                                    WHEN A BREAK IS FOUND, WRITE THIS
+1318 C*                                                    KEY RECORD.
+1319 C                     MOVE 'Y'       KSRT93
+1320 C*                                                    SIGNAL FOR KEYSORT OF FV93.
+1321 C           ENDP93    ENDSR
+1322 C/EJECT
+1323 C*
+1324 C*
+1325 C**************************************************************************
+1326 C*
+1327 C*
+1328 C* TITLE -  NEWSC2
+1329 C*
+1330 C* PURPOSE- SETS UP FIELDS ON SCREEN 2 WITH DEFAULTS AND BLANKS
+1331 C*          APPROPRIATE FOR BUILDING NEW ITEMS.
+1332 C*
+1333 C*
+1334 C**************************************************************************
+1335 C*
+1336 C*
+1337 CSR         NEWSC2    BEGSR
+1338 C*
+1339 C                     MOVELIMAT      S2ITM
+1340 C                     MOVEL'4'       S2TAX
+1341 C                     MOVEL'EA'      S2UM
+1342 C                     Z-ADD1         S2MULT
+1343 C                     Z-ADD0         S2LOC
+1344 C                     MOVE *BLANK    S2MFNA
+1345 C                     MOVE *BLANK    S2MFNO
+1346 C                     MOVE *BLANK    S2VEN
+1347 C                     MOVE *BLANK    S2RPR
+1348 C                     MOVE *BLANK    S2SIMP
+1349 C                     MOVE *BLANK    S2DRWN
+1350 C                     MOVE *BLANK    S2DRWI
+1351 C                     MOVE *BLANK    S2MORP
+1352 C                     MOVE *BLANK    S2DES1
+1353 C                     MOVE *BLANK    S2DES2
+1354 C                     MOVE *BLANK    S2DES3
+1355 C                     MOVE *BLANK    S2DES4
+1356 C                     MOVE 'Y'       S2QUES
+1357 C                     MOVEL*BLANK    S2EXT
+1358 C                     Z-ADD1         S2CONV
+1359 C                     ENDSR
+1360 C/EJECT
+1361 C*
+1362 C*
+1363 C**************************************************************************
+1364 C*
+1365 C*
+1366 C* TITLE -  NEWSC3
+1367 C*
+1368 C* PURPOSE- SETS UP FIELDS ON SCREEN 3 WITH DEFAULTS AND BLANKS
+1369 C*          APPROPRIATE FOR BUILDING NEW BALANCE RECORDS
+1370 C*
+1371 C*
+1372 C**************************************************************************
+1373 C*
+1374 C*
+1375 CSR         NEWSC3    BEGSR
+1376 C*
+1377 C                     MOVE 'N'       S3QUES
+1378 C                     Z-ADD0         S3ACNT
+1379 C                     Z-ADD0         S3MIN
+1380 C                     Z-ADD0         S3MAX
+1381 C                     Z-ADDSAVLOC    S3LOC
+1382 C                     MOVE VENNUM    S3VEN
+1383 C                     MOVE IMAT      S3ITM
+1384 C  N73                MOVE *BLANK    S3WH
+1385 C   73                MOVE IWH       S3WH
+1386 C*                                                    IF THIS BALANCE RECORD IS BEING
+1387 C*                                                    ENTERED ALONG WITH THE ITEM RECORDS,
+1388 C*                                                    BLANK THE WAREHOUSE CODE FIELD -
+1389 C*                                                    OTHERWISE, USE THE CODE ENTERED ON
+1390 C*                                                    THE CONTROL SCREEN.
+1391 C                     ENDSR
+1392 C/EJECT
+1393 C*
+1394 C*
+1395 C**************************************************************************
+1396 C*
+1397 C*
+1398 C* TITLE -  UPDSC2
+1399 C*
+1400 C* PURPOSE- FILL SCREEN 2 WITH VALUES FROM THE ITEM RECORDS. WILL
+1401 C*          THEN BE USED FOR UPDATING THE FILES.
+1402 C*
+1403 C*
+1404 C**************************************************************************
+1405 C*
+1406 C*
+1407 CSR         UPDSC2    BEGSR
+1408 C*
+1409 C                     MOVELITNBR     S2ITM
+1410 C                     MOVE MFRNR     S2MFNO
+1411 C                     MOVE MNMFG     S2MFNA
+1412 C                     MOVE VNDNR     S2VEN
+1413 C                     MOVE MMEXMP    S2TAX
+1414 C                     MOVE UNMSR     S2UM
+1415 C                     MOVE QMULT     S2MULT
+1416 C                     MOVE MMRPR     S2RPR
+1417 C                     MOVE SIMPL     S2SIMP
+1418 C                     MOVE MNDRWG    S2DRWN
+1419 C                     MOVE MNITEM    S2DRWI
+1420 C                     MOVE WHSLC     S2LOC
+1421 C                     MOVE MORP      S2MORP
+1422 C                     MOVELITDSC     S2DES1
+1423 C                     MOVE MN1       S2DES1
+1424 C                     MOVE MN2       S2DES2
+1425 C                     MOVE MN3       S2DES3
+1426 C                     MOVE MN4       S2DES4
+1427 C                     MOVE 'N'       S2QUES
+1428 C                     MOVE EXTUOM    S2EXT
+1429 C                     Z-ADDCONV      S2CONV
+1430 C                     ENDSR
+1431 C/EJECT
+1432 C*
+1433 C*
+1434 C**************************************************************************
+1435 C*
+1436 C*
+1437 C* TITLE -  UPDSC3
+1438 C*
+1439 C* PURPOSE- FILLS SCREEN 3 WITH VALUES FROM BALANCE FILE FOR USE
+1440 C*          IN UPDATING THE BALANCE RECORD.
+1441 C*
+1442 C*
+1443 C**************************************************************************
+1444 C*
+1445 C*
+1446 CSR         UPDSC3    BEGSR
+1447 C*
+1448 C                     MOVELITNBX     S3ITM
+1449 C                     MOVE HOUSE     S3WH
+1450 C                     MOVE ACCNT     S3ACNT
+1451 C                     MOVE VNDNRB    S3VEN
+1452 C                     MOVE MINBL     S3MIN
+1453 C                     MOVE WHMAXQ    S3MAX
+1454 C                     MOVE WHSLCB    S3LOC
+1455 C                     MOVE 'N'       S3QUES
+1456 C                     ENDSR
+1457 C/EJECT
+1458 C*
+1459 C*
+1460 C**************************************************************************
+1461 C*
+1462 C*
+1463 C* TITLE -  CHKMAT
+1464 C*
+1465 C* PURPOSE- TESTS MATERIAL NUMBER FOR VALIDITY - CHECKS FORMAT
+1466 C*          AND CHECK-DIGIT.
+1467 C*
+1468 C*
+1469 C**************************************************************************
+1470 C*
+1471 C*
+1472 CSR         CHKMAT    BEGSR
+1473 C*
+1474 C                     MOVE IMAT      MAT
+1475 C*                                                    STORE NUMBER IN DATA STRUCTURE.
+1476 C                     TESTB'0123'    MATA1          47
+1477 C  N47                TESTB'01'      MATA1      4747
+1478 C  N47                TESTB'4567'    MATA1      47
+1479 C  N47                TESTB'45'      MATA1          47
+1480 C  N47                TESTB'46'      MATA1          47
+1481 C  N47                TESTB'0123'    MATA2          47
+1482 C  N47                TESTB'01'      MATA2      4747
+1483 C  N47                TESTB'4567'    MATA2      47
+1484 C  N47                TESTB'45'      MATA2          47
+1485 C  N47                TESTB'46'      MATA2          47
+1486 C*                                                    THESE TESTS WILL FAIL FOR ANY
+1487 C*                                                    CHARACTER WITH A HEX VALUE OTHER THAN
+1488 C*                                                    C1 TO C9, D1 TO D9, OR E1 TO E9 - IN
+1489 C*                                                    OTHER WORDS, THE CHARACTERS MUST BE
+1490 C*                                                    ALPHABETIC.
+1491 C  N47      MATDSH    COMP '-'                  4747
+1492 C*                                                    POSITION 5 MUST BE A DASH.
+1493 C   47                Z-ADD21        E
+1494 C   47                GOTO ENDMAT
+1495 C*                                                    BAD STRUCTURE IN MATERIAL NUMBER.
+1496 C                     MOVE MATN2N    WRK2A   2
+1497 C                     MOVE MATN5N    WRK5A   5
+1498 C           WRK2A     COMP MATN2A               4747
+1499 C  N47      WRK5A     COMP MATN5A               4747
+1500 C   47                Z-ADD22        E
+1501 C   47                GOTO ENDMAT
+1502 C*                                                    POSITIONS 1, 2, OR 6 TO 10 ARE NOT
+1503 C*                                                    NUMERIC.
+1504 C                     Z-ADD0         SUM     20
+1505 C           SUM       ADD  CK1       SUM
+1506 C           SUM       ADD  CK3       SUM
+1507 C           SUM       ADD  CK5       SUM
+1508 C           CK2       MULT 2         WRK2
+1509 C           SUM       ADD  WRK2L     SUM
+1510 C           SUM       ADD  WRK2R     SUM
+1511 C           CK4       MULT 2         WRK2
+1512 C           SUM       ADD  WRK2L     SUM
+1513 C           SUM       ADD  WRK2R     SUM
+1514 C           CK6       MULT 2         WRK2
+1515 C           SUM       ADD  WRK2L     SUM
+1516 C           SUM       ADD  WRK2R     SUM
+1517 C*                                                    CALCULATE WEIGHTED SUM OF DIGITS.
+1518 C                     MOVE SUM       WRK1    10
+1519 C*                                                    SAVE LOW ORDER DIGIT - EQUIVALENT TO
+1520 C*                                                    DIVIDING BY 10 AND SAVING REMAINDER.
+1521 C           10        SUB  WRK1      WRK1
+1522 C*                                                    FIND TEN'S COMPLEMENT.
+1523 C           MATCKD    COMP WRK1                 4747
+1524 C   47                Z-ADD23        E
+1525 C*                                                    ENTERED CHECK-DIGIT DOES NOT MATCH
+1526 C*                                                    CALCULATED CHECK-DIGIT.
+1527 C           ENDMAT    ENDSR
+1528 O/EJECT
+1529 O*
+1530 O*
+1531 O****************************************************************
+1532 O*
+1533 O*  OUTPUT RECORDS FOR DISPLAY SCREEN
+1534 O*
+1535 O*
+1536 OSCREEN  E        21
+1537 O                                   K8 'SCREEN1 '
+1538 O                         FUNC       1
+1539 O                         IMAT      11
+1540 O                         IWH       12
+1541 O                    47   ERRTXT    76
+1542 O        E        22
+1543 O                                   K8 'SCREEN2 '
+1544 O                         S2TITL    24
+1545 O                         S2ITM     34
+1546 O                         S2MFNO    53
+1547 O                         S2MFNA    70
+1548 O                         S2VEN     76
+1549 O                         S2TAX     77
+1550 O                         S2UM      79
+1551 O                         S2MULT    84
+1552 O                         S2EXT     86
+1553 O                         S2CONV    95
+1554 O                         S2RPR     96
+1555 O                         S2SIMP    97
+1556 O                         S2DRWN   116
+1557 O                         S2DRWI   126
+1558 O                         S2DES1   171
+1559 O                         S2DES2   215
+1560 O                         S2DES3   260
+1561 O                         S2DES4   289
+1562 O                         S2LOC    294
+1563 O                         S2MORP   295
+1564 O                         S2QUES   296
+1565 O                    47   ERRTXT   360
+1566 O        E        23
+1567 O                                   K8 'SCREEN3 '
+1568 O                         S3TITL    24
+1569 O                         S3ITM     34
+1570 O                         S3WH      35
+1571 O                         S3ACNT    38
+1572 O                         S3LOC     43
+1573 O                         S3MIN     48
+1574 O                         S3MAX     53
+1575 O                         S3VEN     59
+1576 O                         S3QUES    60
+1577 O                    47   ERRTXT   124
+1578 O*
+1579 O****************************************************************
+1580 O*
+1581 O*  ADD RECORD TO ITEM MASTER FILE - DMM0050
+1582 O*
+1583 O*
+1584 ODMM0050 EADD     24
+1585 O                                    3 'MBA'
+1586 O                         S2ITM     13
+1587 O                                   16 '   '
+1588 O                         S2MFNO    35
+1589 O                         CLASS     37
+1590 O                         S2LOC     43
+1591 O                         S2VEN     49
+1592 O                         ALPHA     54
+1593 O                         S2DS1A    85
+1594 O                         S2UM      88
+1595 O                         S2EXT     91
+1596 O                         S2MULT    97
+1597 O                         S2CONV   103P
+1598 O                         ZERO9    108P
+1599 O                         ZERO7    115P
+1600 O                         ZERO3    117P
+1601 O                         ZERO5    121P
+1602 O                         UDATE    128P
+1603 O                         ZERO11   135P
+1604 O                         S2SIMP   137
+1605 O                         AVAIL    138
+1606 O                         S2MORP   141
+1607 O                         ZERO5    145P
+1608 O*
+1609 O*
+1610 O****************************************************************
+1611 O*
+1612 O*  UPDATE ITEM MASTER RECORD - DMM0050
+1613 O*
+1614 O*
+1615 O        E        28
+1616 O                         S2MFNO    35
+1617 O                         S2LOC     43
+1618 O                         S2VEN     49
+1619 O                         ALPHA     54
+1620 O                         S2DS1A    85
+1621 O                         S2UM      88
+1622 O                         S2EXT     91
+1623 O                         S2MULT    97
+1624 O                         S2CONV   103P
+1625 O                         UDATE    128P
+1626 O                         S2SIMP   137
+1627 O                         AVAIL    138
+1628 O                         S2MORP   141
+1629 O*
+1630 O*
+1631 O****************************************************************
+1632 O*
+1633 O*  SET DELETE CODE FOR ITEM MASTER RECORD - DMM0050
+1634 O*
+1635 O*
+1636 O        E        32
+1637 O                                    3 'D'
+1638 O                         UDATE    124P
+1639 O*
+1640 O*
+1641 O****************************************************************
+1642 O*
+1643 O*  RELEASE 'SSP' UPDATE PROTECTION FROM DMM0050 RECORD
+1644 O*
+1645 O*
+1646 O        E        36
+1647 O*
+1648 O*
+1649 O****************************************************************
+1650 O*
+1651 O*  ADD NEW BALANCE RECORD - DMM0150
+1652 O*
+1653 O*
+1654 ODMM0150 EADD     25
+1655 O                                    3 'MCA'
+1656 O                         S3ITM     13
+1657 O                                   16 '   '
+1658 O                         S3WH      17
+1659 O                         CLASS     19
+1660 O                         S3LOC     24
+1661 O                         S3VEN     30
+1662 O                                   31 '0'
+1663 O                         ZERO9     36P
+1664 O                         ZERO9     41P
+1665 O                         S3MIN     44P
+1666 O                         ZERO5     47P
+1667 O                         ZERO7     51P
+1668 O                         ZERO7     55P
+1669 O                         ZERO7     59P
+1670 O                         ZERO7     63P
+1671 O                         ZERO7     67P
+1672 O                         ZERO7     71P
+1673 O                         ZERO7     75P
+1674 O                         ZERO7     79P
+1675 O                         ZERO7     83P
+1676 O                         ZERO3     85P
+1677 O                         ZERO3     87P
+1678 O                         ZERO5     90P
+1679 O                         ZERO9     95P
+1680 O                         ZERO9    100P
+1681 O                         ZERO9    105P
+1682 O                         ZERO9    110P
+1683 O                                  112 '00'
+1684 O                         ZERO7    116P
+1685 O                         ZERO7    120P
+1686 O                         UDATE    124P
+1687 O                                  129 '00000'
+1688 O                                  131 '00'
+1689 O                         ZERO9    136P
+1690 O                         S3ACNT   138P
+1691 O                         S3MAX    141P
+1692 O*
+1693 O*
+1694 O****************************************************************
+1695 O*
+1696 O*  UPDATE BALANCE RECORD - DMM0150
+1697 O*
+1698 O*
+1699 O        E        29
+1700 O                         S3LOC     24
+1701 O                         S3VEN     30
+1702 O                         S3MIN     44P
+1703 O                         UDATE    124P
+1704 O                         S3ACNT   138P
+1705 O                         S3MAX    141P
+1706 O*
+1707 O*
+1708 O****************************************************************
+1709 O*
+1710 O*  SET DELETE CODE FOR BALANCE RECORD - DMM0150
+1711 O*
+1712 O*
+1713 O        E        33
+1714 O                                    3 'D'
+1715 O                         UDATE    124P
+1716 O*
+1717 O*
+1718 O****************************************************************
+1719 O*
+1720 O*  RELEASE RECORD FROM UPDATE PROTECTION - DMM0150
+1721 O*
+1722 O*
+1723 O        E        37
+1724 O*
+1725 O*
+1726 O****************************************************************
+1727 O*
+1728 O*  ADD NEW EXTRA ITEM MASTER - FR28
+1729 O*
+1730 O*
+1731 OFR28    EADD     26
+1732 O                                    3 'MM '
+1733 O                         S2ITM     13
+1734 O                                   16 '   '
+1735 O                         LEAD      18
+1736 O                         ZERO5     21P
+1737 O                         ZERO5     24P
+1738 O                         ZERO5     27P
+1739 O                         S2TAX     28
+1740 O                         ZERO11    34P
+1741 O                         ZERO7     39P
+1742 O                         ZERO9     44P
+1743 O                         ZERO7     48P
+1744 O                         ZERO7     52P
+1745 O                         S2RPR     61
+1746 O                         ZERO7     65P
+1747 O*
+1748 O*
+1749 O****************************************************************
+1750 O*
+1751 O*  UPDATE EXTRA ITEM MASTER - FR28
+1752 O*
+1753 O*
+1754 O        E        30
+1755 O                         LEAD      18
+1756 O                         S2TAX     28
+1757 O                         S2RPR     61
+1758 O*
+1759 O*
+1760 O****************************************************************
+1761 O*
+1762 O*  UPDATE WAREHOUSE ARRAY IN FR28
+1763 O*
+1764 O*
+1765 O        E        39
+1766 O                         WH        60
+1767 O*
+1768 O*
+1769 O****************************************************************
+1770 O*
+1771 O*  CODE FR28 RECORD FOR DELETION
+1772 O*
+1773 O*
+1774 O        E        34
+1775 O                                    3 'D'
+1776 O*
+1777 O*
+1778 O****************************************************************
+1779 O*
+1780 O*  RELEASE RECORD FROM UPDATE PROTECTION - FR28
+1781 O*
+1782 O*
+1783 O        E        41
+1784 O*
+1785 O*
+1786 O****************************************************************
+1787 O*
+1788 O*  ADD NEW EXTRA DESCRIPTION RECORD - FS71
+1789 O*
+1790 O*
+1791 OFS71    EADD     27
+1792 O                                    3 'MN '
+1793 O                         S2ITM     13
+1794 O                         S2DS1B    27
+1795 O                         S2DES2    71
+1796 O                         S2DES3   116
+1797 O                         S2DES4   145
+1798 O                         S2MFNA   162
+1799 O                         S2DRWN   181
+1800 O                         S2DRWI   191
+1801 O*
+1802 O*
+1803 O****************************************************************
+1804 O*
+1805 O*  UPDATE EXTRA DESCRIPTION RECORD - FS71
+1806 O*
+1807 O*
+1808 O        E        31
+1809 O                         S2DS1B    27
+1810 O                         S2DES2    71
+1811 O                         S2DES3   116
+1812 O                         S2DES4   145
+1813 O                         S2MFNA   162
+1814 O                         S2DRWN   181
+1815 O                         S2DRWI   191
+1816 O*
+1817 O*
+1818 O****************************************************************
+1819 O*
+1820 O*  CODE EXTRA DESCRIPTION RECORD FOR DELETION - FS71
+1821 O*
+1822 O*
+1823 O        E        35
+1824 O                                    3 'D'
+1825 O*
+1826 O*
+1827 O****************************************************************
+1828 O*
+1829 O*  RELEASE RECORD FROM UPDATE PROTECTION - FS71
+1830 O*
+1831 O*
+1832 O        E        42
+1833 O*
+1834 O*
+1835 O****************************************************************
+1836 O*
+1837 O*  ADD MANUFACTURER KEY TO SEARCH KEY FILE - FV93
+1838 O*
+1839 O*
+1840 OFV93A   EADD     38
+1841 O                         S2MFNO    19
+1842 O                         SEQ93     22P
+1843 O                         S2ITM     32
+**
+   BUILD ITEM MASTER FOR
+BUILD BALANCE RECORD FOR
+  CHANGE ITEM MASTER FOR
+ CHANGE BALANCE RECORD -
+**
+034
+134
+035
+135
+036
+136
+037
+137
+038
+138
+039
+055
+056
+156
+057
+157
+058
+062
+162
+064
+164
+067
+167
+068
+168
+071
+171
+072
+074
+075
+077
+079
+089
+190
+**
+MY
+KN
+RN
+EY
+NN
+HN
+BY
+AN
+LN
+SY
+ON
+UN
+CY
+QN
+**
+EA
+PR
+ST
+DZ
+GR
+PC
+PM
+RM
+SH
+IN
+FT
+YD
+MF
+SI
+SF
+SY
+GY
+CI
+CF
+CY
+AO
+PT
+QT
+L
+HG
+GL
+TO
+KG
+GM
+OZ
+LB
+NT
+GT
+CS
+BX
+PK
+CA
+TB
+BR
+DR
+TK
+CN
+JA
+BT
+CB
+KE
+PL
+BD
+BL
+RL
+SP
+PA
+SN
+BF

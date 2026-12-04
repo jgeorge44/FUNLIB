@@ -1,0 +1,34 @@
+0001 H                                                                    RUSSAN
+0002 FWORKSTN CP  F      50            WORKSTN                            RUSSAN
+0003 F                                              KNUM        4         RUSSAN
+0004 IWORKSTN AA  02   1 C                                                RUSSAN
+0005 I        BB  03   1 C0                                               RUSSAN
+0006 I       OR        1 C1                                               RUSSAN
+0007 I       OR        1 C2                                               RUSSAN
+0008 I       OR        1 C3                                               RUSSAN
+0009 I       OR        1 C4                                               RUSSAN
+0010 I       OR        1 C5                                               RUSSAN
+0011 I       OR        1 C6                                               RUSSAN
+0012 I       OR        1 C7                                               RUSSAN
+0013 I       OR        1 C8                                               RUSSAN
+0014 I       OR        1 C9                                               RUSSAN
+0015 I                                        1   10BULLET                RUSSAN
+0016 I        CC  04   1 CL                                               RUSSAN
+0017 I       OR        1 CR                                               RUSSAN
+0018 I                                        1   1 SPIN                  RUSSAN
+0019 C   03                MOVE BULLET    NUMBER  10                      RUSSAN
+0020 C   04                TIME           CLOCK   60                      RUSSAN
+0021 C   04                MOVE CLOCK     NUTIME  10                      RUSSAN
+0022 C   04      NUTIME    COMP NUMBER               101020               RUSSAN
+0023 C   04                SETOF                     0302                 RUSSAN
+0024 C   KG                SETON                     99                   RUSSAN
+0025 OWORKSTN DR       99                                                 RUSSAN
+0026 O        D        02N99                                              RUSSAN
+0027 O                                   K6 'NUMBER'                      RUSSAN
+0028 O        D        03N04N99                                           RUSSAN
+0029 O       OR        04N03N99                                           RUSSAN
+0030 O                                   K4 'SPIN'                        RUSSAN
+0031 O        D        10N99                                              RUSSAN
+0032 O                                   K5 'CLICK'                       RUSSAN
+0033 O        D        20N99                                              RUSSAN
+0034 O                                   K4 'BANG'                        RUSSAN

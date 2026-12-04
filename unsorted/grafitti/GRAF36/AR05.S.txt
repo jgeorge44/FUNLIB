@@ -1,0 +1,49 @@
+0001 H                                                                    AR05
+0002 F* SELECT RECORDS BY WORKSTATION FROM CAHSDTL FILE FOR AUDIT LIST
+0003 F*ORKSTN CP  F 100 100            WORKSTN
+     F*                                             KID    WSID
+0004 FCASHDTL UC  F  32  32R           DISK
+0005 FCASHDTLOO   F  32  32            DISK
+0006 I*ORKSTN NS  01
+0007 ICASHDTL NS  14   1 CC   2 CL
+0008 I                                        3   60START
+0009 I                                        7  100END
+0010 I                                       11  140NEXT
+0011 I        NS  15   1 CC   2 CR
+0012 I                                        1  32 RECORD
+0013 ISAVE       UDS
+0014 I                                        5   6 WSID
+0015 C*
+0016 C                     MOVE WSID      WSID2   10
+0017 C           WSID2     MULT 200       REC     40
+0018 C           REC       ADD  1         REC
+0019 C           REC       CHAINCASHDTL              85
+0020 C         85
+0021 CORN14                SETON                     88
+0022 C         88          GOTO OUT
+0023 C                     Z-ADDSTART     NEXT1   40
+0024 C                     Z-ADDNEXT      END1    40
+0025 C                     SETON                     86
+0026 C                     EXCPT
+0027 C                     SETOF                     86
+0028 C                     MOVE ' '       BLANK  30
+0029 C*
+0030 C* UPDATE REMAINING RECORDS FOR THIS WORKSTN AND WRITE DISK OUT
+0031 C           LOOP      TAG
+0032 C           NEXT1     CHAINCASHDTL              85
+0033 C   85
+0034 CORN15                GOTO OUT
+0035 C                     SETON                     87
+0036 C                     EXCPT
+0037 C                     SETOF                     87
+0038 C           NEXT1     ADD  1         NEXT1
+0039 C           NEXT1     COMP END1                 90  90
+0040 C        N90          GOTO LOOP
+0041 C           OUT       TAG
+0042 C                     SETON                     LR
+0043 OCASHDTL E        86
+0044 O                         START     14
+0045 O        E        87
+0046 O                         BLANK     32
+0047 OCASHDTLOE        87
+0048 O                         RECORD    32

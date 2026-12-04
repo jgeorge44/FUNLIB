@@ -1,0 +1,16 @@
+0001 FGOLF    I   F  42  42 12AI     4 DISK
+0002 IGOLF    NS  01   1 C    2 CG   3 CH
+0003 I                                        1   1 STATUS
+0004 I                                        2   3 ID
+0005 I                                        4  15 PLAYER
+0006 I                                    P  16  190DATE1
+0007 I                                    P  20  210SCORE1
+0008 I                                    P  22  250DATE2
+0009 I                                    P  26  270SCORE2
+0010 I                                    P  28  310DATE3
+0011 I                                    P  32  330SCORE3
+0012 I                                    P  34  370DATE4
+0013 I                                    P  38  390SCORE4
+0014 C*
+0015 C* VGOLF1 IS ENTER UPDATE
+0016 C* VGOLF2 IS LIST & CALCULATE HANDICAP

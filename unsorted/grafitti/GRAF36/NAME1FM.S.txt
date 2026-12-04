@@ -1,0 +1,16 @@
+0001 SNAME      0124 YY     Y
+0002 DFL0001  00020110Y  Y          Y     Y            C01
+0003 DFL0002  02550518Y                                CDo You Wish to Provide X
+0004 Da Unique Title for the                                 Screens Used with X
+0005 Dthe Functional Demo and the Barchart?                                    X
+0006 D                                                                         X
+0007 D
+0008 DFL0003  00060837Y               Y       Y        CIF SO:
+0009 DFL0004  00331024Y                                CEnter Special Name LeftX
+0010 D Justified
+0011 DFL0005  02801060Y                                C                       X
+0012 D             (It Will Be Automatically Centered on Each Display)         X
+0013 D                                                                         X
+0014 D                                                                         X
+0015 D
+0016 DFL0006  00401421   Y     Y      Y     Y   Y

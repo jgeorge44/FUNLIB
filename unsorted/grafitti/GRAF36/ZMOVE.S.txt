@@ -1,0 +1,80 @@
+0001 H                              B       1                             ZMOVE
+0002 F*                       *****  *****   ***   *   *  *****
+0003 F*                           *  * * *  *   *  *   *  *
+0004 F*                          *   * * *  *   *  *   *  *
+0005 F*                         *    * * *  *   *  *   *  ***
+0006 F*                        *     *   *  *   *  *   *  *
+0007 F*                       *      *   *  *   *   * *   *
+0008 F*                       *****  *   *   ***     *    *****
+0009 F*
+0010 F*
+0011 F*  AUTHOR - JOHN BOURIS        DATE - 06/23/80     VERSION -  1.00
+0012 F*
+0013 F*  PROGRAM DESCRIPTION - MOVES FIELDS IN INPUT AND OUTPUT SPECS
+0014 F*
+0015 F*
+0016 F*
+0017 F*
+0018 F*  REVISION
+0019 F*    DATE    BY   VERS   CHANGES
+0020 F*  XX/XX/XX  XXX   1.1   DATA
+0021 F/EJECT
+0022 F*
+0023 F*  ********************** INDICATOR SUMMARY **********************
+0024 F*
+0025 F*  ID   F    C    EX   L    FUNCTION OF INDICATORS
+0026 F*
+0027 F/EJECT
+0028 FSOURCE  UP   1920  96            DISK
+0029 ISOURCE  NS  89   1 C/   2 C/
+0030 I        NS  88   1 C*   2 C*
+0031 I        NS  11   6 CI   7NC*  15NC
+0032 I                                        7  14 FILNM
+0033 I                                        7   7 FNTST           21
+0034 I        NS  12   6 CI   7NC*  15 C
+0035 I                                       44  470FROM
+0036 I                                       48  510TO
+0037 I        NS  13   6 CO   7NC*  15NC
+0038 I                                        7  14 FILNM
+0039 I                                        7   7 FNTST           21
+0040 I        NS  14   6 CO   7NC*  15 C
+0041 I                                       40  430ENDPOS
+0042 I        NS  19
+0043 I           UDS
+0044 I                                      201 208 FILNAM
+0045 I                                      209 2120BEGIN
+0046 I                                      213 2160MOVE
+0047 I                                      217 219 ADDSUB
+0048 C  N99      ADDSUB    COMP 'ADD'                    41
+0049 C  N99      ADDSUB    COMP 'SUB'                    42
+0050 C  N99 42             Z-SUBMOVE      MOVE
+0051 C  N99N41N42          SETON                     LR
+0052 C  N99N41N42          GOTO END
+0053 C  N99                SETON                     99
+0054 C*
+0055 C   88                SETON                     80    COMPILE-TIME TABLES
+0056 C   80                GOTO END                        DO NOT PROCESS
+0057 C*
+0058 C   11N21   FILNM     COMP FILNAM                   30 'I' SPEC FILE MATCH
+0059 C*
+0060 C   12 30   TO        COMP BEGIN                40     AFFECTED LINE
+0061 C   12 30 40FROM      ADD  MOVE      FROM
+0062 C   12 30 40TO        ADD  MOVE      TO
+0063 C   12 30 40          SETON                     81    UPDATE 'J' SPEC
+0064 C   12 30 40          EXCPT
+0065 C   12 30 40          SETOF                     81
+0066 C*
+0067 C   13N21   FILNM     COMP FILNAM                   30 'O' SPEC FILE MATCH
+0068 C*
+0069 C   14 30   ENDPOS    COMP BEGIN                40     AFFECTED LINE
+0070 C   14 30 40ENDPOS    ADD  MOVE      ENDPOS
+0071 C   14 30 40          SETON                     82    UPDATE 'P' SPEC
+0072 C   14 30 40          EXCPT
+0073 C   14 30 40          SETOF                     82
+0074 C*
+0075 C           END       TAG
+0076 OSOURCE  E        81
+0077 O                         FROM  Z   47
+0078 O                         TO    Z   51
+0079 O        E        82
+0080 O                         ENDPOSZ   43

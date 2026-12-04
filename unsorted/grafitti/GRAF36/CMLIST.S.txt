@@ -1,0 +1,61 @@
+0001 H      14                                                            CMLIST
+0002 FCUSTMST IPEAF 244 244 06AI     4 DISK
+0003 FSHIPMSTRISEAF 146 146  8AI     3 DISK
+0004 FLIST    O   F 132 132    2OF     PRINTER
+0005 ICUSTMST NS  01   1 CM   2 CA
+0006 I                                        4   90CNO     M1
+0007 I                                       11  35 CNM
+0008 I                                       36  60 CA1
+0009 I                                       61  85 CA2
+0010 I                                       86 110 CA3
+0011 I                                      111 1150CZ
+0012 ISHIPMSTRNS  02   1 CA   2 C1
+0013 I                                        3   80SNO     M1
+0014 I                                        9  100SID             90
+0015 I                                       11  35 SNM
+0016 I                                       36  60 SA1
+0017 I                                       61  85 SA2
+0018 I                                       86 110 SA3
+0019 I                                      111 1150SZ
+0020 C   01      CT        ADD  1         CT      40
+0021 C   99                SETOF                     98
+0022 C  N99                TIME           TIME    60
+0023 C  N99                SETON                     9899
+0024 C   02      SCT       ADD  1         SCT     40
+0025 OLIST    H  201   98
+0026 O       OR        OF
+0027 O                                   36 'C'
+0028 O                                   59 ' U S T O M E R  I N F O'
+0029 O                                   83 'R M A T I O N   R E P O'
+0030 O                                   98 'R T       DATE'
+0031 O                         UDATE Y  108
+0032 O                                    5 'TIME'
+0033 O                         TIME      14 '0 .  .  '
+0034 O                                  118 'PAGE'
+0035 O                         PAGE  Z  124
+0036 O        H  2     98
+0037 O       OR        OF
+0038 O                                   20 'CUSTOMER NO. & NAME'
+0039 O                                   57 '        ***** ADDRESS '
+0040 O                                   82 'ONE ****** ****** ADDRES'
+0041 O                                  106 'S TWO ****** ***** ADDRE'
+0042 O                                  126 'SS THREE *****   ZIP'
+0043 O        D 11     01
+0044 O                         CNO   X    7
+0045 O                         CNM       33
+0046 O                         CA1       68
+0047 O                         CA2       94
+0048 O                         CA3      120
+0049 O                         CZ    X  127
+0050 O        D  1     02N90
+0051 O                         SNM       33
+0052 O                         SID   X   39
+0053 O                         SA1       68
+0054 O                         SA2       94
+0055 O                         SA3      120
+0056 O                         SZ    X  127
+0057 O        T 3   01 LR
+0058 O                                   26 'NO. OF CUSTOMER RECORDS-'
+0059 O                         CT    Z   32
+0060 O                                   73 'NO. OF SHIP-TO RECORDS-'
+0061 O                         SCT   Z   79

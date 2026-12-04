@@ -1,0 +1,31 @@
+0001 H                                                                    SCM006
+0002 FSCM005  IP         50            DISK
+0003 FREPORT  O         132     OF     PRINTER
+0004 ISCM005  NS  01
+0005 I                                        1   20KEY
+0006 I                                        3  110CA
+0007 I                                       12  200CL
+0008 I                                       21  290TA
+0009 I                                       30  380TL
+0010 I                                       39  470NI
+0011 OREPORT  H  201   1P
+0012 O       OR        OF
+0013 O                                   48 'FINANCIAL ANALYSIS'
+0014 O                         UDATE Y   58
+0015 O        H  1     1P
+0016 O       OR        OF
+0017 O                                   35 'CURRENT       CURRENT'
+0018 O                                   63 'TOTAL         TOTAL'
+0019 O                                   77 'NET'
+0020 O        H  2     1P
+0021 O       OR        OF
+0022 O                                   35 'ASSETS           LIAB'
+0023 O                                   63 'ASSETS         LIAB'
+0024 O                                   77 'INCOME'
+0025 O        D  2     01
+0026 O                         KEY        2
+0027 O                         CA    J   22
+0028 O                         CL    J   36
+0029 O                         TA    J   50
+0030 O                         TL    J   64
+0031 O                         NI    J   78

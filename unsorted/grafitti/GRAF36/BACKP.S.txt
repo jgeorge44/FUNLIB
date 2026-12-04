@@ -1,0 +1,16 @@
+     S* FREE  FORM MENU
+     SBACKP               YY        Y                          56C
+     DWSID       2 178Y
+     DINPUT    12022 3   YO      Y
+     DCOMMAND    7 1 2Y                                CCOMMAND
+     DINQUIRY    7 169Y                   05Y          CINQUIRY
+     DMNUTITL   40 120Y               Y                C              MENU: BACX
+     DKP
+     DPRMPT1    3821 2Y                                CReady for option numberX
+     D or command
+     DPRMPT2    372142Y                   05Y          CCmd1-Resume job        X
+     D
+     DFM0001     2 521Y                                C1.
+     DFM0002    38 525Y                                CBackup of data, librariX
+     Des, and systems
+     DFM0003    121420Y                                C24. Sign off

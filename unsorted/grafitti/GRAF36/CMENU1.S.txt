@@ -1,0 +1,27 @@
+     SMENU      0124 Y    NY
+     DFL0001  00050130Y                                CMENU:
+     DWSID    00020179Y
+     DFL0003  13190305Y                                CBuild Customized Menu pX
+     Drogram                                               --> SDA Update mode X
+     Dis now executing <--                                            Rules forX
+     D creating a menu screen.                                                 X
+     D                                                                         X
+     D         1. The screen must contain exactly 120 bytes of input for       X
+     D                   SSP.  The input may be split into several fields and  X
+     D                          may be defaulted and/or protected.  A method ofX
+     D signing                         off should be allowed.                  X
+     D                                                                         X
+     D                                            2. The screen must contain twX
+     Do bytes of execution time                             output for the workX
+     Dstation ID.  See upper right corner.                                     X
+     D                                                                 3. Do noX
+     Dt use column 1 of line 21 or any of line 22.  These                      X
+     D  positions can be overlayed by SSP.                                     X
+     D                                                                         X
+     D             4. Data to be displayed during inquiry mode shoud be coded  X
+     D                       as nondisplay with indicator 05.
+     DINQUIRY 00242102Y                 Y 05Y          C INQUIRY MODE IS ACTIVEX
+     D
+     DFA0001  00412128Y                   05           CPress CMD KEY 1 to resuX
+     Dme interrupted job
+     DOCL     01202301   YB

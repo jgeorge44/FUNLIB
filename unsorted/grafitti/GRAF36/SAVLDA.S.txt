@@ -1,0 +1,68 @@
+0001 H      08                      B       1                             SAVLDA
+0002 FLDAFILE ID  F 300 300            DISK                               SAVLDA
+0003 FLDAFILE2O     300 300            DISK                      A        SAVLDA
+0004 F*PROGRAM NAME - SAVLDA                                              SAVLDA
+0005 F*                                                                   SAVLDA
+0006 F*AUTHOR - DONALD MCCLORY/536 W. ADDISON #396/CHICAGO, IL  60613     SAVLDA
+0007 F*                                                                   SAVLDA
+0008 F*FUNCTION TO SAVE AND RESTORE THE LDA AND EXTERNAL SWITCH SETTINGS  SAVLDA
+0009 F*NOTE THAT IF THERE ARE NO RECORDS IN LDAFILE THEN THE LDA AND      SAVLDA
+0010 F*SWITCH SETTINGS ARE STORED IN A FILE, IF THERE IS A RECORD THEN    SAVLDA
+0011 F*THE LDA AND SWITCHES ARE RESTORED.  THIS ALLOWS ONE TO STEP        SAVLDA
+0012 F*OUTSIDE OF A JOB STREAM WHICH IS PARTIALLY DEPENDENT UPON THE      SAVLDA
+0013 F*LDA AND SWITCH SETTINGS (SUCH AS MAPICS JOBS)                      SAVLDA
+0014 F*                                                                   SAVLDA
+0015 F*INDICATOR USAGE                                                    SAVLDA
+0016 F* 01 - RECORD TYPE - INDICATES THAT THERE IS A RECORD, THEREFORE    SAVLDA
+0017 F*      THIS IS A RESTORE RUN                                        SAVLDA
+0018 F* 10 - NO RECORD FOUND - THIS INDICATES THIS IS A SAVE RUN          SAVLDA
+0019 ILDAFILE NS  01                                                      SAVLDA
+0020 I                                        1 256 FLELDA                SAVLDA
+0021 I                                      257 257 U1                    SAVLDA
+0022 I                                      258 258 U2                    SAVLDA
+0023 I                                      259 259 U3                    SAVLDA
+0024 I                                      260 260 U4                    SAVLDA
+0025 I                                      261 261 U5                    SAVLDA
+0026 I                                      262 262 U6                    SAVLDA
+0027 I                                      263 263 U7                    SAVLDA
+0028 I                                      264 264 U8                    SAVLDA
+0029 I                                      265 2760SYSTIM                SAVLDA
+0030 I           UDS                                                      SAVLDA
+0031 I                                        1 256 DATA                  SAVLDA
+0032 C*                                                                   SAVLDA
+0033 C                     READ LDAFILE                  10               SAVLDA
+0034 C   01                MOVELFLELDA    DATA                            SAVLDA
+0035 C*SET ON EXTERNAL INDICATORS                                         SAVLDA
+0036 C   01                SETOF                     U1U2U3               SAVLDA
+0037 C   01                SETOF                     U4U5U6               SAVLDA
+0038 C   01                SETOF                     U7U8                 SAVLDA
+0039 C   01      U1        COMP '1'                      U1               SAVLDA
+0040 C   01      U2        COMP '1'                      U2               SAVLDA
+0041 C   01      U3        COMP '1'                      U3               SAVLDA
+0042 C   01      U4        COMP '1'                      U4               SAVLDA
+0043 C   01      U5        COMP '1'                      U5               SAVLDA
+0044 C   01      U6        COMP '1'                      U6               SAVLDA
+0045 C   01      U7        COMP '1'                      U7               SAVLDA
+0046 C   01      U8        COMP '1'                      U8               SAVLDA
+0047 C*STORE TIME IF NO RECORDS WERE FOUND                                SAVLDA
+0048 C   10                TIME           CLOCK  120                      SAVLDA
+0049 C                     SETON                     LR                   SAVLDA
+0050 OLDAFILE2TADD     10 LRN01                                           SAVLDA
+0051 O                         DATA     256                               SAVLDA
+0052 O                 U1               257 '1'                           SAVLDA
+0053 O                NU1               257 '0'                           SAVLDA
+0054 O                 U2               258 '1'                           SAVLDA
+0055 O                NU2               258 '0'                           SAVLDA
+0056 O                 U3               259 '1'                           SAVLDA
+0057 O                NU3               259 '0'                           SAVLDA
+0058 O                 U4               260 '1'                           SAVLDA
+0059 O                NU4               260 '0'                           SAVLDA
+0060 O                 U5               261 '1'                           SAVLDA
+0061 O                NU5               261 '0'                           SAVLDA
+0062 O                 U6               262 '1'                           SAVLDA
+0063 O                NU6               262 '0'                           SAVLDA
+0064 O                 U7               263 '1'                           SAVLDA
+0065 O                NU7               263 '0'                           SAVLDA
+0066 O                 U8               264 '1'                           SAVLDA
+0067 O                NU8               264 '0'                           SAVLDA
+0068 O                         CLOCK    276                               SAVLDA

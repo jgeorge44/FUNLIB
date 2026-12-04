@@ -1,0 +1,93 @@
+00010SSCREEN1   0124NYN N YY                                   G
+00020DSCID1   0001 1 2Y  Y          Y     Y            C1
+00030DFL0001  00280423Y                                CMASTER FILE MAINTENANCEX
+00040D MENU
+00050DFL0002    310626Y                                C1.  ADD NEW KOHLER MATEX
+00060DRIAL NO.
+00070DFL0003    210826Y                                C2.  ADD NEW WAREHOUSE
+00080DFL0004    361026Y                                C3.  CHANGE EXISTING ITEX
+00090DM INFORMATION
+00100DFL0005    351226Y                                C4.  CHANGE EXISTING W/HX
+00110D INFORMATION
+00120DFL0006    321426Y                                C5.  DELETE MATERIAL NUMX
+00130DBER (ALL)
+00140DFL0007    271626Y                                C6.  DELETE WAREHOUSE (OX
+00150DNLY)
+00160DFL0008  00161911Y                                CSELECT FUNCTION:
+00170DFUNC    00011929Y  YN
+00180DFL0010  00161934Y                                CMATERIAL NUMBER:
+00190DIMAT    00101951Y  Y
+00200DFL0012  00041964Y                                CW/H:
+00210DIWH     00011970Y  Y
+00220DFA0001  00132264Y                                CCMD 7 TO QUIT
+00230DERROR   0064240347              47
+00240SSCREEN2   0124      YY                                   G
+00250DSCID2   0001 1 2Y  Y          Y     Y            C2
+00260DS2TITL    24 110Y
+00270DFL0001  0011 135Y                                CITEM NUMBER
+00280DS2ITM   0010 147Y  Y          Y Y
+00290DFL0003  0021 3 2Y                                CMANUFACTURER NUMBER -
+00300DS2MFN   0019 324Y  Y
+00310DFL0003    19 344Y                                CMANUFACTURER NAME -
+00320DS2MFNO    17 364Y  Y
+00330DFL0005  0013 5 2Y                                CVENDOR NUMBER
+00340DS2VEN   00060521Y  YB   Z
+00350DFL0007  00080541Y                                CTAX CODE
+00360DS2TAX   00010558Y  Y
+00390DFL0009  0015 7 2Y                                CUNIT OF MEASURE
+00400DS2UM       20721Y  Y
+00410DFA0001  00140741Y                                CORDER MULTIPLE
+00420DS2MULT  00050758Y  YN   Z                 Y
+0037 DFL0009    180902Y                                CEXT. UNIT OF MEAS.
+0038 DS2EXT      20921Y  Y
+0043 DFL0009    120941Y                                CCONV. FACTOR
+0044 DS2CONV     90958Y  YN   Z
+00450DFL0011  00111102Y                                CREPAIR CODE
+00460DS2RPR   00011118Y  Y
+00470DFL0013  00141121Y                                C( R OR BLANK )
+00480DFL0014  00151141Y                                CSIMPLIFIED CODE
+00490DS2SIMP  00011158Y  Y
+00500DFL0016  00141161Y                                C( S OR BLANK )
+00510DFL0017  00111302Y                                CDRAWING NO.
+00520DS2DRWN  00191318Y  Y
+00530DFL0019  00161340Y                                CDRAWING ITEM NO.
+00540DS2DRWI  00101358Y  Y
+00600DFL0026  00111502Y                                CDESCRIPTION
+00610DS2DES1  00451518Y  YB                     Y
+00620DS2DES2  00441618Y  YB                     Y
+00630DS2DES3  00451718Y  YB                     Y
+00640DS2DES4  00291818Y  YB                     Y
+00550DFL0021  00082002Y                                CLOCATION
+00560DS2LOC   00052018Y  YN  T
+00570DFL0023  00082048Y                                CM/P CODE
+00580DS2MORP  00012058Y  Y
+00590DFL0025  00102065Y                                C( M OR P )
+00650DFL0031  00282302Y                   71           CBUILD WAREHOUSE RECORDSX
+00660D NOW?
+00670DS2QUES  00012332Y  YA         71    71
+00680DFL0033  00142335Y                   71           C( Y OR BLANK )
+00690DFA0001    212358Y                                CCMD 7 TO BYPASS BUILD.
+00700DERROR     6424 247              47
+00710SSCREEN3   0124      YY                                   G
+00720DSCID3   0001 1 2Y  Y          Y     Y            C3
+00730DS3TITL    24 310Y
+00740DFL0001  00110335Y                                CITEM NUMBER
+00750DS3ITM   00100348Y  Y          Y Y
+00760DFL0003  00090603Y                                CWAREHOUSE
+00770DS3WH    00010622Y  Y          73
+00780DFL0014  00140803Y                                CACCOUNT NUMBER
+00790DS3ACNT  00030822Y  YN   Z73               Y
+00800DFL0005  00081003Y                                CLOCATION
+00810DS3LOC   00051022Y  YN  T                  Y
+00820DFL0010  00151203Y                                CMINIMUM BALANCE
+00830DS3MIN   00051222Y  YN   Z                 Y
+00840DFL0012  00151403Y                                CMAXIMUM BALANCE
+00850DS3MAX   00051422Y  YN   Z                 Y
+00860DFL0007    131603Y                                CVENDOR NUMBER
+00870DS3VEN      61622Y  YB                     Y
+00880DFL0016  00272103Y                   73           CREPEAT FOR MORE WAREHOUX
+00890DSES?
+00900DS3QUES  00012132Y  Y          73    73
+00910DFL0018  00142136Y                   73           C( Y OR BLANK )
+00920DFA0001  00152160Y                                CCMD 7 TO BYPASS
+00930DFL0019  0064240247              47

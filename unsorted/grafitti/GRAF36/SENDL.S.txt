@@ -1,0 +1,243 @@
+0001 H/TITLE SENDL3 - SEND SPOOL OUTPUT TO 6670                           SENDL
+0002 H      14                              1                             SENDL
+0003 F*                                                                   SENDL
+0004 F* PROGRAM SENDS SPOOL-FILE OUTPUT TO 6670                           SENDL
+0005 F* WRITTEN FOR BRATTLEBORO RETREAT - MAR. 1981 - G.V.AGALLIANOS      SENDL
+0006 F*       LAST UPDATE 09/16/81                                        SENDL
+0007 F*       VERSION WITH SPACE COMPRESSION                              SENDL
+0008 F*                                                                   SENDL
+0009 FS6670   O   F 256 256    2       BSCA                           U4  SENDL
+0010 FDISK    O   F 256 256    2       DISK                           U3  SENDL
+0011 FSEND    ID  F 150 150            DISK                               SENDL
+0012 E                    DATA      133  1                                SENDL
+0013 E                    COND      133  1                                SENDL
+0014 E                    BLD       256  1                                SENDL
+0015 E                    OCL        75  1                                SENDL
+0016 E                    USE     1   2 75                                SENDL
+0017 TS6670   PT  Y                                                       SENDL
+0018 ISEND    NS  01   1 CH                                               SENDL
+0019 I        NS  02   1NCH                                               SENDL
+0020 I                                    B   1   20PAGE#                 SENDL
+0021 I                                    B   3   40LINE#                 SENDL
+0022 I                                       11 142 DATA                  SENDL
+0023 I           UDS                                                      SENDL
+0024 I                                        1   10DUP                   SENDL
+0025 I                                        2   3 QUA                   SENDL
+0026 C* BUILD WORD-PROCESSING CHARACTERS                                  SENDL
+0027 C                     BITOF'1'       RCR     1        REQ. CARR. RTN.SENDL
+0028 C                     BITON'56'      RCR                             SENDL
+0029 C                     BITOF'1'       PE      1        REQ. PAGE END  SENDL
+0030 C                     BITON'2346'    PE                              SENDL
+0031 C                     BITOF'1'       ESC     1        ESCAPE         SENDL
+0032 C                     BITON'2567'    ESC                             SENDL
+0033 C                     BITOF'1'       IRS     1        INTER REC. SEP.SENDL
+0034 C                     BITON'3456'    IRS                             SENDL
+0035 C                     BITOF'1'       IGS     1        GROUP SEPARATORSENDL
+0036 C                     BITON'3457'    IGS                             SENDL
+0037 C                     BITON'234567'  BIN63   1        BINARY 63      SENDL
+0038 C           DUP       COMP 0                        40               SENDL
+0039 C                     SETON                     03                   SENDL
+0040 C                     EXSR CKOCL                                     SENDL
+0041 C           TAGA      TAG                                            SENDL
+0042 C                     Z-ADD133       L       30                      SENDL
+0043 C                     SETOF                     0102                 SENDL
+0044 C                     READ SEND                     LR               SENDL
+0045 C   01                EXSR NHDR                                      SENDL
+0046 C   01                GOTO TAGA                                      SENDL
+0047 C   02                EXSR CKDATA                                    SENDL
+0048 C  N30                GOTO TAGA                                      SENDL
+0049 C   LR                EXSR SEND                                      SENDL
+0050 C   LR                GOTO END                                       SENDL
+0051 C                     EXSR CKLIN                                     SENDL
+0052 C                     MOVE RCR       COND,L                          SENDL
+0053 C                     MOVEACOND,1    BLD,I                           SENDL
+0054 C                     ADD  1         LINNO                           SENDL
+0055 C           I         ADD  L         J       30                      SENDL
+0056 C           J         COMP 257                  111213               SENDL
+0057 C   12                Z-ADDJ         I                               SENDL
+0058 C   12                GOTO TAGA                                      SENDL
+0059 C                     EXSR SEND                                      SENDL
+0060 C   11      258       ADD  L         D       30                      SENDL
+0061 C   11      D         SUB  J         D                               SENDL
+0062 C   11                MOVEACOND,D    BLD,I                           SENDL
+0063 C   11      J         SUB  256       I                               SENDL
+0064 C                     GOTO TAGA                                      SENDL
+0065 C           END       TAG                                            SENDL
+0066 C/SPACE 3                                                            SENDL
+0067 C* SUBROUTINE BINRY - CONVERT NUMBERS UP TO 63 TO 6-BIT BINARY       SENDL
+0068 C*  CHARACTER USED WITH IGS FOR COMPRESSING BLANKS.                  SENDL
+0069 CSR         BINRY     BEGSR                                          SENDL
+0070 CSR                   MOVE ' '       BIN     1                       SENDL
+0071 CSR         COUNT     COMP 32                   37  37               SENDL
+0072 CSR 37                BITON'2'       BIN                             SENDL
+0073 CSR 37                SUB  32        COUNT                           SENDL
+0074 CSR         COUNT     COMP 16                   37  37               SENDL
+0075 CSR 37                BITON'3'       BIN                             SENDL
+0076 CSR 37                SUB  16        COUNT                           SENDL
+0077 CSR         COUNT     COMP 8                    37  37               SENDL
+0078 CSR 37                BITON'4'       BIN                             SENDL
+0079 CSR 37                SUB  8         COUNT                           SENDL
+0080 CSR         COUNT     COMP 4                    37  37               SENDL
+0081 CSR 37                BITON'5'       BIN                             SENDL
+0082 CSR 37                SUB  4         COUNT                           SENDL
+0083 CSR         COUNT     COMP 2                    37  37               SENDL
+0084 CSR 37                BITON'6'       BIN                             SENDL
+0085 CSR 37                SUB  2         COUNT                           SENDL
+0086 CSR         COUNT     COMP 1                    37  37               SENDL
+0087 CSR 37                BITON'7'       BIN                             SENDL
+0088 CSR 37                SUB  1         COUNT                           SENDL
+0089 C                     ENDSR                                          SENDL
+0090 C/SPACE 3                                                            SENDL
+0091 C* SUBROUTINE CKDATA - DON'T TRANSMIT BLANK LINES OR TRAILING BLANKS SENDL
+0092 C*  COMPRESS ALL BLANK SEQUENCES GREATER THAN TWO.                   SENDL
+0093 CSR         CKDATA    BEGSR                                          SENDL
+0094 CSR                   MOVE *BLANK    DATA,L                          SENDL
+0095 CSR         ' '       LOKUPDATA,1               30                   SENDL
+0096 CSRN30                GOTO ECKDAT                                    SENDL
+0097 CSR         CKLOOP    TAG                                            SENDL
+0098 CSR         L         SUB  1         L                               SENDL
+0099 CSR         DATA,L    COMP ' '                      31               SENDL
+0100 CSR 31                GOTO CKLOOP                                    SENDL
+0101 CSR         L         ADD  1         L                               SENDL
+0102 CSR                   Z-ADD0         COUNT   30                      SENDL
+0103 CSR                   Z-ADD1         M                               SENDL
+0104 CSR                   Z-ADD1         N       30                      SENDL
+0105 CSR                   MOVEA*BLANK    COND                            SENDL
+0106 CSR         CDB3      TAG                                            SENDL
+0107 CSR         DATA,M    COMP ' '                      33               SENDL
+0108 CSR 33                GOTO CDB4                                      SENDL
+0109 CSRN32                GOTO CDC1                                      SENDL
+0110 CSR                   SETOF                     32                   SENDL
+0111 CSR         CDE2      TAG                                            SENDL
+0112 CSR         COUNT     COMP 2                    35                   SENDL
+0113 CSRN35                ADD  COUNT     N                               SENDL
+0114 CSRN35                GOTO CDJ3                                      SENDL
+0115 CSR                   MOVE IGS       COND,N                          SENDL
+0116 CSR                   ADD  1         N                               SENDL
+0117 CSR         COUNT     COMP 63                   36  36               SENDL
+0118 CSR 36                GOTO CDF4                                      SENDL
+0119 CSR                   EXSR BINRY                                     SENDL
+0120 CSR                   MOVE BIN       COND,N                          SENDL
+0121 CSR                   ADD  1         N                               SENDL
+0122 CSR         CDJ3      TAG                                            SENDL
+0123 CSR                   Z-ADD0         COUNT                           SENDL
+0124 CSR                   GOTO CDC1                                      SENDL
+0125 CSR         CDF4      TAG                                            SENDL
+0126 CSR                   MOVE BIN63     COND,N                          SENDL
+0127 CSR                   ADD  1         N                               SENDL
+0128 CSR                   SUB  63        COUNT                           SENDL
+0129 CSR                   GOTO CDE2                                      SENDL
+0130 CSR         CDB4      TAG                                            SENDL
+0131 CSR                   SETON                     32                   SENDL
+0132 CSR                   ADD  1         COUNT                           SENDL
+0133 CSR                   GOTO CDD1B                                     SENDL
+0134 CSR         CDC1      TAG                                            SENDL
+0135 CSR                   MOVE DATA,M    COND,N                          SENDL
+0136 CSR                   ADD  1         N                               SENDL
+0137 CSR         CDD1B     TAG                                            SENDL
+0138 CSR                   ADD  1         M                               SENDL
+0139 CSR         M         COMP L                        34               SENDL
+0140 CSRN34                GOTO CDB3                                      SENDL
+0141 CSR                   Z-ADDN         L                               SENDL
+0142 CSR         ECKDAT    ENDSR                                          SENDL
+0143 C/SPACE 3                                                            SENDL
+0144 C* SUBROUTINE CKLIN - INSERT PROPER NUMBER OF REQ. CARRIER RETURNS   SENDL
+0145 CSR         CKLIN     BEGSR                                          SENDL
+0146 CSR         CKL1      TAG                                            SENDL
+0147 CSR         PAGE#     COMP PAGNO                21                   SENDL
+0148 CSR 21                EXSR NPG                                       SENDL
+0149 CSR 21                GOTO CKL1                                      SENDL
+0150 CSR         LINE#     COMP LINNO                  2220               SENDL
+0151 CSR 22                EXSR SAMLN                                     SENDL
+0152 CSR 22                                                               SENDL
+0153 COR 20                GOTO ECKL                                      SENDL
+0154 CSR         LINNO     ADD  1         LINNO                           SENDL
+0155 CSR                   MOVE RCR       CHAR                            SENDL
+0156 CSR                   EXSR MCHAR                                     SENDL
+0157 CSR                   GOTO CKL1                                      SENDL
+0158 CSR         ECKL      ENDSR                                          SENDL
+0159 C/SPACE 3                                                            SENDL
+0160 C* SUBROUTINE CKOCL - INSERT RCR'S IN OCL.                           SENDL
+0161 CSR         CKOCL     BEGSR                                          SENDL
+0162 CSR U1                MOVEAUSE,1     OCL                             SENDL
+0163 CSR U2                MOVEAUSE,2     OCL                             SENDL
+0164 CSR                   MOVE DUP       OCL,16                          SENDL
+0165 CSR                   MOVEAQUA       OCL,22                          SENDL
+0166 CSR                   Z-ADD1         I                               SENDL
+0167 CSR         CKAGN     TAG                                            SENDL
+0168 CSR         '@'       LOKUPOCL,I                    15               SENDL
+0169 CSR 15                MOVE RCR       OCL,I                           SENDL
+0170 CSR 15      1         ADD  I         M       30                      SENDL
+0171 CSR 15                GOTO CKAGN                                     SENDL
+0172 C                     MOVEAOCL,1     BLD,1                           SENDL
+0173 C                     Z-ADDM         I       30                      SENDL
+0174 CSR                   ENDSR                                          SENDL
+0175 C/SPACE 3                                                            SENDL
+0176 C* SUBROUTINE MCHAR - MOVE SINGLE CHARACTER TO OUTPUT ARRAY          SENDL
+0177 C*  CHARACTER TO BE MOVED MUST BE PLACED IN FIELD 'CHAR'             SENDL
+0178 C*  I IS POINTER TO NEXT AVAILABLE POSITION IN OUTPUT ARRAY          SENDL
+0179 CSR         MCHAR     BEGSR                                          SENDL
+0180 CSR                   MOVE CHAR      BLD,I                           SENDL
+0181 CSR         I         ADD  1         I                               SENDL
+0182 CSR         I         COMP 257                      13               SENDL
+0183 CSR 13                EXSR SEND                                      SENDL
+0184 CSR                   ENDSR                                          SENDL
+0185 C/SPACE 3                                                            SENDL
+0186 C* SUBROUTINE NHDR - NEW HEADER RECORD ENCOUNTERED                   SENDL
+0187 C*  INSERT PAGE END.  IF DUPLEX ON, ENSURE THAT NEW JOB STARTS ON    SENDL
+0188 C*  ODD-NUMBERED PAGE.                                               SENDL
+0189 CSR         NHDR      BEGSR                                          SENDL
+0190 CSR                   Z-ADD1         LINNO   20                      SENDL
+0191 CSR                   Z-ADD1         PAGNO   30                      SENDL
+0192 CSRN19                GOTO EHDR                                      SENDL
+0193 CSR                   MOVE PE        CHAR    1                       SENDL
+0194 CSR                   EXSR MCHAR                                     SENDL
+0195 CSR 40                GOTO EHDR                                      SENDL
+0196 CSR         PAGE#     DIV  2         TEMP    20                      SENDL
+0197 CSR                   MVR            TEMP       41                   SENDL
+0198 CSRN41                GOTO EHDR                                      SENDL
+0199 CSR                   MOVE *BLANK    CHAR                            SENDL
+0200 CSR                   EXSR MCHAR                                     SENDL
+0201 CSR                   MOVE PE        CHAR                            SENDL
+0202 CSR                   EXSR MCHAR                                     SENDL
+0203 CSR         EHDR      TAG                                            SENDL
+0204 CSR                   SETON                     19                   SENDL
+0205 CSR                   ENDSR                                          SENDL
+0206 C/SPACE 3                                                            SENDL
+0207 C* SUBROUTINE NPG - CHANGE IN PAGE NUMBER                            SENDL
+0208 C*  INSERT PAGE END AND RESET LINE NUMBER TO ONE.                    SENDL
+0209 CSR         NPG       BEGSR                                          SENDL
+0210 CSR                   Z-ADD1         LINNO                           SENDL
+0211 CSR                   Z-ADDPAGE#     PAGNO                           SENDL
+0212 CSR                   MOVE PE        CHAR    1                       SENDL
+0213 CSR                   EXSR MCHAR                                     SENDL
+0214 CSR                   ENDSR                                          SENDL
+0215 C/SPACE 3                                                            SENDL
+0216 C* SUBROUTINE SAMLN - CAUSE CURRENT LINE TO OVERPRINT                SENDL
+0217 C*  REMOVE RCR AT END OF LINE AND INSERT ESCAPE M & IRS.             SENDL
+0218 CSR         SAMLN     BEGSR                                          SENDL
+0219 CSR                   SUB  1         LINNO                           SENDL
+0220 CSR                   SUB  1         I                               SENDL
+0221 CSR                   MOVE ESC       CHAR                            SENDL
+0222 CSR                   EXSR MCHAR                                     SENDL
+0223 CSR                   MOVE 'M'       CHAR                            SENDL
+0224 CSR                   EXSR MCHAR                                     SENDL
+0225 CSR                   MOVE IRS       CHAR                            SENDL
+0226 CSR                   EXSR MCHAR                                     SENDL
+0227 CSR                   ENDSR                                          SENDL
+0228 C/SPACE 3                                                            SENDL
+0229 C* SUBROUTINE SEND - OUTPUT ONE BLOCK TO BSC FILE                    SENDL
+0230 CSR         SEND      BEGSR                                          SENDL
+0231 CSR                   EXCPT                                          SENDL
+0232 CSR                   MOVEA*BLANK    BLD                             SENDL
+0233 CSR                   Z-ADD1         I                               SENDL
+0234 CSR                   ENDSR                                          SENDL
+0235 OS6670   E        03 U4                                              SENDL
+0236 O       OR        LR U4                                              SENDL
+0237 O                         BLD      256                               SENDL
+0238 ODISK    E        03 U3                                              SENDL
+0239 O       OR        LR U3                                              SENDL
+0240 O                         BLD      256                               SENDL
+**   USE - SELECT APPROPRIATE OCL                                         SENDL
+,print 102@dup 0@qua 01@,end@
+,print 103@dup 0@qua 01@out 11@pap 2@,end@

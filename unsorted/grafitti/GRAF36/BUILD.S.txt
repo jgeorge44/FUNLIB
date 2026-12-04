@@ -1,0 +1,71 @@
+0001 H     014                                     02                     BUILD
+0002 FWORK    CP  F     256            WORKSTN
+0003 FDATA    O     512 512 11AI   311 DISK                      U
+0004 E                    AMT        24  5 0
+0005 E                    PCT        24  2 2
+0006 IWORK    NS  01   1 C1
+0007 I                                     00010001 CODE
+0008 I                                     00020012 RECKEY
+0009 I                                     00130017 AMT,1
+0010 I                                     00180022 AMT,2
+0011 I                                     00230027 AMT,3
+0012 I                                     00280032 AMT,4
+0013 I                                     00330037 AMT,5
+0014 I                                     00380042 AMT,6
+0015 I                                     00430047 AMT,7
+0016 I                                     00480052 AMT,8
+0017 I                                     00530057 AMT,9
+0018 I                                     00580062 AMT,10
+0019 I                                     00630067 AMT,11
+0020 I                                     00680072 AMT,12
+0021 I                                     00730077 AMT,13
+0022 I                                     00780082 AMT,14
+0023 I                                     00830087 AMT,15
+0024 I                                     00880092 AMT,16
+0025 I                                     00930097 AMT,17
+0026 I                                     00980102 AMT,18
+0027 I                                     01030107 AMT,19
+0028 I                                     01080112 AMT,20
+0029 I                                     01130117 AMT,21
+0030 I                                     01180122 AMT,22
+0031 I                                     01230127 AMT,23
+0032 I                                     01280132 AMT,24
+0033 I                                     013301370FROM
+0034 I                                     013801420TO
+0035 I        NS  02   1 C2
+0036 I                                     00010001 CODE
+0037 I                                     00020041 TITLE
+0038 I                                     00420112 LINE23
+0039 I                                     01130181 LINE24
+0040 I        NS  03
+0041 C   KG                SETON                     LR
+0042 C   KG                GOTO END
+0043 C                     MOVELTITLE     H       1
+0044 C           H         COMP 'H'                      05
+0045 C   02                EXCPT
+0046 C   02                XFOOTAMT       AMTOT   70
+0047 C   02      AMT       DIV  AMTOT     PCT       H
+0048 C   02      PCT       MULT 100       AMT
+0049 C   02                SETON                     04
+0050 C   02                EXCPT
+0051 C   02                SETOF                       04
+0052 C           END       TAG
+0053 OWORK    D        03NLR
+0054 O       OR        02NLR
+0055 O                                   K8 'S1      '
+0056 O        D        01NLR
+0057 O                                   K8 'S2      '
+0058 ODATA    E        02
+0059 O                         TITLE     40
+0060 O                         AMT      160
+0061 O                         FROM     165
+0062 O                         TO       170
+0063 O                         LINE23   241
+0064 O                         LINE24   310
+0065 O                         RECKEY   321
+0066 O                       04          40 '%'
+0067 O                       04         165 '00000'
+0068 O                       04         170 '00020'
+0069 O                       04         321 '%'
+0070 O                       04         322 '%'
+0071 O                       05         322 'H'

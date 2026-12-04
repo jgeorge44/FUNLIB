@@ -1,0 +1,14 @@
+// * 'The HARE is hiding in a maze'
+// * '(The HARE is the "R").'
+// * ' '
+// * 'The HOUND has to find the HARE '
+// * '       (The HOUND is an "N").'
+// * ' '
+// * 'You make the HOUND go Up, Down,'
+// * 'Right or Left by Typing U,D,R & L'
+***PAUSE
+// * ' '
+// * 'One moment PLEASE!  '
+// * '  The HARE is VERY BASHFUL'
+// LOAD HANDH
+// RUN

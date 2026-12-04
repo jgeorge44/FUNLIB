@@ -1,0 +1,25 @@
+0001 SF1        0124
+0002 D          35 123Y                     Y            D I S K   V T O C   D X
+0003 DI S P L A Y
+0004 D          78 3 2Y                                 ------------- F I L E -X
+0005 D------------  ALLOCATION  RECORD  - RECORDS -  - KEY  --
+0006 D          78 4 2Y                                 LABEL       DATE   RTN X
+0007 D ORG T  STAT  AMOUNT FMT  LENGTH  USED  AVAIL  POS  LEN
+0008 DLINE      78 6 2Y
+0009 DLINE      78 7 2Y
+0010 DLINE      78 8 2Y
+0011 DLINE      78 9 2Y
+0012 DLINE      7810 2Y
+0013 DLINE      7811 2Y
+0014 DLINE      7812 2Y
+0015 DLINE      7813 2Y
+0016 DLINE      7814 2Y
+0017 DLINE      7815 2Y
+0018 DLINE      7816 2Y
+0019 DLINE      7817 2Y
+0020 DLINE      7818 2Y
+0021 DLINE      7819 2Y
+0022 DLINE      7820 2Y
+0023 DLINE      7821 2Y
+0024 DLINE      7822 2Y
+0025 D          102440Y                                 CK7 - END

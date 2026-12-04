@@ -1,0 +1,45 @@
+ OPTIONS NOXREF
+*    C*    SUBRNV - INITIATES AN INVERSE DATA MOVE
+*    C*             PARAMETER:  1 FIELD, ANY VALID LENGTH
+*    C*                         AFTER USE OF THIS ROUTINE, THE CHARACTERS
+*    C*                         IN THE FIELD WILL BE IN REVERSE ORDER.
+*    C                     EXIT SUBRNV
+*    C                     RLABL          DATA  256
+*    C*  NOTE: ANOTHER CALL TO THE SUBROUTINE WILL PUT THE CHARACTERS
+*    C*        BACK IN THEIR ORIGINAL ORDER.
+*    C*
+SUBRNV   START 0                                      RPG II INVERSE DATA MOVE
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE RETURN @
+         L     RTN+3,XR1                              RESET CONTROL REGISTER 1
+         MVC   LENGTH(1),0(,XR1)
+         MVC   ADDRESS(2),2(,XR1)
+         MVI   LENGTH-1,X'00'
+         SLC   ADDRESS(2),LENGTH
+         L     2(,XR1),XR2                            POINT XR2 TO RIGHT SIDE
+         L     ADDRESS,XR1                            POINT XR1 TO LEFT SIDE
+LOOP     EQU   *
+         MVC   HOLD@(1),0(,XR1)
+         MVC   0(1,XR1),0(,XR2)
+         MVC   0(1,XR2),HOLD@
+         A     ONE,XR1
+         A     NEGONE,XR2
+         SLC   LENGTH(1),TWO
+         BNL   LOOP
+RETURN   ALC   RTN+3(2),THREE                         INCREMENT ADDRESS RECALL REGISTER
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+THREE    DC    XL2'0003'
+TWO      DC    XL2'0002'
+ONE      DC    XL2'0001'
+NEGONE   DC    XL2'FFFF'
+ADDRESS  DC    XL2'0000'
+LENGTH   DC    XL2'0000'
+HOLD@    DC    CL1' '
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+         END

@@ -1,0 +1,6 @@
+// IF ?1?/ * 'ENTER MEMBER NAME'
+// IF ?1R?/ RESET SUB
+// IF ?2?/ * 'ENTER SUBTYPE'
+// IF ?2R?/ RESET SUB
+// CHNGEMEM ?1?,,,,?2?
+// RESET SUB

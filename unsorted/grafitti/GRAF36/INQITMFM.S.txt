@@ -1,0 +1,84 @@
+0001 SIINQ1     0124        Y
+0002 DCD         10102Y  Y          Y     Y             1
+0003 D          210111Y                       Y        CITEM  MASTER  INQUIRY
+0004 D          330311Y                       Y        CKey in Item Number (8 DX
+0005 DIGITS) ---
+0006 DNMBR       80346   YN   ZY  YY  Y         Y
+0007 D          200511Y                       Y        CThen Press Fld Exit
+0008 D           50911Y               10  04           CERROR
+0009 D           50920Y               10  04           CERROR
+0010 D           50929Y               10  04           CERROR
+0011 D           50938Y               10  04           CERROR
+0012 D          661111Y               11  08           C***** NO ITEM NUMBER ENX
+0013 DTERED - RE-KEY OR END JOB (PRESS CMD KEY 1)
+0014 D          661211Y               12  09           C***** ITEM MASTER NOT FX
+0015 DOUND -- RE-KEY OR END JOB (PRESS CMD KEY 1)
+0016 SIINQ2     0124
+0017 DCD         10102Y  Y          Y     Y             2
+0018 D          210111Y                       Y        CITEM  MASTER  INQUIRY
+0019 DITNBR      60302Y  Y          Y
+0020 D           90316Y                                CClass ---
+0021 DITCLC      50326Y  YN    Y      Y
+0022 D          270348Y                       Y        CSales Analysis & Usage X
+0023 DInfo
+0024 DITDSC     270402Y  Y            Y
+0025 D          220457Y                       Y        CThis Month   This Year
+0026 D          230602Y                                CRecord Status ---------
+0027 DACREC      10626Y  Y            Y
+0028 D          130645Y                                CQty Sold ----
+0029 DSAQMO      70659Y  YN           Y
+0030 DSAQYR      70671Y  YN           Y
+0031 D          230702Y                                CUnit of Measure -------
+0032 DUNMSR      40726Y  Y            Y
+0033 D          130745Y                                CSales Amt ---
+0034 DSALMO      70759Y  YN           Y
+0035 DSALYR      70771Y  YN           Y
+0036 D          230802Y                                CVendor ----------------
+0037 DVNDNR      20826Y  Y          Y
+0038 D          130845Y                                CCost Amt ----
+0039 DSACMO      70859Y  YN           Y
+0040 DSACYR      70871Y  YN           Y
+0041 D          230902Y                                CDate Last Recvd -------
+0042 DDTREC      60926Y  YN           Y
+0043 D          130945Y                                CQty Used ----
+0044 DUSEMO      50961Y  YN           Y
+0045 DUSEYR      50973Y  YN           Y
+0046 D          231002Y                                CActivity Code ---------
+0047 DACTIV      11026Y  Y            Y
+0048 D          131045Y                                CQty Recvd ---
+0049 DRECMO      51061Y  YN           Y
+0050 DRECYR      51073Y  YN           Y
+0051 D          231102Y                                CWarehouse Location ----
+0052 DWHSLC      51126Y  Y            Y
+0053 D          221402Y                       Y        CPrice/Cost Information
+0054 D          181448Y                       Y        CInventory Position
+0055 D          231602Y                                CList Price ------------
+0056 DLSTPC      71626Y  YN           Y
+0057 D          211648Y                                COn Hand -------------
+0058 DQTYOH      51670Y  YN           Y
+0059 D          231702Y                                CUnit Cost -------------
+0060 DCSTPC      71726Y  YN           Y
+0061 D          211748Y                                COn Order ------------
+0062 DQTYOO      51770Y  YN           Y
+0063 D          221802Y                                CTax Codes --------- 1-
+0064 DTAXC1      11825Y  Y            Y
+0065 D           21829Y                                C2-
+0066 DTAXC2      11832Y  Y            Y
+0067 D           21836Y                                C3-
+0068 DTAXC3      11839Y  Y            Y
+0069 D          211848Y                                CBackordered ---------
+0070 DQTYBO      51870Y  YN           Y
+0071 D          201902Y                                CUnit Price Disc % --
+0072 D          211948Y                                COrder Point ---------
+0073 DORDPT      51970Y  YN           Y
+0074 D          162009Y                                C** 1 ** --------
+0075 DCL1PP      52026Y  YN           Y
+0076 D          212048Y                                CEconomic Ord Qty ----
+0077 DEOQ        52070Y  YN           Y
+0078 D          162109Y                                C** 2 ** --------
+0079 DCL2PP      52126Y  YN           Y
+0080 D          162209Y                                C** 3 ** --------
+0081 DCL3PP      52226Y  YN           Y
+0082 D          162248Y                       Y        CCOMMAND KEYS ---
+0083 D          312348Y                                C1- END JOB   7- UPDATE X
+0084 DTHIS REC

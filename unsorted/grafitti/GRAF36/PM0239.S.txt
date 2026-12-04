@@ -1,0 +1,118 @@
+0001  /TITLE PM0239 - DISPLAY AND/OR PRINT ALL OR PART OF ALPHA VTOC
+0002 H      14                              1       1                     PM0239
+0003 FWKSTN   CP       1330            WORKSTN
+0004 FCATLG   ID   1500 150            DISK
+0005 FREPORT  O     132 132     OF     PRINTER
+0006 E                    CL         17 78
+0007 E                    PARM        8  1
+0008 IWKSTN
+0009 ICATLG   NS  01   1 CH
+0010 I        NS  02  23 C/
+0011 I                                       11 142 DATA
+0012 I                                       11  18 FNAME
+0013 I                                       21  28 DATE
+0014 I                                       33  33 CD
+0015 I                                       39  39 ORG
+0016 I                                       42  42 TYPE
+0017 I                                       55  59 STAT
+0018 I                                       74  81 RAMT
+0019 I                                       97 101 RLNG
+0020 I                                      106 110 RUSE
+0021 I                                      115 119 RAVA
+0022 I                                      122 125 KEYPOS
+0023 I                                      129 130 KEYLEN
+0024 I        NS  03
+0025 I           UDS
+0026 I                                        1   8 PARM
+0027 I                                        1   1 P1
+0028 I                                        1   2 P2
+0029 I                                        1   3 P3
+0030 I                                        1   4 P4
+0031 I            DS
+0032 I                                        1  78 LINE
+0033 I                                        1   8 FNAME
+0034 I                                        1   1 F1
+0035 I                                        1   2 F2
+0036 I                                        1   3 F3
+0037 I                                        1   4 F4
+0038 I                                       11  18 DATE
+0039 I                                       21  21 CD
+0040 I                                       26  26 ORG
+0041 I                                       29  29 TYPE
+0042 I                                       32  36 STAT
+0043 I                                       38  45 RAMT
+0044 I                                       51  55 RLNG
+0045 I                                       58  62 RUSE
+0046 I                                       64  68 RAVA
+0047 I                                       70  73 KEYPOS
+0048 I                                       77  78 KEYLEN
+0049 C   16
+0050 COR KG                GOTO END
+0051 C   20                GOTO START
+0052 C                     SETON                     20
+0053 C           P4        COMP '    '                   15
+0054 C   15                GOTO START
+0055 C           PARM,4    COMP ' '                  24
+0056 C   24                GOTO START
+0057 C           PARM,3    COMP ' '                  23
+0058 C   23                GOTO START
+0059 C           PARM,2    COMP ' '                  22
+0060 C   22                GOTO START
+0061 C           PARM,1    COMP ' '                  21
+0062 C  N21                SETON                     16
+0063 C           START     TAG
+0064 C                     Z-ADD1         L#      20
+0065 C                     MOVE *BLANK    CL
+0066 C           RDT       TAG
+0067 C                     SETOF                     02
+0068 C                     READ CATLG                    16
+0069 C   16                GOTO OUTP
+0070 C  N02                GOTO RDT
+0071 C   15                GOTO NOCHK
+0072 C                     SETOF                     07
+0073 C   21      F1        COMP P1                       07
+0074 C   22      F2        COMP P2                       07
+0075 C   23      F3        COMP P3                       07
+0076 C   24      F4        COMP P4                       07
+0077 C  N07                GOTO RDT
+0078 C           NOCHK     TAG
+0079 C   U1                EXCPT
+0080 C                     MOVE LINE      CL,L#
+0081 C           L#        COMP 17                     06
+0082 C                     ADD  1         L#
+0083 C   06                GOTO RDT
+0084 C                     GOTO OUTP
+0085 C           END       TAG
+0086 C                     SETON                     LR
+0087 C                     SETOF                     20
+0088 C           OUTP      TAG
+0089 OWKSTN   D        20
+0090 O                                   K2 'F1'
+0091 O                         CL      1326
+0092 OREPORT  H  204   1P U1
+0093 O       OR        OF
+0094 O                                   77 'A L P H A B E T I C A L'
+0095 O                                  123 'DATE'
+0096 O                         UDATE Y  132
+0097 O        H  2     1P U1
+0098 O       OR        OF
+0099 O                                   66 'D I S K   V T O C'
+0100 O                                   82 'D I S P L A Y'
+0101 O        H  1     1P U1
+0102 O       OR        OF
+0103 O                                   24 '------------------------'
+0104 O                                   34 'F I L E'
+0105 O                                   60 ' -----------------------'
+0106 O                                   83 '---- ALLOCATION ----'
+0107 O                                  110 'RECORD  ---- RECORDS ---'
+0108 O                                  120 '-  - KEY --'
+0109 O        H  2     1P U1
+0110 O       OR        OF
+0111 O                                   16 'LABEL       DATE'
+0112 O                                   36 'RETAIN  ORG  TYPE'
+0113 O                                   60 'STATUS   LOCATION'
+0114 O                                   83 'AMOUNT  FORMAT  PREF'
+0115 O                                   99 'LENGTH   USED'
+0116 O                                  120 'AVAILABLE  POS  LEN'
+0117 O        E  1     02
+0118 O                         DATA     132

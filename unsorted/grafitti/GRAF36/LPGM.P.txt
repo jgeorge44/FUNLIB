@@ -1,0 +1,39 @@
+*
+*****************
+*  -4/29/80- #1 ************************
+*
+*  PROCEDURE NAME - LPGM
+*
+** LPGM PGM,SWITCH,DATE,FILE1,LABEL-FILE1,RECORDS,FILE2,LABEL-FILE2,FILE3,FILE4
+*        1     2     3    4        5         6      7        8        9    10
+****************************************
+*
+// IF JOBQ-NO  * ' LOAD PROC, PGM ?1?, EXECUTING'
+*
+// LOAD ?1?
+// SWITCH ?2'XXXXXXXX'?
+// IFF ?3?/     DATE ?3?
+*
+// IF ?4?/      * 'FILE NAME MISSING-PROC CANCELED'
+// IF ?4?/      CANCEL
+*
+// IFF ?4?/     FILE NAME-?4?,
+// IFF ?6?/ IFT ?5?/  LABEL-?4?,RECORDS-?6?
+// IFT ?6?/ IFT ?5?/  LABEL-?4?,DISP-SHR
+// IFF ?6?/ IFF ?5?/  LABEL-?5?,RECORDS-?6?
+// IFT ?6?/ IFF ?5?/  LABEL-?5?,DISP-SHR
+// IF ?7?/      RUN
+// IF ?7?/      RETURN
+*
+// IFF ?7?/     FILE NAME-?7?,
+// IF ?8?/      LABEL-?7?,DISP-SHR
+// IFF ?8?/     LABEL-?8?,DISP-SHR
+// IF ?9?/      RUN
+// IF ?9?/      RETURN
+*
+// IFF ?9?/     FILE NAME-?9?,DISP-SHR
+// IF ?10?/     RUN
+// IF ?10?/     RETURN
+*
+// IFF ?10?/    FILE NAME-?10?,DISP-SHR
+// IFF ?10?/    RUN

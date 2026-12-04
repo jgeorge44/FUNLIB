@@ -1,0 +1,50 @@
+     H                                                                    XRFBLD
+     F*
+     FXREFIN  IPE F 512  64    2       DISK
+     FXREFIN1 ISE F 512  32    2       DISK
+     FCXREF   UC  F 512  64R           DISK
+     FCXREF1  UC  F 512  64R           DISK
+     ICXREF   NS  01
+     ICXREF1  NS  02
+     IXREFIN  NS  03
+     I                                        1   2 ZP
+     I                                        3  27 NAME
+     I                                       28  33 CNUM
+     IXREFIN1 NS  04
+     I                                        1  25 NAME
+     I                                       26  31 CNUM
+     C*  CREATE CXREF
+     C  N03                GOTO CXREF1
+     C  N90                Z-ADD1         R#      40 90    RECORD NO.
+     C           R#        ADD  1         R#
+     C           R#        CHAINCXREF                50
+     C   50                SETON                     H1    FILE ERROR
+     C                     GOTO END
+     C*
+     C* CREATE CXREF1
+     C           CXREF1    TAG
+     C  N91                Z-ADD1         R#1     40 91    RECORD NO.
+     C           R#1       ADD  1         R#1
+     C           R#1       CHAINCXREF1               51
+     C   51                SETON                     H2    FILE ERROR
+     C           END       TAG
+     C*
+     CLR         1         CHAINCXREF                      READ TO SET
+     CLR         1         CHAINCXREF1                     FILE POINTERS.
+     OCXREF   D        03
+     O                                    2 'X2'
+     O                         ZP         4
+     O                         NAME      29
+     O                         CNUM      35
+     O        T        LR
+     O                                    2 'X1'
+     O                         R#        33
+     O                         R#        37
+     OCXREF1  D        04
+     O                                    2 'X2'
+     O                         NAME      27
+     O                         CNUM      33
+     O        T        LR
+     O                                    2 'X1'
+     O                         R#1       31
+     O                         R#1       35

@@ -1,0 +1,28 @@
+**** ' LETTER PROCEDURE EXECUTING'
+// MEMBER USER1-##MSG1
+// * ' '
+// * 'ENTER THE DESIRED LINES PER INCH'
+// * 'OPTIONS -->   6, 8  ( DEFAULT IS "6" )'
+// IFF ?1R?/ IFF ?1?/6 IFF ?1?/8 * ' '
+// IFF ?1?/ IFF ?1?/6 IFF ?1?/8 * 'FIRST PARAMETER INVALID'
+// IFF ?1?/ IFF ?1?/6 IFF ?1?/8 * 'LINES PER INCH MUST BE EITHER "6" OR "8"  ( DEFAULT IS "6" )'
+// IFF ?1?/ IFF ?1?/6 IFF ?1?/8 * ' LETTER PROCEDURE CANCELLED'
+// IFF ?1?/ IFF ?1?/6 IFF ?1?/8 IFF ?R'1313'?/******** CANCEL
+// IF ?1?/8 FORMS LINES-88
+// ELSE FORMS LINES-66
+// * ' '
+// * 'PRINTER -->   CHANGE TO ?1'6'? LINES PER INCH'
+// IF ?1?/6 * '              ( LINES PER PAGE IS BEING CHANGED TO 66 )'
+// IF ?1?/8 * '              ( LINES PER PAGE IS BEING CHANGED TO 88 )'
+// * ' '
+// * 'NOTE -->   TO END THIS JOB, ENTER "/*" IN POSITIONS 1 AND 2'
+// * ' '
+// PAUSE
+// LOAD LOVE2
+// RUN
+// IF ?1?/8 * ' '
+// IF ?1?/8 * 'PRINTER -->   CHANGE TO 6 LINES PER INCH'
+// IF ?1?/8 * '              ( LINES PER PAGE IS BEING CHANGED TO 66 )'
+// IF ?1?/8 * ' '
+// IF ?1?/8 FORMS LINES-66
+// IF ?1?/8 PAUSE

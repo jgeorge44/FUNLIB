@@ -1,0 +1,46 @@
+     SSCRNA     0124      YY                                   G
+     DID      00010103Y  Y          Y     Y            CA
+     DFL0002  00240526Y               Y       Y        CSECURITY CROSS REFERENCX
+     DE
+     DFL0003  00130831Y                                C1 = FULL NAME
+     DFL0004  00080931Y                                C2 = MENU
+     DFL0005  00111031Y                                C3 = USER-ID
+     DTYPE    00011237   YN                     Y
+     DFL0007  00072473Y               Y                CCK7=EOJ
+     SSCRNB     0124      YY
+     DID      00010103Y  Y          Y     Y            CB
+     DFL0002  00040108Y               Y       Y        CNAME
+     DFL0003  00070126Y               Y       Y        CUSER-ID
+     DFL0004  00040137Y               Y       Y        CMENU
+     DFL0005  00020145Y               Y       Y        CPW
+     DFL0006  00050149Y               Y       Y        CCLASS
+     DFL0007  00040156Y               Y       Y        CAIDS
+     DFL0008  00070162Y               Y       Y        CLIBRARY
+     DFL0009  00090171Y               Y       Y        CMANDITORY
+     SSCRNC     0124      YY
+     DID      00010103Y  Y          Y     Y            CC
+     DFL0002  00040105Y               Y       Y        CMENU
+     DFL0003  00040116Y               Y       Y        CNAME
+     DFL0004  00070134Y               Y       Y        CUSER-ID
+     DFL0005  00020145Y               Y       Y        CPW
+     DFL0006  00050149Y               Y       Y        CCLASS
+     DFL0007  00040156Y               Y       Y        CAIDS
+     DFL0008  00070162Y               Y       Y        CLIBRARY
+     DFL0009  00090171Y               Y       Y        CMANDITORY
+     SSCRND     0124      YY
+     DID      00010103Y  Y          Y     Y            CD
+     DFL0002  00070105Y               Y       Y        CUSER-ID
+     DFL0003  00040118Y               Y       Y        CNAME
+     DFL0004  00040137Y               Y       Y        CMENU
+     DFL0005  00020145Y               Y       Y        CPW
+     DFL0006  00050149Y               Y       Y        CCLASS
+     DFL0007  00040156Y               Y       Y        CAIDS
+     DFL0008  00070162Y               Y       Y        CLIBRARY
+     DFL0009  00090171Y               Y       Y        CMANDITORY
+     SSCRNE     V 01      YY
+     DLINE    00720104Y
+     DID      00010178Y  Y          Y     Y            CX
+     SSCRNF     2401      YY                                   ACG
+     DID      00010103Y  Y          Y     Y            CF
+     DFL0002  00330123Y               Y                CCK1=ROLL   CK3=NEW TYPEX
+     D   CK7=EOJ

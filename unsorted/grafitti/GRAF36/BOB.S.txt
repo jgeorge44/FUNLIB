@@ -1,0 +1,59 @@
+0001 H      14                                     02                     BOB
+0002 FWORKSTN CP  F      95            WORKSTN                            BOB
+0003 F                                              KSLN   SLNNUM         BOB
+0004 E                    ARY        12  6                                BOB
+0005 IWORKSTN NS  01                                                      BOB
+0006 C                     Z-ADD22        SLNNUM  20                      BOB
+0007 C           UYEAR     SUB  1         YEAR    20                      BOB
+0008 C                     MOVE YEAR      YEAR2   3                       BOB
+0009 C                     MOVE UYEAR     YEAR1   6                       BOB
+0010 C                     MOVELYEAR2     YEAR1                           BOB
+0011 C                     MOVE YEAR1     ARY                             BOB
+0012 C                     SETON                     121620               BOB
+0013 C                     SETON                     242832               BOB
+0014 C                     SETON                     364044               BOB
+0015 C                     SETON                     485256               BOB
+0016 C                     SETON                     0203                 BOB
+0017 C                     EXCPT                                          BOB
+0018 C                     SETOF                     02                   BOB
+0019 C           TAG1      TAG                                            BOB
+0020 C           AMOUNT    ADD  100       AMOUNT  50                      BOB
+0021 C           AMOUNT    COMP 900                      25               BOB
+0022 C   25                GOTO HALF                                      BOB
+0023 C           AMOUNT    COMP 100                    1111               BOB
+0024 C           AMOUNT    COMP 200                    1313               BOB
+0025 C           AMOUNT    COMP 300                    1515               BOB
+0026 C           AMOUNT    COMP 400                    1717               BOB
+0027 C           AMOUNT    COMP 500                    3535               BOB
+0028 C           AMOUNT    COMP 500                    1919               BOB
+0029 C           AMOUNT    COMP 600                    3131               BOB
+0030 C           AMOUNT    COMP 600                    3737               BOB
+0031 C           AMOUNT    COMP 600                    2121               BOB
+0032 C           AMOUNT    COMP 700                    2727               BOB
+0033 C           AMOUNT    COMP 700                    3333               BOB
+0034 C           AMOUNT    COMP 700                    3939               BOB
+0035 C           AMOUNT    COMP 700                    2323               BOB
+0036 C           HALF      TAG                                            BOB
+0037 C           AMOUNT    COMP 800                    2929               BOB
+0038 C           AMOUNT    COMP 800                    4141               BOB
+0039 C           AMOUNT    COMP 800                    2525               BOB
+0040 C           AMOUNT    COMP 900                    4343               BOB
+0041 C           AMOUNT    COMP 1000                   4545               BOB
+0042 C           AMOUNT    COMP 1100                   4747               BOB
+0043 C           AMOUNT    COMP 1200                   4949               BOB
+0044 C           AMOUNT    COMP 1300                   5151               BOB
+0045 C           AMOUNT    COMP 1400                   5353               BOB
+0046 C           AMOUNT    COMP 1500                   5555               BOB
+0047 C           AMOUNT    COMP 2200                   5757               BOB
+0048 C                     SETON                     04                   BOB
+0049 C                     EXCPT                                          BOB
+0050 C           SLNNUM    SUB  1         SLNNUM                          BOB
+0051 C           SLNNUM    COMP 1                        05               BOB
+0052 C  N05                GOTO TAG1                                      BOB
+0053 C                     SETON                     LR                   BOB
+0054 OWORKSTN E        02                                                 BOB
+0055 O                                   K6 'GEORG8'                      BOB
+0056 O                         ARY       94                               BOB
+0057 O        E        04                                                 BOB
+0058 O                                   K6 'GEORG9'                      BOB
+0059 O                         AMOUNTZ    5                               BOB

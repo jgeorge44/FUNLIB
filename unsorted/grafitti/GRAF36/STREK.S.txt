@@ -1,0 +1,2456 @@
+0001 H     040                      B       1                             STREK
+0002 F*
+0003 F*          PROGRAM--STREK        STAR TREK
+0004 F*
+0005 F*    PURPOSE--TO SIMULATE A VOYAGE OF THE STARSHIP ENTERPRISE
+0006 F*
+0007 F*    BASED ON THE ORIGINAL IN "101 COMPUTER GAMES"
+0008 F*
+0009 F*    CONVERTED TO SYSTEM/34 RPG II
+0010 F*
+0011 F*                 CHUCK BRAMWELL
+0012 F*                 (NO LONGER WITH) IBM  GSD
+0013 F*                 500 CITY PARKWAY WEST
+0014 F*                 ORANGE, CALIFORNIA     92668
+0015 F*
+0016 F*    ENHANCED AND SUPPORTED BY:
+0017 F*
+0018 F*                 TONY BAMRICK
+0019 F*                 MARATHON STEEL
+0020 F*                 P.O. BOX 6598
+0021 F*                 PHOENIX, ARIZONA  85005
+0022 F*
+0023 F*                 602   252-5971
+0024 F*
+0025 F*    APARS & PSRRS ARE WELCOME.
+0026 F*
+0027 F*    VERSION 02  MODIFICATION LEVEL 01
+0028 F*    SHIP DATE--4/10/80
+0029 F*
+0030 F*    STRUCTURED PROGRAMMING IS USED THROUGHOUT.  THE SUBROUTINES
+0031 F*    ARE IN ALPHABETICAL ORDER.
+0032 F*
+0033 F*            **** FUNCTION OF INDICATORS ****
+0034 F*       01-09     WORK INDICATORS
+0035 F*       10        SET COURSE OPTION SELECTED
+0036 F*       11        SHORT RANGE SENSOR SCAN OPTION SELECTED
+0037 F*       12        LONG RANGE SENSOR SCAN OPTION SELECTED
+0038 F*       13        PHASER CONTROL OPTION SELECTED
+0039 F*       14        TORPEDO CONTROL OPTION SELECTED
+0040 F*       15        SHIELD CONTROL OPTION SELECTED
+0041 F*       16        DAMAGE CONTROL OPTION SELECTED
+0042 F*       17        COMPUTER OPTION SELECTED
+0043 F*       18        HELP OPTION SELECTED
+0044 F*       19        OUTPUT WIN SCREEN
+0045 F*       20        ADVANCED TO A NEW QUADRANT THIS CYCLE
+0046 F*       21        MOVE ENTERPRISE TO A NEW QUADRANT
+0047 F*       25        ROMULIN FOLLOWING MESSAGE
+0048 F*       26        ROMULIN TO BE SET UP UN NEW QUADRANT
+0049 F*       27        ROMULIN DEAD, DON'T SET UP IN NEW QUADRANT
+0050 F*       28        ROMULIN JUST KILLED
+0051 F*       29        SET UP ROMULIN FIRST TIME
+0052 F*       31        FIRST CYCLE--INITIALIZE GALAXY
+0053 F*       32        FIRST CYCLE--AFTER MEMO
+0054 F*       33        BACK TO SETCRS AFTER COURSE ENTERED
+0055 F*       34        BACK TO PHASER AFTER UNITS ENTERED
+0056 F*       35        BACK TO TORPED AFTER FIRING COURSE ENTERED
+0057 F*       36        BACK TO SHIELD AFTER UNITS ENTERED
+0058 F*       37        BACK TO COMPUT AFTER COMMAND ENTERED
+0059 F*       38        BACK TO CALCOM AFTER START & FINISH ENTERED
+0060 F*       46        DURING A MOVE, CURRENT SECTOR WAS EMPTY
+0061 F*       50        ALL PHOTON TORPEDOES USED
+0062 F*       51        TORPEDO MISSED OUTPUT
+0063 F*       52        SHIELDS DRAINED DUE TO BAD NAVIGATION
+0064 F*       53        WARP DRIVES DRAINED DUE TO BAD NAVIGATION
+0065 F*       54        KLINGON DESTROYED BY PHOTON TORPEDO
+0066 F*       55        STAR HIT BY TORPEDO
+0067 F*       56        STARBASE HIT BY TORPEDO
+0068 F*       57        ERROR CATCH--BAD KLG ARRAY INDEX
+0069 F*       58        KLINGON DAMAGED BY PHASER
+0070 F*       59        KLINGON DESTROYED BY PHASER
+0071 F*       60-75     OUTPUT WORK INDICATORS--USED WITH ANOTHER FOR A MSG
+0072 F*       80-99     EXCPT OUTPUT INDICATORS--SEE COMMENTS ON OUTPUT SPECS
+0073 F*
+0074 FSCREEN  CP  F    1536            WORKSTN
+0075 F                                              KSLN   SLN
+0076 FPRINT   O   F 132 132            PRINTER                        U4
+0077 E                    GAL        64  3 0
+0078 E                    STAT       64  3
+0079 E                    QUAD       64  3
+0080 E                    KLG         6  3 0
+0081 E                    DMG         8  8 5
+0082 E                    OUT         9  3 0
+0083 E                    WORK        4  1
+0084 E                    C1      9   9  1 0
+0085 E                    C2      9   9  1 0
+0086 E                    QOUT        8 31
+0087 E                    WRK        45  1
+0088 E                    TOR        14  3 2
+0089 E                    HOUT        3  4 0
+0090 E                    ROUT        3  1 0
+0091 E                    COUT        3  1 0
+0092 E                    SOUT        3  4 0
+0093 E                    GOUT        8 45
+0094 E                    GROW        8  3
+0095 E                    KOUT        3  4 2
+0096 E                    DOUT        3 15 9
+0097 I*  31 TURNED ON AT FIRST RECORD
+0098 ISCREEN  NS  31   1 C
+0099 I*  32 TURNED ON AFTER MEMO
+0100 I        NS  32   1 CB
+0101 I*  33 TURNED ON AFTER COURSE & WARP ENTERED
+0102 I        NS  33   1 CI
+0103 I                                        2   5 AL4
+0104 I                                        6   8 AL3
+0105 I*  34 TURNED ON AFTER PHASER UNITS ENTERED
+0106 I        NS  34   1 CJ
+0107 I                                        2   50FIRE
+0108 I*  35 TURNED ON AFTER TORPEDO COURSE ENTERED
+0109 I        NS  35   1 CK
+0110 I                                        2   5 AL4
+0111 I*  36 TURNED ON AFTER SHIELD UNITS ENTERED
+0112 I        NS  36   1 CL
+0113 I                                        2   50SHDIN
+0114 I*  37 TURNED ON AFTER COMPUTER COMMAND ENTERED
+0115 I        NS  37   1 CM
+0116 I                                        2   20X
+0117 I*  38 TURNED ON AFTER START & FINISH COORDINATES ENTERED
+0118 I        NS  38   1 CP
+0119 I                                        2   20STROW
+0120 I                                        3   30STCOL
+0121 I                                        4   40FNROW
+0122 I                                        5   50FNCOL
+0123 I*
+0124 I*  DECODE THE COMMAND AND TURN ON THE FOLLOWING INDICATORS
+0125 I*
+0126 I*       10  SET COURSE
+0127 I*       11  SHORT RANGE SENSOR SCAN
+0128 I*       12  LONG RANGE SENSOR SCAN
+0129 I*       13  FIRE PHASERS
+0130 I*       14  FIRE PHOTON TORPEDOES
+0131 I*       15  SHIELD CONTROL
+0132 I*       16  DAMAGE CONTROL REPORT
+0133 I*       17  CALL ON COMPUTER
+0134 I*
+0135 I        NS  10   2 C0
+0136 I        NS  11   2 C1
+0137 I        NS  12   2 C2
+0138 I        NS  13   2 C3
+0139 I        NS  14   2 C4
+0140 I        NS  15   2 C5
+0141 I        NS  16   2 C6
+0142 I        NS  17   2 C7
+0143 I        NS  18
+0144 ***************************************************************************************
+0145 C*
+0146 C*          MAIN PROGRAM
+0147 C*
+0148 C* THIS IS THE PROGRAM DRIVER FOR ALL OF THE STAR TREK SUBROUTINES.
+0149 C* THE TECHNIQUE OF STRUCTURED PROGRAMMING IS USED THROUGHOUT.
+0150 C*
+0151 C* GET THE TIME AND INITIALIZE THE RANDOM NUMBER GENERATOR
+0152 C   31                EXSR TIME
+0153 C* DO INITIAL SET UP OF THE DATA BASE AND SEND GREETINGS
+0154 C   31                EXSR SETUP
+0155 C* INITIALIZE THE GALAXY WITH KLINGONS, STARBASES, AND STARS
+0156 C   31                EXSR INIT
+0157 C* EXECUTE NEWQD AND HELP THE FIRST TIME
+0158 C   32                SETON                     2018
+0159 C           MAIN01    TAG
+0160 C* SETOF MESSAGE INDICATORS
+0161 C                     EXSR SETOF
+0162 C* SET COURSE OPTION WAS CHOSEN
+0163 C   10                EXSR SETCRS
+0164 C* LONG RANGE SENSOR SCAN OPTION WAS CHOSEN
+0165 C   12NLR             EXSR LONG
+0166 C* FIRE THOSE PHASERS
+0167 C   13NLR             EXSR PHASER
+0168 C* KIRK WANTS TO FIRE THOSE HOT PHOTON TORPEDOES
+0169 C   14NLR             EXSR TORPED
+0170 C* SHIELDS NEED TO BE JUICED UP
+0171 C   15NLR             EXSR SHIELD
+0172 C* DAMAGE REPORT REQUESTED
+0173 C   16NLR             EXSR DAMAGE
+0174 C* COMPUTER ASSISTANCE REQUESTED
+0175 C   17NLR             EXSR COMPUT
+0176 C* GO BACK TO SETCRS AFTER COURSE ENTERED
+0177 C   33NLR             EXSR SETCRS
+0178 C* GO BACK TO PHASER AFTER UNITS ENTERED
+0179 C   34NLR             EXSR PHASER
+0180 C* GO BACK TO TORPED AFTER COURSE ENTERED
+0181 C   35NLR             EXSR TORPED
+0182 C* GO BACK TO SHIELD AFTER UNITS ENTERED
+0183 C   36NLR             EXSR SHIELD
+0184 C* GO BACK TO COMPUT AFTER COMPUTER COMMAND ENTERED
+0185 C   37NLR             EXSR COMPUT
+0186 C* GO BACK TO CALCOM AFTER START & FINISH COORDINATES ENTERED
+0187 C   38NLR             EXSR CALCOM
+0188 C* SET UP THE KLINGONS, STARBASES, AND STARS IN THE QUADRANT
+0189 C   20NLR             EXSR NEWQD
+0190 C* GIVE KIRK A SHORT RANGE SENSOR SCAN
+0191 C   11NLR             EXSR SHORT
+0192 C* IF NO COMMAND ENTERED, HELP THE CAPTAIN
+0193 C   18NLR             EXSR HELP
+0194 C                     SETOF                     2011
+0195 ***************************************************************************************
+0196 C*
+0197 C*          SUBROUTINE BASCOM
+0198 C*
+0199 C* PURPOSE--
+0200 C*  TO COMPUTE THE DATA FOR STARBASE NAVIGATIONAL DIRECTION AND DISTANCE
+0201 C*
+0202 CSR         BASCOM    BEGSR
+0203 CSR         BASES     COMP 0                        69
+0204 CSR 69                EXSR COMMD
+0205 CSR 69                GOTO ENDBAS
+0206 CSR                   Z-ADD1         I
+0207 CSR                   Z-ADDSCROW     STROW
+0208 CSR                   Z-ADDSCCOL     STCOL
+0209 CSR                   Z-ADDBSROW     FNROW
+0210 CSR                   Z-ADDBSCOL     FNCOL
+0211 CSR                   EXSR DDCALC
+0212 CSR                   SETOF                     05
+0213 CSR                   SETOF                     070809
+0214 CSR                   SETON                     0682
+0215 CSR                   EXCPT
+0216 CSR                   SETOF                     0682
+0217 CSR         ENDBAS    ENDSR
+0218 ***************************************************************************************
+0219 C*
+0220 C*          SUBROUTINE CALCOM
+0221 C*
+0222 C* PURPOSE--
+0223 C*  TO COMPUTE THE DIRECTION AND DISTANCE BASED ON INPUTTED START AND FINISH
+0224 C*   COORDINATES
+0225 C*
+0226 CSR         CALCOM    BEGSR
+0227 CSR 38                GOTO L84
+0228 C* GET START & FINISH COORDINATES
+0229 CSR                   SETON                     81
+0230 CSR                   EXCPT
+0231 CSR                   SETOF                     81
+0232 CSR                   GOTO ENDCAL
+0233 CSR         L84       TAG
+0234 C* DEFAULT TO CURRENT LOCATION IF NO START COORDINATES ENTERED
+0235 CSR         STROW     COMP 0                        01
+0236 CSR         STCOL     COMP 0                        02
+0237 CSR 01 02             Z-ADDSCROW     STROW
+0238 CSR 01 02             Z-ADDSCCOL     STCOL
+0239 CSR                   Z-ADD1         I
+0240 CSR                   EXSR DDCALC
+0241 CSR                   SETOF                     060708
+0242 CSR                   SETOF                     09
+0243 CSR                   SETON                     0582
+0244 CSR                   EXCPT
+0245 CSR                   SETOF                     0582
+0246 CSR         ENDCAL    ENDSR
+0247 ***************************************************************************************
+0248 C*
+0249 C*          SUBROUTINE COMMD
+0250 C*
+0251 C* PURPOSE--
+0252 C*  TO ASK FOR THE NEXT COMMAND
+0253 C*
+0254 CSR         COMMD     BEGSR
+0255 C* END IF ENERGY LE 0
+0256 C*R         ENERGY    COMP 0                      7373
+0257 C*R 73                EXSR DEATH
+0258 C*R 73                GOTO ENDCMD
+0259 C* END IF TOTAL ENERGY LE 0
+0260 CSR         SHLDS     ADD  ENERGY    TOTEN
+0261 CSR         TOTEN     COMP 0                      7373
+0262 CSR 73                EXSR DEATH
+0263 CSR 73                GOTO ENDCMD
+0264 C* END IF ENERGY LE 10 AND SHIELDS ARE DAMAGED
+0265 CSR         ENERGY    COMP 0                      7474
+0266 CSR 74      DMG,6     COMP 0                      74
+0267 CSR 74                EXSR DEATH
+0268 CSR 74                GOTO ENDCMD
+0269 C* HIGHLIGHT & REVERSE IF KLINGON DESTROYED BY TORPEDO
+0270 CSR 54                SETON                     7375
+0271 C* BLINK & REVERSE IF STAR HIT BY TORPEDO
+0272 CSR 55                SETON                     7475
+0273 C* HIGHLIGHT, REVERSE, AND BLINK IF STARBASE DESTROYED BY TORPEDO
+0274 CSR 56                SETON                     737475
+0275 C* HIGHLIGHT & REVERSE IF KLINGON DAMAGED OR DESTROYED BY PHASER
+0276 CSR 58
+0277 COR 59                SETON                     7375
+0278 C* HIGHLIGHT & REVERSE IF ROMULIN DESTROYED
+0279 CSR 28                SETON                     7375
+0280 C* PUT UP STARSHIP COMMAND MENU IF COMING FROM COMPUTER
+0281 CSR 67
+0282 COR 69                SETON                     83
+0283 CSR 67
+0284 COR 69                EXCPT
+0285 CSR                   SETOF                     83
+0286 CSR                   SETON                     87
+0287 CSR                   EXCPT
+0288 CSR                   SETOF                     87
+0289 CSR                   SETOF                     505154
+0290 CSR                   SETOF                     555658
+0291 CSR                   SETOF                     597728
+0292 CSR         ENDCMD    ENDSR
+0293 ***************************************************************************************
+0294 C*
+0295 C*          SUBROUTINE COMPUT
+0296 C*
+0297 C* PURPOSE--
+0298 C*  TO HANDLE COMPUTER ASSISTANCE
+0299 C*
+0300 C*  1--CUMULATIVE GALACTIC RECORD
+0301 C*  2--STATUS REPORT
+0302 C*  3--PHOTON TORPEDO DATA
+0303 C*  4--STARBASE NAVIGATIONAL DATA
+0304 C*  5--DIRECTION/DISTANCE CALC
+0305 C*  6--RETURN TO STARSHIP MENU
+0306 C*  7--DEBUG WITH U1
+0307 C*  8--DEBUG WITH U2
+0308 C*  9--DEBUG WITH U3
+0309 C*
+0310 CSR         COMPUT    BEGSR
+0311 CSR         DMG,8     COMP 0                      66
+0312 C* COMPUTER IS DISABLED
+0313 CSR 66                EXSR COMMD
+0314 CSR 66                GOTO ENDCOM
+0315 CSR 37                GOTO L93
+0316 CSR                   SETON                     89
+0317 CSR                   EXCPT
+0318 CSR                   SETOF                     89
+0319 CSR                   GOTO ENDCOM
+0320 CSR         L93       TAG
+0321 C* IF LESS THAN OR EQUAL TO 0 INPUTTED, GIVE KIRK A SHORT RANGE
+0322 CSR         X         COMP 0                      0101
+0323 CSR 01                SETON                     11
+0324 CSR 01                GOTO ENDCOM
+0325 CSR                   SETOF                     010203
+0326 CSR                   SETOF                     040506
+0327 CSR                   SETOF                     070809
+0328 CSR                   SETOF                     U1U2U3
+0329 CSR         X         COMP 2                    030102
+0330 CSR 03      X         COMP 4                    050304
+0331 CSR 05      X         COMP 6                    070506
+0332 CSR 07      X         COMP 8                    090708
+0333 CSR                   SETOF                     U1U2U3
+0334 CSR 07                SETON                     U1
+0335 CSR 08                SETON                     U2
+0336 CSR 09                SETON                     U3
+0337 CSR 01                EXSR GALAXY
+0338 CSR 02                EXSR DAMAGE
+0339 CSR 03                EXSR TORCOM
+0340 CSR 04                EXSR BASCOM
+0341 CSR 05                EXSR CALCOM
+0342 CSR 06                EXSR HELP
+0343 CSR 07
+0344 COR 08
+0345 COR 09                EXSR COMMD
+0346 CSR                   SETOF                     010203
+0347 CSR                   SETOF                     040506
+0348 CSR                   SETOF                     070809
+0349 CSR         ENDCOM    ENDSR
+0350 **************************************************************************
+0351 C*
+0352 C*          SUBROUTINE CONV
+0353 C*
+0354 C* PURPOSE--
+0355 C*  TO CONVERT A AND B-- THE ROW & COLUMN OF A 8X8 ARRAY--INTO
+0356 C*    THE CORRESPONDING INTEGER 1 TO 64 OF A 64X1 ARRAY.
+0357 C*
+0358 C* INPUT--
+0359 C*  A--THE ROW OF A 8X8 ARRAY
+0360 C*  B--THE COLUMN OF A 8X8 ARRAY
+0361 C*
+0362 C* OUTPUT--
+0363 C*  V--THE CORRESPONDING INTEGER 1 TO 64
+0364 C*
+0365 CSR         CONV      BEGSR
+0366 CSR         A         SUB  1         V       20
+0367 CSR         V         MULT 8         V
+0368 CSR         V         ADD  B         V
+0369 CSR                   ENDSR
+0370 **************************************************************************
+0371 C*
+0372 C*          SUBROUTINE COURSE
+0373 C*
+0374 C* PURPOSE--
+0375 C*  TO DECODE COURSE FROM 4 ALPHA TO 3.2 NUMERIC
+0376 C*
+0377 CSR         COURSE    BEGSR
+0378 CSR                   MOVEAAL4       WORK
+0379 CSR                   SETOF                     01
+0380 CSR                   EXSR INCHK
+0381 CSR 01                GOTO ENDCRS
+0382 CSR                   Z-ADD0         COURSE  32
+0383 C* DECIMAL-IF ENTERED-MUST BE IN SECOND POSITION SINCE MUST BE 1 TO 9
+0384 CSR         WORK,1    COMP '.'                      01
+0385 CSRN01      WORK,3    COMP '.'                      01
+0386 CSRN01      WORK,4    COMP '.'                      01
+0387 CSR 01                GOTO ENDCRS
+0388 C* DECIMAL IN SECOND POSITION--X.XX FORMAT
+0389 CSR         WORK,2    COMP '.'                      02
+0390 CSR 02                MOVELWORK,1    COURSE
+0391 CSR 02                MOVEAWORK,3    AL      2
+0392 CSR 02                MOVE AL        COURSE
+0393 CSR 02                GOTO ENDCRS
+0394 C* IF NO DECIMAL ENTERED, WORK,2 3 & 4 MUST BE BLANK
+0395 CSR         WORK,2    COMP ' '                  0101
+0396 CSRN01      WORK,3    COMP ' '                  0101
+0397 CSRN01      WORK,4    COMP ' '                  0101
+0398 CSRN01                MOVELWORK,1    COURSE
+0399 CSR         ENDCRS    ENDSR
+0400 **************************************************************************
+0401 C*
+0402 C*          SUBROUTINE DAMAGE
+0403 C*
+0404 C* PURPOSE--
+0405 C*  TO GIVE KIRK THE DAMAGE CONTROL REPORT
+0406 C*
+0407 CSR         DAMAGE    BEGSR
+0408 C*          DMG,7     COMP 0                      65
+0409 C* DAMAGE CONTROL REPORT IS NOT AVAILABLE
+0410 C*  65                EXSR COMMD
+0411 C*  65                GOTO ENDDMG
+0412 CSR                   SETON                     90
+0413 CSR                   EXCPT
+0414 CSR                   SETOF                     90
+0415 CSR         ENDDMG    ENDSR
+0416 **************************************************************************
+0417 C*
+0418 C*          SUBROUTINE DDCALC
+0419 C*
+0420 C* PURPOSE--
+0421 C*  TO COMPUTE & DISPLAY THE DIRECTION & DISTANCE FOR TORCOM, BASCOM, & CALCOM
+0422 C*
+0423 CSR         DDCALC    BEGSR
+0424 CSR         FNCOL     SUB  STCOL     X          121011
+0425 CSR         STROW     SUB  FNROW     A          151314
+0426 CSR 10 13             Z-ADD5         DIR     42
+0427 CSR 10 13             EXSR DIR2
+0428 CSR 10 14             Z-ADD5         DIR
+0429 CSR 10 14             EXSR DIR2
+0430 CSR 10 15             Z-ADD3         DIR
+0431 CSR 10 15             EXSR DIR1
+0432 CSR 11 13             Z-ADD7         DIR
+0433 CSR 11 13             EXSR DIR1
+0434 C* PREVENT DIVIDE BY ZERO IN DIR2
+0435 CSR 11 14             Z-ADD0         DIR
+0436 CSR 11 14             Z-ADD0         DIST
+0437 CSR 11 14             GOTO L02
+0438 CSR 11 14             Z-ADD5         DIR
+0439 CSR 11 14             EXSR DIR2
+0440 CSR 11 15             Z-ADD1         DIR
+0441 CSR 11 15             EXSR DIR2
+0442 CSR 12 13             Z-ADD7         DIR
+0443 CSR 12 13             EXSR DIR1
+0444 CSR 12 14             Z-ADD1         DIR
+0445 CSR 12 14             EXSR DIR2
+0446 CSR 12 15             Z-ADD1         DIR
+0447 CSR 12 15             EXSR DIR2
+0448 CSR                   EXSR DISCOM
+0449 CSR         L02       TAG
+0450 CSR                   Z-ADDDIR       KOUT,I
+0451 CSR                   Z-ADDDIST      DOUT,I
+0452 CSR                   SETOF                     101112
+0453 CSR                   SETOF                     131415
+0454 CSR         ENDDDC    ENDSR
+0455 **************************************************************************
+0456 C*
+0457 C*          SUBROUTINE DEATH
+0458 C*
+0459 CSR         DEATH     BEGSR
+0460 CSR                   SETON                     84LR
+0461 CSR                   EXCPT
+0462 CSR                   SETOF                     8411
+0463 CSR                   ENDSR
+0464 **************************************************************************
+0465 C*
+0466 C*          SUBROUTINE DECON
+0467 C*
+0468 C* PURPOSE--
+0469 C*  TO DECONVERT THE ARRAY INDEX A INTO COLUMN & ROW
+0470 C*
+0471 CSR         DECON     BEGSR
+0472 CSR         A         SUB  1         A
+0473 CSR         A         DIV  8         ROW     10
+0474 CSR                   MVR            COL     10
+0475 CSR         ROW       ADD  1         ROW
+0476 CSR         COL       ADD  1         COL
+0477 C*                    SETON                     58
+0478 C*                    EXCPT
+0479 C*                    SETOF                     58
+0480 CSR                   ENDSR
+0481 **************************************************************************
+0482 C*
+0483 C*          SUBROUTINE DIR1
+0484 C*
+0485 C* PURPOSE--
+0486 C*  TO COMPUTE THE DIRECTION FOR DDCALC
+0487 C*
+0488 CSR         DIR1      BEGSR
+0489 C* PUT ABSOLUTE X INTO ABSX AND ABSOLUTE A INTO ABSA
+0490 CSR                   Z-ADDX         ABSX    10
+0491 CSR                   Z-ADDA         ABSA    10
+0492 CSR 10                Z-SUBX         ABSX
+0493 CSR 13                Z-SUBA         ABSA
+0494 CSR         ABSA      COMP ABSX                 01  01
+0495 CSR 01      ABSX      DIV  ABSA      E
+0496 CSR 01      E         ADD  DIR       DIR       H
+0497 CSRN01      ABSX      SUB  ABSA      E
+0498 CSRN01      E         ADD  ABSX      E
+0499 CSRN01      E         DIV  ABSX      E
+0500 CSRN01      E         ADD  DIR       DIR       H
+0501 CSR                   ENDSR
+0502 **************************************************************************
+0503 C*
+0504 C*          SUBROUTINE DIR2
+0505 C*
+0506 C* PURPOSE--
+0507 C*  TO COMPUTE THE DIRECTION FOR DDCALC
+0508 C*
+0509 CSR         DIR2      BEGSR
+0510 C* PUT ABSOLUTE X INTO ABSX AND ABSOLUTE A INTO ABSA
+0511 CSR                   Z-ADDX         ABSX
+0512 CSR                   Z-ADDA         ABSA
+0513 CSR 10                Z-SUBABSX      ABSX
+0514 CSR 13                Z-SUBABSA      ABSA
+0515 CSR         ABSA      COMP ABSX                   0101
+0516 CSR 01      ABSA      DIV  ABSX      E
+0517 CSR 01      E         ADD  DIR       DIR
+0518 CSRN01      ABSA      SUB  ABSX      E
+0519 CSRN01      E         ADD  ABSA      E
+0520 CSRN01      E         DIV  ABSA      E
+0521 CSRN01      E         ADD  DIR       DIR       H
+0522 CSR                   ENDSR
+0523 **************************************************************************
+0524 C*
+0525 C*          SUBROUTINE DISCOM
+0526 C*
+0527 C* PURPOSE--
+0528 C*  TO CALCULATE THE DISTANCE FOR THE COMPUTER--DDCALC
+0529 C*
+0530 CSR         DISCOM    BEGSR
+0531 CSR         X         MULT X         B
+0532 CSR         A         MULT A         C
+0533 CSR         B         ADD  C         E
+0534 CSR                   SQRT E         DIST
+0535 CSR                   ENDSR
+0536 **************************************************************************
+0537 C*
+0538 C*          SUBROUTINE DIST
+0539 C*
+0540 C* PURPOSE--
+0541 C*  TO FIND THE DIST FROM THE ENTERPRISE TO THE KLINGON
+0542 C*
+0543 CSR         DIST      BEGSR
+0544 C* FIND THE SECTOR COLUMN & ROW OF THE KLINGON
+0545 CSR                   Z-ADDKLG,I     A
+0546 CSR                   EXSR DECON
+0547 CSR         COL       SUB  SCCOL     A
+0548 CSR         ROW       SUB  SCROW     B
+0549 CSR         A         MULT A         A
+0550 CSR         B         MULT B         B
+0551 CSR         A         ADD  B         E      159
+0552 CSR                   SQRT E         DIST   159
+0553 CSR                   ENDSR
+0554 **************************************************************************
+0555 C*
+0556 C*          SUBROUTINE ENFIRE
+0557 C*
+0558 C* PURPOSE--
+0559 C*  SHOOT EACH KLINGON WITH PHASER POWER
+0560 C*
+0561 CSR         ENFIRE    BEGSR
+0562 CSR                   Z-ADD1         I
+0563 CSR                   Z-ADDKLINGS    TKLGS   10
+0564 CSR         L37       TAG
+0565 C* IF KLINGON ENERGY 0, BYPASS
+0566 CSR         I         ADD  3         J
+0567 CSR         KLG,J     COMP 0                      0101
+0568 CSR 01                GOTO L38
+0569 C* FIND THE DISTANCE IN DIST
+0570 CSR                   EXSR DIST
+0571 C* DISTRIBUTE FIRE POWER OVER KLINGONS IN THIS QUADRANT
+0572 CSR         FIRE      DIV  TKLGS     FRAC   159
+0573 CSR         FRAC      DIV  DIST      DIST
+0574 CSR                   EXSR RND
+0575 CSR         RAND      ADD  2         RAND
+0576 CSR         RAND      MULT DIST      H         H
+0577 CSR         KLG,J     SUB  H         KLG,J      580101
+0578 CSR 01      TKLGS     SUB  1         TKLGS
+0579 CSR 25
+0580 COR 26
+0581 COR 29      ROMPWR    SUB  H         ROMPWR       2828
+0582 CSR 28                Z-ADDROMLOC    Z       20
+0583 CSR 28                MOVE '    '    QUAD,Z
+0584 CSR 28                SETON                     27
+0585 CSR 28                SETOF                     252629
+0586 CSR 01                SETON                     59
+0587 C*                    SETON                     61
+0588 C*                    EXCPT
+0589 C*                    SETOF                     61
+0590 CSR 01                EXSR ZAPKLG
+0591 CSR         L38       TAG
+0592 CSR         I         COMP 3                    01  01
+0593 CSRN01      I         ADD  1         I
+0594 CSRN01                GOTO L37
+0595 CSR         ENDENF    ENDSR
+0596 **************************************************************************
+0597 C*
+0598 C*          SUBROUTINE GALAXY
+0599 C*
+0600 C* PURPOSE--
+0601 C*  TO GIVE CAPTAIN KIRK A GALAXY REPORT
+0602 C*
+0603 C* INPUT--
+0604 C*  STAT--THOSE ELEMENTS OF GAL THAT KIRK CAN SEE
+0605 C*
+0606 C* OUTPUT--
+0607 C*  THE REPORT ON THE SCREEN
+0608 C*
+0609 CSR         GALAXY    BEGSR
+0610 CSR                   MOVE BLANKS    GOUT
+0611 C*
+0612 C* LOOP TO BUILD GOUT ARRAY ONE LINE AT A TIME VIA WRK
+0613 C*    A INDEXES THE STAT ARRAY AND RUNS FROM 1 TO 64
+0614 C*    B INDEXES THE WRK ARRAY AND RUNS FROM 1 TO 43 STEP 6
+0615 C*    C INDEXES THE GOUT ARRAY AND RUNS FROM 1 TO 8
+0616 C*
+0617 CSR                   Z-ADD1         A
+0618 CSR                   Z-ADD1         C
+0619 CSR         L92       TAG
+0620 CSR                   MOVE BLANKS    WRK
+0621 CSR                   Z-ADD1         B
+0622 CSR         L91       TAG
+0623 CSR                   MOVEASTAT,A    WORK3A
+0624 CSR                   EXSR STRIP
+0625 CSR                   MOVEAWORK3A    WRK,B
+0626 CSR         A         ADD  1         A
+0627 CSR         B         COMP 43                   01  01
+0628 CSRN01      B         ADD  6         B
+0629 CSRN01                GOTO L91
+0630 CSR                   MOVEAWRK       GOUT,C
+0631 CSR         C         COMP 8                    01  01
+0632 CSRN01      C         ADD  1         C
+0633 CSRN01                GOTO L92
+0634 CSR                   SETON                     88
+0635 CSR                   EXCPT
+0636 CSR                   SETOF                     88
+0637 C*
+0638 C* MAKE QDROW,QDCOL BLINK ON GALAXY MAP
+0639 C*
+0640 CSR         QDROW     SUB  1         S       20
+0641 CSR         S         MULT 8         S
+0642 CSR         S         ADD  1         S
+0643 CSR                   Z-ADD1         I
+0644 CSR         L87       TAG
+0645 CSR                   MOVEASTAT,S    WORK3A
+0646 CSR                   EXSR STRIP
+0647 CSR                   MOVEAWORK3A    GROW,I
+0648 CSR         I         COMP 8                    01  01
+0649 CSRN01      I         ADD  1         I
+0650 CSRN01      S         ADD  1         S
+0651 CSRN01                GOTO L87
+0652 CSR         QDCOL     COMP 1                        01
+0653 CSR         QDCOL     COMP 2                        02
+0654 CSR         QDCOL     COMP 3                        03
+0655 CSR         QDCOL     COMP 4                        04
+0656 CSR         QDCOL     COMP 5                        05
+0657 CSR         QDCOL     COMP 6                        06
+0658 CSR         QDCOL     COMP 7                        07
+0659 CSR         QDCOL     COMP 8                        08
+0660 C* COMPUTE LINE NO. IN SLN
+0661 CSR         QDROW     MULT 2         SLN
+0662 CSR         SLN       ADD  3         SLN
+0663 CSR                   SETON                     85
+0664 CSR                   EXCPT
+0665 CSR                   SETOF                     85
+0666 CSR                   SETOF                     010203
+0667 CSR                   SETOF                     040506
+0668 CSR                   SETOF                     0708
+0669 CSR                   ENDSR
+0670 **************************************************************************
+0671 C*
+0672 C*          SUBROUTINE GALMOV
+0673 C*
+0674 C* PURPOSE--
+0675 C*  TO MOVE THE ENTERPRISE FROM THE QUADRANT THROUGH THE GALAXY
+0676 C*
+0677 CSR         GALMOV    BEGSR
+0678 CSR         QDROW     MULT 8         A
+0679 CSR         A         ADD  X         A
+0680 CSR         X1        MULT N         X1
+0681 CSR         A         ADD  X1        X1
+0682 CSR         QDCOL     MULT 8         A
+0683 CSR         A         ADD  Y         A
+0684 CSR         X2        MULT N         X2
+0685 CSR         A         ADD  X2        X2
+0686 C* COMPUTE THE NEW QUADRANT & THE NEW SECTOR
+0687 CSR         X1        DIV  8         K       20
+0688 CSR         X2        DIV  8         L       20
+0689 CSR         K         MULT 8         A
+0690 CSR         X1        SUB  A         SCROW
+0691 CSR         L         MULT 8         A
+0692 CSR         X2        SUB  A         SCCOL
+0693 CSR U1      'GM1SCOL' DEBUGPRINT     SCCOL
+0694 CSR U1      'GM1SROW' DEBUGPRINT     SCROW
+0695 C* IF TOP OF QUADRANT, GO TO ROW 8 OF QUADRANT ABOVE
+0696 CSR         SCROW     COMP 0                        01
+0697 CSR 01      K         SUB  1         K
+0698 CSR 01                Z-ADD8         SCROW
+0699 C* IF SIDE OF QUADRANT GO TO COLUMN 8 OF QUADRANT TO THE LEFT
+0700 CSR         SCCOL     COMP 0                        01
+0701 CSR 01      L         SUB  1         L
+0702 CSR 01                Z-ADD8         SCCOL
+0703 C* BE SURE SCROW & SCCOL ARE LEGAL--1 TO 8
+0704 CSR         SCROW     COMP 1                      01
+0705 CSR 01                Z-ADD1         SCROW
+0706 CSR         SCROW     COMP 8                    01
+0707 CSR 01                Z-ADD8         SCROW
+0708 CSR         SCCOL     COMP 1                      01
+0709 CSR 01                Z-ADD1         SCCOL
+0710 CSR         SCCOL     COMP 8                    01
+0711 CSR 01                Z-ADD8         SCCOL
+0712 C* IF ENTERPRISE IS OUT OF GALAXY, MOVE BACK IN
+0713 CSR         K         COMP 1                      01
+0714 CSR 01                Z-ADD1         K
+0715 CSR 01                SETON                     67
+0716 CSR         K         COMP 8                    01
+0717 CSR 01                Z-ADD8         K
+0718 CSR 01                SETON                     67
+0719 CSR         L         COMP 1                      01
+0720 CSR 01                Z-ADD1         L
+0721 CSR 01                SETON                     67
+0722 CSR         L         COMP 8                    01
+0723 CSR 01                Z-ADD8         L
+0724 CSR 01                SETON                     67
+0725 CSR                   Z-ADDK         QDROW
+0726 CSR                   Z-ADDL         QDCOL
+0727 CSR U1      'GM2SCOL' DEBUGPRINT     SCCOL
+0728 CSR U1      'GM2SROW' DEBUGPRINT     SCROW
+0729 CSR U1      'GM2QCOL' DEBUGPRINT     QDCOL
+0730 CSR U1      'GM2QROW' DEBUGPRINT     QDROW
+0731 CSR         CURDT     ADD  1         CURDT
+0732 CSR         NBRDT     SUB  1         NBRDT
+0733 CSR         ENERGY    SUB  N         ENERGY
+0734 CSR         CURDT     COMP ENDDT                78
+0735 CSR 78                EXSR DEATH
+0736 CSR 78                GOTO ENDMOV
+0737 C* EXECUTE THE NEWQD AND SHORT SUBROUTINES DURING THE NEXT CYCLE
+0738 CSR                   SETON                     2011
+0739 CSR         ENDMOV    ENDSR
+0740 **************************************************************************
+0741 C*
+0742 C*          SUBROUTINE HELP
+0743 C*
+0744 C* PURPOSE--
+0745 C*  TO GIVE KIRK A COMMAND SUMMARY MENU
+0746 C*
+0747 CSR         HELP      BEGSR
+0748 CSR                   SETON                     83
+0749 CSR                   EXCPT
+0750 CSR                   SETOF                     83
+0751 CSR                   EXSR COMMD
+0752 CSR                   ENDSR
+0753 **************************************************************************
+0754 C*
+0755 C*          SUBROUTINE INCHK
+0756 C*
+0757 C* PURPOSE--
+0758 C*  TO CHECK THE WORK ARRAY FOR NUMERIC DATA AND TURN ON 01 IF INVALID
+0759 C*
+0760 CSR         INCHK     BEGSR
+0761 CSR                   Z-ADD1         I
+0762 CSR         L14       TAG
+0763 CSR         WORK,I    COMP '0'                    01
+0764 CSRN01      WORK,I    COMP '9'                  01
+0765 CSR 01      WORK,I    COMP ' '                  0101
+0766 CSR 01      WORK,I    COMP '.'                  0101
+0767 CSR 01                GOTO ENDINC
+0768 CSR         I         COMP 4                    02  02
+0769 CSRN02      I         ADD  1         I
+0770 CSRN02                GOTO L14
+0771 CSR         ENDINC    ENDSR
+0772 **************************************************************************
+0773 C*
+0774 C*          SUBROUTINE INIT
+0775 C* PURPOSE--
+0776 C*  TO SET UP THE NUMBER OF KLINGONS, STARBASES, AND STARS IN EACH
+0777 C*  QUADRANT
+0778 C*
+0779 CSR         INIT      BEGSR
+0780 CSR                   Z-ADD1         I
+0781 CSR         L01       TAG
+0782 CSR                   EXSR RND
+0783 CSR         RAND      COMP .90                  01
+0784 CSRN01      RAND      COMP .85                  02
+0785 CSRN01N02   RAND      COMP .80                  03
+0786 C* 0 KLINGONS 80% OF THE TIME
+0787 CSRN03                Z-ADD0         KLINGS  10
+0788 C* 3 KLINGONS 10% OF THE TIME
+0789 CSR 01                Z-ADD3         KLINGS
+0790 C* 2 KLINGONS 15% OF THE TIME
+0791 CSR 02                Z-ADD2         KLINGS
+0792 C* 1 KLINGONS 20% OF THE TIME
+0793 CSR 03                Z-ADD1         KLINGS
+0794 C* TOTKL IS THE TOTAL NUMBER OF KLINGONS IN THE GALAXY
+0795 CSR         KLINGS    ADD  TOTKL     TOTKL   20
+0796 CSR                   EXSR RND
+0797 CSR         RAND      COMP .97                  01
+0798 C* 0 STARBASES 97% OF THE TIME
+0799 CSRN01                Z-ADD0         BASES   10
+0800 C* 1 STARBASE 3% OF THE TIME
+0801 CSR 01                Z-ADD1         BASES
+0802 C* TOTBS IS THE TOTAL NUMBER OF STARBASES IN THE GALAXY
+0803 CSR         BASES     ADD  TOTBS     TOTBS   10     02
+0804 C* STARS IS THE NUMBER OF STARS IN THIS QUADRANT--THIS IS A RANDOM
+0805 C*  INTEGER BETWEEN 1 AND 8
+0806 CSR                   EXSR INT
+0807 CSR                   Z-ADDINT18     STARS   10
+0808 C* CALCULATE THE QUADRANT SUMMARY NUMBER--GAL,I
+0809 CSR         KLINGS    MULT 100       WORK01  30
+0810 CSR         BASES     MULT 10        WORK02
+0811 CSR         WORK01    ADD  WORK02    WORK01
+0812 CSR         WORK01    ADD  STARS     GAL,I
+0813 CSR         I         COMP 64                   04  04
+0814 CSRN04      1         ADD  I         I
+0815 CSRN04                GOTO L01
+0816 C* BLANK OUT THE STAT ARRAY--WHAT THE CAPTAIN SEES OF GAL
+0817 CSR                   MOVE '   '     STAT
+0818 C* IF THERE ARE NO BASES SET UP, SET ONE UP
+0819 CSR 02                Z-ADD114       GAL,43
+0820 CSR 02      TOTBS     ADD  1         TOTBS
+0821 C*  LOOP TO HOLD SCREEN 1 UP
+0822 CSR                   Z-ADD1         W1     150
+0823 CSR         L15       TAG
+0824 CSR         1         ADD  W1        W1
+0825 CSR         W1        COMP 15000                  01
+0826 CSR 01                GOTO L15
+0827 C* SAVE THE NUMBER OF KLINGONS FOR THE EFFICIENCY RATIO IF HE WINS
+0828 CSR                   Z-ADDTOTKL     SAVKL   20
+0829 C* REPORT TO KIRK THE KLINGONS, STARDATES, AND STARBASES
+0830 CSR                   SETON                     98
+0831 CSR                   EXCPT
+0832 CSR                   SETOF                     98
+0833 CSR                   ENDSR
+0834 **************************************************************************
+0835 C*
+0836 C*          SUBROUTINE INT
+0837 C*
+0838 C* PURPOSE--
+0839 C*  TO CALCULATE AN INTEGRAL RANDOM NUMBER FROM 1 TO 8
+0840 C*
+0841 C* OUTPUT--
+0842 C*  INT18- A RANDOM NUMBER FROM 1 TO 8
+0843 C*
+0844 CSR         INT       BEGSR
+0845 CSR                   EXSR RND
+0846 CSR         RAND      MULT 8         RAND
+0847 CSR         RAND      ADD  1         RAND
+0848 CSR                   Z-ADDRAND      INT18   10
+0849 CSR                   ENDSR
+0850 **************************************************************************
+0851 C*
+0852 C*          SUBROUTINE KLFIRE
+0853 C*
+0854 C* PURPOSE--
+0855 C*  SHOOT THE ENTERPRISE FROM EACH KLINGON IN THE GALAXY AND
+0856 C*    UPDATE THE APPROPRIATE VARIABLES
+0857 C*
+0858 CSR         KLFIRE    BEGSR
+0859 CSR                   SETOF                     070809
+0860 CSR                   Z-ADD0         DRSHLD
+0861 CSR                   Z-ADD0         HOUT
+0862 CSR                   Z-ADD0         ROUT
+0863 CSR                   Z-ADD0         COUT
+0864 CSR                   Z-ADD0         SOUT
+0865 C* STARBASE SHIELDS PROTECT THE ENTERPRISE
+0866 CSR         COND      COMP 'DOCKED'                 68
+0867 CSR 68                GOTO ENDKLF
+0868 CSR         KLINGS    COMP 0                        01
+0869 CSR 01                GOTO ENDKLF
+0870 CSR                   Z-ADD1         I
+0871 CSR         L34       TAG
+0872 C* IF KLINGON ENERGY 0, BYPASS
+0873 CSR         I         ADD  3         J
+0874 CSR         KLG,J     COMP 0                      0101
+0875 CSR 01                GOTO L35
+0876 C* FIND THE DISTANCE IN DIST
+0877 CSR                   EXSR DIST
+0878 C* COMPUTE RATIO OF KLINGON POWER AND DISTANCE
+0879 CSR         KLG,J     DIV  DIST      DIST
+0880 CSR                   EXSR RND
+0881 CSR         RAND      ADD  2         RAND
+0882 C* H HOLDS THE KLINGON POWER
+0883 CSR         RAND      MULT DIST      H       40H
+0884 CSR         H         ADD  DRSHLD    DRSHLD
+0885 CSR         SHLDS     SUB  H         SHLDS        75
+0886 CSR 75                EXSR DEATH
+0887 CSR 75                GOTO ENDKLF
+0888 CSR                   Z-ADDH         HOUT,I
+0889 CSR                   Z-ADDROW       ROUT,I
+0890 CSR                   Z-ADDCOL       COUT,I
+0891 CSR                   Z-ADDSHLDS     SOUT,I
+0892 CSR         L35       TAG
+0893 CSR         I         COMP 3                    01  01
+0894 CSRN01      I         ADD  1         I
+0895 CSRN01                GOTO L34
+0896 CSR         HOUT,1    ADD  HOUT,2    HITS    40
+0897 CSR         HOUT,3    ADD  HITS      HITS
+0898 CSR         ENDKLF    TAG
+0899 CSR         ROUT,1    COMP 0                    07
+0900 CSR         ROUT,2    COMP 0                    08
+0901 CSR         ROUT,3    COMP 0                    09
+0902 CSR                   ENDSR
+0903 **************************************************************************
+0904 C*
+0905 C*          SUBROUTINE LOCATE
+0906 C*
+0907 C* PURPOSE--
+0908 C*  TO PICK AN INTEGRAL RANDOM NUMBER FROM 1 TO 64 IN ORDER TO
+0909 C*    LOCATE THE POSITION OF A KLINGON, BASE, OR STAR
+0910 C*
+0911 C* OUTPUT--
+0912 C*  P - THE POSITION--1 TO 64
+0913 C*
+0914 CSR         LOCATE    BEGSR
+0915 CSR         L06       TAG
+0916 CSR                   EXSR RND
+0917 CSR         RAND      MULT 64        RAND
+0918 CSR         RAND      ADD  1         P       20
+0919 CSR         QUAD,P    COMP '   '                    05
+0920 CSRN05                GOTO L06
+0921 CSR                   ENDSR
+0922 **************************************************************************
+0923 C*
+0924 C*          SUBROUTINE LONG
+0925 C*
+0926 C* PURPOSE--
+0927 C*  TO GIVE KIRK A LONG RANGE SENSOR SCAN FROM HIS CURRENT QUADRANT
+0928 C*    AND UPDATE WHAT HE SEES OF THE GALAXY
+0929 C*
+0930 CSR         LONG      BEGSR
+0931 CSR         DMG,3     COMP 0                      61
+0932 C* LONG RANGE SENSORS ARE OUT
+0933 CSR 61                EXSR COMMD
+0934 CSR 61                GOTO ENDLNG
+0935 CSR         QDROW     SUB  1         A       20
+0936 CSR         QDCOL     SUB  1         B       20
+0937 CSR                   Z-ADD0         C       20
+0938 CSR                   Z-ADD0         OUT
+0939 CSR                   EXSR LONG01
+0940 CSR                   EXSR LONG02
+0941 CSR                   Z-ADDQDROW     A
+0942 CSR                   EXSR LONG01
+0943 CSR                   EXSR LONG02
+0944 CSR         QDROW     ADD  1         A
+0945 CSR                   EXSR LONG01
+0946 CSR                   EXSR LONG02
+0947 CSR                   SETON                     96
+0948 CSR                   EXCPT
+0949 CSR                   SETOF                     96
+0950 CSR         ENDLNG    ENDSR
+0951 **************************************************************************
+0952 C*
+0953 C*          SUBROUTINE LONG01
+0954 C*
+0955 C* PURPOSE--
+0956 C*  TO CHECK WHETHER A LONG RANGE SENSOR SCAN WILL INCLUDE ANY
+0957 C*    QUADRANTS OUT OF THE GALAXY FOR SUBROUTINE LONG
+0958 C*
+0959 CSR         LONG01    BEGSR
+0960 CSR         A         COMP 1                      01
+0961 CSRN01      A         COMP 8                    01
+0962 CSR         B         COMP 1                      02
+0963 CSRN02      B         COMP 8                    02
+0964 CSR         B         ADD  1         N       20
+0965 CSR         N         COMP 1                      03
+0966 CSRN03      N         COMP 8                    03
+0967 CSR         N         ADD  1         N
+0968 CSR         N         COMP 1                      04
+0969 CSRN04      N         COMP 8                    04
+0970 CSR                   ENDSR
+0971 **************************************************************************
+0972 C*
+0973 C*          SUBROUTINE LONG02
+0974 C*
+0975 C* PURPOSE--
+0976 C*  TO SET UP THE OUT ARRAY FOR THE LONG RANGE SENSOR SCAN AND
+0977 C*    PUT OUT THE DATA IN THE STAT ARRAY
+0978 C*
+0979 CSR         LONG02    BEGSR
+0980 CSR 01      C         ADD  3         C
+0981 CSR 01                GOTO ENDLG2
+0982 CSR                   EXSR CONV
+0983 C* PUT ON GALACTIC REPORT ONLY IF COMPUTER FUNCTIONING
+0984 CSR         DMG,8     COMP 0                    05  05
+0985 CSR         C         ADD  1         C
+0986 CSRN02                Z-ADDGAL,V     OUT,C
+0987 CSRN02 05             MOVE GAL,V     STAT,V
+0988 CSR         V         ADD  1         V
+0989 CSR         C         ADD  1         C
+0990 CSRN03                Z-ADDGAL,V     OUT,C
+0991 CSRN03 05             MOVE GAL,V     STAT,V
+0992 CSR         V         ADD  1         V
+0993 CSR         C         ADD  1         C
+0994 CSRN04                Z-ADDGAL,V     OUT,C
+0995 CSRN04 05             MOVE GAL,V     STAT,V
+0996 CSR U2      'A'       DEBUGPRINT     A
+0997 CSR U2      'B'       DEBUGPRINT     B
+0998 CSR U2      'V'       DEBUGPRINT     V
+0999 CSR U2      'GAL'     DEBUGPRINT     GAL
+1000 CSR U2      'STAT'    DEBUGPRINT     STAT
+1001 CSR U2      'OUT'     DEBUGPRINT     OUT
+1002 CSR U2      'QUAD'    DEBUGPRINT     QUAD
+1003 CSR U2      'KLG'     DEBUGPRINT     KLG
+1004 CSR         ENDLG2    ENDSR
+1005 **************************************************************************
+1006 C*
+1007 C*          SUBROUTINE MOVEIT
+1008 C*
+1009 C* PURPOSE--
+1010 C*  TO MOVE THE ENTERPRISE THROUGH THE QUADRANT AND/OR GALAXY
+1011 C*
+1012 CSR         MOVEIT    BEGSR
+1013 C* MOVE THE ENTERPRISE OUT OF THE QUADRANT
+1014 CSR                   EXSR SCCON
+1015 CSR                   MOVE '   '     QUAD,U
+1016 C* COMPUTE THE FRACTIONAL MOVING COMPONENTS IN X1 AND X2
+1017 CSR                   Z-ADDSCROW     X
+1018 CSR                   Z-ADDSCCOL     Y       10
+1019 CSR                   EXSR MOVERS
+1020 CSR U1      'COURSE'  DEBUGPRINT     COURSE
+1021 CSR U1      'WARP'    DEBUGPRINT     WARP
+1022 CSR U1      'SCROW'   DEBUGPRINT     SCROW
+1023 CSR U1      'SCCOL'   DEBUGPRINT     SCCOL
+1024 CSR U1      'X1'      DEBUGPRINT     X1
+1025 CSR U1      'X2'      DEBUGPRINT     X2
+1026 CSR                   Z-ADDSCROW     X3
+1027 CSR                   Z-ADDSCCOL     X4
+1028 CSR                   Z-ADD1         I
+1029 C* MOVE THE ENTERPRISE THROUGH THE QUADRANT
+1030 CSR         L21       TAG
+1031 CSR         X3        ADD  X1        X3      52
+1032 CSR         X4        ADD  X2        X4      52
+1033 CSR U1      'X3'      DEBUGPRINT     X3
+1034 CSR U1      'X4'      DEBUGPRINT     X4
+1035 C* SEE IF THE MOVE IS OUT OF THIS QUADRANT
+1036 CSR         X3        COMP 1                      21
+1037 CSRN21      X3        COMP 8.5                  21  21
+1038 CSRN21      X4        COMP 1                      21
+1039 CSRN21      X4        COMP 8.5                  21  21
+1040 CSR 21                EXSR GALMOV
+1041 CSR 21                GOTO ENDMV
+1042 CSR                   Z-ADDX3        SCROW     H
+1043 CSR                   Z-ADDX4        SCCOL     H
+1044 CSR                   EXSR NAVIG
+1045 C* IF 46 IS OFF, THE SECTOR WAS NOT EMPTY SO DISCONTINUE MOVEMENT
+1046 CSR 46      I         COMP N                    01  01
+1047 CSR 46N01   I         ADD  1         I
+1048 CSR 46N01             GOTO L21
+1049 CSR                   SETOF                     2146
+1050 C* THIS MOVE OF THE ENTERPRISE STAYED IN THIS QUADRANT
+1051 CSR                   EXSR SCCON
+1052 CSR                   MOVE '<*>'     QUAD,U
+1053 CSR         ENDMV     ENDSR
+1054 **************************************************************************
+1055 C*
+1056 C*          SUBROUTINE MOVERS
+1057 C*
+1058 C* PURPOSE--
+1059 C*  TO COMPUTE THE FRACTIONAL MOVING COMPONENTS IN X1 AND X2
+1060 C*
+1061 C* INPUT--
+1062 C*  COURSE--THE COURSE FROM 1 TO 9 COUNTERCLOCKWISE AT 45 DEGREE ANGLES
+1063 C*
+1064 C* OUTPUT--
+1065 C*  X1--THE FRACTIONAL MOVING COMPONENT IN THE ROW NUMBER
+1066 C*  X2--THE FRACTIONAL MOVING COMPONENT IN THE COLUMN NUMBER
+1067 C*
+1068 CSR         MOVERS    BEGSR
+1069 CSR                   Z-ADDCOURSE    A       20
+1070 CSR         A         ADD  1         B       20
+1071 C* C & D HOLD THE DIFFERENTIALS
+1072 CSR         C1,B      SUB  C1,A      C       20
+1073 CSR         C2,B      SUB  C2,A      D       20
+1074 C* C2 HOLDS THE FRACTIONAL PART OF THE COURSE
+1075 CSR                   MOVE COURSE    C22     22
+1076 CSR         C         MULT C22       X3      52
+1077 CSR         D         MULT C22       X4      52
+1078 CSR         C1,A      ADD  X3        X1      52
+1079 CSR         C2,A      ADD  X4        X2      52
+1080 CSR                   ENDSR
+1081 **************************************************************************
+1082 C*
+1083 C*          SUBROUTINE NAVIG
+1084 C* PURPOSE--                                                                           1052
+1085 C*  TO CHECK IF THIS SECTOR IS EMPTY & HANDLE DOCKING FOR REFUEL                       1053
+1086 C*                                                                                     1054
+1087 CSR         NAVIG     BEGSR                                                            1055
+1088 CSR                   EXSR SCCON                                                       1056
+1089 C* CHECK NAVIGATION--CHECK IF THIS SECTOR IS EMPTY                                     1057
+1090 CSR         QUAD,U    COMP '   '                    46                                 1058
+1091 CSR 46                GOTO ENDNAV                                                      1059
+1092 C* BAD NAVIGATION--GO BACK TO LAST GOOD SECTOR                                         1060
+1093 CSR         SCROW     SUB  X1        SCROW     H                                       1061
+1094 CSR         SCCOL     SUB  X2        SCCOL     H                                       1062
+1095 C* BAD NAVIGATION COSTS FROM 500 TO 1000 ENERGY UNITS                                  1063
+1096 CSR                   EXSR RND                                                         1064
+1097 CSR         RAND      MULT 500       DRAIN   40                                        1065
+1098 CSR         DRAIN     ADD  500       DRAIN                                             1066
+1099 C* NAVIGATION INTO KLINGON COSTS ADDITIONAL 300                                        1067
+1100 CSR         QUAD,U    COMP '+++'                    01                                 1068
+1101 CSRN01      QUAD,U    COMP '\"/'                    01
+1102 CSR 01      DRAIN     ADD  300       DRAIN                                             1069
+1103 C* DRAIN HOLDS TOTAL AMOUNT OF ENERGY TO DRAIN                                         1070
+1104 C* DRSHLD HOLDS ENERGY TO DRAIN FROM SHIELDS                                           1071
+1105 C* DRWARP HOLDS ENERGY TO DRAIN FROM WARP ENGINES                                      1072
+1106 CSR         DRAIN     COMP SHLDS                01                                     1073
+1107 CSR 01                Z-ADDSHLDS     DRSHLD  40 5252                                   1074
+1108 CSRN01                Z-ADDDRAIN     DRSHLD     5252                                   1075
+1109 CSR         DRAIN     SUB  DRSHLD    DRWARP  40 5353                                   1076
+1110 CSR         SHLDS     SUB  DRSHLD    SHLDS                                             1077
+1111 CSR         ENERGY    SUB  DRWARP    ENERGY                                            1078
+1112 C* SEE IF DOCKED TOO FAST                                                              1079
+1113 CSR         QUAD,U    COMP '>!<'                    21                                 1080
+1114 C* BAD NAVIGATION                                                                      1081
+1115 CSRN21                SETON                     66                                     1082
+1116 CSRN21                GOTO ENDNAV                                                      1083
+1117 C* DOCKED--COMPUTE % OVERRUN IN X5                                                     1084
+1118 CSR         N         SUB  I         A                                                 1085
+1119 CSR         A         DIV  N         RAND                                              1086
+1120 CSR         RAND      MULT 100       X5      42                                        1087
+1121 C*          X5        COMP 20                   787979                                 1088
+1122 C*                    SETON                     7099                                   1089
+1123 C*                    EXCPT                                                            1090
+1124 C*                    SETOF                     709978                                 1091
+1125 C*                    SETOF                     79                                     1092
+1126 CSR         ENDNAV    ENDSR                                                            1093
+1127 ***************************************************************************************1094
+1128 C*                                                                                     1095
+1129 C*          SUBROUTINE NEWQD                                                           1096
+1130 C*                                                                                     1097
+1131 C* PURPOSE--                                                                           1098
+1132 C*  TO SET UP THE STARS, STARBASES, AND KLINGONS WHEN THE ENTERPRISE                   1099
+1133 C*    ENTERS A NEW QUADRANT IN THE GALAXY                                              1100
+1134 C*                                                                                     1101
+1135 C* INPUT--                                                                             1102
+1136 C*  QDR0W - THE ROW NUMBER OF THE QUADRANT WHERE THE ENTERPRISE IS                     1103
+1137 C*    CURRENTLY LOCATED                                                                1104
+1138 C*  QDCOL - THE COLUMN NUMBER OF THE QUADRANT WHERE THE ENTERPRISE                     1105
+1139 C*    IS CURRENTLY LOCATED                                                             1106
+1140 C*                                                                                     1107
+1141 C* OUTPUT--                                                                            1108
+1142 C*  THE QUAD ARRAY FULLY LOADED WITH STARS, STARBASES, AND KLINGONS                    1109
+1143 C*                                                                                     1110
+1144 CSR         NEWQD     BEGSR                                                            1111
+1145 CSR                   Z-ADD0         KLINGS                                            1112
+1146 CSR                   Z-ADD0         BASES                                             1113
+1147 CSR                   Z-ADD0         STARS                                             1114
+1148 C* DECODE THE NUMBER OF KLINGONS, BASES, AND STARS IN QUADRANT                         1115
+1149 C*   (QDROW,QDCOL)                                                                     1116
+1150 CSR                   EXSR QDCON                                                       1117
+1151 CSR         GAL,T     MULT .01       WORK03  32                                        1118
+1152 CSR                   Z-ADDWORK03    KLINGS         01                                 1119
+1153 CSR         WORK03    SUB  KLINGS    WORK03                                            1120
+1154 CSR         WORK03    MULT 10        WORK03                                            1121
+1155 CSR                   Z-ADDWORK03    BASES          03                                 1122
+1156 CSR         WORK03    SUB  BASES     WORK03                                            1123
+1157 CSR         WORK03    MULT 10        STARS          04                                 1124
+1158 CSR                   Z-ADD0         KLG                                               1125
+1159 CSR         L03       TAG                                                              1126
+1160 CSR                   MOVE '   '     QUAD                                              1127
+1161 C* SCROW IS THE ROW NUMBER OF THE SECTOR IN THIS QUADRANT WHERE THE                    1128
+1162 C*  ENTERPRISE IS CURRENTLY LOCATED--SCCOL IS THE COLUMN NUMBER                        1129
+1163 CSR                   EXSR SCCON                                                       1130
+1164 CSR                   MOVE '<*>'     QUAD,U                                            1131
+1165 C* THIS LOOP SETS UP THE KLINGONS IF THERE ARE ANY                                     1132
+1166 CSR 01                GOTO L05                                                         1133
+1167 CSR                   Z-ADD1         I                                                 1134
+1168 CSR         L04       TAG                                                              1135
+1169 CSR                   EXSR LOCATE                                                      1136
+1170 CSR                   MOVE '+++'     QUAD,P                                            1137
+1171 C* KLG(I) HOLDS THE KLINGON POSITION                                                   1138
+1172 C* KLG(I+3) HOLDS THE KLINGON POWER                                                    1139
+1173 CSR                   Z-ADDP         KLG,I                                             1140
+1174 CSR         3         ADD  I         P                                                 1141
+1175 CSR                   Z-ADD200       KLG,P                                             1142
+1176 CSR         I         COMP KLINGS               02  02                                 1143
+1177 CSRN02      1         ADD  I         I                                                 1144
+1178 CSRN02                GOTO L04                                                         1145
+1179 C* THIS LOOP SETS UP THE STARBASES IF THERE ARE ANY                                    1146
+1180 CSR         L05       TAG                                                              1147
+1181 CSR 03                GOTO L07                                                         1148
+1182 CSR                   Z-ADD1         I                                                 1149
+1183 CSR         L08       TAG                                                              1150
+1184 CSR                   EXSR LOCATE                                                      1151
+1185 CSR                   MOVE '>!<'     QUAD,P                                            1152
+1186 CSR                   Z-ADDP         A                                                 1153
+1187 CSR                   EXSR DECON                                                       1154
+1188 CSR                   Z-ADDROW       BSROW   10                                        1155
+1189 CSR                   Z-ADDCOL       BSCOL   10                                        1156
+1190 CSR         I         COMP BASES                02  02                                 1157
+1191 CSRN02      1         ADD  I         I                                                 1158
+1192 CSRN02                GOTO L08                                                         1159
+1193 C* THIS LOOP SETS UP THE STARS IF THERE ARE ANY                                        1160
+1194 CSR         L07       TAG                                                              1161
+1195 CSR 04                GOTO CKROM                                                       1162
+1196 CSR                   Z-ADD1         I                                                 1163
+1197 CSR         L10       TAG                                                              1164
+1198 CSR                   EXSR LOCATE                                                      1165
+1199 CSR                   MOVE ' * '     QUAD,P                                            1166
+1200 CSR         I         COMP STARS                02  02                                 1167
+1201 CSRN02      1         ADD  I         I                                                 1168
+1202 CSRN02                GOTO L10                                                         1169
+1203 CSR         CKROM     TAG
+1204 CSR 27                GOTO ENDNEW
+1205 CSR 26                EXSR LOCATE
+1206 CSR 26                MOVE '\"/'     QUAD,P
+1207 CSR 26                Z-ADDP         ROMLOC
+1208 CSR 26                GOTO ENDNEW
+1209 CSR 29                EXSR LOCATE
+1210 CSR 29                MOVE '\"/'     QUAD,P
+1211 CSR 29                Z-ADDP         ROMLOC  20
+1212 CSR 29                Z-ADD250       ROMPWR  30
+1213 CSR 29                SETON                     25
+1214 CSR 25                SETOF                     29
+1215 CSR 25                GOTO ENDNEW
+1216 CSR                   EXSR RND
+1217 CSR         RAND      COMP .90                  01
+1218 CSRN01                GOTO ENDNEW
+1219 CSR                   SETON                     29
+1220 CSR                   EXSR LOCATE
+1221 CSR                   MOVE '\"/'     QUAD,P
+1222 CSR                   Z-ADDP         ROMLOC
+1223 CSR                   Z-ADD250       ROMPWR
+1224 CSR         ENDNEW    ENDSR                                                            1170
+1225 ***************************************************************************************1171
+1226 C*                                                                                     1172
+1227 C*                                                                                     1173
+1228 C*          SUBROUTINE PHASER                                                          1174
+1229 C*                                                                                     1175
+1230 C* PURPOSE--                                                                           1176
+1231 C*  TO FIRE PHASERS AGAINST THE KLINGONS IN THIS QUADRANT                              1177
+1232 C*                                                                                     1178
+1233 CSR         PHASER    BEGSR                                                            1179
+1234 CSR         DMG,4     COMP 0                      62                                   1180
+1235 C* PHASER CONTROL IS INOPERABLE                                                        1181
+1236 CSR 62                EXSR COMMD                                                       1182
+1237 CSR 62                GOTO L89                                                         1183
+1238 CSR 34                GOTO L96                                                         1184
+1239 CSR         KLINGS    COMP 0                      6767                                 1185
+1240 CSR 67                EXSR COMMD                                                       1186
+1241 CSR 67                GOTO L89                                                         1187
+1242 CSR         L36       TAG                                                              1188
+1243 CSR                   SETON                     94                                     1189
+1244 CSR                   EXCPT                                                            1190
+1245 CSR                   SETOF                     94                                     1191
+1246 CSR                   GOTO L89                                                         1192
+1247 CSR         L96       TAG                                                              1193
+1248 CSR         FIRE      COMP 0                      0101                                 1194
+1249 CSR 01                GOTO ENDPH                                                       1195
+1250 C* ASKING FOR TOO MUCH ENERGY TO FIRE                                                  1196
+1251 CSR         FIRE      COMP ENERGY               01                                     1197
+1252 CSR 01                GOTO L36                                                         1198
+1253 CSR         ENERGY    SUB  FIRE      ENERGY                                            1199
+1254 CSR                   EXSR KLFIRE                                                      1200
+1255 CSR 75                GOTO L89                                                         1201
+1256 CSR                   EXSR ENFIRE                                                      1202
+1257 CSR 19                GOTO L89                                                         1203
+1258 CSR         ENDPH     TAG                                                              1204
+1259 CSR                   EXSR SHORT                                                       1205
+1260 CSR                   SETON                     79
+1261 CSR                   EXCPT
+1262 CSR                   SETOF                     79
+1263 C*                    SETOF                     64                                     1206
+1264 CSR                   EXSR COMMD                                                       1207
+1265 CSR         L89       ENDSR                                                            1208
+1266 ***************************************************************************************1209
+1267 C*                                                                                     1210
+1268 C*          SUBROUTINE QDCON                                                           1211
+1269 C*                                                                                     1212
+1270 C* PURPOSE--                                                                           1213
+1271 C*  TO CONVERT QDROW AND QDCOL INTO THE CORRESPONDING INTEGER                          1214
+1272 C*    1 TO 64.  IT MAPS A 8X8 ARRAY INTO A 64X1 ARRAY.                                 1215
+1273 C*                                                                                     1216
+1274 C* INPUT--                                                                             1217
+1275 C*  QDROW--THE ROW WITHIN THE GALAXY                                                   1218
+1276 C*  QDCOL--THE COLUMN WITHIN THE GALAXY                                                1219
+1277 C*                                                                                     1220
+1278 C* OUTPUT--                                                                            1221
+1279 C*  T--THE CORRESPONDING INTEGER 1 TO 64                                               1222
+1280 C*                                                                                     1223
+1281 CSR         QDCON     BEGSR                                                            1224
+1282 CSR         QDROW     SUB  1         T       20                                        1225
+1283 CSR         T         MULT 8         T                                                 1226
+1284 CSR         T         ADD  QDCOL     T                                                 1227
+1285 CSR                   ENDSR                                                            1228
+1286 ***************************************************************************************1229
+1287 C*                                                                                     1230
+1288 C*          SUBROUTINE REPAIR                                                          1231
+1289 C*                                                                                     1232
+1290 C* PURPOSE--                                                                           1233
+1291 C*  TO REPAIR AND DISABLE VARIOUS DEVICES                                              1234
+1292 C*                                                                                     1235
+1293 CSR         REPAIR    BEGSR                                                            1236
+1294 C* ADD 1 UNIT TO ALL DISABLED DEVICES                                                  1237
+1295 CSR                   Z-ADD1         I                                                 1238
+1296 CSR         L13       TAG                                                              1239
+1297 CSR         DMG,I     COMP 0                      02                                   1240
+1298 CSR 02      DMG,I     ADD  1         DMG,I                                             1241
+1299 CSR         I         COMP 8                    01  01                                 1242
+1300 CSRN01      I         ADD  1         I                                                 1243
+1301 CSRN01                GOTO L13                                                         1244
+1302 C* 20% OF THE TIME, DO ADDITIONAL DAMAGE OR ADDITIONAL REPAIR                          1245
+1303 CSR                   EXSR RND                                                         1246
+1304 CSR         RAND      COMP .2                   01                                     1247
+1305 CSR 01                GOTO ENDREP                                                      1248
+1306 CSR                   EXSR INT                                                         1249
+1307 CSR                   Z-ADDINT18     A                                                 1250
+1308 C* 60-40 CHANCE FOR ADDITIONAL DAMAGE                                                  1251
+1309 CSR                   EXSR RND                                                         1252
+1310 CSR         RAND      COMP .6                   01                                     1253
+1311 C* DAMAGE THE DEVICE FROM 1 TO 6 UNITS                                                 1254
+1312 CSR                   EXSR RND                                                         1255
+1313 CSR 01      RAND      MULT 5         RAND                                              1256
+1314 CSR 01      RAND      ADD  1         RAND                                              1257
+1315 CSR 01      DMG,A     SUB  RAND      DMG,A                                             1258
+1316 C* REPAIR THE DEVICE FROM 1 TO 3 UNITS                                                 1259
+1317 CSRN01      RAND      MULT 3         RAND                                              1260
+1318 CSRN01      RAND      ADD  1         RAND                                              1261
+1319 CSRN01      DMG,A     ADD  RAND      DMG,A                                             1262
+1320 C*                    SETON                     66                                     1263
+1321 C*                    EXCPT                                                            1264
+1322 C*                    SETOF                     66                                     1265
+1323 CSR         ENDREP    ENDSR                                                            1266
+1324 ***************************************************************************************1267
+1325 C*                                                                                     1268
+1326 C*                                                                                     1269
+1327 C*          SUBROUTINE RND                                                             1270
+1328 C*                                                                                     1271
+1329 C* PURPOSE--                                                                           1272
+1330 C*  TO GENERATE A RANDOM NUMBER, RAND, BETWEEN 0 AND 1.                                1273
+1331 C*                                                                                     1274
+1332 C* INPUT--                                                                             1275
+1333 C*  R1 - THE MOST PREVIOUS RANDOM NUMBER BETWEEN 0 AND 34,359,738,368                  1276
+1334 C*          WHICH IS 2 TO THE 18TH POWER                                               1277
+1335 C*  A18 - 2 RAISED TO THE 18TH POWER + 3                                               1278
+1336 C*  A35 - 2 RAISED TO THE 35TH POWER                                                   1279
+1337 C*                                                                                     1280
+1338 C* OUTPUT--                                                                            1281
+1339 C*  RAND - A RANDOM NUMBER BETWEEN 0 AND 1.                                            1282
+1340 C*                                                                                     1283
+1341 C* METHOD--                                                                            1284
+1342 C*  SEE IBM PUBLICATION GC20-8011---RANDOM NUMBER GENERATION                           1285
+1343 C*                                                                                     1286
+1344 CSR         RND       BEGSR                                                            1287
+1345 CSR         R1        MULT A18       R2     150                                        1288
+1346 CSR         R2        DIV  A35       R1                                                1289
+1347 CSR         R1        MULT A35       R3     150                                        1290
+1348 CSR         R2        SUB  R3        R1                                                1291
+1349 CSR         R1        DIV  A35       RAND   119                                        1292
+1350 CSR                   ENDSR                                                            1293
+1351 ***************************************************************************************1294
+1352 C*                                                                                     1295
+1353 C*          SUBROUTINE SCCON                                                           1296
+1354 C*                                                                                     1297
+1355 C* PURPOSE--                                                                           1298
+1356 C*  TO CONVERT SCROW AND SCCOL INTO THE CORRESPONDING INTEGER                          1299
+1357 C*    1 TO 64.  IT MAPS A 8X8 ARRAY INTO A 64X1 ARRAY.                                 1300
+1358 C*                                                                                     1301
+1359 C* INPUT--                                                                             1302
+1360 C*  SCROW--THE ROW WITHIN THE QUADRANT                                                 1303
+1361 C*  SCCOL--THE COLUMN WITHIN THE QUADRANT                                              1304
+1362 C*                                                                                     1305
+1363 C* OUTPUT--                                                                            1306
+1364 C*  U--THE CORRESPONDING INTEGER 1 TO 64                                               1307
+1365 C*                                                                                     1308
+1366 CSR         SCCON     BEGSR                                                            1309
+1367 CSR         SCROW     SUB  1         U       20                                        1310
+1368 CSR         U         MULT 8         U                                                 1311
+1369 CSR         U         ADD  SCCOL     U                                                 1312
+1370 CSR                   ENDSR                                                            1313
+1371 ***************************************************************************************1314
+1372 C*                                                                                     1315
+1373 C*          SUBROUTINE SETCRS                                                          1316
+1374 C*                                                                                     1317
+1375 C* PURPOSE--                                                                           1318
+1376 C*  TO MOVE THE USS ENTERPRISE THROUGH SPACE                                           1319
+1377 C*                                                                                     1320
+1378 C* INPUT--                                                                             1321
+1379 C*  THIS SUBROUTINE ASKS THE CAPTAIN FOR THE COURSE AND THE WARP                       1322
+1380 C*                                                                                     1323
+1381 C* OUTPUT--                                                                            1324
+1382 C*  THE FOLLOWING VARIABLES ARE UPDATED--                                              1325
+1383 C*    QUAD ARRAY WITH THE ENTERPRISE IF NO QUADRANT CHANGE                             1326
+1384 C*    SCROW--THE ROW WITHIN THE QUADRANT                                               1327
+1385 C*    SCCOL--THE COLUMN WITHIN THE QUADRANT                                            1328
+1386 C*    QDROW--THE ROW WITHIN THE GALAXY                                                 1329
+1387 C*    QDCOL--THE COLUMN WITHIN THE GALAXY                                              1330
+1388 C*    ENERGY--DECREASED BY MOVE                                                        1331
+1389 C*    CURDT--CURRENT STAR DATE                                                         1332
+1390 C*                                                                                     1333
+1391 CSR         SETCRS    BEGSR                                                            1334
+1392 CSR 33                GOTO L97                                                         1335
+1393 CSR                   SETOF                     8065                                   1336
+1394 CSR         L12       TAG                                                              1337
+1395 CSR                   SETON                     95                                     1338
+1396 CSR                   EXCPT                                                            1339
+1397 CSR                   SETOF                     956061                                 1340
+1398 CSR                   SETOF                     62                                     1341
+1399 CSR                   GOTO ENDSTC                                                      1342
+1400 CSR         L97       TAG                                                              1343
+1401 CSR         DMG,6     COMP 0                    02  02
+1402 CSR 02      TOTEN     COMP 10                     01
+1403 CSR 02      ENERGY    COMP 10                     7676
+1404 CSR 76N01 02          SETON                     737587
+1405 CSR 76N01 02          EXCPT
+1406 CSR 76N01 02          SETOF                     737587
+1407 CSR 76N01 02          GOTO ENDSTC
+1408 CSR                   EXSR COURSE                                                      1344
+1409 CSRN01      COURSE    COMP 1                      01                                   1345
+1410 CSRN01      COURSE    COMP 9                    01                                     1346
+1411 CSRN01                SETOF                     80                                     1347
+1412 C* DISPLAY INVALID COURSE DATA IN SHORT IF SECOND TIME OF BAD COURSE                   1348
+1413 CSR 01 80             SETON                     6511                                   1349
+1414 CSR 01 65             SETOF                     80                                     1350
+1415 CSR 01 65             GOTO ENDSTC                                                      1351
+1416 C* DISPLAY HELP INFORMATION FIRST TIME                                                 1352
+1417 CSR 01                SETON                     80                                     1353
+1418 CSR 01                GOTO L12                                                         1354
+1419 CSR                   EXSR WARP                                                        1355
+1420 CSRN01      WARP      COMP 0                      0102                                 1356
+1421 CSRN01      WARP      COMP 8                    01                                     1357
+1422 CSR 02                SETON                     0162                                   1358
+1423 CSR 01                SETOF                     34                                     1359
+1424 CSR 01                SETON                     60                                     1360
+1425 CSR 01                GOTO L12                                                         1361
+1426 CSR         WARP      COMP .2                     0101                                 1362
+1427 CSR 01                GOTO L09                                                         1363
+1428 CSR         DMG,1     COMP 0                      61                                   1364
+1429 CSR 61                GOTO L12                                                         1365
+1430 CSR         L09       TAG                                                              1366
+1431 C* IF THERE ARE KLINGONS IN THE QUADRANT, LET SUBROUTINE KLFIRE SHOOT                  1367
+1432 CSR         KLINGS    COMP 0                    02                                     1368
+1433 CSR 02                EXSR KLFIRE                                                      1369
+1434 CSR 02                SETON                     79
+1435 CSRN02                GOTO L20                                                         1370
+1436 CSR         ENERGY    COMP 0                    01                                     1371
+1437 CSR 01                GOTO L20                                                         1372
+1438 C* IF ENERGY LESS THAN 0 AND SHIELDS LESS THAN 1, IT'S ALL OVER                        1373
+1439 CSR         SHLDS     COMP 1                      75                                   1374
+1440 CSR 75                EXSR DEATH                                                       1375
+1441 CSR 75                GOTO ENDSTC                                                      1376
+1442 C* IF ENERGY LESS THAN 0 AND SHIELDS GREATER THAN 1, 'TRANSFER OVER',                  1377
+1443 C*  AND EXECUTE SHIELDS SUBROUTINE                                                     1378
+1444 CSRN01                SETON                     6015                                   1379
+1445 CSRN01                GOTO ENDSTC                                                      1380
+1446 CSR         L20       TAG                                                              1381
+1447 CSR                   EXSR REPAIR                                                      1382
+1448 CSR         WARP      MULT 8         N       20                                        1383
+1449 CSR                   EXSR MOVEIT                                                      1384
+1450 CSR 21                GOTO ENDSTC                                                      1385
+1451 C* DECREASE ENERGY BY THE NUMBER OF SECTORS TRAVELED                                   1386
+1452 CSR         ENERGY    SUB  N         ENERGY                                            1387
+1453 CSR         ENERGY    SUB  10        ENERGY                                            1388
+1454 CSR         WARP      COMP 1                    01  01                                 1389
+1455 C* GO TO THE NEXT STARDATE IF WARP GREATER THAN OR EQUAL TO 1                          1390
+1456 CSR 01      CURDT     ADD  1         CURDT                                             1391
+1457 CSR 01      NBRDT     SUB  1         NBRDT                                             1392
+1458 CSRN01      CURDT     ADD  WARP      CURDT                                             1393
+1459 CSRN01      NBRDT     SUB  WARP      NBRDT                                             1394
+1460 CSR         CURDT     COMP ENDDT                78                                     1395
+1461 CSR 78                EXSR DEATH                                                       1396
+1462 C* GIVE KIRK A SHORT RANGE SENSOR SCAN DURING THE NEXT CYCLE                           1397
+1463 CSRN78                SETON                     11                                     1398
+1464 CSR         ENDSTC    TAG                                                              1399
+1465 CSR                   SETOF                     214676                                 1400
+1466 CSR                   ENDSR                                                            1401
+1467 ***************************************************************************************1402
+1468 C*                                                                                     1403
+1469 C*          SUBROUTINE SETOF                                                           1404
+1470 C*                                                                                     1405
+1471 C* PURPOSE--                                                                           1406
+1472 C*  TO SET OFF MESSAGE INDICATORS                                                      1407
+1473 C*                                                                                     1408
+1474 CSR         SETOF     BEGSR                                                            1409
+1475 CSR 25                SETON                     26
+1476 CSR                   SETOF                     60                                     1410
+1477 CSR                   SETOF                     616263                                 1411
+1478 CSR                   SETOF                     646566                                 1412
+1479 CSR                   SETOF                     676869                                 1413
+1480 CSR                   SETOF                     707172                                 1414
+1481 CSR                   SETOF                     737475                                 1415
+1482 CSR                   SETOF                     7925
+1483 CSR                   ENDSR                                                            1416
+1484 ***************************************************************************************1417
+1485 C*                                                                                     1418
+1486 C*          SUBROUTINE SETUP                                                           1419
+1487 C*                                                                                     1420
+1488 C* PURPOSE--                                                                           1421
+1489 C*  TO SET UP THE INITIAL VALUES FOR MANY OF THE FIELDS                                1422
+1490 C*                                                                                     1423
+1491 CSR         SETUP     BEGSR                                                            1424
+1492 CSR                   MOVE ' '       BLK40  40                                         1425
+1493 CSR                   MOVE ' '       BLK50  50                                         1426
+1494 CSR                   MOVE ' '       BLANKS 80                                         1427
+1495 C* INITIALIZE QUADRANT LOCATION AND SECTOR LOCATION WITHIN QUADRANT                    1428
+1496 CSR                   EXSR INT                                                         1429
+1497 CSR                   Z-ADDINT18     QDROW   10                                        1430
+1498 CSR                   EXSR INT                                                         1431
+1499 CSR                   Z-ADDINT18     QDCOL   10                                        1432
+1500 CSR                   EXSR INT                                                         1433
+1501 CSR                   Z-ADDINT18     SCROW   10                                        1434
+1502 CSR                   EXSR INT                                                         1435
+1503 CSR                   Z-ADDINT18     SCCOL   10                                        1436
+1504 C* SET UP THE DATE PARAMETERS                                                          1437
+1505 C* CURDT STORES THE CURRENT STARDATE                                                   1438
+1506 C* STDT STORES THE STARTING STARDATE                                                   1439
+1507 C* NBRDT STORES THE NUMBER OF STARDATES FOR THIS ADVENTURE                             1440
+1508 CSR                   EXSR RND                                                         1441
+1509 CSR         RAND      MULT 40        R2                                                1442
+1510 CSR         R2        ADD  20        WORK02  20                                        1443
+1511 CSR         WORK02    MULT 100       CURDT   51                                        1444
+1512 CSR                   Z-ADDCURDT     STDT    51                                        1445
+1513 CSR                   Z-ADD30        NBRDT   31                                        1446
+1514 CSR         NBRDT     ADD  STDT      ENDDT   51                                        1447
+1515 CSR                   Z-ADD3000      ENERGY  40                                        1448
+1516 CSR                   Z-ADD0         SHLDS   40                                        1449
+1517 CSR                   Z-ADD10        PHOTON  20                                        1450
+1518 CSR                   MOVE '      '  COND    6                                         1451
+1519 CSR                   SETON                     99                                     1452
+1520 CSR                   EXCPT                                                            1453
+1521 CSR                   SETOF                     99                                     1454
+1522 CSR                   ENDSR                                                            1455
+1523 ***************************************************************************************1456
+1524 C*                                                                                     1457
+1525 C*          SUBROUTINE SHIELD                                                          1458
+1526 C*                                                                                     1459
+1527 C* PURPOSE--                                                                           1460
+1528 C*  TO ASK KIRK FOR AMOUNT OF ENERGY TO GO TO SHIELDS                                  1461
+1529 C*                                                                                     1462
+1530 CSR         SHIELD    BEGSR                                                            1463
+1531 CSR         DMG,6     COMP 0                      64                                   1464
+1532 C* SHIELD CONTROL IS NON-OPERATIONAL                                                   1465
+1533 CSR 64                EXSR COMMD                                                       1466
+1534 CSR 64                GOTO ENDSHD                                                      1467
+1535 CSR         L33       TAG                                                              1468
+1536 CSR 36                GOTO L94                                                         1469
+1537 CSR         ENERGY    ADD  SHLDS     WORK04  40                                        1470
+1538 CSR                   SETON                     91                                     1471
+1539 CSR                   EXCPT                                                            1472
+1540 CSR                   SETOF                     9160                                   1473
+1541 CSR                   GOTO ENDSHD                                                      1474
+1542 CSR         L94       TAG                                                              1475
+1543 CSR         SHDIN     COMP 0                      01                                   1476
+1544 CSR 01                GOTO ENDSHD                                                      1477
+1545 C* ASKING FOR TOO MUCH ENERGY TO GO TO SHIELDS                                         1478
+1546 CSR         SHDIN     COMP WORK04               01                                     1479
+1547 CSR 01                SETOF                     36                                     1480
+1548 CSR 01                GOTO L33                                                         1481
+1549 CSR                   Z-ADDSHDIN     SHLDS                                             1482
+1550 CSR         WORK04    SUB  SHLDS     ENERGY                                            1483
+1551 CSR                   EXSR SHORT                                                       1484
+1552 CSR                   EXSR COMMD                                                       1485
+1553 CSR         ENDSHD    ENDSR                                                            1486
+1554 ***************************************************************************************1487
+1555 C*                                                                                     1488
+1556 C*          SUBROUTINE SHORT                                                           1489
+1557 C*                                                                                     1490
+1558 C* PURPOSE--                                                                           1491
+1559 C*  TO GIVE CAPTAIN KIRK A QUADRANT REPORT                                             1492
+1560 C*                                                                                     1493
+1561 C* INPUT--                                                                             1494
+1562 C*  QUAD--THE QUADRANT ARRAY                                                           1495
+1563 C*  AND ALL THOSE VARIABLES SET UP BY NEWQD                                            1496
+1564 C*                                                                                     1497
+1565 C* OUTPUT--                                                                            1498
+1566 C*  THE REPORT ON THE SCREEN                                                           1499
+1567 C*                                                                                     1500
+1568 CSR         SHORT     BEGSR                                                            1501
+1569 CSR                   SETOF                     63                                     1502
+1570 C* CHECK TO SEE IF THE ENTERPRISE IS CLOSE ENOUGH TO DOCK                              1503
+1571 CSR         SCROW     SUB  1         A                                                 1504
+1572 CSR         SCCOL     SUB  1         B                                                 1505
+1573 CSR         SCROW     ADD  1         I                                                 1506
+1574 CSR         SCCOL     ADD  1         J       20                                        1507
+1575 CSR         L50       TAG                                                              1508
+1576 CSR         A         COMP 1                      01                                   1509
+1577 CSRN01      A         COMP 8                    01                                     1510
+1578 CSRN01      B         COMP 1                      01                                   1511
+1579 CSRN01      B         COMP 8                    01                                     1512
+1580 CSR 01                GOTO L51                                                         1513
+1581 C* SEE IF THE SECTOR BEING EXAMINED CONTAINS THE ENTERPRISE                            1514
+1582 CSR                   EXSR CONV                                                        1515
+1583 CSR         QUAD,V    COMP '>!<'                    01                                 1516
+1584 CSRN01                GOTO L51                                                         1517
+1585 C* CONDITION IS DOCKED--THE ENTERPRISE CAN REFUEL WITH THE STARBASE                    1518
+1586 CSR                   MOVE 'DOCKED'  COND                                              1519
+1587 CSR                   Z-ADD0         DMG
+1588 CSR                   EXSR SETOF                                                       1520
+1589 C* HIGHLIGHT CONDITION WITH 60--BLINK WITH 61                                          1521
+1590 CSR                   SETON                     606164                                 1522
+1591 CSR                   Z-ADD3000      ENERGY                                            1523
+1592 CSR                   Z-ADD10        PHOTON                                            1524
+1593 CSR                   Z-ADD0         SHLDS                                             1525
+1594 CSR                   GOTO L52                                                         1526
+1595 CSR         L51       TAG                                                              1527
+1596 CSR         B         COMP J                    01  01                                 1528
+1597 CSRN01      B         ADD  1         B                                                 1529
+1598 CSRN01                GOTO L50                                                         1530
+1599 CSR         SCCOL     SUB  1         B                                                 1531
+1600 CSR         A         COMP I                    01  01                                 1532
+1601 CSRN01      A         ADD  1         A                                                 1533
+1602 CSRN01                GOTO L50                                                         1534
+1603 C* MADE IT THROUGH ALL 9 CHECKS WITHOUT A HIT--NO DOCK                                 1535
+1604 C* FIND OUT WHAT THE CONDITION IS                                                      1536
+1605 CSR                   MOVE ' GREEN'  COND                                              1537
+1606 CSR         KLINGS    COMP 0                    01                                     1538
+1607 CSR 01                MOVE ' RED  '  COND                                              1539
+1608 C* HIGHLIGHT--60, BLINK--61, REVERSE--62  CONDITION RED                                1540
+1609 CSR 01                SETON                     606162                                 1541
+1610 C* DISPLAY MSG IF SHIELDS ARE LOW                                                      1542
+1611 CSR 01      SHLDS     COMP 200                    6363                                 1543
+1612 CSR 01                GOTO L52                                                         1544
+1613 CSR         ENERGY    COMP 300                    02                                   1545
+1614 CSR 02                MOVE 'YELLOW'  COND                                              1546
+1615 C* HIGHLIGHT AND BLINK CONDITION YELLOW                                                1547
+1616 CSR 02                SETON                     6061                                   1548
+1617 C* OUTPUT THE REPORT                                                                   1549
+1618 CSR         L52       TAG                                                              1550
+1619 CSR                   MOVE BLANKS    QOUT                                              1551
+1620 C*                                                                                     1552
+1621 C*  LOOP TO BUILD QOUT ARRAY ONE LINE AT A TIME VIA WRK                                1553
+1622 C*    A INDEXES THE QUAD ARRAY AND RUNS FROM 1 TO 64                                   1554
+1623 C*    B INDEXES THE WRK ARRAY AND RUNS FROM 1 TO 29 STEP 4                             1555
+1624 C*    C INDEXES THE QOUT ARRAY AND RUNS FROM 1 TO 8                                    1556
+1625 C*                                                                                     1557
+1626 CSR                   Z-ADD1         A       20                                        1558
+1627 CSR                   Z-ADD1         C       20                                        1559
+1628 CSR         L99       TAG                                                              1560
+1629 CSR                   MOVE BLANKS    WRK                                               1561
+1630 CSR                   Z-ADD1         B       20                                        1562
+1631 CSR         L98       TAG                                                              1563
+1632 CSR                   MOVEAQUAD,A    WORK3A  3                                         1564
+1633 CSR                   MOVEAWORK3A    WRK,B                                             1565
+1634 CSR         A         ADD  1         A                                                 1566
+1635 CSR         B         COMP 29                   01  01                                 1567
+1636 CSRN01      B         ADD  4         B                                                 1568
+1637 CSRN01                GOTO L98                                                         1569
+1638 CSR                   MOVEAWRK       QOUT,C                                            1570
+1639 CSR         C         COMP 8                    01  01                                 1571
+1640 CSRN01      C         ADD  1         C                                                 1572
+1641 CSRN01                GOTO L99                                                         1573
+1642 C* 65 IS ON IF SETCRS FOUND COURSE ENTERED TO BE INVALID                               1574
+1643 C* DO NOT ALLOW ANY OTHER MESSAGES                                                     1575
+1644 CSR 65                SETOF                     606162                                 1576
+1645 CSR 65                SETOF                     636466                                 1577
+1646 CSR 65                SETOF                     67                                     1578
+1647 CSR         ENERGY    ADD  SHLDS     TOTEN   40                                        1579
+1648 C* END IF ENERGY LE 0                                                                  1580
+1649 C*R         ENERGY    COMP 0                      7373                                 1581
+1650 C*R 73                EXSR DEATH                                                       1582
+1651 C*R 73                GOTO ENDSHT                                                      1583
+1652 C* END IF TOTAL ENERGY LE 0                                                            1584
+1653 CSR         SHLDS     ADD  ENERGY    TOTEN                                             1585
+1654 CSR         TOTEN     COMP 0                      7373                                 1586
+1655 CSR 73                EXSR DEATH                                                       1587
+1656 CSR 73                GOTO ENDSHT                                                      1588
+1657 C* END IF ENERGY LE 0 AND SHIELDS ARE DAMAGED                                          1589
+1658 CSR         ENERGY    COMP 0                      7474                                 1590
+1659 CSR 74      DMG,6     COMP 0                      74                                   1591
+1660 CSR 74                EXSR DEATH                                                       1592
+1661 CSR 74                GOTO ENDSHT                                                      1593
+1662 CSR                   SETON                     97                                     1594
+1663 CSR                   EXCPT                                                            1595
+1664 CSR                   SETOF                     97                                     1596
+1665 CSR                   EXSR SETOF                                                       1597
+1666 CSR                   SETOF                     5253                                   1598
+1667 CSR         ENDSHT    ENDSR                                                            1599
+1668 ***************************************************************************************1600
+1669 C*                                                                                     1601
+1670 C*          SUBROUTINE STRIP                                                           1602
+1671 C*                                                                                     1603
+1672 C* PURPOSE--                                                                           1604
+1673 C*  TO SUPPRESS HIGH ORDER ZEROES                                                      1605
+1674 C*                                                                                     1606
+1675 C* INPUT--                                                                             1607
+1676 C*  WORK3A WITH POSSIBLE LEADING ZEROES                                                1608
+1677 C*                                                                                     1609
+1678 C* OUTPUT--                                                                            1610
+1679 C*  WORK3A WITH ZEROES SUPPRESSED                                                      1611
+1680 C*                                                                                     1612
+1681 CSR         STRIP     BEGSR                                                            1613
+1682 CSR                   MOVEAWORK3A    WORK                                              1614
+1683 CSR         WORK,1    COMP '0'                      01                                 1615
+1684 CSRN01                GOTO ENDSTP                                                      1616
+1685 CSR                   MOVE ' '       WORK,1                                            1617
+1686 CSR         WORK,2    COMP '0'                      01                                 1618
+1687 CSRN01                GOTO ENDSTP                                                      1619
+1688 CSR                   MOVE ' '       WORK,2                                            1620
+1689 CSR         ENDSTP    TAG                                                              1621
+1690 CSR                   MOVEAWORK      WORK3A                                            1622
+1691 CSR                   ENDSR                                                            1623
+1692 ***************************************************************************************1624
+1693 C*                                                                                     1625
+1694 C*          SUBROUTINE TIME                                                            1626
+1695 C*                                                                                     1627
+1696 C* PURPOSE--                                                                           1628
+1697 C*  TO GET THE TIME AND INSURE A RANDOM SPACE ADVENTURE                                1629
+1698 C*                                                                                     1630
+1699 CSR         TIME      BEGSR                                                            1631
+1700 C* SET UP CONSTANTS FOR RANDOM NUMBER GENERATOR                                        1632
+1701 CSR                   Z-ADD262147    A18    150                                        1633
+1702 CSR         131072    MULT 262144    A35    150                                        1634
+1703 CSR                   Z-ADD1         R1     150                                        1635
+1704 CSR                   TIME           HHMMSS  60                                        1636
+1705 CSR                   MOVE HHMMSS    SS      20                                        1637
+1706 C* THIS LOOP DRAWS SOME RANDOM NUMBERS TO INSURE RANDOMNESS                            1638
+1707 CSR                   Z-ADD0         I       20                                        1639
+1708 CSR         L11       TAG                                                              1640
+1709 CSR                   EXSR RND                                                         1641
+1710 CSR         1         ADD  I         I                                                 1642
+1711 CSR         I         COMP SS                   01  01                                 1643
+1712 CSRN01                GOTO L11                                                         1644
+1713 CSR                   ENDSR                                                            1645
+1714 ***************************************************************************************1646
+1715 C*                                                                                     1647
+1716 C*          SUBROUTINE TORCOM                                                          1648
+1717 C*                                                                                     1649
+1718 C* PURPOSE--                                                                           1650
+1719 C*  TO COMPUTE THE DATA FOR TORPEDO DIRECTION AND DISTANCE                             1651
+1720 C*                                                                                     1652
+1721 CSR         TORCOM    BEGSR                                                            1653
+1722 C*                                                                                     1654
+1723 C* NO KLINGONS IN QUADRANT                                                             1655
+1724 C*                                                                                     1656
+1725 CSR         KLINGS    COMP 0                        67                                 1657
+1726 CSR 67                EXSR COMMD                                                       1658
+1727 CSR 67                GOTO ENDTC                                                       1659
+1728 CSR                   SETOF                     070809                                 1660
+1729 CSR                   Z-ADD0         ROUT                                              1661
+1730 CSR                   Z-ADD0         COUT                                              1662
+1731 CSR                   Z-ADD0         KOUT                                              1663
+1732 CSR                   Z-ADD0         DOUT                                              1664
+1733 CSR                   Z-ADD1         I                                                 1665
+1734 CSR         L18       TAG                                                              1666
+1735 CSR                   Z-ADDSCROW     STROW   10                                        1667
+1736 CSR                   Z-ADDSCCOL     STCOL   10                                        1668
+1737 CSR                   Z-ADDKLG,I     A                                                 1669
+1738 CSR                   EXSR DECON                                                       1670
+1739 CSR                   Z-ADDROW       FNROW   10                                        1671
+1740 CSR                   Z-ADDCOL       FNCOL   10                                        1672
+1741 CSR                   Z-ADDROW       ROUT,I                                            1673
+1742 CSR                   Z-ADDCOL       COUT,I                                            1674
+1743 CSR         I         ADD  3         J                                                 1675
+1744 C* DISPLAY DIRECTION & DISTANCE ONLY IF KLINGON POWER GREATER THAN 0                   1676
+1745 CSR         KLG,J     COMP 0                    01                                     1677
+1746 CSR 01                EXSR DDCALC                                                      1678
+1747 CSR         I         COMP 3                    01  01                                 1679
+1748 CSRN01      I         ADD  1         I                                                 1680
+1749 CSRN01                GOTO L18                                                         1681
+1750 CSR         KOUT,1    COMP 0                    07                                     1682
+1751 CSR         KOUT,2    COMP 0                    08                                     1683
+1752 CSR         KOUT,3    COMP 0                    09                                     1684
+1753 CSR                   SETON                     82                                     1685
+1754 CSR                   EXCPT                                                            1686
+1755 CSR                   SETOF                     82                                     1687
+1756 CSR                   SETOF                     070809                                 1688
+1757 CSR         ENDTC     ENDSR                                                            1689
+1758 ***************************************************************************************1690
+1759 C*                                                                                     1691
+1760 C*          SUBROUTINE TORPED                                                          1692
+1761 C*                                                                                     1693
+1762 C* PURPOSE--                                                                           1694
+1763 C*  TO FIRE PHOTON TORPEDOES                                                           1695
+1764 C*                                                                                     1696
+1765 C* INPUT--                                                                             1697
+1766 C*  THIS SUBROUTINE ASKS KIRK FOR THE TORPEDO COURSE                                   1698
+1767 C*                                                                                     1699
+1768 C* OUTPUT--                                                                            1700
+1769 C*  KLG ARRAY--WITHOUT ANY KLINGONS THAT WERE DESTROYED BY THE TORPEDO                 1701
+1770 C*  KLINGS--LESS ANY KLINGONS DESTROYED BY THE TORPEDO                                 1702
+1771 C*  TOTKL--LESS ANY KLINGONS DESTROYED BY THE TORPEDO                                  1703
+1772 C*                                                                                     1704
+1773 CSR         TORPED    BEGSR                                                            1705
+1774 CSR         DMG,5     COMP 0                      63                                   1706
+1775 C* PHOTON TUBES ARE NON-OPERATIONAL                                                    1707
+1776 CSR 63                GOTO ENDTOR                                                      1708
+1777 CSR         PHOTON    COMP 0                      5050                                 1709
+1778 C* IF NO PHOTON TORPEDOES, REPORT TO KIRK                                              1710
+1779 CSR 50                GOTO ENDTOR                                                      1711
+1780 CSR 35                GOTO L95                                                         1712
+1781 C* ASK KIRK FOR THE TORPEDO COURSE                                                     1713
+1782 CSR         L31       TAG                                                              1714
+1783 CSR                   SETON                     93                                     1715
+1784 CSR                   EXCPT                                                            1716
+1785 CSR                   SETOF                     93                                     1717
+1786 CSR                   GOTO L90                                                         1718
+1787 CSR         L95       TAG                                                              1719
+1788 CSR                   EXSR COURSE                                                      1720
+1789 CSRN01      COURSE    COMP 1                      01                                   1721
+1790 CSRN01      COURSE    COMP 9                    01                                     1722
+1791 CSR 01                GOTO ENDTOR                                                      1723
+1792 CSR                   EXSR TORPMV                                                      1724
+1793 C* YOU JUST BLEW AWAY A ROMULIN
+1794 CSR 28                GOTO L16
+1795 CSR LR                GOTO L90                                                         1725
+1796 C* 51 IS ON IF TORPEDO LEFT QUADRANT                                                   1726
+1797 C* 55 IS ON IF TORPEDO BLEW UP A STAR                                                  1727
+1798 C* IN EITHER CASE, DONT UPDATE GALAXY STATUS                                           1728
+1799 CSR 51                GOTO L16                                                         1729
+1800 CSR 55                GOTO L16                                                         1730
+1801 CSR LR                GOTO ENDTOR                                                      1731
+1802 C* BLANK OUT THE QUADRANT ELEMENT FOR KLINGON OR STARBASE DESTRUCTION                  1732
+1803 CSR                   MOVE '   '     QUAD,U                                            1733
+1804 C* RECOMPUTE GALAXY STATUS                                                             1734
+1805 CSR         KLINGS    MULT 100       WORK01                                            1735
+1806 CSR         BASES     MULT 10        WORK02                                            1736
+1807 CSR         WORK01    ADD  WORK02    WORK01                                            1737
+1808 CSR         WORK01    ADD  STARS     GAL,T                                             1738
+1809 CSR U3      'T'       DEBUGPRINT     T                                                 1739
+1810 CSR U3      'GAL,T'   DEBUGPRINT     GAL,T                                             1740
+1811 C* OTHER KLINGONS MAY FIRE                                                             1741
+1812 CSR         L16       TAG                                                              1742
+1813 CSR                   EXSR KLFIRE                                                      1743
+1814 CSR 75                GOTO L90                                                         1744
+1815 CSR                   EXSR SHORT                                                       1745
+1816 C* BLANK THE RIGHT HALF FOR THE TORPEDO RESULTS                                        1746
+1817 CSR                   SETON                     86                                     1747
+1818 CSR                   EXCPT                                                            1748
+1819 CSR                   SETOF                     86                                     1749
+1820 C* OUTPUT TORPEDO TRACK SCREEN                                                         1750
+1821 CSR         TOR,3     COMP 0                    01                                     1751
+1822 CSR         TOR,5     COMP 0                    02                                     1752
+1823 CSR         TOR,7     COMP 0                    03                                     1753
+1824 CSR         TOR,9     COMP 0                    04                                     1754
+1825 CSR         TOR,11    COMP 0                    05                                     1755
+1826 CSR         TOR,13    COMP 0                    06                                     1756
+1827 CSR                   SETON                     92                                     1757
+1828 CSR                   EXCPT                                                            1758
+1829 CSR                   SETOF                     92                                     1759
+1830 CSR         ENDTOR    TAG                                                              1760
+1831 CSR                   EXSR COMMD                                                       1761
+1832 CSR         L90       ENDSR                                                            1762
+1833 ***************************************************************************************1763
+1834 C*                                                                                     1764
+1835 C*          SUBROUTINE TORPMV                                                          1765
+1836 C*                                                                                     1766
+1837 C* PURPOSE--                                                                           1767
+1838 C*  TO MOVE THE TORPEDO                                                                1768
+1839 C*                                                                                     1769
+1840 CSR         TORPMV    BEGSR                                                            1770
+1841 C* COMPUTE X1 AND X2 FOR TORPEDO TRACKING                                              1771
+1842 CSR                   EXSR MOVERS                                                      1772
+1843 CSR                   Z-ADDSCROW     X3                                                1773
+1844 CSR                   Z-ADDSCCOL     X4                                                1774
+1845 CSR         PHOTON    SUB  1         PHOTON                                            1775
+1846 CSR U3      'X1'      DEBUGPRINT     X1                                                1776
+1847 CSR U3      'X2'      DEBUGPRINT     X2                                                1777
+1848 CSR U3      'X3'      DEBUGPRINT     X3                                                1778
+1849 CSR U3      'X4'      DEBUGPRINT     X4                                                1779
+1850 CSR                   Z-ADD0         TOR                                               1780
+1851 CSR                   Z-ADD0         I                                                 1781
+1852 CSR         L32       TAG                                                              1782
+1853 CSR         X3        ADD  X1        X3                                                1783
+1854 CSR         X4        ADD  X2        X4                                                1784
+1855 CSR                   Z-ADDX3        A         H                                       1785
+1856 CSR                   Z-ADDX4        B         H                                       1786
+1857 CSR         A         COMP 1                      51                                   1787
+1858 CSRN51      A         COMP 9                    51  51                                 1788
+1859 CSRN51      B         COMP 1                      51                                   1789
+1860 CSRN51      B         COMP 9                    51  51                                 1790
+1861 CSR 51      DMG,8     COMP 0                      77
+1862 CSR 77                SETOF                     51
+1863 CSR 77
+1864 COR 51                GOTO ENDTMV                                                      1791
+1865 C* OUTPUT THE TORPEDO TRACK TO THE TOR ARRAY                                           1792
+1866 CSR         I         ADD  1         I                                                 1793
+1867 CSR                   Z-ADDX3        TOR,I                                             1794
+1868 CSR         I         ADD  1         I                                                 1795
+1869 CSR                   Z-ADDX4        TOR,I                                             1796
+1870 C* COMPUTE U--THE SECTOR NUMBER IN QUAD                                                1797
+1871 CSR                   EXSR CONV                                                        1798
+1872 CSR                   Z-ADDV         U                                                 1799
+1873 CSR                   Z-ADDA         X                                                 1800
+1874 CSR                   Z-ADDB         Y                                                 1801
+1875 CSR U3      'QUAD,U'  DEBUGPRINT     QUAD,U                                            1802
+1876 C* IF THIS SECTOR IS EMPTY, MOVE TORPEDO ANOTHER INCREMENT                             1803
+1877 CSR         QUAD,U    COMP '   '                    01                                 1804
+1878 CSR 01                GOTO L32                                                         1805
+1879 CSR                   SETOF                     545556                                 1806
+1880 C* SEE IF THIS SECTOR IS A ROMULIN
+1881 CSR         QUAD,U    COMP '\"/'                    28
+1882 CSR 28                MOVE '   '     QUAD,U
+1883 CSR 28                Z-ADD0         ROMPWR
+1884 CSR 28                SETON                     27
+1885 CSR 28                SETOF                     252629
+1886 CSR 28                GOTO ENDTMV
+1887 C* SEE IF THIS SECTOR IS A KLINGON                                                     1807
+1888 CSR         QUAD,U    COMP '+++'                    54                                 1808
+1889 CSR 54                EXSR TORP01                                                      1809
+1890 CSR 54 LR             GOTO ENDTMV                                                      1810
+1891 CSR 54                GOTO ENDTMV                                                      1811
+1892 C* SEE IF THIS SECTOR IS A STAR                                                        1812
+1893 CSR         QUAD,U    COMP ' * '                    55                                 1813
+1894 CSR 55                GOTO ENDTMV                                                      1814
+1895 C* SEE IF THIS SECTOR IS A STARBASE                                                    1815
+1896 CSR         QUAD,U    COMP '>!<'                    56                                 1816
+1897 CSR 56      BASES     SUB  1         BASES                                             1817
+1898 CSR 56      TOTBS     SUB  1         TOTBS                                             1818
+1899 CSR 56                GOTO ENDTMV                                                      1819
+1900 CSRN54N55N56          GOTO L32                                                         1820
+1901 CSR         ENDTMV    ENDSR                                                            1821
+1902 ***************************************************************************************1822
+1903 C*                                                                                     1823
+1904 C*          SUBROUTINE TORP01                                                          1824
+1905 C*                                                                                     1825
+1906 C* PURPOSE--                                                                           1826
+1907 C*  TO HANDLE A KLINGON DESTRUCTION BY PHOTON TORPEDO                                  1827
+1908 C*                                                                                     1828
+1909 CSR         TORP01    BEGSR                                                            1829
+1910 CSR         KLINGS    SUB  1         KLINGS                                            1830
+1911 CSR         TOTKL     SUB  1         TOTKL        0101                                 1831
+1912 CSR 01                EXSR WIN                                                         1832
+1913 CSR LR                GOTO ENDT01                                                      1833
+1914 C* U HOLDS THE POSITION IN QUAD WHERE THE KLINGON WAS DESTROYED                        1834
+1915 C* ZERO THE POWER OF THE KLINGON DESTROYED                                             1835
+1916 CSR         KLG,1     COMP U                        01                                 1836
+1917 CSR 01                Z-ADD0         KLG,4                                             1837
+1918 CSR 01                GOTO ENDT01                                                      1838
+1919 CSR         KLG,2     COMP U                        01                                 1839
+1920 CSR 01                Z-ADD0         KLG,5                                             1840
+1921 CSR 01                GOTO ENDT01                                                      1841
+1922 CSR         KLG,3     COMP U                        01                                 1842
+1923 CSR 01                Z-ADD0         KLG,6                                             1843
+1924 CSRN01                SETON                     57                                     1844
+1925 CSRN01                EXCPT                                                            1845
+1926 CSRN01                SETOF                     57                                     1846
+1927 CSR         ENDT01    TAG                                                              1847
+1928 CSR U3      'U'       DEBUGPRINT     U                                                 1848
+1929 CSR U3      'KLG'     DEBUGPRINT     KLG                                               1849
+1930 CSR                   ENDSR                                                            1850
+1931 ***************************************************************************************1851
+1932 C*                                                                                     1852
+1933 C*          SUBROUTINE WARP                                                            1853
+1934 C*                                                                                     1854
+1935 C* PURPOSE--                                                                           1855
+1936 C*  TO DECODE WARP FACTOR FROM 3 ALPHA TO 2.1 NUMERIC                                  1856
+1937 C*                                                                                     1857
+1938 CSR         WARP      BEGSR                                                            1858
+1939 CSR                   MOVEAAL3       WORK                                              1859
+1940 CSR                   EXSR INCHK                                                       1860
+1941 CSR 01                GOTO ENDWAR                                                      1861
+1942 CSR                   Z-ADD0         WARP    21                                        1862
+1943 CSR         WORK,1    COMP '.'                      03                                 1863
+1944 CSR         WORK,2    COMP '.'                      02                                 1864
+1945 CSR         WORK,3    COMP '.'                      01                                 1865
+1946 C* IF NO DECIMAL ENTERED, WORK,2 & WORK,3 MUST BE BLANK                                1866
+1947 CSRN01N02N03WORK,2    COMP ' '                  0101                                   1867
+1948 CSRN01N02N03WORK,3    COMP ' '                  0101                                   1868
+1949 CSRN01N02N03          MOVELWORK,1    WARP                                              1869
+1950 C* DECIMAL IN FIRST POSITION--.X FORMAT                                                1870
+1951 CSR 03                MOVE WORK,2    WARP                                              1871
+1952 CSR 03                GOTO ENDWAR                                                      1872
+1953 C* DECIMAL IN SECOND POSITION--X.X FORMAT                                              1873
+1954 CSR 02                MOVE WORK,3    WARP                                              1874
+1955 CSR 02                MOVELWORK,1    WARP                                              1875
+1956 C* DECIMAL IN THIRD POSITION IS INVALID                                                1876
+1957 CSR         ENDWAR    ENDSR                                                            1877
+1958 ***************************************************************************************1878
+1959 C*                                                                                     1879
+1960 C*          SUBROUTINE WIN                                                             1880
+1961 C*                                                                                     1881
+1962 C*  PURPOSE--                                                                          1882
+1963 C*    TO CONGRATULATE KIRK SINCE ALL KLINGONS DESTROYED                                1883
+1964 C*                                                                                     1884
+1965 CSR         WIN       BEGSR                                                            1885
+1966 CSR                   Z-ADD1         R1                                                1886
+1967 CSR                   Z-ADD20000     R2                                                1887
+1968 CSR                   SETON                     19LR                                   1888
+1969 C*  CALCULATE EFFICIENCY                                                               1889
+1970 CSR         CURDT     SUB  STDT      NBRDT          01                                 1890
+1971 CSRN01      SAVKL     DIV  NBRDT     E                                                 1891
+1972 CSR         E         MULT 100       EFFIC   72                                        1892
+1973 CSR         L17       TAG                                                              1893
+1974 CSR                   EXCPT                                                            1894
+1975 C*  VARIABLE WAIT LOOP                                                                 1895
+1976 CSR         L19       TAG                                                              1896
+1977 CSR         R1        ADD  1         R1                                                1897
+1978 CSR         R1        COMP R2                   01  01                                 1898
+1979 CSRN01                GOTO L19                                                         1899
+1980 CSR 01      R2        SUB  2000      R2                                                1900
+1981 CSR 01      R2        COMP 6000                   0202                                 1901
+1982 CSR 01                Z-ADD1         R1                                                1902
+1983 CSRN02                GOTO L17                                                         1903
+1984 CSR                   ENDSR                                                            1904
+1985 ***************************************************************************************1905
+1986 C*                                                                                     1906
+1987 C*          SUBROUTINE ZAPKLG                                                          1907
+1988 C*                                                                                     1908
+1989 C* PURPOSE--                                                                           1909
+1990 C*  TO UPDATE THE DATA BASE WITH ONE LESS KLINGON                                      1910
+1991 C*                                                                                     1911
+1992 CSR         ZAPKLG    BEGSR                                                            1912
+1993 CSR         KLINGS    SUB  1         KLINGS                                            1913
+1994 CSR         TOTKL     SUB  1         TOTKL        0101                                 1914
+1995 CSR 01                EXSR WIN                                                         1915
+1996 CSR 01                GOTO ENDZAP                                                      1916
+1997 CSR                   Z-ADDKLG,I     A                                                 1917
+1998 CSR                   MOVE '   '     QUAD,A                                            1918
+1999 CSR         KLINGS    MULT 100       WORK01                                            1919
+2000 CSR         BASES     MULT 10        WORK02                                            1920
+2001 CSR         WORK01    ADD  WORK02    WORK01                                            1921
+2002 CSR         WORK01    ADD  STARS     GAL,T                                             1922
+2003 CSR         ENDZAP    ENDSR                                                            1923
+2004 ***************************************************************************************
+2005 O* INTRODUCTION
+2006 OSCREEN  E        99
+2007 O                                   K4 'ST01'
+2008 O                         CURDT 3    6
+2009 O* MEMO
+2010 O        E        98
+2011 O                                   K4 'ST02'
+2012 O                         CURDT 3    6
+2013 O                         TOTKL 3    8
+2014 O                         ENDDT 3   14
+2015 O                         NBRDT 3   18
+2016 O                         TOTBS 3   19
+2017 O* SHORT RANGE SENSOR SCAN
+2018 O        E        97
+2019 O                                   K4 'ST03'
+2020 O                         QDROW 3    1
+2021 O                         QDCOL 3    2
+2022 O                         QOUT,1    33
+2023 O                         QOUT,2    64
+2024 O                         CURDT 3   70
+2025 O                         QOUT,3   101
+2026 O                         COND     107
+2027 O                         QOUT,4   138
+2028 O                         SCROW 3  139
+2029 O                         SCCOL 3  140
+2030 O                         QOUT,5   171
+2031 O                         TOTEN 3  175
+2032 O                         QOUT,6   206
+2033 O                         SHLDS 3  210
+2034 O                         QOUT,7   241
+2035 O                         PHOTON3  243
+2036 O                         QOUT,8   274
+2037 O                       62         304 'COMBAT AREA !!'
+2038 O                       63         359 'SHIELDS DANGEROUSLY LOW'
+2039 O                       64         298 'SHIELDS DROPPED FOR REFU'
+2040 O                       64         317 'ELING WITH STARBASE'
+2041 O                       65         441 'LT. SULU REPORTS:'
+2042 O                       65         502 'INCORRECT COURSE DATA, C'
+2043 O                       65         509 'APTAIN.'
+2044 O                   N67 29         442 'MR. SPOCK REPORTS:'
+2045 O                   N67 29         502 'SENSORS DETECT ROMULINS '
+2046 O                   N67 29         522 'IN THE AREA, CAPTAIN'
+2047 O                   N67 25         542 'MR. SPOCK REPORTS;'
+2048 O                   N67 25         599 ' ROMULINS FOLLOWING US, '
+2049 O                   N67 25         606 'CAPTAIN'
+2050 O                       66         298 'WARP ENGINES SHUT DOWN A'
+2051 O                       66         306 'T SECTOR'
+2052 O                       66SCROW    308
+2053 O                       66         309 ','
+2054 O                       66SCCOL    310
+2055 O                       66         351 '--YOU''RE A LOUSY NAVIGA'
+2056 O                       66         363 'TOR, TURKEY!'
+2057 O                       66         448 'CHIEF ENGINEER SCOTT REP'
+2058 O                       66         453 'ORTS:'
+2059 O                       52         500 'SHIELD ENERGY DEPLETED'
+2060 O                       52         503 'BY'
+2061 O                       52DRSHLD3  508
+2062 O                       52         514 'UNITS'
+2063 O                       53         548 'WARP ENERGY DEPLETED'
+2064 O                       53         551 'BY'
+2065 O                       53DRWARP3  556
+2066 O                       53         562 'UNITS'
+2067 O                       67         298 'LT. UHURA REPORTS MESSAG'
+2068 O                       67         322 'E FROM STARFLEET COMMAND'
+2069 O                       67         323 ':'
+2070 O                       67         352 'PERMISSION TO ATTEMPT CR'
+2071 O                       67         370 'OSSING OF GALACTIC'
+2072 O                       67         402 'PERIMETER IS HEREBY DENI'
+2073 O                       67         420 'ED.  CAPTAIN KIRK,'
+2074 O                       67         451 'SHUT DOWN YOUR ENGINES.'
+2075 O                       67         498 'CHIEF ENGINEER SCOTT REP'
+2076 O                       67         503 'ORTS:'
+2077 O                       67         552 'WARP ENGINES SHUT DOWN A'
+2078 O                       67         560 'T SECTOR'
+2079 O                       67SCROW    562
+2080 O                       67         563 ','
+2081 O                       67SCCOL    564
+2082 O                       67         567 'OF'
+2083 O                       67         586 'QUADRANT'
+2084 O                       67QDROW    588
+2085 O                       67         589 ','
+2086 O                       67QDCOL    590
+2087 O                       67         591 '.'
+2088 O                       68         503 'STAR BASE SHIELDS PROTEC'
+2089 O                       68         520 'T THE ENTERPRISE.'
+2090 O* LONG RANGE SENSOR SCAN
+2091 O        E        96
+2092 O                                   K4 'ST04'
+2093 O                         QDROW 3    1
+2094 O                         QDCOL 3    2
+2095 O                         OUT,1 3    5
+2096 O                         OUT,2 3    8
+2097 O                         OUT,3 3   11
+2098 O                         OUT,4 3   14
+2099 O                         OUT,5 3   17
+2100 O                         OUT,6 3   20
+2101 O                         OUT,7 3   23
+2102 O                         OUT,8 3   26
+2103 O                         OUT,9 3   29
+2104 O* COURSE AND WARP INFO
+2105 O        E        80
+2106 O                                   K4 'ST21'
+2107 O* SET COURSE--ASK FOR COURSE AND WARP
+2108 O        E        95
+2109 O                                   K4 'ST09'
+2110 O                       60          24 'CHIEF ENGINEER SCOTT REP'
+2111 O                       60          29 'ORTS:'
+2112 O                       60          77 'THE ENGINES WON''T TAKE '
+2113 O                       60          81 'WARP'
+2114 O                       60AL3       85
+2115 O                       60          89 '!!!'
+2116 O                       61          20 'ENGINEERING REPORTS:'
+2117 O                       61          78 'WARP ENGINES ARE DAMAGED'
+2118 O                       61          95 '.  SHE CAN''T TAKE'
+2119 O                       61         128 'MORE THAN WARP 0.2, CAPT'
+2120 O                       61         132 'AIN.'
+2121 O                       62          76 'YOU DID NOT ENTER ANY '
+2122 O                       62          93 'WARP!!!          '
+2123 O* FIRE PHASERS--ASK FOR UNITS TO FIRE
+2124 O        E        94
+2125 O                                   K4 'ST10'
+2126 O                         ENERGY3    4
+2127 O* SHIELD CONDITION
+2128 O        E        79
+2129 O                                   K4 'ST05'
+2130 O                         HITS  3    4
+2131 O                                   27 'UNIT HIT ON ENTERPRISE'
+2132 O                                   43 '(SHIELDS DOWN TO'
+2133 O                         SHLDS 3   48
+2134 O                                   55 'UNITS)'
+2135 O* TORPEDO--ASK FOR COURSE
+2136 O        E        93
+2137 O                                   K4 'ST11'
+2138 O* TORPEDO RESULTS
+2139 O        E        92
+2140 O                                   K4 'ST06'
+2141 O                         COURSE3    4
+2142 O                                    5 '('
+2143 O                         TOR,1 3    9
+2144 O                                   10 ','
+2145 O                         TOR,2 3   15
+2146 O                                   16 ')'
+2147 O                       01          17 '('
+2148 O                       01TOR,3 3   21
+2149 O                       01          22 ','
+2150 O                       01TOR,4 3   27
+2151 O                       01          28 ')'
+2152 O                       02          29 '('
+2153 O                       02TOR,5 3   33
+2154 O                       02          34 ','
+2155 O                       02TOR,6 3   39
+2156 O                       02          40 ')'
+2157 O                       03          41 '('
+2158 O                       03TOR,7 3   45
+2159 O                       03          46 ','
+2160 O                       03TOR,8 3   51
+2161 O                       03          52 ')'
+2162 O                       04          53 '('
+2163 O                       04TOR,9 3   57
+2164 O                       04          58 ','
+2165 O                       04TOR,103   63
+2166 O                       04          64 ')'
+2167 O                       05          65 '('
+2168 O                       05TOR,113   69
+2169 O                       05          70 ','
+2170 O                       05TOR,123   75
+2171 O                       05          76 ')'
+2172 O                       06          77 '('
+2173 O                       06TOR,133   81
+2174 O                       06          82 ','
+2175 O                       06TOR,143   87
+2176 O                       06          88 ')'
+2177 O                       07HOUT,13   92
+2178 O                       07         115 'UNIT HIT ON ENTERPRISE'
+2179 O                       07         126 'FROM SECTOR'
+2180 O                       07ROUT,13  128
+2181 O                       07         129 ','
+2182 O                       07COUT,13  130
+2183 O                       07         146 '(SHIELDS DOWN TO'
+2184 O                       07SOUT,13  151
+2185 O                       07         158 'UNITS)'
+2186 O                       08HOUT,23  162
+2187 O                       08         185 'UNIT HIT ON ENTERPRISE'
+2188 O                       08         196 'FROM SECTOR'
+2189 O                       08ROUT,23  198
+2190 O                       08         199 ','
+2191 O                       08COUT,23  200
+2192 O                       08         216 '(SHIELDS DOWN TO'
+2193 O                       08SOUT,23  221
+2194 O                       08         228 'UNITS)'
+2195 O                       09HOUT,33  232
+2196 O                       09         255 'UNIT HIT ON ENTERPRISE'
+2197 O                       09         266 'FROM SECTOR'
+2198 O                       09ROUT,33  268
+2199 O                       09         269 ','
+2200 O                       09COUT,33  270
+2201 O                       09         286 '(SHIELDS DOWN TO'
+2202 O                       09SOUT,33  291
+2203 O                       09         298 'UNITS)'
+2204 O* SHIELDS--ASK FOR ENERGY TO TRANSFER TO SHIELDS
+2205 O        E        91
+2206 O                                   K4 'ST12'
+2207 O                         WORK043    4
+2208 O                       60          24 'ENGINEERING REPORTS:'
+2209 O                       60          82 'INSUFFICIENT ENERGY AVAI'
+2210 O                       60          99 'LABLE.  DEFLECTOR'
+2211 O                       60         132 'CONTROL ROOM ACKNOWLEDGE'
+2212 O                       60         133 'S'
+2213 O                       60WORK043  138
+2214 O                       60         147 'UNITS OF'
+2215 O                       60         172 'SHIELD ENERGY.'
+2216 O* STATUS REPORT
+2217 O        E        90
+2218 O                                   K4 'ST07'
+2219 O                         TOTKL 3    2
+2220 O                         NBRDT 3    6
+2221 O                         TOTBS 3    7
+2222 O                         DMG,1 L   17
+2223 O                         DMG,2 L   27
+2224 O                         DMG,3 L   37
+2225 O                         DMG,4 L   47
+2226 O                         DMG,5 L   57
+2227 O                         DMG,6 L   67
+2228 O                         DMG,7 L   77
+2229 O                         DMG,8 L   87
+2230 O* COMPUTER--ASK FOR WHICH FUNCTION TO PERFORM
+2231 O        E        89
+2232 O                                   K4 'ST13'
+2233 O* GALAXY REPORT
+2234 O        E        88
+2235 O                                   K4 'ST08'
+2236 O                         GOUT     360
+2237 O* ENTER YOUR COMMAND
+2238 O        E        87
+2239 O                                   K4 'ST14'
+2240 O                       50          24 'CHIEF ENGINEER SCOTT REP'
+2241 O                       50          29 'ORTS:'
+2242 O                       50          79 'ALL PHOTON TORPEDOES EXP'
+2243 O                       50          90 'ENDED, SIR.'
+2244 O                       51          38 '**** TORPEDO MISSED ****'
+2245 O                       51          79 'NEXT TIME, BUCKWHEAT, US'
+2246 O                       51          94 'E YOUR ON BOARD'
+2247 O                       51         129 'COMPUTER TO CALCULATE YO'
+2248 O                       51         146 'UR PHOTON TORPEDO'
+2249 O                       51         162 'COURSE.'
+2250 O                       54          86 '**** KLINGON DESTROYED *'
+2251 O                       54          89 '***'
+2252 O                       54         136 'RIGHT ON TARGET, KIRK BA'
+2253 O                       54         139 'BY!'
+2254 O                       55          66 'STAR AT'
+2255 O                       55X         68
+2256 O                       55          69 ','
+2257 O                       55Y         70
+2258 O                       55          95 'ABSORBED TORPEDO ENERGY!'
+2259 O                       56          36 '**** STARBASE DESTROYED '
+2260 O                       56          40 '****'
+2261 O                       56          60 'TRAITOR!!!'
+2262 O                       56          74 'IMBECILE!!!!'
+2263 O                       56          87 'TURKEY!!!'
+2264 O                       56          99 'NERD!!!'
+2265 O                       56         129 'STARFLEET COMMAND REVIEW'
+2266 O                       56         144 'ING YOUR RECORD'
+2267 O                       56         186 'TO CONSIDER COURT MARTIA'
+2268 O                       56         187 'L'
+2269 O                   N28 58          86 ' MR. SPOCK REPORTS      '
+2270 O                   N28 58         129 ' KLINGON DAMAGED - RETUR'
+2271 O                   N28 58         153 'NING FIRE, CAPTAIN      '
+2272 O                   N28 59          86 '**** KLINGON DESTROYED *'
+2273 O                   N28 59          89 '***'
+2274 O                   N28 59         139 'YOU FINALLY ZAPPED ONE  '
+2275 O                       61          27 '< LONG RANGE SENSORS ARE'
+2276 O                       61          40 ' INOPERABLE >'
+2277 O                       62          29 '< PHASER CONTROL IS INOP'
+2278 O                       62          37 'ERABLE >'
+2279 O                       63          27 '< PHOTON TUBES ARE NON-O'
+2280 O                       63          39 'PERATIONAL >'
+2281 O                       64          29 '< SHIELD CONTROL INOPERA'
+2282 O                       64          34 'BLE >'
+2283 O                       65          25 '< DAMAGE CONTROL REPORT '
+2284 O                       65          43 'IS NOT AVAILABLE >'
+2285 O                       66          31 '< COMPUTER DISABLED >'
+2286 O                       67          18 'MR. SPOCK REPORTS:'
+2287 O                       67          78 'SENSORS SHOW NO KLINGONS'
+2288 O                       67          96 'IN THIS QUADRANT.'
+2289 O                       69          18 'MR. SPOCK REPORTS:'
+2290 O                       69          78 'SENSORS SHOW NO STARBASE'
+2291 O                       69          97 'S IN THIS QUADRANT.'
+2292 O                       68          79 'STAR BASE SHIELDS PROTEC'
+2293 O                       68          96 'T THE ENTERPRISE.'
+2294 O                       76          78 'YOU HAVE INSUFFICIENT MA'
+2295 O                       76          95 'NEUVERING ENERGY.'
+2296 O                       76         128 'YOU MUST CROSS-CIRCUIT E'
+2297 O                       76         146 'NERGY FROM SHIELDS'
+2298 O                       76         169 'TO ENGINE ROOM.'
+2299 O                       77          38 '**** TORPEDO MISSED ****'
+2300 O                       77         137 '< COMPUTER DISABLED >'
+2301 O                       28          24 'LT. UHURA REPORTS MESSAG'
+2302 O                       28          48 'AGE FROM STARFLEET COMMA'
+2303 O                       28          50 'ND'
+2304 O                       28          75 'DUE TO YOUR STUPID BUNGL'
+2305 O                       28          97 'ING, THE ROMULINS HAVE'
+2306 O                       28         125 'JUST DECLARED WAR ON THE'
+2307 O                       28         149 ' FEDERATION. THIS ACTION'
+2308 O                       28         175 'WILL AFFECT YOUR NEXT PE'
+2309 O                       28         192 'RFORMANCE REVIEW.'
+2310 O* BLANK RIGHT HALF FOR TORPEDO RESULTS
+2311 O        E        86
+2312 O                                   K4 'ST15'
+2313 O                         BLK40     40
+2314 O                         BLK40     80
+2315 O                         BLK40    120
+2316 O                         BLK40    160
+2317 O                         BLK40    200
+2318 O                         BLK40    240
+2319 O                         BLK40    280
+2320 O                         BLK40    320
+2321 O                         BLK40    360
+2322 O                         BLK40    400
+2323 O                         BLK40    440
+2324 O                         BLK40    480
+2325 O                         BLK40    520
+2326 O                         BLK40    560
+2327 O                         BLK40    600
+2328 O                         BLK40    640
+2329 O                         BLK40    680
+2330 O                         BLK50    730
+2331 O                         BLK50    780
+2332 O                         BLK50    830
+2333 O                         BLK50    880
+2334 O                         BLK50    930
+2335 O                         BLK50    980
+2336 O                         BLK50   1030
+2337 O* OVERLAY GALAXY REPORT TO HIGH INTENSIFY AND BLINK POSITION
+2338 O        E        85
+2339 O                                   K4 'ST16'
+2340 O                         QDROW      1
+2341 O                         GROW,1     4
+2342 O                         GROW,2     7
+2343 O                         GROW,3    10
+2344 O                         GROW,4    13
+2345 O                         GROW,5    16
+2346 O                         GROW,6    19
+2347 O                         GROW,7    22
+2348 O                         GROW,8    25
+2349 O* FATAL ERROR
+2350 O        E        84
+2351 O                                   K4 'ST17'
+2352 O                       73          34 'YOU HAVE INSUFFICIENT MA'
+2353 O                       73          51 'NEUVERING ENERGY.'
+2354 O                       74          24 'YOU HAVE INSUFFICIENT MA'
+2355 O                       74          48 'NEUVERING ENERGY, AND SH'
+2356 O                       74          60 'IELD CONTROL'
+2357 O                       74          84 'IS PRESENTLY INCAPABLE O'
+2358 O                       74         108 'F CROSS-CIRCUITING TO EN'
+2359 O                       74         120 'GINE ROOM!!'
+2360 O                       75          33 'THE ENTERPRISE HAS BEEN '
+2361 O                       75          49 'HEAVILY DAMAGED!'
+2362 O                       75          94 'YOU MUST NOW AWAIT RESCU'
+2363 O                       75          96 'E.'
+2364 O                       75         148 'YOU REALLY BLEW IT THIS '
+2365 O                       75         168 'TIME, CAPTAIN KIRK--'
+2366 O                       75         199 'THERE ARE STILL'
+2367 O                       75TOTKL L  203
+2368 O                       75         208 'KLING'
+2369 O                       75         228 'ON BATTLE CRUISERS!!'
+2370 O                       78          33 'YOU HAVE JUST RUN OUT OF'
+2371 O                       78          38 'TIME'
+2372 O                       78         148 'YOU REALLY BLEW IT THIS '
+2373 O                       78         168 'TIME, CAPTAIN KIRK--'
+2374 O                       78         199 'THERE ARE STILL'
+2375 O                       78TOTKL L  203
+2376 O                       78         208 'KLING'
+2377 O                       78         228 'ON BATTLE CRUISERS!!'
+2378 O* COMMAND SUMMARY
+2379 O        E        83
+2380 O                                   K4 'ST18'
+2381 O* TORPEDO COMPUTER RESULTS
+2382 O        E        82
+2383 O                                   K4 'ST19'
+2384 O                       05           6 'FROM ('
+2385 O                       05STROW      7
+2386 O                       05           8 ','
+2387 O                       05STCOL      9
+2388 O                       05          15 ') TO ('
+2389 O                       05FNROW     16
+2390 O                       05          17 ','
+2391 O                       05FNCOL     18
+2392 O                       05          19 ')'
+2393 O                       05          66 'DIRECTION ='
+2394 O                       05DIR   L   73
+2395 O                       05         116 'DISTANCE  ='
+2396 O                       05DIST  L  134
+2397 O                       06          24 'FROM ENTERPRISE TO STARB'
+2398 O                       06          32 'ASE AT ('
+2399 O                       06BSROW     33
+2400 O                       06          34 ','
+2401 O                       06BSCOL     35
+2402 O                       06          36 ')'
+2403 O                       06          66 'DIRECTION ='
+2404 O                       06DIR   L   73
+2405 O                       06         116 'DISTANCE  ='
+2406 O                       06DIST  L  134
+2407 O                       07          24 'FROM ENTERPRISE TO KLING'
+2408 O                       07          31 'ON AT ('
+2409 O                       07ROUT,1    32
+2410 O                       07          33 ','
+2411 O                       07COUT,1    34
+2412 O                       07          35 ')'
+2413 O                       07          66 'DIRECTION ='
+2414 O                       07KOUT,1L   73
+2415 O                       07         116 'DISTANCE  ='
+2416 O                       07DOUT,1L  134
+2417 O                       08         174 'FROM ENTERPRISE TO KLING'
+2418 O                       08         181 'ON AT ('
+2419 O                       08ROUT,2   182
+2420 O                       08         183 ','
+2421 O                       08COUT,2   184
+2422 O                       08         185 ')'
+2423 O                       08         216 'DIRECTION ='
+2424 O                       08KOUT,2L  223
+2425 O                       08         266 'DISTANCE  ='
+2426 O                       08DOUT,2L  284
+2427 O                       09         324 'FROM ENTERPRISE TO KLING'
+2428 O                       09         331 'ON AT ('
+2429 O                       09ROUT,3   332
+2430 O                       09         333 ','
+2431 O                       09COUT,3   334
+2432 O                       09         335 ')'
+2433 O                       09         366 'DIRECTION ='
+2434 O                       09KOUT,3L  373
+2435 O                       09         416 'DISTANCE  ='
+2436 O                       09DOUT,3L  434
+2437 O*  DIRECTION/DISTANCE SCREEN
+2438 O        E        81
+2439 O                                   K4 'ST20'
+2440 O                                    1 '('
+2441 O                         SCROW      2
+2442 O                                    3 ','
+2443 O                         SCCOL      4
+2444 O                                    5 ')'
+2445 O                         SCROW      6
+2446 O                         SCCOL      7
+2447 O*  WIN SCREEN
+2448 O        E        19
+2449 O                                   K4 'ST22'
+2450 O                         EFFIC L    9
+2451 OPRINT   E  1     57
+2452 O                                   30 'TORP01--NOT IN KLG'
+** C1 ARRAY--BASIC DIRECTIONAL COMPONENTS FOR COURSE CALCULATION--X DIRECTION
+0JJJ01110
+** C2 ARRAY--BASIC DIRECTIONAL COMPONENTS FOR COURSE CALCULATION--Y DIRECTION
+110JJJ011

@@ -1,0 +1,75 @@
+0001 H      14                              1                             SCM009
+0002 FKEYBOARDIP         79            KEYBORD                            SCM009
+0003 FCRT     O          79            CRT                                SCM009
+0004 FREPORT  O         132     OF     PRINTER                            SCM009
+0005 E                    X       1   6 79                                SCM009
+0006 C   99                SETOF                     98                   SCM009
+0007 C  N99      X,1       KEY01          TITLE  50        TITLE          SCM009
+0008 C           RETRY     TAG                                            SCM009
+0009 C  N99      X,2       KEY01          BASIS  102     10TOTAL BASIS    SCM009
+0010 C  N99 10   X,6       SET                                            SCM009
+0011 C  N99 10             GOTO RETRY                      CANNOT BE 0    SCM009
+0012 C  N99      X,3       KEY01          ALLOC  102       TOTAL ALLOC    SCM009
+0013 C  N99                Z-ADDALLOC     RALLOC 102                      SCM009
+0014 C  N99                SETON                     9998                 SCM009
+0015 C                     SET01                     KG    E.O.J.         SCM009
+0016 C           X,4       KEY01          DESC   40        LINE DESC      SCM009
+0017 C      KG             GOTO ENDJOB                                    SCM009
+0018 C           X,5       KEY01          LBASIS 102       LINE BASIS     SCM009
+0019 C           LBASIS    DIV  BASIS     FACTOR  76                      SCM009
+0020 C           FACTOR    MULT ALLOC     LALLOC 102       LINE ALLOC     SCM009
+0021 C           RALLOC    SUB  LALLOC    RALLOC     1111  ROUND DIFF     SCM009
+0022 C           LBASIS    ADD  TBASIS    TBASIS 102       TOTAL BASIS    SCM009
+     C           LALLOC    ADD  TALLOC    TALLOC 102       TOTAL ALLOC
+0023 C           ENDJOB    TAG                                            SCM009
+0024 C      KG             SETON                     LR                   SCM009
+0025 C   KG      RALLOC    ADD  TALLOC    TALLOC           ADD ROUNDING   SCM009
+0026 C   KG      TBASIS    COMP BASIS                1212  ERROR          SCM009
+0027 OREPORT  D  203   98                                                 SCM009
+0028 O       OR        OFN98                                              SCM009
+0029 O                         TITLE     56                               SCM009
+0030 O                         UDATE Y   66                               SCM009
+0031 O                                   73 'PAGE'                        SCM009
+0032 O                         PAGE  Z   79                               SCM009
+0033 O        D  2     98                                                 SCM009
+0034 O       OR        OFN98                                              SCM009
+0035 O                                   22 'TOTAL ALLOCATION BASIS'      SCM009
+0036 O                         BASIS J   38                               SCM009
+0037 O        D  2     98                                                 SCM009
+0038 O       OR  2     OFN98                                              SCM009
+0039 O                                   22 'TOTAL ALLOCATED AMOUNT'      SCM009
+0040 O                         ALLOC J   38                               SCM009
+0041 O        D  2     98                                                 SCM009
+0042 O       OR        OFN98                                              SCM009
+0043 O                                   25 'DESCRIPTION'                 SCM009
+0044 O                                   53 'BASIS'                       SCM009
+0045 O                                   63 'PERCENT'                     SCM009
+0046 O                                   78 'ALLOCATION'                  SCM009
+0047 O        D  2     99NLR                                              SCM009
+0048 O                         DESC      40                               SCM009
+0049 O                         LBASISJ   54                               SCM009
+0050 O                         FACTORJ   64                               SCM009
+0051 O                         LALLOCJ   79                               SCM009
+0052 O        T  2     LR 11                                              SCM009
+0053 O                                   63 'ROUNDING'                    SCM009
+0054 O                         RALLOCJ   79                               SCM009
+0055 O        T  2     LR                                                 SCM009
+0056 O                                   39 'TOTAL'                       SCM009
+0057 O                         TBASISJ   54                               SCM009
+0058 O                         TALLOCJ   79                               SCM009
+0059 O        T  1     LR 12                                              SCM009
+0060 O                                   22 '**********ERROR TOTAL'       SCM009
+0061 O                                   43 'BASIS DOES NOT AGREE'        SCM009
+0062 O                                   53 '**********'                  SCM009
+0063 OCRT     D  201   99NLR                                              SCM009
+0064 O                         DESC      40                               SCM009
+0065 O                         LBASISJ   54                               SCM009
+0066 O                         FACTORJ   64                               SCM009
+0067 O                         LALLOCJ   79                               SCM009
+**
+ENTER THE TITLE OF THIS ALLOCTION RUN
+ENTER THE TOTAL ALLOCATION BASIS
+ENTER THE TOTAL AMOUNT TO BE ALLOCATED
+LINE DESCRIPTION.   CMD KEY 7 TO END JOB.
+LINE BASIS.
+BASIS CANNOT BE ZERO.

@@ -1,0 +1,139 @@
+         TITLE 'SYSTEM/34 VTOC TO DISK PROGRAM'                                         0001
+         PRINT ON                                                                       0002
+XCATRD   START X'0000'                                                                  0003
+         EXTRN PRIV                                                                     0004
+         $ALOC DTF-DISKDTF                                                              0005
+         $OPEN DTF-DISKDTF                                                              0006
+*                                                                                       0009
+*                                                                                       0010
+F1GET    LA    VTOCPARM,2                             LOAD PLIST FOR SVC                0011
+         SVC   X'04',X'00'                            ISSUE SVC TO READ VTOC            0012
+         DC    XL1'0B'                                RIB                               0013
+*                                                                                       0014
+*                                                                                       0015
+*                                                                                       0016
+         CLI   VTFDRTRN,X'40'                         GOOD RETURN ?                     0017
+         JNE   EOJ                                    ELSE EOJ                          0018
+*                                                                                       0019
+*                                                                                       0020
+         MVI   F1OUT,X'40'                                                              0054
+         MVC   F1OUT-1(31),F1OUT                                           AREA         0054
+*                                                                                       0019
+*                                                                                       0020
+         MVC   FFLAGD(1),F1ADDFLG                     MOVE INPUT TO OUTPUT AREA         0054
+         MVC   FNAME(8),F1ADLABL                                           AREA         0054
+         MVC   FDATE(3),F1ADATE                                            AREA         0054
+         MVC   FDATEF(1),ZEROC                                             AREA         0054
+         MVC   FTYPE(1),F1ADTYPE                                           AREA         0054
+         MVC   FFLAG(1),F1ADSFLG                                           AREA         0054
+         MVC   FRECLF(2),ZEROS                                             AREA         0054
+         MVC   FRECL(2),F1ADRECL                                           AREA         0054
+         MVC   FBLCKF(1),ZEROS                                             AREA         0054
+         MVC   FBLCK(3),F1ADBLKN                                           AREA         0054
+         MVC   FNEXTF(1),ZEROS                                             AREA         0054
+         MVC   FNEXT(3),F1ADLSTR                                           AREA         0054
+         MVC   FSTRTF(1),ZEROS                                             AREA         0054
+         MVC   FSTRT(3),F1ADSTDA                                           AREA         0054
+         MVC   FENDF(1),ZEROS                                              AREA         0054
+         MVC   FEND(3),F1ADENDA                                            AREA         0054
+         MVC   FVTOC(3),F1ADVTOC                                           AREA         0054
+         MVC   FKEYLF(1),ZEROS                                             AREA         0054
+         MVC   FKEYL(1),F1ADKEYL                                           AREA         0054
+         MVC   FKEYOF(1),ZEROS                                             AREA         0054
+         MVC   FKEYO(3),F1ADKEYO                                           AREA         0054
+         MVC   FINSTF(1),ZEROS                                             AREA         0054
+         MVC   FINST(3),F1ADSTIX                                           AREA         0054
+*                                                                                       0055
+*                                                                                       0056
+         $PUTD DTF-DISKDTF                                                              0085
+         B     F1GET                                                                    0086
+EOJ      $CLOS DTF-DISKDTF                                                              0087
+         $EOJ                                                                           0088
+         EJECT                                                                          0089
+*                                                                                       0090
+*                                                                                       0091
+VTOCPARM EQU   *                                                                        0117
+VTFDFNCT DC    XL1'02'                                FUNCTION BYTE (READ NEXT)         0118
+VTFDRTRN DS    XL1                                    RETURN CODE0                      0119
+VTFDIOAR DC    AL2(F1REC)                             I/O AREA ADDRESS                  0120
+VTFDFMT1 DS    XL2                                    SECTOR DISPLACEMENT               0121
+VTFDLABL DS    CL8                                    FILE LABEL                        0122
+VTFDDATE DS    BL3                                    DATE FIELD                        0123
+*                                                                                       0124
+*                                                                                       0125
+*                                                                                       0126
+*                                                                                       0127
+BLANK    DC    CL1' '                                                                   0133
+ZEROS    DC    XL2'0000'
+ZEROC    DC    XL1'0C'
+*                                                                                       0143
+*                                                                                       0144
+*                                                                                       0145
+DIOA     EQU   *                                      LEFT BYTE OF IO BUFFER            0146
+IOB      DS    CL39                                                                     0147
+OUTAREA  DS    16CL256                                                                  0148
+RECORD   EQU   *                                      LEFT BYTE OF OUTPUT RECORD        0149
+F1OUT    DS    XL64                                                                     0150
+*                                                                                       0151
+F1REC    EQU   *                                      LEFT BYTE OF FORMAT1 REC          0154
+F1RECR   DS    XL64                                                                     0155
+*                                                                                       0156
+*ISKDTF  $DTFD ACCESS-CO,RECL-64,NAME-@FILE,BLKL-2048,IOAREA-DIOA,     X                0159
+*              BUFNO-2,RCAD-RECORD,ERROR-Y,RETURN-N                                     0160
+*                                                                                       0156
+DISKDTF  $DTFD ACCESS-IO,RECL-64,NAME-@FILE,BLKL-2048,IOAREA-DIOA,     X                0159
+               RCAD-RECORD,ERROR-Y,RETURN-N,KEYL-12,KDISP-12                            0160
+         EJECT                                                                          0162
+*                                                                                       0164
+*                                                                                       0180
+*        OFFSETS FOR OUTPUT RECORD-F1OUT                                                0181
+*                                                                                       0182
+FFLAGD   EQU   RECORD                                                                   0183
+FNAME    EQU   FFLAGD+8                                                                 0183
+FDATE    EQU   FNAME+3                                                                  0183
+FDATEF   EQU   FDATE+1                                                                  0183
+FTYPE    EQU   FDATE+2                                                                  0183
+FFLAG    EQU   FTYPE+1                                                                  0183
+FRECLF   EQU   FFLAG+2                                                                  0183
+FRECL    EQU   FFLAG+4                                                                  0183
+FBLCKF   EQU   FRECL+1                                                                  0183
+FCRTE    EQU   FRECL+2                                                                  0183
+FBLCK    EQU   FRECL+4                                                                  0183
+FNEXTF   EQU   FBLCK+1                                                                  0183
+FNEXT    EQU   FBLCK+4                                                                  0183
+FSTRTF   EQU   FNEXT+1                                                                  0183
+FSTRT    EQU   FNEXT+4                                                                  0183
+FENDF    EQU   FSTRT+1                                                                  0183
+FEND     EQU   FSTRT+4                                                                  0183
+FVTOC    EQU   FEND+2                                                                   0183
+FKEYLF   EQU   FVTOC+1                                                                  0183
+FKEYL    EQU   FVTOC+2                                                                  0183
+FKEYOF   EQU   FKEYL+1                                                                  0183
+FKEYO    EQU   FKEYL+2                                                                  0183
+FINSTF   EQU   FKEYO+1                                                                  0183
+FINST    EQU   FKEYO+4                                                                  0183
+*                                                                                       0164
+*                                                                                       0180
+*        OFFSETS FOR F1 RECORD-F1REC                                                    0181
+*                                                                                       0182
+F1ADDFLG EQU   F1REC+X'00'                            LATEST DATE INDICATOR             0183
+F1ADLABL EQU   F1REC+X'08'                            FILE LABEL                        0184
+F1ADATE  EQU   F1REC+X'0B'                            DAY                               0187
+F1ADTYPE EQU   F1REC+X'0C'                            FILE TYPE                         0184
+F1ADSFLG EQU   F1REC+X'0D'                            FLAG BYTE                         0184
+F1ADRECL EQU   F1REC+X'0F'                            RECORD LENGTH                     0188
+F1ADBLKN EQU   F1REC+X'12'                            ORIG BLKS/RECS                    0188
+F1ADLSTR EQU   F1REC+X'15'                            NEXT RECORD                       0188
+F1ADSTDA EQU   F1REC+X'18'                            START OF DATA                     0188
+F1ADENDA EQU   F1REC+X'1B'                            END OF EXTENT                     0188
+F1ADVTOC EQU   F1REC+X'1D'                            REL SECTOR DSPL                   0188
+F1ADRES1 EQU   F1REC+X'27'                            RESERVED                          0188
+F1ADKEYL EQU   F1REC+X'28'                            KEY LENGTH                        0188
+F1ADKEYO EQU   F1REC+X'2A'                            KEY LOCATION                      0188
+F1ADLSTK EQU   F1REC+X'2E'                            NEXT KEY                          0188
+F1ADSTIX EQU   F1REC+X'31'                            START OF INDEX                    0188
+F1ADLSTP EQU   F1REC+X'35'                            LAST PRIME KEY                    0188
+F1ADHOKY EQU   F1REC+X'39'                            HIGH KEY IN OVRFLW                0188
+F1ADRES2 EQU   F1REC+X'3F'                            RESERVED                          0188
+         $DTFO DISK-Y                                                                   0189
+         END                                                                            0190

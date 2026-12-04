@@ -1,0 +1,692 @@
+0001 SSTART6
+0002 DSCRCR      2 1 3Y  Y          Y     Y             07
+0003 D          40 6 5Y                                 This machine exercise iX
+0004 Ds a SIMULATION of
+0005 D          25 646Y               Y     Y           System Console OperatioX
+0006 Dn.
+0007 D          74 9 2Y                                 ***********************X
+0008 D***************************************************
+0009 D           110 2Y                                 *
+0010 D           11075Y                                 *
+0011 D          7411 2Y                                 *  During this simulatiX
+0012 Don exercise you are required to enter certain     *
+0013 D          7412 2Y                                 *  System Console ContrX
+0014 Dol Commands using the abbreviated form.  Follow   *
+0015 D           213 2Y                                 *
+0016 D           713 5Y               Y       Y         exactly
+0017 D          631313Y                                 the specific instructioX
+0018 Dns provided for each step in your      *
+0019 D           814 2Y                                 *  text.
+0020 D           11475Y                                 *
+0021 D           115 2Y                                 *
+0022 D           11575Y                                 *
+0023 D          7416 2Y                                 ***********************X
+0024 D***************************************************
+0025 D          4519 5Y               Y                 Press ENTER when ready X
+0026 Dto begin the exercise.
+0027 SSYS608
+0028 DSCRCR      2 1 3Y  Y          Y     Y             08
+0029 D           6 2 2Y                                 SYSTEM
+0030 D           7 266Y               Y                 CONSOLE
+0031 D           2 279Y                                 W1
+0032 D           322 6Y                                 R C
+0033 D          1323 6Y                                 REPLY COMMAND
+0034 D          102320Y                                 SUCCESSFUL
+0035 DCOMAND    4024 6   Y     Y
+0036 SSYS609
+0037 DSCRCR      2 1 3Y  Y          Y     Y             09
+0038 D          16 2 2Y                                 JOB QUEUE STATUS
+0039 D           7 223Y                                 STOPPED
+0040 D          12 236Y               Y                 **COMPLETE**
+0041 D           7 266Y               Y                 CONSOLE
+0042 D           2 279Y                                 W1
+0043 D          21 311Y                                 JOBS IN QUEUE  004 OF
+0044 D           3 334Y                                 020
+0045 D          11 4 2Y                                 POS     JOB
+0046 D          22 419Y                                 PROCEDURE     PRIORITY
+0047 D          18 446Y                                 USER       LIBRARY
+0048 D          22 6 4Y                                 1   W3161742   CATALOG
+0049 D          15 635Y                                 Y          MEUM
+0050 D          17 7 4Y                                 2   W3161756   P1
+0051 D          15 735Y                                 N          MEUM
+0052 D           6 757Y                                 OP34TR
+0053 D          22 8 4Y                                 3   W5161847   IMANAGE
+0054 D          14 835Y                                 N          FDB
+0055 D          21 9 4Y                                 4   W2161933   RENTRY
+0056 D          14 935Y                                 N          CWR
+0057 D          1623 2Y                                 ENTER F-FORWARD,
+0058 D          192319Y                                 I-INPUT, R-RESTART,
+0059 D          122339Y                                 U-UPDATE, OR
+0060 D          182352Y                                 E-END.............
+0061 DCODE       12372Y  YA    Y      Y                 F
+0062 SSYS610
+0063 DSCRCR      2 1 3Y  Y          Y     Y             10
+0064 D           6 2 2Y                                 SYSTEM
+0065 D           7 266Y               Y                 CONSOLE
+0066 D           2 279Y                                 W1
+0067 D           321 6Y                                 R C
+0068 D          1322 6Y                                 REPLY COMMAND
+0069 D          102220Y                                 SUCCESSFUL
+0070 D           323 6Y                                 D J
+0071 DCOMAND    4024 6   Y     Y
+0072 SSYS611
+0073 DSCRCD      2 1 3Y  Y          Y     Y             11
+0074 D          12 2 2Y                                 USERS STATUS
+0075 D           8 225Y               Y                 COMPLETE
+0076 D           7 266Y               Y                 CONSOLE
+0077 D           2 279Y                                 W1
+0078 D          17 4 8Y                                 JOB     PROCEDURE
+0079 D          18 428Y                                 PROGRAM     STATUS
+0080 D          14 453Y                                 TYPE      PRTY
+0081 D          10 470Y                                 REG / PROG
+0082 D          14 5 6Y                                 W1151106   SDA
+0083 D          18 528Y                                 #SAMB      SWAPPED
+0084 D          13 554Y                                 SRT      NORM
+0085 D           9 570Y                                 14K / 08K
+0086 D          15 6 6Y                                 W3151301   ENT1
+0087 D          18 628Y                                 #DFEX      INQUIRY
+0088 D          13 654Y                                 SRT      NORM
+0089 D           9 670Y                                 14K / 10K
+0090 D          19 7 6Y                                 W5161847   --------
+0091 D          20 728Y                                 --------   INITIATOR
+0092 D          15 754Y                                          ------
+0093 D           9 770Y                                 ---------
+0094 D          17 8 6Y                                 W2161933   RENTRY
+0095 D          18 828Y                                 NR07       SWAPPED
+0096 D          13 854Y                                 MRT      NORM
+0097 D           9 870Y                                 20K / 18K
+0098 D          1623 2Y                                 ENTER F-FORWARD,
+0099 D          192319Y                                 I-INPUT, R-RESTART,
+0100 D          122339Y                                 U-UPDATE, OR
+0101 D          182352Y                                 E-END.............
+0102 DCODE       12372Y  YA    Y      Y                 F
+0103 SSYS612
+0104 DSCRCR      2 1 3Y  Y          Y     Y             12
+0105 D           6 2 2Y                                 SYSTEM
+0106 D           7 266Y               Y                 CONSOLE
+0107 D           2 279Y                                 W1
+0108 D           320 6Y                                 R C
+0109 D          1321 6Y                                 REPLY COMMAND
+0110 D          102120Y                                 SUCCESSFUL
+0111 D           322 6Y                                 D J
+0112 D           323 6Y                                 D U
+0113 DCOMAND    4024 6   Y     Y
+0114 SSYS613
+0115 DSCRCD      2 1 3Y  Y          Y     Y             13
+0116 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0117 D          12 236Y               Y                 **COMPLETE**
+0118 D           7 266Y               Y                 CONSOLE
+0119 D           2 279Y                                 W1
+0120 D          16 310Y                                 BLOCKS AVAILABLE
+0121 D          13 328Y                                 0222 OF  0288
+0122 D          73 4 3Y                                 POS  ID     PROC     JOX
+0123 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0124 D          70 6 5Y                                 1 SP0000 $PRNTKEY W1161X
+0125 D820 SRTY     PRINTKEY P1  1  0001     1   0002
+0126 D          70 7 5Y                                 2 SP0001 $PRNTKEY W2161X
+0127 D838 CWR      PRINTKEY P3  1  0001     1   0002
+0128 D          70 8 5Y                                 3 SP0002 LISTLIBR W4161X
+0129 D902 BOB      $SYSLIST P1  1  0001     1   0024
+0130 D          70 9 5Y                                 4 SP0003 IMANAGE  W5162X
+0131 D017 FDB      $SYSLIST P2  1  0001     2   0013
+0132 D          7010 5Y                                 5 SP0004 $PRNTKEY W1162X
+0133 D043 SRTY     PRINTKEY P1  1  0001     1   0002
+0134 D          7011 5Y                                 6 SP0005 CATALOG  W3162X
+0135 D247 MEUM     $SYSLIST P3  1  0001     1   0001
+0136 D          7012 5Y                                 7 SP0006 RENTRY   W2162X
+0137 D416 CWR      $SYSLIST P1  1  0001     1   0008
+0138 D          7013 5Y                                 8 SP0007 $PRNTKEY W1162X
+0139 D452 SRTY     PRINTKEY P2  1  0001     1   0002
+0140 D          1623 2Y                                 ENTER F-FORWARD,
+0141 D          192319Y                                 I-INPUT, R-RESTART,
+0142 D          122339Y                                 U-UPDATE, OR
+0143 D          182352Y                                 E-END.............
+0144 DCODE       12372Y  YA    Y      Y                 F
+0145 DCOMAND    4024 3   Y
+0146 SSYS614
+0147 DSCRCD      2 1 3Y  Y          Y     Y             14
+0148 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0149 D          12 236Y               Y                 **COMPLETE**
+0150 D           7 266Y               Y                 CONSOLE
+0151 D           2 279Y                                 W1
+0152 D          16 310Y                                 BLOCKS AVAILABLE
+0153 D          13 328Y                                 0222 OF  0288
+0154 D          73 4 3Y                                 POS  ID     PROC     JOX
+0155 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0156 D          70 6 5Y                                 1 SP0000 $PRNTKEY W1161X
+0157 D820 SRTY     PRINTKEY P1  1  0001     1   0002
+0158 D          70 7 5Y                                 2 SP0001 $PRNTKEY W2161X
+0159 D838 CWR      PRINTKEY P3  1  0001     1   0002
+0160 D          70 8 5Y                                 3 SP0002 LISTLIBR W4161X
+0161 D902 BOB      $SYSLIST P1  1  0001     1   0024
+0162 D          70 9 5Y                                 4 SP0003 IMANAGE  W5162X
+0163 D017 FDB      $SYSLIST P2  1  0001     2   0013
+0164 D          7010 5Y                                 5 SP0004 $PRNTKEY W1162X
+0165 D043 SRTY     PRINTKEY P1  1  0001     1   0002
+0166 D          7011 5Y                                 6 SP0005 CATALOG  W3162X
+0167 D247 MEUM     $SYSLIST P3  1  0001     1   0001
+0168 D          7012 5Y                                 7 SP0006 RENTRY   W2162X
+0169 D416 CWR      $SYSLIST P1 *1  0001     1   0008
+0170 D          7013 5Y                                 8 SP0007 $PRNTKEY W1162X
+0171 D452 SRTY     PRINTKEY P2  1  0001     1   0002
+0172 D          2322 2Y                                 HOLD COMMAND SUCCESSFUL
+0173 D          1623 2Y                                 ENTER F-FORWARD,
+0174 D          192319Y                                 I-INPUT, R-RESTART,
+0175 D          122339Y                                 U-UPDATE, OR
+0176 D          182352Y                                 E-END.............
+0177 DCODE       12372Y  YA    Y      Y                 F
+0178 DCOMAND    4024 3Y  Y                              H P,SP0006
+0179 SSYS615
+0180 DSCRCR      2 1 3Y  Y          Y     Y             15
+0181 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0182 D          12 236Y               Y                 **COMPLETE**
+0183 D           7 266Y               Y                 CONSOLE
+0184 D           2 279Y                                 W1
+0185 D          16 310Y                                 BLOCKS AVAILABLE
+0186 D          13 328Y                                 0222 OF  0288
+0187 D          73 4 3Y                                 POS  ID     PROC     JOX
+0188 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0189 D          70 6 5Y                                 1 SP0000 $PRNTKEY W1161X
+0190 D820 SRTY     PRINTKEY P1  1  0001     1   0002
+0191 D          70 7 5Y                                 2 SP0001 $PRNTKEY W2161X
+0192 D838 CWR      PRINTKEY P3  1  0001     1   0002
+0193 D          70 8 5Y                                 3 SP0002 LISTLIBR W4161X
+0194 D902 BOB      $SYSLIST P1  1  0001     1   0024
+0195 D          70 9 5Y                                 4 SP0003 IMANAGE  W5162X
+0196 D017 FDB      $SYSLIST P2  1  0001     2   0013
+0197 D          7010 5Y                                 5 SP0004 $PRNTKEY W1162X
+0198 D043 SRTY     PRINTKEY P1  1  0001     1   0002
+0199 D          7011 5Y                                 6 SP0005 CATALOG  W3162X
+0200 D247 MEUM     $SYSLIST P3  1  0001     1   0001
+0201 D          7012 5Y                                 7 SP0006 RENTRY   W2162X
+0202 D416 CWR      $SYSLIST P1 *1  0001     1   0008
+0203 D          7013 5Y                                 8 SP0007 $PRNTKEY W1162X
+0204 D452 SRTY     PRINTKEY P2  1  0001     1   0002
+0205 D          2322 2Y                                 STOP COMMAND SUCCESSFUL
+0206 D          1623 2Y                                 ENTER F-FORWARD,
+0207 D          192319Y                                 I-INPUT, R-RESTART,
+0208 D          122339Y                                 U-UPDATE, OR
+0209 D          182352Y                                 E-END.............
+0210 DCODE       12372Y  YA    Y      Y                 F
+0211 DCOMAND    4024 3Y  Y                              P P
+0212 SSYS616
+0213 DSCRCD      2 1 3Y  Y          Y     Y             16
+0214 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0215 D          12 236Y               Y                 **COMPLETE**
+0216 D           7 266Y               Y                 CONSOLE
+0217 D           2 279Y                                 W1
+0218 D          16 310Y                                 BLOCKS AVAILABLE
+0219 D          13 328Y                                 0222 OF  0288
+0220 D          73 4 3Y                                 POS  ID     PROC     JOX
+0221 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0222 D          70 6 5Y                                 1 SP0000 $PRNTKEY W1161X
+0223 D820 SRTY     PRINTKEY P1  1  0001     1   0002
+0224 D          70 7 5Y                                 2 SP0001 $PRNTKEY W2161X
+0225 D838 CWR      PRINTKEY P3  1  0001     1   0002
+0226 D          70 8 5Y                                 3 SP0002 LISTLIBR W4161X
+0227 D902 BOB      $SYSLIST P1  1  0001     1   0024
+0228 D          70 9 5Y                                 4 SP0003 IMANAGE  W5162X
+0229 D017 FDB      $SYSLIST P2  1  0001     2   0013
+0230 D          7010 5Y                                 5 SP0004 $PRNTKEY W1162X
+0231 D043 SRTY     PRINTKEY P1  1  0001     1   0002
+0232 D          7011 5Y                                 6 SP0005 CATALOG  W3162X
+0233 D247 MEUM     $SYSLIST P3  1  0001     1   0001
+0234 D          7012 5Y                                 7 SP0006 RENTRY   W2162X
+0235 D416 CWR      $SYSLIST P1  1  0001     1   0008
+0236 D          7013 5Y                                 8 SP0007 $PRNTKEY W1162X
+0237 D452 SRTY     PRINTKEY P2  1  0001     1   0002
+0238 D          1522 2Y                                 RELEASE COMMAND
+0239 D          102218Y                                 SUCCESSFUL
+0240 D          1623 2Y                                 ENTER F-FORWARD,
+0241 D          192319Y                                 I-INPUT, R-RESTART,
+0242 D          122339Y                                 U-UPDATE, OR
+0243 D          182352Y                                 E-END.............
+0244 DCODE       12372Y  YA    Y      Y                 F
+0245 DCOMAND    4024 3Y  Y                              L P,SP0006
+0246 SSYS617
+0247 DSCRCD      2 1 3Y  Y          Y     Y             17
+0248 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0249 D          12 236Y               Y                 **COMPLETE**
+0250 D           7 266Y               Y                 CONSOLE
+0251 D           2 279Y                                 W1
+0252 D          16 310Y                                 BLOCKS AVAILABLE
+0253 D          13 328Y                                 0222 OF  0288
+0254 D          73 4 3Y                                 POS  ID     PROC     JOX
+0255 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0256 D          70 6 5Y                                 1 SP0000 $PRNTKEY W1161X
+0257 D820 SRTY     PRINTKEY P1  1  0001     1   0002
+0258 D          70 7 5Y                                 2 SP0001 $PRNTKEY W2161X
+0259 D838 CWR      PRINTKEY P3  1  0001     1   0002
+0260 D          70 8 5Y                                 3 SP0002 LISTLIBR W4161X
+0261 D902 BOB      $SYSLIST P1  1  0001     1   0024
+0262 D          70 9 5Y                                 4 SP0003 IMANAGE  W5162X
+0263 D017 FDB      $SYSLIST P2  1  0001     2   0013
+0264 D          7010 5Y                                 5 SP0004 $PRNTKEY W1162X
+0265 D043 SRTY     PRINTKEY P1  1  0001     1   0002
+0266 D          7011 5Y                                 6 SP0005 CATALOG  W3162X
+0267 D247 MEUM     $SYSLIST P3  1  0001     1   0001
+0268 D          7012 5Y                                 7 SP0006 RENTRY   W2162X
+0269 D416 CWR      $SYSLIST P1  1  0001     1   0008
+0270 D          7013 5Y                                 8 SP0007 $PRNTKEY W1162X
+0271 D452 SRTY     PRINTKEY P2  1  0001     1   0002
+0272 D          1322 2Y                                 START COMMAND
+0273 D          102216Y                                 SUCCESSFUL
+0274 D          1623 2Y                                 ENTER F-FORWARD,
+0275 D          192319Y                                 I-INPUT, R-RESTART,
+0276 D          122339Y                                 U-UPDATE, OR
+0277 D          182352Y                                 E-END.............
+0278 DCODE       12372Y  YA    Y      Y                 F
+0279 D           324 3Y                                 S P
+0280 SSYS618            Y
+0281 DSCRCR      2 1 3Y  Y          Y     Y             18
+0282 D           6 2 2Y                                 SYSTEM
+0283 D           7 266Y               Y                 CONSOLE
+0284 D           2 279Y                                 W1
+0285 D           11180Y                     Y          C
+0286 D           317 6Y                                 R C
+0287 D          1318 6Y                                 REPLY COMMAND
+0288 D          101820Y                                 SUCCESSFUL
+0289 D           319 6Y                                 D J
+0290 D           320 6Y                                 D U
+0291 D           321 6Y                                 D P
+0292 D          2122 2Y                                 04  SYS-1405  OPTIONS
+0293 D           62225Y                                 (01  )
+0294 D          202312Y                                 P1--THIS PRINTER CAN
+0295 D          232333Y                                 HAVE SEPARATOR PAGES...
+0296 DCOMAND    4024 6   Y     Y
+0297 SSYS619
+0298 DSCRCR      2 1 3Y  Y          Y     Y             19
+0299 D           6 2 2Y                                 SYSTEM
+0300 D           7 266Y               Y                 CONSOLE
+0301 D           2 279Y                                 W1
+0302 D           315 6Y                                 R C
+0303 D          1316 6Y                                 REPLY COMMAND
+0304 D          101620Y                                 SUCCESSFUL
+0305 D           317 6Y                                 D J
+0306 D           318 6Y                                 D U
+0307 D           319 6Y                                 D P
+0308 D          2120 2Y                                 **  SYS-1405  OPTIONS
+0309 D           62025Y                                 (01  )
+0310 D           221 2Y                                 **
+0311 D          202112Y                                 P1--THIS PRINTER CAN
+0312 D          232133Y                                 HAVE SEPARATOR PAGES...
+0313 D           322 6Y                                 4,0
+0314 D          1323 6Y                                 REPLY COMMAND
+0315 D          102320Y                                 SUCCESSFUL
+0316 DCOMAND    4024 6   Y     Y
+0317 SSYS620
+0318 DSCRCR      2 1 3Y  Y          Y     Y             20
+0319 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0320 D          12 236Y               Y                 **COMPLETE**
+0321 D           7 266Y               Y                 CONSOLE
+0322 D           2 279Y                                 W1
+0323 D          16 310Y                                 BLOCKS AVAILABLE
+0324 D          13 328Y                                 0244 OF  0288
+0325 D          73 4 3Y                                 POS  ID     PROC     JOX
+0326 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0327 D          70 6 5Y                                 1 SP0008 $PRNTKEY W1163X
+0328 D817 SRTY     PRINTKEY P1  1  0001     1   0002
+0329 D          70 7 5Y                                 2 SP0009 RSTATUS  W2163X
+0330 D914 CWR      $SYSLIST P3  1  0001     2   0008
+0331 D          70 8 5Y                                 3 SP0010 RPG      W4164X
+0332 D727 BOB      $SYSLIST P1  1  0001     1   0003
+0333 D          70 9 5Y                                 4 SP0012 LIBRLIBR W3165X
+0334 D213 MENU     $SYSLIST P2  1  0001     1   0002
+0335 D          7010 5Y                                 5 SP0014 ITRANREG W5170X
+0336 D152 FDB      $SYSLIST P1  1  0001     1   0006
+0337 D          7011 5Y                                 6 SP0017 INTRA    W1170X
+0338 D522 SRTY     $SYSLIST P3  1  0001     1   0001
+0339 D          1623 2Y                                 ENTER F-FORWARD,
+0340 D          192319Y                                 I-INPUT, R-RESTART,
+0341 D          122339Y                                 U-UPDATE, OR
+0342 D          182352Y                                 E-END.............
+0343 DCODE       12372Y  YA    Y      Y                 F
+0344 DCOMAND    4024 3   Y
+0345 SSYS621
+0346 DSCRCD      2 1 3Y  Y          Y     Y             21
+0347 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0348 D          12 236Y               Y                 **COMPLETE**
+0349 D           7 266Y               Y                 CONSOLE
+0350 D           2 279Y                                 W1
+0351 D          16 310Y                                 BLOCKS AVAILABLE
+0352 D          13 328Y                                 0244 OF  0288
+0353 D          73 4 3Y                                 POS  ID     PROC     JOX
+0354 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0355 D          70 6 5Y                                 1 SP0008 $PRNTKEY W1163X
+0356 D817 SRTY     PRINTKEY P1  1  0001     1   0002
+0357 D          70 7 5Y                                 2 SP0009 RSTATUS  W2163X
+0358 D914 CWR      $SYSLIST P3  1  0001     2   0008
+0359 D          70 8 5Y                                 3 SP0010 RPG      W4164X
+0360 D727 BOB      $SYSLIST P1  1  0001     1   0003
+0361 D          70 9 5Y                                 4 SP0012 LIBRLIBR W3165X
+0362 D213 MEUM     $SYSLIST P2  1  0001     1   0002
+0363 D          7010 5Y                                 5 SP0014 ITRANREG W5170X
+0364 D152 FDB      $SYSLIST P1  1  0001     3   0006
+0365 D          7011 5Y                                 6 SP0017 INTRA    W1170X
+0366 D522 SRTY     $SYSLIST P3  1  0001     1   0001
+0367 D          142202Y                                 CHANGE COMMAND
+0368 D          102217Y                                 SUCCESSFUL
+0369 D          1623 2Y                                 ENTER F-FORWARD,
+0370 D          192319Y                                 I-INPUT, R-RESTART,
+0371 D          122339Y                                 U-UPDATE, OR
+0372 D          182352Y                                 E-END.............
+0373 DCODE       12372Y  YA    Y      Y                 F
+0374 D          1724 3Y                                 G COPIES,3,SP0014
+0375 SSYS622
+0376 DSCRCD      2 1 3Y  Y          Y     Y             22
+0377 D          20 2 2Y                                 SPOOLED PRINT STATUS
+0378 D          12 236Y               Y                 **COMPLETE**
+0379 D           7 266Y               Y                 CONSOLE
+0380 D           2 279Y                                 W1
+0381 D          16 310Y                                 BLOCKS AVAILABLE
+0382 D          13 328Y                                 0257 OF  0288
+0383 D          73 4 3Y                                 POS  ID     PROC     JOX
+0384 DBNAME  USER    PRINTER  ID PR  FORM   COPY  PAGES
+0385 D          70 6 5Y                                 1 SP0010 RPG      W4164X
+0386 D722 BOB      $SYSLIST P1  1  0001     1   0003
+0387 D          70 7 5Y                                 2 SP0012 LIBRLIBR W3165X
+0388 D213 MEUM     $SYSLIST P3  1  0001     1   0002
+0389 D          70 8 5Y                                 3 SP0014 ITRANREG W5170X
+0390 D152 FDB      $SYSLIST P1  1  0001     3   0006
+0391 D          70 9 5Y                                 4 SP0017 INTRA    W1170X
+0392 D522 SRTY     $SYSLIST P2  1  0001     1   0001
+0393 D          7010 5Y                                 5 SP0018 SEU      W4170X
+0394 D637 BOB      $SYSLIST P1  1  0001     1   0005
+0395 D          1623 2Y                                 ENTER F-FORWARD,
+0396 D          192319Y                                 I-INPUT, R-RESTART,
+0397 D          122339Y                                 U-UPDATE, OR
+0398 D          182352Y                                 E-END.............
+0399 DCODE       12372Y  YA    Y      Y                 F
+0400 SSYS623
+0401 DSCRCR      2 1 3Y  Y          Y     Y             23
+0402 D           6 2 2Y                                 SYSTEM
+0403 D           7 266Y               Y                 CONSOLE
+0404 D           2 279Y                                 W1
+0405 D           314 6Y                                 R C
+0406 D          1315 6Y                                 REPLY COMMAND
+0407 D          101520Y                                 SUCCESSFUL
+0408 D           316 6Y                                 D J
+0409 D           317 6Y                                 D U
+0410 D           318 6Y                                 D P
+0411 D          2119 2Y                                 **  SYS-1405  OPTIONS
+0412 D           61925Y                                 (01  )
+0413 D           220 2Y                                 **
+0414 D          202012Y                                 P1--THIS PRINTER CAN
+0415 D          232033Y                                 HAVE SEPARATOR PAGES...
+0416 D           321 6Y                                 4,0
+0417 D          1322 6Y                                 REPLY COMMAND
+0418 D          102220Y                                 SUCCESSFUL
+0419 D           323 6Y                                 D P
+0420 DCOMAND    4024 6   Y     Y
+0421 SSYS624
+0422 DSCRCR      2 1 3Y  Y          Y     Y             24
+0423 D           6 2 2Y                                 SYSTEM
+0424 D           7 266Y               Y                 CONSOLE
+0425 D           2 279Y                                 W1
+0426 D           312 6Y                                 R C
+0427 D          1313 6Y                                 REPLY COMMAND
+0428 D          101320Y                                 SUCCESSFUL
+0429 D           314 6Y                                 D J
+0430 D           315 6Y                                 D U
+0431 D           316 6Y                                 D P
+0432 D          2117 2Y                                 **  SYS-1405  OPTIONS
+0433 D           61725Y                                 (01  )
+0434 D           218 2Y                                 **
+0435 D          201812Y                                 P1--THIS PRINTER CAN
+0436 D          231833Y                                 HAVE SEPARATOR PAGES...
+0437 D           319 6Y                                 4,0
+0438 D          1320 6Y                                 REPLY COMMAND
+0439 D          102020Y                                 SUCCESSFUL
+0440 D           321 6Y                                 D P
+0441 D           322 6Y                                 D J
+0442 D          1823 6Y                                 SYS-5689 INPUT JOB
+0443 D          182325Y                                 QUEUE IS EMPTY NOW
+0444 DCOMAND    4024 6   Y     Y
+0445 SSYS625
+0446 DSCRCD      2 1 3Y  Y          Y     Y             25
+0447 D          12 2 2Y                                 USERS STATUS
+0448 D           8 225Y               Y                 COMPLETE
+0449 D           7 266Y               Y                 CONSOLE
+0450 D           2 279Y                                 W1
+0451 D          17 4 8Y                                 JOB     PROCEDURE
+0452 D          18 428Y                                 PROGRAM     STATUS
+0453 D          14 453Y                                 TYPE      PRTY
+0454 D          10 470Y                                 REG / PROG
+0455 D          18 5 6Y                                 W5161847   IMANAGE
+0456 D          17 528Y                                 NI36       ACTIVE
+0457 D          13 554Y                                 SRT      NORM
+0458 D           9 570Y                                 14K / 14K
+0459 D          17 6 6Y                                 W2161933   RENTRY
+0460 D          18 628Y                                 NR07       SWAPPED
+0461 D          13 654Y                                 MRT      NORM
+0462 D           9 670Y                                 20K / 18K
+0463 D          1623 2Y                                 ENTER F-FORWARD,
+0464 D          192319Y                                 I-INPUT, R-RESTART,
+0465 D          122339Y                                 U-UPDATE, OR
+0466 D          182352Y                                 E-END.............
+0467 DCODE       12372Y  YA    Y      Y                 F
+0468 SSYS626
+0469 DSCRCR      2 1 3Y  Y          Y     Y             26
+0470 D           6 2 2Y                                 SYSTEM
+0471 D           7 266Y               Y                 CONSOLE
+0472 D           2 279Y                                 W1
+0473 D           311 6Y                                 R C
+0474 D          1312 6Y                                 REPLY COMMAND
+0475 D          101220Y                                 SUCCESSFUL
+0476 D           313 6Y                                 D J
+0477 D           314 6Y                                 D U
+0478 D           315 6Y                                 D P
+0479 D          2116 2Y                                 **  SYS-1405  OPTIONS
+0480 D           61625Y                                 (01  )
+0481 D           217 2Y                                 **
+0482 D          201712Y                                 P1--THIS PRINTER CAN
+0483 D          231733Y                                 HAVE SEPARATOR PAGES...
+0484 D           318 6Y                                 4,0
+0485 D          1319 6Y                                 REPLY COMMAND
+0486 D          101920Y                                 SUCCESSFUL
+0487 D           320 6Y                                 D P
+0488 D           321 6Y                                 D J
+0489 D          1822 6Y                                 SYS-5689 INPUT JOB
+0490 D          182225Y                                 QUEUE IS EMPTY NOW
+0491 D           323 6Y                                 D U
+0492 DCOMAND    4024 6   Y     Y
+0493 SSYS627
+0494 DSCRCR      2 1 3Y  Y          Y     Y             27
+0495 D           6 2 2Y                                 SYSTEM
+0496 D           7 266Y               Y                 CONSOLE
+0497 D           2 279Y                                 W1
+0498 D           3 9 6Y                                 R C
+0499 D          1310 6Y                                 REPLY COMMAND
+0500 D          101020Y                                 SUCCESSFUL
+0501 D           311 6Y                                 D J
+0502 D           312 6Y                                 D U
+0503 D           313 6Y                                 D P
+0504 D          2114 2Y                                 **  SYS-1405  OPTIONS
+0505 D           61425Y                                 (01  )
+0506 D           215 2Y                                 **
+0507 D          201512Y                                 P1--THIS PRINTER CAN
+0508 D          231533Y                                 HAVE SEPARATOR PAGES...
+0509 D           316 6Y                                 4,0
+0510 D          1317 6Y                                 REPLY COMMAND
+0511 D          101720Y                                 SUCCESSFUL
+0512 D           318 6Y                                 D P
+0513 D           319 6Y                                 D J
+0514 D          1820 6Y                                 SYS-5689 INPUT JOB
+0515 D          182025Y                                 QUEUE IS EMPTY NOW
+0516 D           321 6Y                                 D U
+0517 DMESAGE    4022 6Y
+0518 D          2223 6Y                                 MSG COMMAND SUCCESSFUL
+0519 DCOMAND    4024 6   Y     Y
+0520 SSYS628
+0521 DSCRCR      2 1 3Y  Y          Y     Y             28
+0522 D           6 2 2Y                                 SYSTEM
+0523 D           7 266Y               Y                 CONSOLE
+0524 D           2 279Y                                 W1
+0525 D           3 7 6Y                                 R C
+0526 D          13 8 6Y                                 REPLY COMMAND
+0527 D          10 820Y                                 SUCCESSFUL
+0528 D           3 9 6Y                                 D J
+0529 D           310 6Y                                 D U
+0530 D           311 6Y                                 D P
+0531 D          2112 2Y                                 **  SYS-1405  OPTIONS
+0532 D           61225Y                                 (01  )
+0533 D           213 2Y                                 **
+0534 D          201312Y                                 P1--THIS PRINTER CAN
+0535 D          231333Y                                 HAVE SEPARATOR PAGES...
+0536 D           314 6Y                                 4,0
+0537 D          1315 6Y                                 REPLY COMMAND
+0538 D          101520Y                                 SUCCESSFUL
+0539 D           316 6Y                                 D P
+0540 D           317 6Y                                 D J
+0541 D          1818 6Y                                 SYS-5689 INPUT JOB
+0542 D          181825Y                                 QUEUE IS EMPTY NOW
+0543 D           319 6Y                                 D U
+0544 DMESAGE    4020 6Y
+0545 D          2221 6Y                                 MSG COMMAND SUCCESSFUL
+0546 D           322 6Y                                 D P
+0547 D          2223 6Y                                 SYS-5701 SPOOL FILE IS
+0548 D           92329Y                                 EMPTY NOW
+0549 DCOMAND    4024 6   Y     Y
+0550 SSYS629
+0551 DSCRCD      2 1 3Y  Y          Y     Y             29
+0552 D          12 2 2Y                                 USERS STATUS
+0553 D           8 225Y               Y                 COMPLETE
+0554 D           7 266Y               Y                 CONSOLE
+0555 D           2 279Y                                 W1
+0556 D          17 4 8Y                                 JOB     PROCEDURE
+0557 D          18 428Y                                 PROGRAM     STATUS
+0558 D          14 453Y                                 TYPE      PRTY
+0559 D          10 470Y                                 REG / PROG
+0560 D          18 5 6Y                                 W5161847   IMANAGE
+0561 D          17 528Y                                 NI36       ACTIVE
+0562 D          13 554Y                                 SRT      NORM
+0563 D           9 570Y                                 14K / 14K
+0564 D          1623 2Y                                 ENTER F-FORWARD,
+0565 D          192319Y                                 I-INPUT, R-RESTART,
+0566 D          122339Y                                 U-UPDATE, OR
+0567 D          182352Y                                 E-END.............
+0568 DCODE       12372Y  YA    Y      Y                 F
+0569 SSYS630
+0570 DSCRCR      2 1 3Y  Y          Y     Y             30
+0571 D           6 2 2Y                                 SYSTEM
+0572 D           7 266Y               Y                 CONSOLE
+0573 D           2 279Y                                 W1
+0574 D           3 6 6Y                                 R C
+0575 D          13 7 6Y                                 REPLY COMMAND
+0576 D          10 720Y                                 SUCCESSFUL
+0577 D           3 8 6Y                                 D J
+0578 D           3 9 6Y                                 D U
+0579 D           310 6Y                                 D P
+0580 D          2111 2Y                                 **  SYS-1405  OPTIONS
+0581 D           61125Y                                 (01  )
+0582 D           212 2Y                                 **
+0583 D          201212Y                                 P1--THIS PRINTER CAN
+0584 D          231233Y                                 HAVE SEPARATOR PAGES...
+0585 D           313 6Y                                 4,0
+0586 D          1314 6Y                                 REPLY COMMAND
+0587 D          101420Y                                 SUCCESSFUL
+0588 D           315 6Y                                 D P
+0589 D           316 6Y                                 D J
+0590 D          1817 6Y                                 SYS-5689 INPUT JOB
+0591 D          181725Y                                 QUEUE IS EMPTY NOW
+0592 D           318 6Y                                 D U
+0593 DMESAGE    4019 6Y
+0594 D          2220 6Y                                 MSG COMMAND SUCCESSFUL
+0595 D           321 6Y                                 D P
+0596 D          2222 6Y                                 SYS-5701 SPOOL FILE IS
+0597 D           92229Y                                 EMPTY NOW
+0598 D           323 6Y                                 D U
+0599 DCOMAND    4024 6   Y     Y
+0600 SSYS631
+0601 DSCRCD      2 1 3Y  Y          Y     Y             31
+0602 D          18 2 2Y                                 WORKSTATION STATUS
+0603 D           8 225Y               Y                 COMPLETE
+0604 D           7 266Y               Y                 CONSOLE
+0605 D           2 279Y                                 W1
+0606 D          76 4 3Y                                 WORKSTN    STATUS      X
+0607 D USER        TYPE          SIZE   MSG FAIL  C U  LINE
+0608 D          74 5 5Y                                 I1      ON-LINE      --X
+0609 D------    DISKETTE       ----      -      ---   -
+0610 D          74 6 5Y                                 P1      ACTIVE       --X
+0611 D------    SYS PRINTER    ----      -      ---   -
+0612 D          74 7 5Y                                 P2      ON-LINE      --X
+0613 D------    PRINTER        ----      -      ---   -
+0614 D          74 8 5Y                                 P3      ON-LINE      --X
+0615 D------    PRINTER        ----      -      ---   -
+0616 D          74 9 5Y                                 W1      ACTIVE       COX
+0617 DNSOLE     SYS CONSOLE    1920      N      ---   -
+0618 D          7410 5Y                                 W2      ON-LINE      --X
+0619 D------    COMMAND        1920      N      ---   -
+0620 D          7411 5Y                                 W3      ON-LINE      --X
+0621 D------    COMMAND        1920      N      ---   -
+0622 D          7412 5Y                                 W4      ON-LINE      --X
+0623 D------    COMMAND        1920      N      ---   -
+0624 D          7413 5Y                                 W5      ON-LINE      --X
+0625 D------    COMMAND        1920      N      ---   -
+0626 D          7414 5Y                                 W6      ON-LINE      --X
+0627 D------    COMMAND        1920      N      ---   -
+0628 D          1623 2Y                                 ENTER F-FORWARD,
+0629 D          192319Y                                 I-INPUT, R-RESTART,
+0630 D          122339Y                                 U-UPDATE, OR
+0631 D          182352Y                                 E-END.............
+0632 DCODE       12372Y  YA    Y      Y                 F
+0633 SSTOP6
+0634 DSCRCR      2 2 3Y  Y          Y     Y             LR
+0635 D          53 610Y                                 YOU HAVE COMPLETED THE X
+0636 DMACHINE EXERCISE FOR MODULE 6.
+0637 D          66 9 6Y                                 ***********************X
+0638 D*******************************************
+0639 D           110 6Y                                 *
+0640 D           11071Y                                 *
+0641 D           111 6Y                                 *
+0642 D           21110Y               Y                 1.
+0643 D          581114Y                                 If you are satisfied thX
+0644 Dat you understand the exercise,   *
+0645 D          6612 6Y                                 *       sign off and poX
+0646 Dwer off your Display Station.             *
+0647 D           113 6Y                                 *
+0648 D           11371Y                                 *
+0649 D           114 6Y                                 *
+0650 D           21410Y               Y                 2.
+0651 D          581414Y                                 If you want to redo thiX
+0652 Ds exercise:                       *
+0653 D           115 6Y                                 *
+0654 D           11571Y                                 *
+0655 D          4016 6Y                                 *       a.  press ENTERX
+0656 D to end this run,
+0657 D           31647Y               Y       Y         and
+0658 D           11671Y                                 *
+0659 D           117 6Y                                 *
+0660 D           11771Y                                 *
+0661 D          3618 6Y                                 *       b.  enter the pX
+0662 Drocedure name
+0663 D           51843Y               Y                 SOSCM
+0664 D          141849Y                                 to restart it.
+0665 D           11871Y                                 *
+0666 D           119 6Y                                 *
+0667 D           11971Y                                 *
+0668 D          6620 6Y                                 ***********************X
+0669 D*******************************************
+0670 D          282310Y               Y                 Press ENTER to end thisX
+0671 D run.
+0672 SSYSERR            Y
+0673 DSCRCD      2 1 3Y  Y          Y     Y
+0674 D          78 6 2Y                                 YOU MADE AN ERROR BY KEX
+0675 DYING AN IMPROPER COMMAND AT THIS POINT IN THE EXERCISE.
+0676 D          10 922Y                                 YOU KEYED:
+0677 DECODE      1 934Y
+0678 DCOMAND    40 937Y
+0679 D          2612 6Y                                 AND YOU SHOULD HAVE KEYX
+0680 DED:
+0681 DCODE       11234Y
+0682 DCORECT    401237Y
+0683 DERROR1    7815 2Y
+0684 DERROR2    7816 2Y
+0685 DERROR3    7819 2Y
+0686 DCURSOR     123 277 Y     Y    Y     Y             I
+0687 SSHUTDN            Y
+0688 D          45 618Y                                 SYSTEM OPERATOR HAS REQX
+0689 DUESTED SYSTEM SHUTDOWN
+0690 D          361022Y                                 Press ENTER to completeX
+0691 D this run ...
+0692 D          211530Y               Y     Y             JOB IS TERMINATED

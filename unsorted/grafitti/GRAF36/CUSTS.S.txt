@@ -1,0 +1,14 @@
+        *ENT/UPD*LIST   D,1     *COLUMNS
+        *KEY    *FIELDS
+        *       CUSTNO  CUSTOMER NUMBER
+3       *TITLE  BUILD CMAST
+01      *RECORD
+        *D      RECODE  RECORD CODE
+        *       CNAME   NAME
+        *       CADDR1  ADDRESS
+        *       CADDR2  .......
+        *       CADDR3  .......
+        *       CUSZIP  ZIP CODE
+        *       CREDIT  CREDIT LIMIT
+        *       CUSBAL  TOTAL BALANCE
+        *       STCODE  SHIP-TO

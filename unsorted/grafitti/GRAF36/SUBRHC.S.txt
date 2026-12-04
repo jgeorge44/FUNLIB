@@ -1,0 +1,93 @@
+ OPTIONS NOXREF
+*    C*    SUBRHC - HEXADECIMAL CONVERSION, HEX TO ALPHA
+*    C*             PARAMETERS: TWO FIELDS, THE FIRST OF WHICH IS THE FIELD
+*    C*             TO BE EXPANDED INTO IT'S HEX REPRESENTATION AND THE
+*    C*             SECOND OF WHICH IS THE FIELD INTO WHICH THE EXPANSION
+*    C*             SHOULD OCCUR. NOTE THAT THE FIRST FIELD MUST BE 1/2 THE
+*    C*             LENGTH OF THE RESULT FIELD, ELSE THIS ROUTINE WILL DO NOTHING.
+*    C                     EXIT SUBRHC
+*    C                     RLABL          HEX     4        NAME OF FIELD , ANY LENGTH IS O.K.
+*    C                     RLABL          ALPHA   8        NOTICE: TWICE THE LENGTH OF FIELD #1
+*    C*
+SUBRHC   START 0                                      CONVERT HEX TO CHARACTER STRINGS
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE RETURN @
+         L     RTN+3,XR1
+         MVC   WORK(1),3(,XR1)                        MOVE LENGTH OF CHARACTER FIELD
+         SLC   WORK(1),0(,XR1)                        SUBTRACT LENGTH OF HEX FIELD
+         SLC   WORK(1),ONE                            DECREMENT BY ONE AND ...
+         CLC   WORK(1),0(,XR1)                        COMPARE RESULT
+         JNE   RETURN                                 IF RESULT <> TWICE SOURCE, RETURN
+         MVC   PARM1@(2),2(,XR1)
+         MVC   PARM2@(2),5(,XR1)
+         MVC   NUMCHR(1),0(,XR1)                      SAVE NUMBER OF CHARACTERS
+         MVC   WORK(1),0(,XR1)
+         SLC   PARM1@,WORK(2)                         DECREMENT ADDRESS
+         MVC   WORK(1),3(,XR1)
+         SLC   PARM2@,WORK(2)                         DECREMENT ADDRESS
+         L     PARM1@,XR1
+         L     PARM2@,XR2
+LOOP     EQU   *
+         MVC   CHAR(1),0(,XR1)                        MOVE ONE CHARACTER
+         SBF   CHAR,X'0F'                             SET OFF ALL ZONE BITS
+         B     COMPARE
+         MVC   0(,XR2),HEX                            MOVE ONE RESULT CHARACTER
+         A     ONE,XR2                                INCREMENT XR2
+         MVC   CHAR(1),0(,XR1)                        MOVE ONE CHARACTER
+         MZN   CHAR,CHAR                              FLIP-FLOP ZONES
+         SBF   CHAR,X'0F'                             AND SET OFF HIGH BITS
+         B     COMPARE
+         MVC   0(,XR2),HEX                            MOVE ONE RESULT CHARACTER
+         A     ONE,XR2                                INCREMENT XR2
+         A     ONE,XR1                                INCREMENT XR1
+         SLC   NUMCHR(1),ONE                          DECREMENT NUMBER OF CHARACTERS
+         BNL   LOOP
+RETURN   ALC   RTN+3(2),SIX                           INCREMENT ADDRESS RECALL REGISTER
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO CALLER
+SIX      DC    XL2'0006'
+ONE      DC    XL2'0001'
+TWO      DC    XL2'0002'
+WORK     DC    XL2'0000'
+NUMCHR   DC    XL1'00'
+CHAR     DC    XL1'00'
+HEX      DC    XL1'00'
+PARM1@   DC    XL2'0000'
+PARM2@   DC    XL2'0000'
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+HEXTABLE EQU   *
+         DC    XL16'00F010F120F230F340F450F560F670F7'
+         DC    XL16'80F890F9A0C1B0C2C0C3D0C4E0C5F0C6'
+         DC    XL2'FFFF'                              END OF TABLE INDICATOR
+COMPARE  ST    R1SAV+3,XR1                            SAVE XR1
+         ST    R2SAV+3,XR2                            SAVE XR2
+         ST    BACK+3,ARR                             SAVE RETURN @
+         LA    HEXTABLE,XR1
+TEST     EQU   *
+*        PRINT OFF
+*        $LOG  LIST-LOG
+*        PRINT ON
+         CLI   0(,XR1),X'FF'                          IS THIS THE END OF THE TABLE ?
+         JNE   NOTEND
+         MVI   HEX,C'?'
+         J     R1SAV
+NOTEND   EQU   *
+         CLC   CHAR(1),0(,XR1)
+         JE    FOUND1
+         A     TWO,XR1
+         B     TEST
+FOUND1   MVC   HEX(1),1(,XR1)
+R1SAV    LA    #,XR1                                  RESTORE XR1
+R2SAV    LA    #,XR2                                  RESTORE XR2
+BACK     B     #                                      RETURN TO MAIN ROUTINE
+*        PRINT OFF
+*OG      $LMSG TYPE-2,MSGLN-20,MSGAD-MSG,HIST-N,HALT-N,WRSTE-Y,CRT-Y
+*        PRINT ON
+*SG      EQU   *
+*        DC    CL20'COMPARING CHARACTERS'
+         END

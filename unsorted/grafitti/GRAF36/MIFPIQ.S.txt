@@ -1,0 +1,254 @@
+0001 H      64                      B                                     MIFPIQ
+0002 F**  OCL CROSS REFERENCE INQUIRY                                     MIFPIQ
+0003 F**                                                                  MIFPIQ
+0004 F**  1 = DISPLAY ALL PROGRAMS                                        MIFPIQ
+0005 F**  2 = DISPLAY ALL PROGRAMS                                        MIFPIQ
+0006 F**  3 = FILE/PROGRAM CROSS REF                                      MIFPIQ
+0007 F**  4 = FILE/PROCEDURE CROSS REF                                    MIFPIQ
+0008 F**  5 = CALLED/CALLING CROSS REF                                    MIFPIQ
+0009 F**  6 = PROGRAM/PROCEDURE CROSS REF                                 MIFPIQ
+0010 F**  7 = PRINTER ID/PROCEDURE CROSS REF                              MIFPIQ
+0011 F**                                                                  MIFPIQ
+0012 FXREF    ID     29  29L29AI     1 DISK                               MIFPIQ
+0013 FWORKSTN CD         75            WORKSTN                            MIFPIQ
+0014 F                                              KSLN   VLN            MIFPIQ
+0015 E                    N           5 15                                MIFPIQ
+0016 E                    M           5 15                                MIFPIQ
+0017 E                    L          15  1                                MIFPIQ
+0018 IXREF    NO       1 C0                                               MIFPIQ
+0019 I                                        2   70DATE                  MIFPIQ
+0020 I                                        8  110TIME                  MIFPIQ
+0021 I        NO                                                          MIFPIQ
+0022 I/COPY AULIBR,AUMI24                                                 MIFPIQ
+0023 IWORKSTN NO       1 CA                                               MIFPIQ
+0024 I                                        2   20INPUT                 MIFPIQ
+0025 I        NO       1 CB                                               MIFPIQ
+0026 I                                        2   9 NAME            89    MIFPIQ
+0027 I        NO                                                          MIFPIQ
+0028 I            DS                                                      MIFPIQ
+0029 I                                        1  29 START                 MIFPIQ
+0030 I                                        2   9 NAME                  MIFPIQ
+0031 C                     MOVE *BLANKS   START  29                       MIFPIQ
+0032 C           START     SETLLXREF                                      MIFPIQ
+0033 C                     READ XREF                     99               MIFPIQ
+0034 C   99                GOTO END                                       MIFPIQ
+0035 C           TOP       TAG                                            MIFPIQ
+0036 C                     SETON                     50                   MIFPIQ
+0037 C                     EXCPT                                          MIFPIQ
+0038 C                     SETOF                     501594               MIFPIQ
+0039 C                     SETOF                     939597               MIFPIQ
+0040 C                     SETOF                     111213               MIFPIQ
+0041 C                     SETOF                     212224               MIFPIQ
+0042 C                     READ WORKSTN                  90               MIFPIQ
+0043 C   KG                GOTO END                                       MIFPIQ
+0044 C           INPUT     COMP 7                    10  17 =PRINT/PROC   MIFPIQ
+0045 C   10                GOTO TOP                                       MIFPIQ
+0046 C           INPUT     COMP 0                        10               MIFPIQ
+0047 C   10                GOTO TOP                                       MIFPIQ
+0048 C           INPUT     COMP 2                    10  14 =ALL FILES    MIFPIQ
+0049 C  N10                GOTO BYPASS                                    MIFPIQ
+0050 C           INPUT     COMP 3                        15 =FILE/PROG    MIFPIQ
+0051 C           INPUT     COMP 4                        11 =FILE/PROC    MIFPIQ
+0052 C           INPUT     COMP 5                        12 =CALD/CALING  MIFPIQ
+0053 C           INPUT     COMP 6                        13 =PROG/PROC    MIFPIQ
+0054 C                     SETON                     51                   MIFPIQ
+0055 C                     EXCPT                                          MIFPIQ
+0056 C                     SETOF                     51                   MIFPIQ
+0057 C                     READ WORKSTN                  90               MIFPIQ
+0058 C           BYPASS    TAG                                            MIFPIQ
+0059 C           RSTART    TAG                                            MIFPIQ
+0060 C   99                MOVE *BLANKS   LNAME                           MIFPIQ
+0061 C   94                                                               MIFPIQ
+0062 CORN10 14                                                            MIFPIQ
+0063 CORN10N14             MOVE *BLANKS   START                           MIFPIQ
+0064 C   13                                                 'N10 N14      MIFPIQ
+0065 CORN10N14             MOVEL'4'       START             =ALL PROG'    MIFPIQ
+0066 C   11                                                               MIFPIQ
+0067 CORN10 14             MOVEL'2'       START                           MIFPIQ
+0068 C   15                MOVEL'1'       START                           MIFPIQ
+0069 C   12                MOVEL'3'       START                           MIFPIQ
+0070 C   17                MOVEL'5'       START                           MIFPIQ
+0071 C           START     SETLLXREF                                      MIFPIQ
+0072 C                     Z-ADD2         VLN                             MIFPIQ
+0073 C                     Z-ADD0         FIVE    10                      MIFPIQ
+0074 C   11                                                               MIFPIQ
+0075 COR 12                                                               MIFPIQ
+0076 COR 13                                                               MIFPIQ
+0077 COR 15                                                               MIFPIQ
+0078 COR 17                GOTO AGAIN1                                    MIFPIQ
+0079  ***************************************************************     MIFPIQ
+0080  *                 AGAIN TAG; PROCESSES -                      *     MIFPIQ
+0081  *       DISPLAY ALL FILES/DISPLAY ALL PROGRAMS                *     MIFPIQ
+0082  ***************************************************************     MIFPIQ
+0083 C           AGAIN     TAG                                            MIFPIQ
+0084 C                     SETOF                     99                   MIFPIQ
+0085 C                     READ XREF                     99               MIFPIQ
+0086 C  N10N14   FKTYPE    COMP 4                    99                   MIFPIQ
+0087 C  N10 14   FKTYPE    COMP 2                    99                   MIFPIQ
+0088 C   24                                                               MIFPIQ
+0089 CORN98                SETON                     53                   MIFPIQ
+0090 C   24                                                               MIFPIQ
+0091 CORN98                EXCPT                                          MIFPIQ
+0092 C   24                                                               MIFPIQ
+0093 CORN98                SETOF                     53                   MIFPIQ
+0094 C   99N97             READ WORKSTN                  90               MIFPIQ
+0095 C   99N97 KA          GOTO TOP                                       MIFPIQ
+0096 C   99N97 KG          GOTO END                                       MIFPIQ
+0097 C   99N97             SETON                     94                   MIFPIQ
+0098 C   99N97             GOTO RSTART                                    MIFPIQ
+0099 C                     SETON                     9897                 MIFPIQ
+0100 C   99                SETON                     2124                 MIFPIQ
+0101 C   99                GOTO LASTL                                     MIFPIQ
+0102 C           FKN1      COMP LNAME                    20               MIFPIQ
+0103 C   20                GOTO AGAIN                                     MIFPIQ
+0104 C                     ADD  1         FIVE                            MIFPIQ
+0105 C                     MOVE FKN1      N,FIVE                          MIFPIQ
+0106 C           FIVE      COMP 5                        21               MIFPIQ
+0107 C           LASTL     TAG                                            MIFPIQ
+0108 C   21                ADD  1         VLN                             MIFPIQ
+0109 C   21                SETON                     52                   MIFPIQ
+0110 C   21                EXCPT                                          MIFPIQ
+0111 C   21                SETOF                     52                   MIFPIQ
+0112 C   99                GOTO LASTR                                     MIFPIQ
+0113 C   21                Z-ADD0         FIVE                            MIFPIQ
+0114 C                     MOVE FKN1      LNAME  15                       MIFPIQ
+0115 C   21      VLN       COMP 22                   24                   MIFPIQ
+0116 C  N24                GOTO AGAIN                                     MIFPIQ
+0117 C           LASTR     TAG                                            MIFPIQ
+0118 C                     Z-ADD2         VLN                             MIFPIQ
+0119 C                     SETOF                     2498                 MIFPIQ
+0120 C                     READ WORKSTN                  90               MIFPIQ
+0121 C   KA                GOTO TOP                                       MIFPIQ
+0122 C   KG                GOTO END                                       MIFPIQ
+0123 C  N99                GOTO AGAIN                                     MIFPIQ
+0124 C                     GOTO RSTART                                    MIFPIQ
+0125  ***************************************************************     MIFPIQ
+0126  *            AGAIN1 TAG ; PROCESSES  PROG/PROC - FILE/PROC -  *     MIFPIQ
+0127  * FILE/PROG - CALLED PROC/CALLING PROC - PRINTER ID/PROC      *     MIFPIQ
+0128  ***************************************************************     MIFPIQ
+0129 C           AGAIN1    TAG                                            MIFPIQ
+0130 C                     SETON                     96                   MIFPIQ
+0131 C                     SETOF                     99                   MIFPIQ
+0132 C                     READ XREF                     99               MIFPIQ
+0133 C   15      FKTYPE    COMP 1                    99                   MIFPIQ
+0134 C   11      FKTYPE    COMP 2                    99                   MIFPIQ
+0135 C   12      FKTYPE    COMP 3                    99                   MIFPIQ
+0136 C   13      FKTYPE    COMP 4                    99                   MIFPIQ
+0137 C  N89N99   FKN1      COMP NAME                 99                   MIFPIQ
+0138 C   24                                                               MIFPIQ
+0139 CORN98                SETON                     53                   MIFPIQ
+0140 C   24                                                               MIFPIQ
+0141 CORN98                EXCPT                                          MIFPIQ
+0142 C   24                                                               MIFPIQ
+0143 CORN98                SETOF                     5322                 MIFPIQ
+0144 C   99N97             READ WORKSTN                  90               MIFPIQ
+0145 C   99N97 KA          GOTO TOP                                       MIFPIQ
+0146 C   99N97 KG          GOTO END                                       MIFPIQ
+0147 C   99N97             SETON                     94                   MIFPIQ
+0148 C   99N97             GOTO RSTART                                    MIFPIQ
+0149 C                     SETON                     9897                 MIFPIQ
+0150 C   99                SETON                     2122                 MIFPIQ
+0151 C   99                GOTO LASTL1                                    MIFPIQ
+0152 C           FKN1      COMP LNAME                    20               MIFPIQ
+0153 C  N20                MOVE FKN1      LNAME  15                       MIFPIQ
+0154 C  N20 95N21          SETON                     52                   MIFPIQ
+0155 C  N20 95N21          EXCPT                                          MIFPIQ
+0156 C  N20 95N21          SETOF                     52                   MIFPIQ
+0157 C  N20 95N21          ADD  1         VLN                             MIFPIQ
+0158 C  N20 95N21                                                         MIFPIQ
+0159 CAN 23                SETON                     54                   MIFPIQ
+0160 C  N20 95N21                                                         MIFPIQ
+0161 CAN 23                EXCPT                                          MIFPIQ
+0162 C  N20 95N21                                                         MIFPIQ
+0163 CAN 23                SETOF                     54                   MIFPIQ
+0164 C  N20 95N21                                                         MIFPIQ
+0165 CAN 23                ADD  1         VLN                             MIFPIQ
+0166 C  N20 95   VLN       COMP 22                   22  22               MIFPIQ
+0167 C  N20                SETOF                     23                   MIFPIQ
+0168 C   22                SETON                     24                   MIFPIQ
+0169 C   22                GOTO LASTR1                                    MIFPIQ
+0170 C  N20N95             SETON                     95                   MIFPIQ
+0171 C   24                                                               MIFPIQ
+0172 CORN20                Z-ADD0         FIVE                            MIFPIQ
+0173 C   24                                                               MIFPIQ
+0174 CORN20                ADD  1         FIVE                            MIFPIQ
+0175 C   24                                                               MIFPIQ
+0176 CORN20                MOVE FKN1      N,FIVE                          MIFPIQ
+0177 C                     ADD  1         FIVE                            MIFPIQ
+0178 C                     MOVELFKN2      N,FIVE                          MIFPIQ
+0179 C           FKRB      COMP ' '                      16               MIFPIQ
+0180 C  N16                MOVEAFKRB      L,1                             MIFPIQ
+0181 C  N16                MOVEA'/'       L,2                             MIFPIQ
+0182 C  N16                MOVE FKSIZE    FSIZE   4                       MIFPIQ
+0183 C  N16                MOVEAFSIZE     L,3                             MIFPIQ
+0184 C  N16                MOVEAL         M,FIVE                          MIFPIQ
+0185 C  N16                SETON                     23                   MIFPIQ
+0186 C           FIVE      COMP 5                        21               MIFPIQ
+0187 C           LASTL1    TAG                                            MIFPIQ
+0188 C   21                SETON                     52                   MIFPIQ
+0189 C   21                EXCPT                                          MIFPIQ
+0190 C   21                SETOF                     52                   MIFPIQ
+0191 C   21                ADD  1         VLN                             MIFPIQ
+0192 C   21 23             SETON                     54                   MIFPIQ
+0193 C   21 23             EXCPT                                          MIFPIQ
+0194 C   21 23             SETOF                     54                   MIFPIQ
+0195 C   21 23             ADD  1         VLN                             MIFPIQ
+0196 C   99                GOTO LASTR1                                    MIFPIQ
+0197 C   21                Z-ADD1         FIVE                            MIFPIQ
+0198 C           VLN       COMP 22                   24  24               MIFPIQ
+0199 C  N24                GOTO AGAIN1                                    MIFPIQ
+0200 C           LASTR1    TAG                                            MIFPIQ
+0201 C   11                                                               MIFPIQ
+0202 COR 12                                                               MIFPIQ
+0203 COR 13                                                               MIFPIQ
+0204 COR 15                                                               MIFPIQ
+0205 COR 17                SETOF                     96                   MIFPIQ
+0206 C                     SETOF                     98                   MIFPIQ
+0207 C                     Z-ADD2         VLN                             MIFPIQ
+0208 C                     READ WORKSTN                  90               MIFPIQ
+0209 C   KA                GOTO TOP                                       MIFPIQ
+0210 C   KG                GOTO END                                       MIFPIQ
+0211 C  N99                GOTO AGAIN1                                    MIFPIQ
+0212 C                     GOTO RSTART                                    MIFPIQ
+0213 C           END       TAG                                            MIFPIQ
+0214 C                     SETON                     LR                   MIFPIQ
+0215 OWORKSTN E        50                                                 MIFPIQ
+0216 O                                   K5 'SCRNA'                       MIFPIQ
+0217 O        E        51                                                 MIFPIQ
+0218 O                                   K5 'SCRNB'                       MIFPIQ
+0219 O                 15                 9 'FILE NAME'                   MIFPIQ
+0220 O                 11                 9 'FILE NAME'                   MIFPIQ
+0221 O                 12                21 'CALLED PROCEDURE NAME'       MIFPIQ
+0222 O                 13                12 'PROGRAM NAME'                MIFPIQ
+0223 O        E        52                                                 MIFPIQ
+0224 O                                   K5 'SCRND'                       MIFPIQ
+0225 O                         N,1    B  15                               MIFPIQ
+0226 O                         N,2    B  30                               MIFPIQ
+0227 O                         N,3    B  45                               MIFPIQ
+0228 O                         N,4    B  60                               MIFPIQ
+0229 O                         N,5    B  75                               MIFPIQ
+0230 O        E        53                                                 MIFPIQ
+0231 O                                   K5 'SCRNC'                       MIFPIQ
+0232 O                 24                12 'CONT.'                       MIFPIQ
+0233 O                N10N14              7 'DISPLAY'                     MIFPIQ
+0234 O                N10N14             30 '   ALL PROGRAMS   '          MIFPIQ
+0235 O                 14                 7 'DISPLAY'                     MIFPIQ
+0236 O                 14                30 '    ALL FILES     '          MIFPIQ
+0237 O                 15                 7 ' FILES '                     MIFPIQ
+0238 O                 15                30 'PROGRAMS USED WITH'          MIFPIQ
+0239 O                 11                 7 ' FILES '                     MIFPIQ
+0240 O                 11                30 'PROCEDURES USED IN'          MIFPIQ
+0241 O                 12                 7 'CALLED '                     MIFPIQ
+0242 O                 12                30 'CALLING PROCEDURE '          MIFPIQ
+0243 O                 13                 7 'PROGRAM'                     MIFPIQ
+0244 O                 13                30 'PROCEDURE USED IN'           MIFPIQ
+0245 O                 17                 7 'PRINTER'                     MIFPIQ
+0246 O                 17                30 'PROCEDURE USED IN'           MIFPIQ
+0247 O                         DATE  Y   38                               MIFPIQ
+0248 O                         TIME      43 ' 0:  '                       MIFPIQ
+0249 O        E        54                                                 MIFPIQ
+0250 O                                   K5 'SCRND'                       MIFPIQ
+0251 O                         M,2    B  30                               MIFPIQ
+0252 O                         M,3    B  45                               MIFPIQ
+0253 O                         M,4    B  60                               MIFPIQ
+0254 O                         M,5    B  75                               MIFPIQ

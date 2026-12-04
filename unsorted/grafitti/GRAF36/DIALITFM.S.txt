@@ -1,0 +1,9 @@
+     SDIALIT    0124 Y
+     D          15 332Y                                 DIAL-A-SENTENCE
+     D          20 8 5Y                                 ENTER 5-DIGIT NUMBER
+     D           5 826Y  Y         Y
+     D          701202Y
+     D          701302Y
+     D          701402Y
+     D          701502Y
+     D          162460Y                                 CK1   END OF JOB

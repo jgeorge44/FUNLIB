@@ -1,0 +1,11 @@
+0001 F********************************************************************
+0002 F****  DATA CONVERSION AID                                       ****
+0003 F****  CONTROL INFORMATION ENTRY SUB-SYSTEM                      ****
+0004 F****  DFU SOURCE ENTRY SPECIFICATIONS                           ****
+0005 F********************************************************************
+0006 FDFUSETUPUC  F     128R 4AI   125 DISK
+0007 IDFUSETUPNS  01
+0008 I                                        1  48 OCL1
+0009 I                                       49  96 OCL2
+0010 I                                      124 124 DELETE
+0011 I                                      125 128 KEY

@@ -1,0 +1,31 @@
+*    C*
+*    C*    SUBRBO - CONVERT BINARY NUMBER TO DECIMAL
+*    C                     EXIT  SUBRBO
+*    C                     RLABL          BINARY           BINARY
+*    C                     RLABL          DECIML           DECIMAL NUMBER RETURNED BY ROUTINE
+*    C*
+SUBRBO   START 0                       RPG CONVERT TO DECIMAL SUBROUTINE
+         ST    RXR1+3,XR1              SAVE XR1
+         ST    RXR2+3,XR2              SAVE XR2
+         ST    RTN+3,ARR               SAVE PARM LIST @
+         L     RTN+3,XR2               LOAD PARM @ IN XR2
+         ALC   RTN+3(2),SIX            INCREMENT TO RETURN @
+         MVC   BPARM+4(1),3(,XR2)      MOVE RESULT FIELD LENGTH-1
+         MVC   BPARM+3(2),5(,XR2)      MOVE RESULT FIELD @
+         L     2(,XR2),XR2             LOAD BINARY FIELD @
+         B     @PGBO                   BRANCH TO RPG CONVERT TO DECIMAL ROUTINE
+BPARM    EQU   *                       $$PGBO PARAMETER LIST
+         DC    AL2(#)                  BINARY FIELD DISPLACEMENT
+         DC    AL2(#)                  RESULT FIELD @
+         DC    AL1(#)                  RESULT FIELD LENGTH-1
+RXR1     LA    #,XR1                   RESTORE XR1
+RXR2     LA    #,XR2                   RESTORE XR2
+RTN      B     #                       RETURN TO CALLER
+         SPACE 2
+*IX      DC    XL2'06'                 HEX SIX
+         SPACE
+         #COMN
+         SPACE
+         EXTRN @PGBO
+         SPACE
+         END

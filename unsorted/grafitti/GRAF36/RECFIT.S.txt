@@ -1,0 +1,20 @@
+0001 H    P064                      B                                     RECFIT
+0002 F*
+0003 F*  RECFIT - TEST TO SEE IF TO-FILE IS LARGE ENOUGH TO CONTAIN
+0004 F*            FROM-FILE RECORDS
+0005 F*
+0006 ILDA        UDS
+0007 I                                        1  34 LLDA
+0008 I                                        1   80LFACT                        FROMFILE ACTUAL
+0009 I                                        9  160LTACT                        TO FILE ACTUAL
+0010 I                                       17  240LTALOC                       TO FILE ALLOC
+0011 I                                       25  320LNALOC                       FACT + TACT
+0012 I                                       33  34 LOK                          'OK' TO ADD REC
+0013 C*
+0014 C*
+0015 C           LFACT     ADD  LTACT     LNALOC
+0016 C           LTALOC    COMP LNALOC               30  30 30-OK
+0017 C   30                MOVE 'OK'      LOK
+0018 C*
+0019 C                     SETON                     LR
+0020 C*

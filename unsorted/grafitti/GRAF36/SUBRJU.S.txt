@@ -1,0 +1,134 @@
+         TITLE '                RPG II JULIAN DATE CONVERSION'
+*    C*    SUBRJU - JULIAN-GREGORIAN OR GREGORIAN-JULIAN CONVERSION
+*    C*             PARAMETERS:  6 BYTE GREGORIAN DATE AND 5 BYTE RESULT
+*    C*             OR           5 BYTE JULIAN AND 6 BYTE RESULT.
+*    C*             IF PARAMETERS ARE NOT IN ONE OF THESE TWO FORMATS,
+*    C*
+*    C*
+*    C*  CONVERSION OF GREGORIAN TO JULIAN:
+*    C                     EXIT SUBRJU
+*    C                     RLABL          NORMAL  60
+*    C                     RLABL          JULIAN  50
+*    C*  CONVERSION OF JULIAN TO GREGORIAN:
+*    C                     EXIT SUBRJU
+*    C                     RLABL          JULIAN  50
+*    C                     RLABL          NORMAL  60
+*    C*
+SUBRJU   START 0
+         ST    RXR1+3,XR1                             SAVE XR1
+         ST    RXR2+3,XR2                             SAVE XR2
+         ST    RTN+3,ARR                              SAVE RETURN ADDRESS
+         L     RTN+3,XR1                              LOAD PARM @ XR1
+         MVC   PARAMS+5(6),5(,XR1)                    SAVE PARAMETERS
+         MVC   LTEST-1(1),LONE
+         MVC   LTEST(1),LTWO
+         MVI   DAYS+3,X'F8'                           RESET TABLE FOR NON-LEAP YEAR
+         MVI   THREE65,X'F5'                          RESET FOR 365 DAY YEAR
+         CLC   LTEST(2),FIFTY4
+         BE    JULIAN
+         CLC   LTEST(2),FORTY5
+         BE    JULIUN
+ENDSR    ALC   RTN+3(2),SIX                           INCREMENT RETURN @
+RXR1     LA    #,XR1                                  RESTORE XR1
+RXR2     LA    #,XR2                                  RESTORE XR2
+RTN      B     #                                      RETURN TO RPG II
+         SPACE 2
+#        EQU   *-*
+XR1      EQU   1
+XR2      EQU   2
+ARR      EQU   8
+PARAMS   EQU   *
+LONE     DC    XL1'00'
+@ONE     DC    XL2'0000'
+LTWO     DC    XL1'00'
+@TWO     DC    XL2'0000'
+LTEST    DC    XL2'0000'
+SIX      DC    XL2'0006'
+FIFTY4   DC    XL2'0504'
+FORTY5   DC    XL2'0405'
+FOUR     DC    CL2'04'
+DIVIDE   DC    CL2'00'
+WORK3    DC    XL3'000000'
+WORK5    DC    XL5'0000000000'
+WORK6    DC    XL6'000000000000'
+ZEROES   DC    CL6'000000'
+DAYS     EQU   *
+         DC    CL24'312831303130313130313031'
+JANUARY  DC    CL2'01'
+DECEMBER DC    CL2'12'
+THREE65  DC    CL3'365'
+TWO      DC    XL2'0002'
+         EJECT
+JULIAN   EQU   *
+         ST    ENDJUL1+3,ARR                          SAVE RETURN ADDRESS
+         L     @ONE,XR1
+         MVC   WORK6(6),0(,XR1)
+         MVC   DIVIDE(2),WORK6
+         LA    DAYS,XR1
+YRTEST1  SZ    DIVIDE(2),FOUR
+         BP    YRTEST1
+         JNZ   SKIP1
+         MVI   3(,XR1),X'F9'
+         MVI   THREE65,X'F6'                          SET FOR 366 DAY YEAR
+SKIP1    EQU   *
+         CLC   WORK6-4(2),JANUARY
+         JNL   NOTLOW1
+         MVC   WORK6-4(2),JANUARY
+NOTLOW1  CLC   WORK6-4(2),DECEMBER
+         JNH   NOTHIGH1
+         MVC   WORK6-4(2),DECEMBER
+NOTHIGH1 EQU   *
+         MVC   WORK5(5),ZEROES
+         MVC   WORK5-3(2),WORK6                       SET UP YEAR
+         MVC   DIVIDE(2),WORK6-4
+LOOP1    EQU   *
+         SZ    DIVIDE(2),JANUARY
+         JZ    DAYS1
+         MVC   WORK3(2),1(,XR1)
+         MVC   WORK3-2(1),ZEROES
+         A     TWO,XR1
+         AZ    WORK5(3),WORK3
+         B     LOOP1
+DAYS1    MVC   WORK3(2),WORK6-2
+         MVC   WORK3-2(1),ZEROES
+         AZ    WORK5(3),WORK3
+         L     @TWO,XR1
+         MVC   0(5,XR1),WORK5
+ENDJUL1  B     #
+         EJECT
+JULIUN   EQU   *
+         ST    ENDJUL2+3,ARR                          SAVE RETURN ADDRESS
+         L     @ONE,XR1
+         MVC   WORK5(5),0(,XR1)
+         MVC   DIVIDE(2),WORK5-3
+         LA    DAYS,XR1
+YRTEST2  SZ    DIVIDE(2),FOUR
+         BP    YRTEST2
+         JNZ   SKIP2
+         MVI   3(,XR1),X'F9'
+         MVI   THREE65,X'F6'                          SET FOR 366 DAY YEAR
+SKIP2    EQU   *
+         CLC   WORK5(3),ZEROES
+         JH    NOTLOW2
+         MVC   WORK5(1),JANUARY
+NOTLOW2  CLC   WORK5(3),THREE65
+         JNH   NOTHIGH2
+         MVC   WORK5(3),THREE65
+NOTHIGH2 EQU   *
+         MVC   WORK6(6),ZEROES
+         MVC   WORK6(2),WORK5-3                       SET UP YEAR
+         MVC   WORK6-4(2),JANUARY                     INITIALIZE MONTH TO 1
+LOOP2    EQU   *
+         MVC   WORK3(2),1(,XR1)
+         MVC   WORK3-2(1),ZEROES
+         A     TWO,XR1
+         CLC   WORK5(3),WORK3
+         JNH   DAYS2
+         SZ    WORK5(3),WORK3
+         AZ    WORK6-4(2),JANUARY
+         B     LOOP2
+DAYS2    MVC   WORK6-2(2),WORK5
+         L     @TWO,XR1
+         MVC   0(6,XR1),WORK6
+ENDJUL2  B     #
+         END

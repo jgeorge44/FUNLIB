@@ -1,0 +1,191 @@
+     SSCRNA     0124
+     DFL0001  00360120Y               Y                COCL, MENU, SECURITY CROX
+     DSS REFERENCES
+     DFL0002  00150302Y               Y       Y        CIMPLEMENTATION:
+     DFL0003  00610507Y                                CInsert the diskette labX
+     Deled XRLIB into diskette slot 1.  Do a
+     DFL0004  00070569Y               Y                CBLDLIBR
+     DFL0005  00300577Y                                C       with these paramX
+     Deters -
+     DFL0006  00220628Y               Y                CXRLIB,200,20,A2,XRLIB.
+     DFL0007  00530651Y                                C This will load the libX
+     Drary      to disk.  Sign on to
+     DFL0008  00050725Y               Y                CXRLIB
+     DFL0009  00390731Y                                C(// LIBRARY NAME-XRLIB)X
+     D then sign on to
+     DFL0010  00060771Y               Y                CXRMENU
+     DFL0011  01070778Y                                C      (// MENU XRMENU).X
+     D  You are now ready to execute any of the jobs from the        cross refeX
+     Drence menu.
+     DFL0012  00161102Y               Y       Y        CJOB DESCRIPTION:
+     DFL0013  00341304Y               Y       Y        C1 - BUILD OCL CROSS REFX
+     DERENCE FILE
+     DFL0014  00021508Y               Y                CA)
+     DFL0015  00481511Y                                CCopies all procedures fX
+     Drom all user libraries to
+     DFL0016  00081560Y               Y                CXR.ALOCL
+     DFL0017  00051569Y                                Cfile.
+     DFL0018  00021608Y               Y                CB)
+     DFL0019  00361611Y                                CCreates the OCL cross rX
+     Deference file
+     DFL0020  00081648Y               Y                CXR.XREF.
+     DFL0021  00111806Y               Y                CNOTES:  1 -
+     DFL0022  01181818Y                                CThis procedure is evokeX
+     Dd and a message is sent to the                           initiating work X
+     Dstation when finished.
+     DFL0023  00032014Y               Y                C2 -
+     DFL0024  01382018Y                                CRun time for 16,000 recX
+     Dords in XR.ALOCL (total number of                        procedure statemX
+     Dents in all libraries) is approx. 3 hours.
+     DFL0025  00032314Y               Y                C3 -
+     DFL0026  00472318Y                                CThe list of // COPY staX
+     Dtements in the procedure
+     DFL0027  00062366Y               Y                CMIFPIQ
+     DFL0028  00802373Y                                C                       X
+     D  which copy each libraries procedure entries to XR.ALOCL
+     SSCRNB     0124
+     DFL0001  00360118Y                                Cwill have to be updatedX
+     D by the user.
+     DFL0002  00030214Y               Y                C4 -
+     DFL0003  00870218Y                                CThis procedure must be X
+     Drun before menu items 2 or 3 may                         be run.
+     DFL0004  00330504Y               Y       Y        C2 - OCL CROSS REFERENCEX
+     D - INQUIRY
+     DFL0005  00310708Y                                CAllows the user to quicX
+     Dkly see:
+     DFL0006  00020912Y               Y                C1)
+     DFL0007  00300915Y                                CAll programs referencedX
+     D in OCL
+     DFL0008  00021012Y               Y                C2)
+     DFL0009  00271015Y                                CAll files referenced inX
+     D OCL
+     DFL0010  00021112Y               Y                C3)
+     DFL0011  00301115Y                                CFile / Program cross reX
+     Dference
+     DFL0012  00021212Y               Y                C4)
+     DFL0013  00321215Y                                CFile / Procedure cross X
+     Dreference
+     DFL0014  00021312Y               Y                C5)
+     DFL0015  00421315Y                                CCalled / Calling procedX
+     Dure cross reference
+     DFL0016  00021412Y               Y                C6)
+     DFL0017  00351415Y                                CProgram / Procedure croX
+     Dss reference
+     DFL0018  00021512Y               Y                C7)
+     DFL0019  00401515Y                                CPrinter I.D. / ProcedurX
+     De cross reference
+     DFL0020  00051707Y               Y                CNOTE:
+     DFL0021  00521713Y                                C Menu item 1 must be ruX
+     Dn before this job can be run.
+     DFL0022  00301904Y               Y       Y        C3 - OCL CROSS REFERENCEX
+     D - LIST
+     DFL0023  00482108Y                                CProvides a printed listX
+     D of items 3 thru 7 of the
+     DFL0024  00392157Y               Y                COCL CROSS REFERENCE -  X
+     D        INQUIRY.
+     DFL0025  00062406Y               Y                CNOTES:
+     DFA0001  00032413Y               Y                C1 -
+     DFA0002  00302417Y                                CThis job must be run toX
+     D create
+     DFA0003  00072448Y               Y                CSP.LISD
+     DFA0004  00212456Y                                Cfile before menu item
+     SSCRNC     0124
+     DFL0001  00130118Y                                C6 can be run.
+     DFL0002  00030214Y               Y                C2 -
+     DFL0003  00510218Y                                CMenu item 1 must be runX
+     D before this job can be run.
+     DFL0004  00350404Y               Y       Y        C4 - BUILD MENU CROSS REX
+     DFERENCE FILE
+     DFL0005  00020608Y               Y                CA)
+     DFL0006  00510611Y                                C"Prints" source directoX
+     Dries for all user libraries.
+     DFL0007  00020708Y               Y                CB)
+     DFL0008  00440711Y                                CCopies spooled directorX
+     Dy lists to data file.
+     DFL0009  00020808Y               Y                CC)
+     DFL0010  00960811Y                                CCreates and runs a procX
+     Dedure to copy all menu source command members            library-to-file.
+     DFL0011  00021008Y               Y                CD)
+     DFL0012  00341011Y                                CCreates menu cross refeX
+     Drence file.
+     DFL0013  00101207Y               Y                CNOTES: 1 -
+     DFL0014  00921218Y                                CRun time is approx. 30 X
+     Dminutes for 19 libraries with a total                    of 83 menus.
+     DFL0015  00031414Y               Y                C2 -
+     DFL0016  00561418Y                                CThis job must be run beX
+     Dfore menu ites 5 or 6 can be run.
+     DFL0017  00031514Y               Y                C3 -
+     DFL0018  01071518Y                                CThis procedure is evokeX
+     Dd and a message sent to the initiating                   work station wheX
+     Dn finished.
+     DFL0019  00031714Y               Y                C4 -
+     DFL0020  00111718Y                                CThe list of
+     DFL0021  00071730Y               Y                C// COPY
+     DFL0022  00271738Y                                Cstatements in the proceX
+     Ddure
+     DFL0023  00081766Y               Y                CMIMENUXR
+     DFL0024  01231775Y                                Cwhich                  X
+     Dcopy each libraries source directories to print, must be                 X
+     D       updated by the user.
+     DFL0025  00342104Y               Y       Y        C5 - MENU CROSS REFERENCX
+     DE - INQUIRY
+     DFL0026  00312308Y                                CAllows the user to quicX
+     Dkly see:
+     SSCRND     0124
+     DFL0001  00020112Y               Y                C1)
+     DFL0002  00320115Y                                CAll menu names in user X
+     Dlibraries
+     DFL0003  00020212Y               Y                C2)
+     DFL0004  00420215Y                                CAll procedures that areX
+     D on the above menus
+     DFL0005  00020312Y               Y                C3)
+     DFL0006  00320315Y                                CMenu / Procedure cross X
+     Dreference
+     DFL0007  00020412Y               Y                C4)
+     DFL0008  00320415Y                                CProcedure / Menu cross X
+     Dreference
+     DFL0009  00050608Y               Y                CNOTE:
+     DFL0010  00520614Y                                CMenu item 4 must be runX
+     D before this job can be done.
+     DFL0011  00320804Y               Y       Y        C6 - PROCEDURES NOT ON MX
+     DENUS LIST
+     DFL0012  01671008Y                                CPrints a listing of "maX
+     Dster" procedure names (i.e. procedures that            are not called by X
+     Dany other procedures) that are not referenced on              any menu.
+     DFL0013  00051408Y               Y                CNOTE:
+     DFL0014  00591414Y                                CMenu items 1 and 4 mustX
+     D be run before this job can be done.
+     DFL0015  00481604Y               Y       Y        C7 - BUILD PASSWORD SECUX
+     DRITY CROSS REFERENCE FILE
+     DFL0016  00021808Y               Y                CA)
+     DFL0017  00391811Y                                C"Prints" system (sign oX
+     Dn) security list
+     DFL0018  00021908Y               Y                CB)
+     DFL0019  00411911Y                                CCopies spooled securityX
+     D list to data file
+     DFL0020  00022008Y               Y                CC)
+     DFL0021  00462011Y                                CCreates password securiX
+     Dty cross reference file
+     DFL0022  00102207Y               Y                CNOTES: 1 -
+     DFL0023  00562218Y                                CMay only be run by mastX
+     Der security or security officers.
+     DFL0024  00032314Y               Y                C2 -
+     DFL0025  00042318Y                                CFile
+     DFL0026  00082323Y               Y                CMENU.XRF
+     DFL0027  01202332Y                                Cshould be protected witX
+     Dh resource security                        to usage only by master securiX
+     Dty or security officers.
+     SSCRNE     0124
+     DFL0001  00470104Y               Y       Y        C8 - PASSWORD SECURITY CX
+     DROSS REFERENCE - INQUIRY
+     DFL0002  00560308Y                                CAllows user to quickly X
+     Dsee system security displayed by:
+     DFL0003  00020512Y               Y                CA)
+     DFL0004  00200515Y                                CFull name (comments)
+     DFL0005  00020612Y               Y                CB)
+     DFL0006  00090615Y                                CMenu name
+     DFL0007  00020712Y               Y                CC)
+     DFL0008  00090715Y                                CUser I.D.
+     DFA0001  00050908Y               Y                CNOTE:
+     DFA0002  00510914Y                                CMenu item 7 must be runX
+     D before this job can be run.

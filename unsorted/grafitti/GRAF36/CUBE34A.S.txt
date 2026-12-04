@@ -1,0 +1,29 @@
+0001 SCUBE34A   0124       Y                                   G
+0002 DRT         1 1 2Y  Y          Y     Y
+0003 DHDG        7 237Y                     Y          CCUBE-34
+0004 DHDG       70 4 6Y               Y                CWELCOME TO CUBE-34, A CX
+0005 DOMPUTER SIMULATION OF RUBIKS CUBE. GOOD LUCK!!
+0006 DHDG       10 611Y                       Y        CFRONT VIEW
+0007 DHDG       10 626Y                       Y        CRIGHT VIEW
+0008 DHDG       10 641Y                       Y        CRIGHT VIEW
+0009 DHDG       11 661Y               Y       Y        CAUTHOR :
+0010 DHDG        5 713Y                                CA B C
+0011 DHDG        5 728Y                                CD E F
+0012 DHDG        5 743Y                                CG G G
+0013 DHDG       11 761Y                                CBILL MCLEAN
+0014 DHDG        5 813Y                                CA B C
+0015 DHDG        5 828Y                                CD E F
+0016 DHDG        5 843Y                                CH H H
+0017 DHDG       11 861Y                                CSWIRL, INC.
+0018 DHDG        5 913Y                                CA B C
+0019 DHDG        5 928Y                                CD E F
+0020 DHDG        5 943Y                                CI I I
+0021 DHDG       12 961Y                                CEASLEY, S.C.
+0022 DHDG       4511 6Y                                CMOVE # DESCRIPTIONS  (VX
+0023 DALID MOVES = 1-18)
+0024 DDESC     48013 1Y
+0025 DDESC      8020 1Y
+0026 DMSG       2422 6Y                                CRECORD/ADVANCE TO BEGINX
+0027 D.
+0028 DMSG       3323 6Y                                CCOMMAND KEY # 7 TO END X
+0029 DCHALLENGE.

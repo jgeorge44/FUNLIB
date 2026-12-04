@@ -1,0 +1,54 @@
+* THIS SUBROUTINE CHECKS A 6-DIGIT NUMERIC FIELD TO SEE THAT IT CONTAINS
+*   A VALID DATE (MMDDYY).
+*
+* PARM1 = 6-DIGIT DATE FIELD (MMDDYY)
+* PARM2 = RPG ERROR INDICATOR
+SUBRD0   START
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   @FLD1(3,1),2(,2)
+         MVI   3(,2),X'7A'
+         MVC   $END+2(3),5(,2)
+         LA    6(,2),2
+         ST    @RTN(,1),2
+         L     @FLD1(,1),2
+         ZAZ   @WRK1(6,1),0(6,2)
+         TBN   @WRK1(,1),X'F0'
+         JF    $END
+         CLC   @WRK1-4(2,1),@F0F1
+         JL    $END
+         CLC   @WRK1-4(2,1),@F1F2
+         JH    $END
+         CLC   @WRK1-2(2,1),@F0F1
+         JL    $END
+         LA    @TBL-1,2
+         MVI   4(,2),X'F8'
+         TBN   @WRK1(,1),X'01'
+         JT    $002
+         MZN   @WRK2(,1),@WRK1-1(,1)
+         MNN   @WRK2(,1),@WRK1(,1)
+         TBN   @WRK2(,1),X'12'
+         JT    $001
+         CLI   @WRK2(,1),0
+         JE    $002
+         TBF   @WRK2(,1),X'12'
+         JF    $002
+$001     MVI   4(,2),X'F9'
+$002     LA    2(,2),2
+         SZ    @WRK1-4(2,1),@0001(,1)
+         JH    $002
+         CLC   @WRK1-2(2,1),0(,2)
+         JH    $END
+         MVI   $END,X'7B'
+$END     SBN   0(,1),0
+         L     @RTN(,1),X'10'
+@F0F1    DC    DL2'01'
+@F1F2    DC    DL1'2'
+@TBL     EQU   *
+         DC    CL24'312831303130313130313031'
+@RTN     EQU   X'FF'
+@FLD1    EQU   X'FD'
+@WRK1    EQU   X'F7'
+@WRK2    EQU   X'F1'
+@0001    EQU   X'95'
+         END

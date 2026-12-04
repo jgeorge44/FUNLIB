@@ -1,0 +1,13 @@
+*          PROC NAME- ZLDA
+// SWITCH 00000000
+*
+// IFF ?1?/X  IFF ?1?/U  IFF ?1?/  * 'INVALID PARAMETER---- U OR X ONLY ?1F''?'
+*
+// IF ?1?/            SWITCH 10000000
+// IF ?1?/U           SWITCH 01000000
+// IF ?1?/X           SWITCH 00100000
+*
+// LOAD ZLDA
+// RUN
+*
+// SWITCH 00000000

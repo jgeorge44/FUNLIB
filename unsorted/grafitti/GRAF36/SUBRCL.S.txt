@@ -1,0 +1,23 @@
+* THIS SUBROUTINE COPIES 2 BYTES FROM WORKSTATION DTF+37 & DTF+38 (CURSOR POSITION).
+*
+*   MOVE  DTF+38    #1
+*
+*   #1 = 2-BYTE OUTPUT FIELD (IF LENGTH > 2, ONLY THE RIGHTMOST 2 BYTES ARE CHANGED)
+*
+SUBRCL   START 0
+         ST    @RTN(,1),8
+         L     @RTN(,1),2
+         MVC   $002+3(2),2(,2)
+         LA    3(,2),2
+         ST    @RTN(,1),2
+         L     @IOCB(,1),2
+         L     5(,2),2
+$001     CLI   0(,2),X'C0'
+         JE    $002
+         L     9(,2),2
+         J     $001
+$002     MVC   0(2),X'37'(,2)
+         L     @RTN(,1),X'10'
+@RTN     EQU   X'FF'
+@IOCB    EQU   X'99'
+         END
